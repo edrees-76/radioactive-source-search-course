@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكواشف وأجهزة القياس — البحث وتأمين المصادر المشعة</title>
+<meta name="description" content="فئات الأجهزة، والغرض من كل فئة في مراحل البحث المختلفة.">
+<meta name="theme-color" content="#0A2E3B">
+<link rel="icon" type="image/svg+xml" href="../assets/img/shield-mini.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-wrap">
+    <div class="header-bar">
+      <a class="brand" href="../home.html">
+        <img src="../assets/img/shield-reversed.svg" alt="" width="42" height="42">
+        <span class="brand-name"><span class="l1">البحث وتأمين</span> <span class="l2">المصادر المشعة</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="label">القائمة</span>
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
+      <ul>
+        <li><a href="../home.html">الرئيسية</a></li><li><a href="../lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="../lessons/02.html" aria-current="page"><span class="num">2.</span>الكواشف</a></li><li><a href="../lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="../lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="../lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="lesson-head">
+    <div class="container">
+      <p class="breadcrumb"><a href="../home.html">الرئيسية</a> / الدروس</p>
+      <span class="badge">الدرس 2 من 5</span>
+      <h1>الكواشف وأجهزة القياس</h1>
+    </div>
+  </div>
+  <div class="container lesson-layout">
+    <aside class="lesson-aside" aria-label="فهرس الدرس">
+      <nav class="toc"><p class="toc-title">في هذا الدرس</p><ol><li><a href="#why">لماذا نحتاج إلى أجهزة القياس؟</a></li><li><a href="#functional">التصنيف الأول: حسب الوظيفة</a></li><li><a href="#sensitivity">التصنيف الثاني: حسب الحساسية</a></li><li><a href="#difference">ما الفرق بين التصنيفين؟</a></li><li><a href="#devices">أجهزة الدورة بالصور</a></li><li><a href="#phases">أي جهاز في أي مرحلة؟</a></li><li><a href="#detects">ماذا يكشف كل جهاز؟</a></li><li><a href="#spectrum">فكرة التحليل الطيفي</a></li><li><a href="#practice">ممارسات جيدة مع الأجهزة</a></li><li><a href="#summary">خلاصة للمراجعة</a></li></ol></nav>
+    </aside>
+    <article class="lesson-body">
+      <div class="box box-goal"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>هدف الدرس</span></div><p>أن تعرف تصنيف أجهزة الكشف الإشعاعي حسب وظيفتها وحسب حساسيتها، والفرق بين التصنيفين، ومتى يُستخدم كل جهاز في مراحل البحث.</p></div>
+      <details class="toc-mobile">
+        <summary>فهرس الدرس <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <nav class="toc" aria-label="فهرس الدرس"><ol><li><a href="#why">لماذا نحتاج إلى أجهزة القياس؟</a></li><li><a href="#functional">التصنيف الأول: حسب الوظيفة</a></li><li><a href="#sensitivity">التصنيف الثاني: حسب الحساسية</a></li><li><a href="#difference">ما الفرق بين التصنيفين؟</a></li><li><a href="#devices">أجهزة الدورة بالصور</a></li><li><a href="#phases">أي جهاز في أي مرحلة؟</a></li><li><a href="#detects">ماذا يكشف كل جهاز؟</a></li><li><a href="#spectrum">فكرة التحليل الطيفي</a></li><li><a href="#practice">ممارسات جيدة مع الأجهزة</a></li><li><a href="#summary">خلاصة للمراجعة</a></li></ol></nav>
+      </details>
+      <section id="why" aria-labelledby="why-h"><h2 id="why-h">لماذا نحتاج إلى أجهزة القياس؟</h2>
+<p>أنظمة الكشف عن الإشعاع مجموعة متكاملة من الأدوات والمعدات الداعمة. صُمّمت للكشف عن المواد المشعة الخارجة عن نطاق السيطرة التنظيمية، وتحديد مكانها وهويتها.</p>
+<p>بعض الأجهزة يؤدي أكثر من وظيفة، لكن لكل مهمة أدوات أنسب لها. ولا يُستخدم أي جهاز إلا للغرض الذي صُمّم من أجله.</p>
+<p>تصنّف مواد الدورة الأجهزة <strong>تصنيفين مختلفين</strong>: الأول حسب الوظيفة، والثاني حسب الحساسية. نعرض كلًّا منهما، ثم نوضح الفرق بينهما.</p></section><section id="functional" aria-labelledby="functional-h"><h2 id="functional-h">التصنيف الأول: حسب الوظيفة</h2>
+<p>تنقسم الأجهزة المحمولة إلى ثلاثة مجالات وظيفية:</p>
+<h3>1. كاشف الإشعاع الشخصي (PRD)</h3>
+<p>غرضه الرئيسي <strong>تنبيه حامله</strong> إلى ارتفاع مستويات الإشعاع، ليبتعد عن المواد المشعة ويتصرف وفق إجراءات فريقه. ويُشجَّع الباحث على ارتدائه طوال البحث.</p>
+<p>يعطي <strong>تقديرًا نسبيًا</strong> لمستويات الإشعاع في المنطقة المحيطة، وبعض الأجهزة يعرض الجرعة المتراكمة أيضًا. لكن قراءته لا تحدد وحدها أن المسافة آمنة. فمستويات الإشعاع الآمنة وحدود التعرض تحددها إجراءات الموقع والجهة المسؤولة، وعلى كل مستخدم أن يعرفها ويلتزم بها.</p>
+<p>ولا ينبغي استخدامه لتحديد موقع المواد المشعة إذا توفر جهاز أنسب لذلك.</p>
+<p><strong>مثال من الدورة:</strong> <bdi>RadEye PRD-ER</bdi>. يراقب مستويات الإشعاع باستمرار وينبّه المستخدم عند ارتفاعها، ويجب ارتداؤه في كل الأوقات أثناء البحث. وبفضل نطاقه الموسّع يساعد أيضًا على تحديد مكان مصدر غاما، لكنه يُستخدم أداة بحث ثانوية لا أولية.</p>
+<div class="box box-warn"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.01"/></svg><span>تنبيه</span></div><p>تنبيه الكاشف الشخصي إشارة إلى التصرف، وغياب التنبيه لا يعني أن المكان آمن. اتبع دائمًا إجراءات الجهة المختصة وتعليمات قائد الفريق.</p></div>
+<h3>2. جهاز المسح (عدّاد المسح)</h3>
+<p>غرضه الرئيسي <strong>تحديد موقع المواد المشعة</strong>. ويميّز بين مصدر محدد الموضع وإشعاع موزّع في المكان، مثل إشعاع الخلفية. ولمعظم أجهزة المسح مؤشرات بيانية ورقمية، ولبعضها مؤشرات صوتية واهتزازية وضوئية.</p>
+<p><strong>مثال من الدورة:</strong> <bdi>Radiagem 2000</bdi>. يقيس معدل جرعة غاما، ويُستخدم مع مجسّات خارجية لتطبيقات مسح متنوعة.</p>
+<h3>3. جهاز تحديد أنواع النظائر المشعة (RID)</h3>
+<p>هو مطياف محمول لأشعة غاما. يكشف المواد المشعة ويحدد مكانها، ويقترح نوع النظير. يلتقط طاقة أشعة غاما ويحللها، ثم يعرض النتيجة. وقد تشمل النتيجة:</p>
+<ul>
+  <li>النظير المشع؛</li>
+  <li>فئة المادة، مثل المواد المشعة الطبيعية؛</li>
+  <li>مستوى الثقة في التحديد.</li>
+</ul>
+<p>ويمكن إرسال النتائج إلى جهات الدعم الفني المتخصصة عند الحاجة.</p>
+<p><strong>مثال من مجموعة أجهزة البرنامج:</strong> <bdi>SPIR-Ace</bdi>.</p>
+<div class="box box-info"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>مثال إضافي</span></div><p><strong>Inspector 1000</strong> جهاز آخر لتحديد النظائر، وله دليل مستقل ضمن ملفات الدورة. يُذكر هنا مثالًا إضافيًا فقط، وليس هو الجهاز المدرج في مجموعة أجهزة البرنامج المرجعي.</p></div></section><section id="sensitivity" aria-labelledby="sensitivity-h"><h2 id="sensitivity-h">التصنيف الثاني: حسب الحساسية</h2>
+<p>تُقسَّم معدات البرنامج إلى ثلاث فئات بحسب <strong>حساسية</strong> كل جهاز بالنسبة إلى مستويات الإشعاع الخلفية العادية.</p>
+<p>والحساسية هي مقدار الإشعاع الذي يحتاجه الجهاز حتى تتغير قراءته. فالجهاز عالي الحساسية يكشف كميات أقل من الإشعاع، والجهاز منخفض الحساسية يحتاج إلى كميات أكبر.</p>
+<div class="cat-cards">
+  <div class="cat-card">
+    <h3>1. المعدات الأولية</h3>
+    <p><strong>الحساسية:</strong> الأعلى. تكشف الإشعاع عند مستوى الخلفية أو دونه، لأن كواشفها صلبة وكبيرة.</p>
+    <p><strong>الأجهزة:</strong></p>
+    <ul><li>حقيبة الظهر <bdi>PackEye</bdi></li><li><bdi>SPIR-Ace</bdi></li><li><bdi>Radiagem 2000</bdi> مع المجس <bdi>SG-2R</bdi></li></ul>
+    <p><strong>الاستخدام:</strong> البحث الأولي الواسع، والبحث في المنطقة المحلية (الشبكة). ويمكن استخدامها داخل المركبات لتغطية مساحات كبيرة بسرعة.</p>
+  </div>
+  <div class="cat-card">
+    <h3>2. المعدات الثانوية</h3>
+    <p><strong>الحساسية:</strong> تكشف الإشعاع عند مستوى الخلفية، لكنها أقل حساسية من الأولية، لأن كواشفها أصغر.</p>
+    <p><strong>الأجهزة:</strong></p>
+    <ul><li><bdi>RadEye PRD-ER</bdi></li><li><bdi>Radiagem 2000</bdi> وحده</li></ul>
+    <p><strong>الاستخدام:</strong> لا يُوصى بها أداةً أولية، لكنها مثالية لتحديد مكان المصدر.</p>
+  </div>
+  <div class="cat-card">
+    <h3>3. معدات الدعم</h3>
+    <p><strong>الحساسية:</strong> أقل، وكواشفها مملوءة بالغاز.</p>
+    <p><strong>الأجهزة:</strong></p>
+    <ul><li><bdi>Radiagem 2000</bdi> مع أحد المجسات <bdi>Tele-STTC</bdi> أو <bdi>SAB-100</bdi> أو <bdi>SABG-15+</bdi></li><li>عدّاد المسحات</li></ul>
+    <p><strong>الاستخدام:</strong> قياس معدلات الجرعة المرتفعة، ورصد التلوث. ولا تُستخدم أبدًا في البحث عن المصادر.</p>
+  </div>
+</div></section><section id="difference" aria-labelledby="difference-h"><h2 id="difference-h">ما الفرق بين التصنيفين؟</h2>
+<ul>
+  <li><strong>التصنيف حسب الوظيفة</strong> يجيب عن سؤال: <em>ماذا يفعل الجهاز؟</em> هل ينبّه حامله، أم يحدد موقع المادة، أم يتعرّف على نظيرها؟</li>
+  <li><strong>التصنيف حسب الحساسية</strong> يجيب عن سؤال: <em>كم هو حساس مقارنةً بإشعاع الخلفية؟</em> ومن ذلك يُعرف في أي مرحلة من البحث يُستخدم.</li>
+</ul>
+<p>والتصنيفان مستقلان. فالجهاز الواحد قد يقع في أكثر من فئة حساسية بحسب طريقة تجهيزه. <bdi>Radiagem 2000</bdi> مثلًا جهاز أولي مع مجس <bdi>SG-2R</bdi>، وثانوي وحده، وجهاز دعم مع مجسات التلوث. وRadEye PRD-ER كاشف شخصي في وظيفته، وجهاز ثانوي في حساسيته.</p></section><section id="devices" aria-labelledby="devices-h"><h2 id="devices-h">أجهزة الدورة بالصور</h2>
+<p>هذه الأجهزة المذكورة في الدرس، بصورها من مواد الدورة. يفتح كل زر ملفًا تعريفيًا مختصرًا بالجهاز في تبويب جديد: صورته، واسمه، ووظيفته، ومصدر المعلومات.</p>
+<div class="device-grid">
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>RadEye PRD-ER</bdi></strong><span class="device-role">كاشف إشعاع شخصي يُرتدى طوال البحث، وينبّه حامله عند ارتفاع مستويات الإشعاع.</span><a class="btn-doc" href="../assets/docs/radeye-prd-er.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن RadEye PRD-ER، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/packeye.jpg" alt="صورة حقيبة الظهر PackEye مع وحدة المؤشر المتصلة بها" width="446" height="334" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>PackEye</bdi></strong><span class="device-role">حقيبة ظهر للبحث الواسع عن مصادر غاما والنيوترونات.</span><a class="btn-doc" href="../assets/docs/packeye.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن PackEye، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/radiagem-2000.jpg" alt="صورة جهاز Radiagem 2000 بشاشته الخضراء وأزراره الحمراء" width="683" height="513" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>Radiagem 2000</bdi></strong><span class="device-role">جهاز محمول لقياس معدل الجرعة والمسح، ويعمل مع مجسات خارجية.</span><a class="btn-doc" href="../assets/docs/radiagem-2000.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن Radiagem 2000، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/spir-ace.jpg" alt="صورة جهاز SPIR-Ace لتحديد النظائر بشاشته الملونة" width="373" height="280" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>SPIR-Ace</bdi></strong><span class="device-role">جهاز تحديد النظائر المستخدم في الدورة، يحلل طيف غاما ليقترح نوع النظير.</span><a class="btn-doc" href="../assets/docs/spir-ace.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن SPIR-Ace، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/inspector-1000.jpg" alt="صورة جهاز Inspector 1000 بشاشة تعرض طيفًا ومجس أحمر في أعلاه" width="695" height="521" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>Inspector 1000</bdi></strong><span class="device-role">محلل طيف محمول لتحديد النظائر، وهو مثال إضافي له دليل مستقل.</span><a class="btn-doc" href="../assets/docs/inspector-1000.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن Inspector 1000، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+</div>
+<h3>مجسات <bdi>Radiagem 2000</bdi></h3>
+<p>تُوصل هذه المجسات بجهاز <bdi>Radiagem 2000</bdi>، ولكل مجس ملف تعريفي مختصر.</p>
+<div class="device-grid">
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/sg-2r.jpg" alt="صورة جهاز Radiagem 2000 موصولًا بمجس غاما SG-2R الأبيض الطويل" width="362" height="272" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>SG-2R</bdi></strong><span class="device-role">مجس غاما عالي الحساسية بكاشف يوديد الصوديوم، يُستخدم مع Radiagem 2000.</span><a class="btn-doc" href="../assets/docs/sg-2r.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SG-2R، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/sabg-15.jpg" alt="صورة مجس SABG-15+ الدائري بمقبض أبيض" width="243" height="181" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>SABG-15+</bdi></strong><span class="device-role">مجس لرصد تلوث الأسطح بألفا وبيتا وغاما.</span><a class="btn-doc" href="../assets/docs/sabg-15-plus.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SABG-15+، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/sab-100.jpg" alt="صورة مجس SAB-100 بقاعدته المسطحة العريضة" width="540" height="405" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>SAB-100</bdi></strong><span class="device-role">مجس ألفا وبيتا بمساحة سطح كبيرة لرصد التلوث.</span><a class="btn-doc" href="../assets/docs/sab-100.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SAB-100، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+  <figure class="device-card">
+    <div class="device-img"><img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465" loading="lazy" decoding="async"></div>
+    <figcaption><strong class="device-name"><bdi>Tele-STTC</bdi></strong><span class="device-role">مجس غاما على عمود تلسكوبي، يتيح القياس مع زيادة المسافة عن المصدر.</span><a class="btn-doc" href="../assets/docs/tele-sttc.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن Tele-STTC، يفتح في تبويب جديد</span></a></figcaption>
+  </figure>
+</div></section><section id="phases" aria-labelledby="phases-h"><h2 id="phases-h">أي جهاز في أي مرحلة؟</h2>
+<p>تبدأ جهود البحث والتأمين بثلاث خطوات، تؤدي فيها الأجهزة الدور الأكبر:</p>
+<ol class="steps">
+  <li><strong>الاكتشاف:</strong> معرفة هل يوجد مصدر مشع في المنطقة. يُجرى البحث الواسع بأكثر الأجهزة حساسية، أي <strong>المعدات الأولية</strong>.</li>
+  <li><strong>تحديد المكان:</strong> تضييق نطاق البحث حتى يُعرف موضع المصدر. وتناسب هذه المرحلة <strong>المعدات الثانوية</strong>.</li>
+  <li><strong>تحديد النظير:</strong> معرفة نوع المادة المشعة بعد العثور عليها، باستخدام <strong>جهاز تحديد النظائر</strong>.</li>
+</ol>
+<p>وإلى جانب ذلك، تُستخدم <strong>معدات الدعم</strong> لرصد التلوث، ولقياس معدلات الجرعة المرتفعة.</p></section><section id="detects" aria-labelledby="detects-h"><h2 id="detects-h">ماذا يكشف كل جهاز؟</h2>
+<ul>
+  <li><strong>ألفا وبيتا</strong> قدرة اختراقهما منخفضة. فالغلاف البلاستيكي لجهاز <bdi>RadEye PRD-ER</bdi> يمنعهما من الوصول إلى الكاشف، ولذلك يُستخدم للكشف عن أشعة غاما فقط.</li>
+  <li><strong>حقيبة الظهر PackEye</strong> تبحث على نطاق واسع عن مصادر غاما والنيوترونات. وتميّز بين المصادر الاصطناعية والطبيعية، وتشير إلى اتجاه مصدر غاما.</li>
+  <li><strong>Radiagem 2000 مع مجسات ألفا وبيتا وغاما</strong> يرصد تلوث الأسطح.</li>
+  <li><strong>عدّاد المسحات</strong> يقيس التلوث المنخفض بألفا وبيتا على المسحات المأخوذة من الأسطح. ويهم ذلك حين تُخترق كبسولة المصدر فيحدث تلوث.</li>
+</ul></section><section id="spectrum" aria-labelledby="spectrum-h"><h2 id="spectrum-h">فكرة التحليل الطيفي</h2>
+<p>لمعظم النظائر المشعة طيف مميز من أشعة غاما، يشبه بصمة الإصبع للإنسان. يقارن جهاز تحديد النظائر الطيف الذي يقيسه بمكتبة النظائر المخزّنة فيه.</p>
+<p>وتتأثر قدرته على التحديد بعوامل عدة، منها:</p>
+<ul>
+  <li>نوع الكاشف ومعايرته؛</li>
+  <li>إشعاع الخلفية؛</li>
+  <li>نوع الدروع المحيطة بالمصدر، مثل الرصاص والفولاذ؛</li>
+  <li>مدة القياس؛</li>
+  <li>قرب الكاشف من المصدر.</li>
+</ul>
+<p>ولذلك يُحافظ أثناء القياس على موضع ومسافة ثابتين. وقد تحتاج النتائج إلى رأي جهة دعم متخصصة، مثلًا عند وجود مصادر مختلطة أو محمية.</p></section><section id="practice" aria-labelledby="practice-h"><h2 id="practice-h">ممارسات جيدة مع الأجهزة</h2>
+<ul>
+  <li><strong>الفحص التشغيلي:</strong> المعايرة الدورية لا تضمن صلاحية الجهاز كل يوم. لذلك يُجرى فحص تشغيلي عند كل استخدام، ويُستبعد الجهاز إذا تبيّن أنه غير موثوق.</li>
+  <li><strong>المعايرة والبطارية:</strong> يُتحقق قبل البحث من تاريخ معايرة الجهاز، ومن مستوى البطارية.</li>
+  <li><strong>إشعاع الخلفية:</strong> تُجمع قراءة تمثيلية له قبل البدء.</li>
+  <li><strong>طريقة المسح:</strong> يُحرَّك الجهاز ببطء في قوس، من جانب إلى جانب أو من أعلى إلى أسفل، وتُمسح كل المناطق التي يمكن الوصول إليها.</li>
+  <li><strong>التسجيل:</strong> تُسجَّل الإنذارات وعلامات الإشعاع والأجسام المشبوهة على خريطة الموقع.</li>
+</ul>
+<div class="box box-team"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>للفرق المختصة فقط</span></div><p>إعدادات الأجهزة ومستويات الإنذار وحدود السلامة وإجراءات التشغيل تحددها إجراءات الجهة الرقابية ودليل الفريق، ولا تُنشر في هذا الموقع.</p></div></section>
+      <section class="summary-box" id="summary" aria-labelledby="summary-h">
+        <h2 id="summary-h">خلاصة للمراجعة</h2>
+        <ul><li>تصنّف الأجهزة حسب الوظيفة: كاشف شخصي للتنبيه، وجهاز مسح لتحديد الموقع، وجهاز لتحديد النظائر.</li><li>وتصنّف حسب الحساسية: أولية للبحث الواسع، وثانوية لتحديد المكان، ودعم لرصد التلوث والجرعات المرتفعة.</li><li>التصنيفان مستقلان، وقد يقع الجهاز الواحد في أكثر من فئة حساسية بحسب تجهيزه.</li><li>الكاشف الشخصي للتنبيه، وقراءته تقدير نسبي لا يحدد وحده المسافة الآمنة، وليس أداة البحث الأولي.</li><li>التحليل الطيفي يقترح نوع النظير، ويتأثر بالدروع والخلفية ومدة القياس.</li></ul>
+      </section>
+      <div class="sources"><p><strong>مصادر الدرس من مواد الدورة (أرقام صفحات ملفات PDF):</strong></p><ul><li><strong>لماذا نحتاج إلى أجهزة القياس؟:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص4–5 وص10</li><li><strong>التصنيف حسب الوظيفة:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص5–10، ودليل <bdi>RadEye PRD-ER</bdi> (<bdi>03a</bdi>) ص5، ودليل <bdi>Radiagem 2000</bdi> والمجسات (<bdi>03d</bdi>) ص5. والإشارة إلى <bdi>Inspector 1000</bdi> من دليل <bdi>Inspector 1000</bdi> ص3–5</li><li><strong>التصنيف حسب الحساسية:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص12–15، ودليل <bdi>Radiagem 2000</bdi> والمجسات (<bdi>03d</bdi>) ص5</li><li><strong>الفرق بين التصنيفين:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص5 وص12، ودليل <bdi>Radiagem 2000</bdi> والمجسات (<bdi>03d</bdi>) ص5، وأساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص14</li><li><strong>أجهزة الدورة بالصور:</strong> الصور والملفات التعريفية من دليل <bdi>RadEye PRD-ER</bdi> (<bdi>03a</bdi>) ص4، ودليل حقيبة الظهر <bdi>PackEye</bdi> (<bdi>03c</bdi>) ص4، ودليل <bdi>Radiagem 2000</bdi> والمجسات (<bdi>03d</bdi>) ص4 وص13–16، ودليل <bdi>Inspector 1000</bdi> ص2، وصورة <bdi>SPIR-Ace</bdi> من أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص13</li><li><strong>أي جهاز في أي مرحلة؟:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص11 وص13–15، ودليل إجراءات البحث والتأمين الميداني ص8</li><li><strong>ماذا يكشف كل جهاز؟:</strong> دليل <bdi>RadEye PRD-ER</bdi> (<bdi>03a</bdi>) ص5، ودليل حقيبة الظهر <bdi>PackEye</bdi> (<bdi>03c</bdi>) ص5، ودليل <bdi>Radiagem 2000</bdi> والمجسات (<bdi>03d</bdi>) ص14–15، ودليل عدّاد المسحات <bdi>Ludlum</bdi> (<bdi>03e</bdi>) ص5</li><li><strong>فكرة التحليل الطيفي:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص8–9</li><li><strong>ممارسات جيدة مع الأجهزة:</strong> أساسيات معدات الكشف الإشعاعي (<bdi>03</bdi>) ص7 وص16، ولمحة عامة على التخطيط وإجراءات البحث (<bdi>02</bdi>) ص20–21 وص24–25، ودليل <bdi>RadEye PRD-ER</bdi> (<bdi>03a</bdi>) ص19</li></ul></div>
+      <nav class="pager" aria-label="التنقل بين الدروس"><a class="prev" href="01.html"><small>→ الدرس السابق</small><strong>المصادر المشعة اليتيمة</strong></a><a class="next" href="03.html"><small>الدرس التالي ←</small><strong>الاستعداد والتخطيط</strong></a></nav>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-orgs">
+      <span class="label">بتنظيم</span>
+      <span class="footer-org"><img src="../assets/img/logo-center.png" alt="" width="44" height="44">مركز القياسات الإشعاعية والتدريب</span>
+      <span class="footer-org"><img src="../assets/img/logo-aee.png" alt="" width="44" height="44">مؤسسة الطاقة الذرية</span>
+    </div>
+    <p class="footer-note">موقع تعليمي لمتدربي الدورة. في أي موقف حقيقي اتبع تعليمات الجهة المختصة.</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
