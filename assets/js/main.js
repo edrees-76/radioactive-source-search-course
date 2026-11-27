@@ -3,6 +3,8 @@
   'use strict';
 
   var STORAGE_KEY = 'rss_last_lesson';
+  var COMPLETED_KEY = 'rss_completed_lessons';
+  var TOTAL_LESSONS = 5;
   var LESSONS = {
     '01': { num: 1, href: 'lessons/01.html', title: 'المصادر المشعة اليتيمة' },
     '02': { num: 2, href: 'lessons/02.html', title: 'الكواشف وأجهزة القياس' },
@@ -10,6 +12,53 @@
     '04': { num: 4, href: 'lessons/04.html', title: 'التعامل مع المصدر وتأمينه' },
     '05': { num: 5, href: 'lessons/05.html', title: 'التمرين العملي' }
   };
+
+  function isStorageAvailable() {
+    try {
+      var probe = '__rss_storage_test__';
+      window.localStorage.setItem(probe, '1');
+      window.localStorage.removeItem(probe);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function normalizeCompletedList(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var id = String(list[i]);
+      if (LESSONS[id] && !seen[id]) {
+        seen[id] = true;
+        out.push(id);
+      }
+    }
+    out.sort(function (a, b) { return LESSONS[a].num - LESSONS[b].num; });
+    return out;
+  }
+
+  function readCompletedLessons() {
+    try {
+      var raw = window.localStorage.getItem(COMPLETED_KEY);
+      if (!raw) return { ids: [], ok: isStorageAvailable() };
+      var parsed = JSON.parse(raw);
+      return { ids: normalizeCompletedList(parsed), ok: isStorageAvailable() };
+    } catch (e) {
+      return { ids: [], ok: false };
+    }
+  }
+
+  function writeCompletedLessons(ids) {
+    var clean = normalizeCompletedList(ids);
+    try {
+      window.localStorage.setItem(COMPLETED_KEY, JSON.stringify(clean));
+      return { ids: clean, ok: true };
+    } catch (e) {
+      return { ids: clean, ok: false };
+    }
+  }
 
   function readLastLesson() {
     try {
@@ -95,11 +144,129 @@
       resumeLink.hidden = true;
     }
   }
+  function formatProgressSummary(count) {
+    if (count === 0) return 'أكملت 0 من 5 دروس';
+    if (count === 1) return 'أكملت درسًا واحدًا (1 من 5)';
+    if (count === 2) return 'أكملت درسين (2 من 5)';
+    if (count === TOTAL_LESSONS) return 'أكملت جميع الدروس (5 من 5)';
+    return 'أكملت ' + count + ' دروس من ' + TOTAL_LESSONS;
+  }
+
+  function statusSvgMarkup(done) {
+    if (done) {
+      return '<svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8"/></svg>';
+    }
+    return '<svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>';
+  }
+
+  function updateProgressPath() {
+    var listEl = document.getElementById('progress-lessons');
+    if (!listEl) return;
+
+    var state = readCompletedLessons();
+    var completedSet = {};
+    state.ids.forEach(function (id) { completedSet[id] = true; });
+    var count = state.ids.length;
+
+    var summaryEl = document.getElementById('progress-summary');
+    if (summaryEl) summaryEl.textContent = formatProgressSummary(count);
+
+    var barEl = document.getElementById('progress-bar');
+    var fillEl = document.getElementById('progress-fill');
+    if (barEl) {
+      barEl.setAttribute('aria-valuenow', String(count));
+      barEl.setAttribute('aria-valuetext', count + ' من ' + TOTAL_LESSONS + ' دروس مكتملة');
+    }
+    if (fillEl) {
+      fillEl.style.width = Math.round((count / TOTAL_LESSONS) * 100) + '%';
+    }
+
+    var errEl = document.getElementById('progress-storage-error');
+    if (errEl) errEl.hidden = state.ok;
+
+    var rows = listEl.querySelectorAll('.lesson-row[data-lesson-id]');
+    Array.prototype.forEach.call(rows, function (row) {
+      var id = row.getAttribute('data-lesson-id');
+      var done = Boolean(completedSet[id]);
+      row.classList.toggle('is-completed', done);
+      var badge = row.querySelector('[data-lesson-status]');
+      if (badge) {
+        badge.classList.toggle('is-done', done);
+        badge.classList.toggle('is-pending', !done);
+        badge.innerHTML = statusSvgMarkup(done) +
+          '<span class="status-text">' + (done ? 'مكتمل' : 'لم يُحدَّد كمكتمل') + '</span>';
+      }
+    });
+  }
+
+  var completeBox = document.querySelector('[data-lesson-complete]');
+  function syncLessonCompleteUI(feedbackMessage) {
+    if (!completeBox || !currentLessonId) return;
+    var state = readCompletedLessons();
+    var done = state.ids.indexOf(currentLessonId) !== -1;
+
+    var badge = completeBox.querySelector('[data-complete-badge]');
+    var msg = completeBox.querySelector('[data-complete-msg]');
+    var btn = completeBox.querySelector('[data-complete-toggle]');
+    var errEl = completeBox.querySelector('[data-complete-error]');
+
+    completeBox.classList.toggle('is-completed', done);
+    if (badge) {
+      badge.classList.toggle('is-done', done);
+      badge.classList.toggle('is-pending', !done);
+      badge.innerHTML = statusSvgMarkup(done) +
+        '<span>' + (done ? 'مكتمل' : 'لم يُحدَّد كمكتمل') + '</span>';
+    }
+    if (btn) {
+      btn.textContent = done ? 'إلغاء تحديد الاكتمال' : 'أكملت الدرس';
+      btn.classList.toggle('btn-primary', !done);
+      btn.classList.toggle('btn-outline', done);
+      btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    }
+    if (msg) {
+      if (feedbackMessage) {
+        msg.textContent = feedbackMessage;
+      } else {
+        msg.textContent = done
+          ? 'تم تحديد الدرس كمكتمل'
+          : 'حدّد هذا الدرس عند إنهائه لتحديث مسار التقدّم في الرئيسية.';
+      }
+    }
+    if (errEl) {
+      errEl.hidden = state.ok;
+    }
+  }
+
+  if (completeBox && currentLessonId) {
+    var completeBtn = completeBox.querySelector('[data-complete-toggle]');
+    if (completeBtn) {
+      completeBtn.addEventListener('click', function () {
+        var state = readCompletedLessons();
+        var exists = state.ids.indexOf(currentLessonId) !== -1;
+        var nextIds = exists
+          ? state.ids.filter(function (id) { return id !== currentLessonId; })
+          : state.ids.concat([currentLessonId]);
+
+        var result = writeCompletedLessons(nextIds);
+        if (!result.ok) {
+          var errEl = completeBox.querySelector('[data-complete-error]');
+          if (errEl) errEl.hidden = false;
+          return;
+        }
+        syncLessonCompleteUI(exists ? 'تم إلغاء تحديد اكتمال الدرس' : 'تم تحديد الدرس كمكتمل');
+      });
+    }
+    syncLessonCompleteUI();
+  }
+
   updateResumeLink();
+  updateProgressPath();
 
   window.addEventListener('pageshow', function () {
     if (currentLessonId) saveLastLesson(currentLessonId);
     updateResumeLink();
+    updateProgressPath();
+    syncLessonCompleteUI();
   });
 
   // ---------- فهرس الدرس ----------
