@@ -589,7 +589,7 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 }
 .orgs-bar .orgs {
   width: min(100%, 24rem);
-  margin-inline: auto;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -727,6 +727,7 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   }
   .orgs-bar .orgs {
     width: auto;
+    margin: 0;
     grid-template-columns: minmax(7.5rem, 1fr) minmax(7.5rem, 1fr);
     gap: 1.35rem;
   }
