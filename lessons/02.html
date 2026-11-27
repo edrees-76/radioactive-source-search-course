@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body data-lesson="02">
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header">
   <div class="container header-wrap">
@@ -28,7 +28,7 @@
     </div>
     <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
       <ul>
-        <li><a href="../home.html">الرئيسية</a></li><li><a href="../lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="../lessons/02.html" aria-current="page"><span class="num">2.</span>الكواشف</a></li><li><a href="../lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="../lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="../lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="../references.html">المراجع</a></li>
+        <li><a href="../home.html">الرئيسية</a></li><li><a href="../lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="../lessons/02.html" aria-current="page"><span class="num">2.</span>الكواشف</a></li><li><a href="../lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="../lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="../lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="../references.html">المراجع</a></li><li class="nav-exit"><a href="../index.html" data-exit-link>خروج</a></li>
       </ul>
     </nav>
   </div>
@@ -73,8 +73,20 @@
     </table>
   </div>
   <p><strong>مثال تعليمي:</strong> إذا سجّل الجهاز <bdi dir="ltr">120</bdi> عدّة في دقيقة، فمتوسط معدل العدّ هو <bdi dir="ltr">120 cpm</bdi> أو <bdi dir="ltr">2 cps</bdi>. هذا تحويل بين وحدتَي زمن لنفس معدل العدّ؛ أما <strong>معدل العدّ</strong> (<bdi dir="ltr">cps</bdi> أو <bdi dir="ltr">cpm</bdi>) فيقيس ما يسجله الكاشف، بينما يعبّر <strong>النشاط الإشعاعي</strong> (<bdi dir="ltr">Bq</bdi>) عن معدل التحلّل في المصدر نفسه، ويعبّر <strong>معدل الجرعة</strong> عن الجرعة لكل وحدة زمن، ويمكن التعبير عنه بوحدة <bdi dir="ltr">µSv/h</bdi>، لذا يعتمد تحويل قراءة العدّ إلى نشاط أو معدل جرعة على الجهاز وظروف القياس.</p>
-  <p><strong>سؤال فهم:</strong> سجّل الجهاز <bdi dir="ltr">180</bdi> عدّة في دقيقة. ما متوسط معدل العدّ في الثانية؟</p>
-  <p><strong>الإجابة:</strong> <bdi dir="ltr">3 cps</bdi>، لأن <bdi dir="ltr">180 ÷ 60 = 3</bdi>.</p>
+  <div class="quiz-box" data-quiz>
+    <p class="quiz-question" id="q-countrate-label"><strong>مراجعة سريعة:</strong> سجّل الجهاز <bdi dir="ltr">180</bdi> عدّة في دقيقة. ما متوسط معدل العدّ في الثانية؟</p>
+    <div class="quiz-options" role="group" aria-labelledby="q-countrate-label">
+      <button type="button" class="quiz-option" data-correct="true"><bdi dir="ltr">3 cps</bdi></button>
+      <button type="button" class="quiz-option" data-correct="false"><bdi dir="ltr">30 cps</bdi></button>
+      <button type="button" class="quiz-option" data-correct="false"><bdi dir="ltr">180 cps</bdi></button>
+    </div>
+    <div class="quiz-feedback" role="status" aria-live="polite" hidden>
+      <p class="quiz-verdict"></p>
+      <p class="quiz-explain">متوسط معدل العدّ هو <bdi dir="ltr">3 cps</bdi>، لأن <bdi dir="ltr">180 ÷ 60 = 3</bdi>.</p>
+      <button type="button" class="btn btn-outline quiz-retry">حاول مرة أخرى</button>
+    </div>
+    <noscript><p><strong>الإجابة:</strong> <bdi dir="ltr">3 cps</bdi>، لأن <bdi dir="ltr">180 ÷ 60 = 3</bdi>.</p></noscript>
+  </div>
   <p class="source">المراجع: <a href="https://www.nrc.gov/facilities-safety/radiation-protection/radiation-and-its-health-effects/detecting-radiation" rel="noopener" target="_blank">صفحة «كشف الإشعاع» لهيئة الرقابة النووية الأمريكية (<bdi dir="ltr">NRC</bdi>)</a>، و<a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_3761d926-c16f-4477-a63b-741a9db1c16c/c_6f5c19ad-2808-4a05-b97d-cae2476685f1__6_0.Html" rel="noopener" target="_blank">تعريفات معايير الأمان الأساسية للوكالة الدولية للطاقة الذرية (<bdi dir="ltr">IAEA</bdi>)</a>.</p>
 </div>
 </section><section id="functional" aria-labelledby="functional-h"><h2 id="functional-h">التصنيف الأول: حسب الوظيفة</h2>

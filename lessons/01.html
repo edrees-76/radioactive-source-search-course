@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body data-lesson="01">
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header">
   <div class="container header-wrap">
@@ -28,7 +28,7 @@
     </div>
     <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
       <ul>
-        <li><a href="../home.html">الرئيسية</a></li><li><a href="../lessons/01.html" aria-current="page"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="../lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="../lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="../lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="../lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="../references.html">المراجع</a></li>
+        <li><a href="../home.html">الرئيسية</a></li><li><a href="../lessons/01.html" aria-current="page"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="../lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="../lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="../lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="../lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="../references.html">المراجع</a></li><li class="nav-exit"><a href="../index.html" data-exit-link>خروج</a></li>
       </ul>
     </nav>
   </div>
@@ -76,8 +76,20 @@
 <div class="box box-info" id="exposure-vs-contamination">
   <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>التعرّض الإشعاعي والتلوّث الإشعاعي</span></div>
   <p>يحدث التعرّض الإشعاعي عندما يتلقى الجسم إشعاعًا. وقد يأتي الإشعاع من مصدر خارج الجسم أو من مادة مشعة داخله. أما التلوّث الإشعاعي فهو وجود مادة مشعة في مكان غير مقصود، مثل سطح أو ملابس أو على الجلد أو داخل الجسم.</p>
-  <p><strong>سؤال فهم:</strong> هل يمكن أن يتعرّض شخص للإشعاع دون أن يتلوّث؟</p>
-  <p><strong>الإجابة:</strong> نعم. يمكن للشخص أن يتعرّض لإشعاع من مصدر مختوم سليم دون أن تنتقل إليه مادة مشعة. الابتعاد يقلّل التعرّض من ذلك المصدر، بينما تبقى الجرعة التي تلقّاها محسوبة.</p>
+  <div class="quiz-box" data-quiz>
+    <p class="quiz-question" id="q-exposure-label"><strong>مراجعة سريعة:</strong> هل يمكن أن يتعرّض شخص للإشعاع دون أن يتلوّث؟</p>
+    <div class="quiz-options" role="group" aria-labelledby="q-exposure-label">
+      <button type="button" class="quiz-option" data-correct="true">نعم، يمكن ذلك.</button>
+      <button type="button" class="quiz-option" data-correct="false">لا، كل تعرّض يعني حدوث تلوّث.</button>
+      <button type="button" class="quiz-option" data-correct="false">فقط إذا لُمِس المصدر باليد.</button>
+    </div>
+    <div class="quiz-feedback" role="status" aria-live="polite" hidden>
+      <p class="quiz-verdict"></p>
+      <p class="quiz-explain">يمكن للشخص أن يتعرّض لإشعاع من مصدر مختوم سليم دون أن تنتقل إليه مادة مشعة. الابتعاد يقلّل التعرّض من ذلك المصدر، بينما تبقى الجرعة التي تلقّاها محسوبة.</p>
+      <button type="button" class="btn btn-outline quiz-retry">حاول مرة أخرى</button>
+    </div>
+    <noscript><p><strong>الإجابة:</strong> نعم. يمكن للشخص أن يتعرّض لإشعاع من مصدر مختوم سليم دون أن تنتقل إليه مادة مشعة. الابتعاد يقلّل التعرّض من ذلك المصدر، بينما تبقى الجرعة التي تلقّاها محسوبة.</p></noscript>
+  </div>
   <p class="source">المصدر: دليل الوكالة الدولية للطاقة الذرية <bdi dir="ltr">IAEA RS-G-1.9</bdi> — <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1227_web.pdf" rel="noopener" target="_blank">رابط المرجع (PDF)</a></p>
 </div>
 </section><section id="signs" aria-labelledby="signs-h"><h2 id="signs-h">كيف تتعرّف على العلامات؟</h2>

@@ -28,7 +28,7 @@
     </div>
     <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
       <ul>
-        <li><a href="home.html">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="references.html" aria-current="page">المراجع</a></li>
+        <li><a href="home.html">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="references.html" aria-current="page">المراجع</a></li><li class="nav-exit"><a href="index.html" data-exit-link>خروج</a></li>
       </ul>
     </nav>
   </div>
@@ -72,6 +72,20 @@
           </ol>
         </nav>
       </details>
+
+      <div class="ref-search" role="search">
+        <label class="ref-search-label" for="ref-search-input">ابحث في المراجع</label>
+        <div class="ref-search-row">
+          <input id="ref-search-input" class="ref-search-input" type="search" placeholder="مثال: PackEye، باك آي، RadEye، SG-2R، التحليل الطيفي..." autocomplete="off">
+          <button type="button" class="btn btn-outline ref-search-clear" id="ref-search-clear" hidden>مسح البحث</button>
+        </div>
+        <p class="ref-search-status" id="ref-search-status" aria-live="polite"></p>
+      </div>
+
+      <div class="box box-warn ref-empty" id="ref-empty" hidden>
+        <p>لا توجد مراجع مطابقة لبحثك.</p>
+        <button type="button" class="btn btn-outline ref-empty-clear" id="ref-empty-clear">مسح البحث وإعادة عرض القائمة كاملة</button>
+      </div>
 
       <section id="lesson-1" aria-labelledby="lesson-1-h">
         <h2 id="lesson-1-h">الدرس 1: المصادر المشعة اليتيمة</h2>
@@ -145,7 +159,7 @@
 
         <h3>أدلة الأجهزة وملخصاتها التعريفية</h3>
         <ul class="ref-list">
-          <li class="ref-item">
+          <li class="ref-item" data-search="RadEye PRD-ER راد آي راداي كاشف شخصي">
             <div class="ref-head">
               <h3 class="ref-title">دليل <bdi>RadEye PRD-ER</bdi> (<bdi>03a</bdi>)</h3>
               <span class="ref-pages is-pub">19 صفحة — نسخة معدّة للنشر (أصل 22 صفحة)</span>
@@ -158,7 +172,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="PackEye باك آي باكاي حقيبة الظهر">
             <div class="ref-head">
               <h3 class="ref-title">دليل حقيبة الظهر <bdi>PackEye</bdi> (<bdi>03c</bdi>)</h3>
               <span class="ref-pages">26 صفحة — ملف كامل</span>
@@ -171,7 +185,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="Radiagem 2000 راديجم رادياجم جهاز المسح">
             <div class="ref-head">
               <h3 class="ref-title">دليل <bdi>Radiagem 2000</bdi> والمجسات الخارجية (<bdi>03d</bdi>)</h3>
               <span class="ref-pages is-pub">32 صفحة — نسخة معدّة للنشر (أصل 35 صفحة)</span>
@@ -184,7 +198,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="Inspector 1000 إنسبكتور انسبكتور محلل الطيف">
             <div class="ref-head">
               <h3 class="ref-title">دليل <bdi>Inspector 1000</bdi> (وضع السهولة)</h3>
               <span class="ref-pages">31 صفحة — ملف كامل</span>
@@ -197,7 +211,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="Ludlum لودلم عداد المسحات">
             <div class="ref-head">
               <h3 class="ref-title">دليل عدّاد المسحات <bdi>Ludlum</bdi> (<bdi>03e</bdi>)</h3>
               <span class="ref-pages">19 صفحة — ملف كامل</span>
@@ -208,7 +222,7 @@
               <span class="ref-btn-note">ملف كامل (19 صفحة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="SPIR-Ace سبير إيس سبير ايس تحديد النظائر">
             <div class="ref-head">
               <h3 class="ref-title">جهاز <bdi>SPIR-Ace</bdi></h3>
               <span class="ref-pages">ملخص تعريفي من صفحة واحدة</span>
@@ -223,7 +237,7 @@
 
         <h3>الملخصات التعريفية للمجسات الخارجية (4 ملفات)</h3>
         <ul class="ref-list">
-          <li class="ref-item">
+          <li class="ref-item" data-search="SG-2R اس جي تو ار مجس غاما Radiagem 2000 راديجم">
             <div class="ref-head">
               <h3 class="ref-title">مجس <bdi>SG-2R</bdi></h3>
               <span class="ref-pages">ملخص تعريفي من صفحة واحدة</span>
@@ -234,7 +248,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="SABG-15+ سابج مجس تلوث ألفا بيتا غاما">
             <div class="ref-head">
               <h3 class="ref-title">مجس <bdi>SABG-15+</bdi></h3>
               <span class="ref-pages">ملخص تعريفي من صفحة واحدة</span>
@@ -245,7 +259,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="SAB-100 ساب مجس ألفا بيتا">
             <div class="ref-head">
               <h3 class="ref-title">مجس <bdi>SAB-100</bdi></h3>
               <span class="ref-pages">ملخص تعريفي من صفحة واحدة</span>
@@ -256,7 +270,7 @@
               <span class="ref-btn-note">ملخص تعريفي (صفحة واحدة)</span>
             </div>
           </li>
-          <li class="ref-item">
+          <li class="ref-item" data-search="Tele-STTC تيلي مجس عمود تلسكوبي">
             <div class="ref-head">
               <h3 class="ref-title">مجس <bdi>Tele-STTC</bdi></h3>
               <span class="ref-pages">ملخص تعريفي من صفحة واحدة</span>
