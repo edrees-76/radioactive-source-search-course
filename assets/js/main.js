@@ -83,15 +83,24 @@
 
   var resumeLink = document.getElementById('resume-link');
   var resumeLessonName = document.getElementById('resume-lesson-name');
-  if (resumeLink && resumeLessonName) {
+  function updateResumeLink() {
+    if (!resumeLink || !resumeLessonName) return;
     var savedId = readLastLesson();
     if (savedId) {
       var lesson = LESSONS[savedId];
       resumeLink.setAttribute('href', lesson.href);
       resumeLessonName.textContent = 'الدرس ' + lesson.num + ': ' + lesson.title;
       resumeLink.hidden = false;
+    } else {
+      resumeLink.hidden = true;
     }
   }
+  updateResumeLink();
+
+  window.addEventListener('pageshow', function () {
+    if (currentLessonId) saveLastLesson(currentLessonId);
+    updateResumeLink();
+  });
 
   // ---------- فهرس الدرس ----------
   var tocMobile = document.querySelector('.toc-mobile');
@@ -197,6 +206,9 @@
     var statusEl = document.getElementById('ref-search-status');
     var sections = Array.prototype.slice.call(document.querySelectorAll('section[id^="lesson-"]'));
     var items = Array.prototype.slice.call(document.querySelectorAll('.ref-item'));
+    var tocNavs = Array.prototype.slice.call(document.querySelectorAll('.lesson-aside .toc, .toc-mobile .toc'));
+    var tocAside = document.querySelector('.lesson-aside');
+    var tocMobileBox = document.querySelector('.toc-mobile');
 
     function normalizeText(str) {
       return (str || '')
@@ -258,7 +270,19 @@
           secVisible += listVisible;
         });
         sec.hidden = secVisible === 0;
+        var secId = sec.getAttribute('id');
+        if (secId) {
+          tocNavs.forEach(function (tocNav) {
+            var tocLink = tocNav.querySelector('a[href="#' + secId + '"]');
+            if (tocLink && tocLink.parentElement) {
+              tocLink.parentElement.hidden = sec.hidden;
+            }
+          });
+        }
       });
+
+      if (tocAside) tocAside.hidden = visibleCount === 0;
+      if (tocMobileBox) tocMobileBox.hidden = visibleCount === 0;
 
       if (clearBtn) clearBtn.hidden = !hasQuery;
       if (emptyBox) emptyBox.hidden = !hasQuery || visibleCount > 0;
