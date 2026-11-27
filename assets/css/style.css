@@ -1818,3 +1818,191 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   white-space: nowrap;
 }
 .insp-table tr:last-child td { border-bottom: 0; }
+
+/* ==========================================================
+   رسم «كيف يصبح المصدر يتيمًا؟» (الدرس الأول)
+   ========================================================== */
+.orphan-widget {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-block: 1.25rem 2rem;
+  scroll-margin-top: 88px;
+}
+.orphan-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1.15rem;
+}
+@media (min-width: 640px) {
+  .orphan-start {
+    flex-direction: row;
+    justify-content: center;
+    gap: .75rem;
+  }
+}
+.orphan-node {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 10px;
+  padding: .65rem 1rem;
+  font-weight: 700;
+  font-size: .96rem;
+  text-align: center;
+  border: 2px solid var(--navy);
+}
+.orphan-node.is-disused {
+  background: var(--info-bg);
+  color: var(--navy);
+  border-color: var(--petrol);
+}
+.orphan-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--petrol);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+@media (max-width: 639.98px) {
+  .orphan-arrow { transform: rotate(-90deg); }
+}
+.orphan-paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .orphan-paths { grid-template-columns: 1fr 1fr; }
+}
+.orphan-path-card {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 1rem;
+  border: 2px solid var(--line);
+}
+.orphan-path-card.is-controlled { border-style: solid; }
+.orphan-path-card.is-lost { border-style: dashed; }
+.orphan-path-card.is-active.is-controlled {
+  border-color: var(--petrol);
+  background: #f0f7f7;
+}
+.orphan-path-card.is-active.is-lost {
+  border-color: var(--red);
+  background: #fff7f6;
+}
+.orphan-path-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: .6rem .95rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  text-align: start;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.orphan-path-card.is-controlled .orphan-path-btn {
+  background: #fff;
+  color: var(--petrol);
+  border: 2px solid var(--petrol);
+}
+.orphan-path-card.is-controlled .orphan-path-btn[aria-expanded="true"] {
+  background: var(--petrol);
+  color: #fff;
+}
+.orphan-path-card.is-lost .orphan-path-btn {
+  background: #fff;
+  color: var(--red);
+  border: 2px dashed var(--red);
+}
+.orphan-path-card.is-lost .orphan-path-btn[aria-expanded="true"] {
+  background: var(--red);
+  color: #fff;
+  border-style: solid;
+}
+.orphan-connector {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.orphan-path-card.is-controlled .orphan-connector { background: var(--petrol); }
+.orphan-path-card.is-lost .orphan-connector {
+  background: repeating-linear-gradient(90deg, var(--red) 0 10px, transparent 10px 18px);
+}
+.orphan-outcome {
+  background: #fff;
+  border-radius: 8px;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  font-size: .95rem;
+}
+.orphan-badge {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 800;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  margin-bottom: .45rem;
+}
+.orphan-badge.ok { background: #e6f4ea; color: #135323; }
+.orphan-badge.warn { background: var(--red-bg); color: var(--red); }
+.orphan-note {
+  background: var(--warn-bg);
+  border-inline-start: 4px solid var(--yellow);
+  border-radius: 8px;
+  padding: .7rem .95rem;
+  font-size: .94rem;
+  margin-bottom: .9rem;
+}
+.orphan-refs {
+  background: var(--ivory);
+  border-radius: 8px;
+  padding: .75rem .95rem;
+  font-size: .88rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.15rem;
+}
+.orphan-refs ul {
+  margin: .35rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+.orphan-quiz {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.orphan-quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .55rem;
+  margin-bottom: .85rem;
+}
+@media (min-width: 600px) {
+  .orphan-quiz-opts { grid-template-columns: 1fr 1fr; }
+}
+.orphan-quiz-opts .quiz-option {
+  min-height: 48px;
+  text-align: center;
+}
+.orphan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .75rem;
+}
