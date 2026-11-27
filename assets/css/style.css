@@ -3428,3 +3428,44 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
+
+/* ==========================================================
+   مراجعة الأسئلة الخاطئة في الاختبار الختامي
+   ========================================================== */
+.fq-score-label {
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--petrol);
+  margin-bottom: .15rem;
+}
+.fq-original-score-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-inline-start: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  margin-bottom: 1.1rem;
+}
+.fq-original-badge {
+  display: inline-block;
+  padding: .18rem .65rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.fq-original-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.fq-original-note {
+  font-size: .9rem;
+  color: var(--ink-soft);
+  flex: 1 1 220px;
+}
