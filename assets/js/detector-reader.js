@@ -145,25 +145,40 @@
         type: "inspector",
         screens: [
           {
-            id: "locate",
-            label: "شاشة تحديد الموقع",
-            value: "1,450 cps · 1.1 µSv/hr",
-            zones: 6,
-            status: "حالة: Idle (تحديد الموقع)",
-            note: "مثال افتراضي: تدرّج اللون والارتفاع يوضح اقتراب الكاشف من موضع المصدر."
+            id: "spectrum",
+            btnLabel: "عرض الطيف",
+            title: "عرض الطيف",
+            badge: "طيف تعليمي افتراضي",
+            pages: "ملف PDF ص19–20 (الترقيم مطابق لرقم الصفحة)",
+            note: "تمثّل القمم نطاقات طاقة سجّل فيها الكاشف عدّات أكثر. يبيّن الدليل أن شاشة الطيف (وضع التحليل الطيفي) تتاح ضمن وضع تشغيل الخبير، بينما يقتصر وضع التشغيل السهل على تحديد الموقع والتعرّف على النويدات."
           },
           {
-            id: "id",
-            label: "شاشة التحديد والكمّي",
-            value: "Co-60 · تطابق مرتفع",
-            zones: 8,
-            status: "حالة: Acquiring / نتيجة التحليل",
-            note: "مثال افتراضي: يعرض النظير المرجّح ومدى تطابق الطيف مع المكتبة."
+            id: "timeseries",
+            btnLabel: "تغيّر معدل العدّ مع الزمن",
+            title: "تغيّر معدل العدّ مع الزمن (تحديد الموقع)",
+            badge: "مثال تعليمي",
+            pages: "ملف PDF ص28 (الترقيم مطابق لرقم الصفحة)",
+            cpsValue: "42.71 cps",
+            cpsCaption: "قراءة من مثال الدليل — ص28",
+            note: "يبيّن الرسم تغيّر القراءة مع مرور الزمن (اليسار أقدم واليمين أحدث) مع قراءة رقمية بوحدة cps، والقراءة وحدها لا تبيّن سبب التغيّر."
+          },
+          {
+            id: "nuclides",
+            btnLabel: "نتائج التعرّف على النظائر",
+            title: "نتائج التعرّف على النظائر (التحديد والتعبير الكمّي)",
+            badge: "بيانات افتراضية تعليمية",
+            pages: "ملف PDF ص29 (الترقيم مطابق لرقم الصفحة)",
+            rows: [
+              { nuclide: "Co-60", category: "صناعي", match: "94%" },
+              { nuclide: "Cs-137", category: "صناعي", match: "86%" },
+              { nuclide: "K-40", category: "NORM (طبيعي)", match: "79%" }
+            ],
+            note: "درجة التطابق مع المكتبة تصف مدى توافق الطيف المقاس مع مرجع مخزّن في مكتبة الجهاز."
           }
         ]
       },
-      sourceTitle: "دليل Inspector 1000 (وضع السهولة)",
-      sourcePages: "ملف PDF ص6–9 وص28–29 (الترقيم مطابق لرقم الصفحة)",
+      sourceTitle: "دليل Inspector 1000",
+      sourcePages: "ملف PDF ص19–20 وص28–29 (الترقيم مطابق لرقم الصفحة)",
       refHref: "../assets/refs/inspector-1000-guide.pdf",
       docHref: "../assets/docs/inspector-1000.pdf"
     },
@@ -593,22 +608,67 @@
       html += "</div>";
     } else if (inter.type === "inspector") {
       var scr = inter.screens[state.subModeIdx] || inter.screens[0];
-      var segs = "";
-      for (var k = 1; k <= 10; k++) {
-        var cls = k <= 4 ? "g" : (k <= 7 ? "y" : "r");
-        segs += '<span class="bar-seg ' + cls + (k <= scr.zones ? " on" : "") + '" aria-hidden="true"></span>';
+      var visualHtml = "";
+      if (scr.id === "spectrum") {
+        visualHtml =
+          '<div class="insp-chart-wrap">' +
+            '<svg class="insp-svg" viewBox="0 0 360 165" role="img" aria-label="طيف تعليمي افتراضي يظهر قممًا عند نطاقات طاقة محددة">' +
+              '<line x1="54" y1="14" x2="54" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
+              '<line x1="54" y1="124" x2="345" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
+              '<path d="M56 122 L82 119 L98 115 L114 74 L126 116 L154 118 L178 44 L192 114 L224 117 L256 30 L272 115 L306 120 L340 122 Z" fill="rgba(95,169,173,0.45)" stroke="#5fa9ad" stroke-width="2"/>' +
+              '<circle cx="114" cy="74" r="3.5" fill="#F4C21B"/>' +
+              '<circle cx="178" cy="44" r="3.5" fill="#F4C21B"/>' +
+              '<circle cx="256" cy="30" r="3.5" fill="#F4C21B"/>' +
+              '<text x="200" y="152" class="insp-axis-label" text-anchor="middle">الطاقة</text>' +
+              '<text x="24" y="70" class="insp-axis-label" text-anchor="middle" transform="rotate(-90 24 70)">عدد العدّات</text>' +
+            "</svg>" +
+          "</div>";
+      } else if (scr.id === "timeseries") {
+        visualHtml =
+          '<div class="insp-chart-wrap">' +
+            '<div class="insp-chart-layout has-readout">' +
+              '<svg class="insp-svg" viewBox="0 0 310 165" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
+                '<line x1="58" y1="14" x2="58" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                '<line x1="58" y1="124" x2="296" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                '<path d="M60 114 L80 112 L100 115 L122 110 L142 113 L160 64 L182 48 L206 44 L230 50 L256 46 L292 52 L292 124 L60 124 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
+                '<text x="177" y="152" class="insp-axis-label" text-anchor="middle">الزمن</text>' +
+                '<text x="22" y="70" class="insp-axis-label" text-anchor="middle" transform="rotate(-90 22 70)">معدل العدّ (cps)</text>' +
+              "</svg>" +
+              '<div class="insp-cps-box">' +
+                '<span class="insp-cps-num"><bdi dir="ltr">' + scr.cpsValue + "</bdi></span>" +
+                '<span class="insp-cps-label">' + scr.cpsCaption + "</span>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+      } else {
+        var rowsHtml = "";
+        scr.rows.forEach(function (r) {
+          rowsHtml += "<tr>" +
+            '<td><bdi dir="ltr">' + r.nuclide + "</bdi></td>" +
+            "<td>" + r.category + "</td>" +
+            '<td><bdi dir="ltr">' + r.match + "</bdi></td>" +
+          "</tr>";
+        });
+        visualHtml =
+          '<div class="insp-table-wrap">' +
+            '<table class="insp-table">' +
+              "<thead><tr><th scope=\"col\">النظير المقترح</th><th scope=\"col\">فئة المادة</th><th scope=\"col\">درجة التطابق مع المكتبة</th></tr></thead>" +
+              "<tbody>" + rowsHtml + "</tbody>" +
+            "</table>" +
+          "</div>";
       }
+
       html += '<div class="sim-readout">' +
-        '<div class="sim-value-row">' +
-          '<span class="sim-main-num"><bdi dir="ltr">' + scr.value + "</bdi></span>" +
-          '<span class="sim-sub-label">' + scr.status + "</span>" +
+        '<div class="insp-head">' +
+          '<h5 class="insp-title">' + scr.title + "</h5>" +
+          '<span class="sim-edu-tag">' + scr.badge + "</span>" +
         "</div>" +
-        '<div class="bar-zones" aria-hidden="true">' + segs + "</div>" +
-        '<p style="margin:.45rem 0 0;font-size:.9rem;color:#e6f1f1">' + scr.note + "</p>" +
+        visualHtml +
+        '<p style="margin:0;font-size:.9rem;color:#e6f1f1">' + scr.note + "</p>" +
       "</div>" +
-      '<div class="sim-controls" role="group" aria-label="اختر شاشة وضع السهولة">';
+      '<div class="sim-controls" role="group" aria-label="اختر عرض شاشة Inspector 1000">';
       inter.screens.forEach(function (item, idx) {
-        html += '<button type="button" class="sim-ctrl-btn" data-sub-idx="' + idx + '" aria-pressed="' + (idx === state.subModeIdx) + '">' + item.label + "</button>";
+        html += '<button type="button" class="sim-ctrl-btn" data-sub-idx="' + idx + '" aria-pressed="' + (idx === state.subModeIdx) + '">' + item.btnLabel + "</button>";
       });
       html += "</div>";
     }
@@ -638,6 +698,12 @@
       ? '<a class="btn-doc btn-doc-outline" href="' + dev.docHref + '" target="_blank" rel="noopener">فتح الملخص التعريفي</a>'
       : "";
 
+    var activePages = dev.sourcePages;
+    if (dev.interactive && dev.interactive.type === "inspector") {
+      var activeScr = dev.interactive.screens[state.subModeIdx] || dev.interactive.screens[0];
+      if (activeScr && activeScr.pages) activePages = activeScr.pages;
+    }
+
     stage.innerHTML =
       '<div class="reader-grid">' +
         '<div class="device-visual">' +
@@ -652,7 +718,7 @@
           '<div><h4 style="margin:0 0 .5rem;color:var(--navy)">معنى القراءات والمؤشرات:</h4>' + readingsHtml + "</div>" +
           verifyHtml +
           '<div class="source-box">' +
-            '<div><strong>المصدر:</strong> ' + dev.sourceTitle + " — <strong>" + dev.sourcePages + "</strong></div>" +
+            '<div><strong>المصدر:</strong> ' + dev.sourceTitle + ' — <strong id="dev-source-pages">' + activePages + "</strong></div>" +
             '<div class="source-actions">' +
               '<a class="btn-doc" href="' + dev.refHref + '" target="_blank" rel="noopener">فتح المرجع (PDF)</a>' +
               docBtnHtml +
@@ -663,8 +729,13 @@
 
     Array.prototype.forEach.call(stage.querySelectorAll("[data-sub-idx]"), function (b) {
       b.addEventListener("click", function () {
+        var wasFocused = document.activeElement === b;
         state.subModeIdx = Number(b.dataset.subIdx);
         renderDeviceView(dev);
+        if (wasFocused) {
+          var targetBtn = stage.querySelector('[data-sub-idx="' + state.subModeIdx + '"]');
+          if (targetBtn) targetBtn.focus();
+        }
       });
     });
   }
