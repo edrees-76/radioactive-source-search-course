@@ -112,13 +112,30 @@
 
   function reset() {
     state = {
+      mode: 'full',
+      activeIndices: QUESTIONS.map(function (_, i) { return i; }),
       index: 0,
       selected: null,
       submitted: false,
       validationError: false,
-      results: []
+      results: [],
+      originalScore: null,
+      originalWrongIndices: []
     };
     renderQuestion('heading');
+  }
+
+  function startReview() {
+    if (!state.originalWrongIndices || !state.originalWrongIndices.length) return;
+    state.mode = 'review';
+    state.activeIndices = state.originalWrongIndices.slice();
+    state.index = 0;
+    state.selected = null;
+    state.submitted = false;
+    state.validationError = false;
+    state.results = [];
+    renderQuestion('heading');
+    announce('بدأت مراجعة الأسئلة التي تحتاج تثبيتًا. السؤال 1 من ' + state.activeIndices.length + '.');
   }
 
   function announce(text) {
@@ -195,8 +212,9 @@
   }
 
   function renderProgress() {
+    var total = state.activeIndices.length;
     var bar = el('div', { class: 'sim-progress', 'aria-hidden': 'true' });
-    for (var i = 0; i < QUESTIONS.length; i++) {
+    for (var i = 0; i < total; i++) {
       var cls = i < state.index ? 'done' : (i === state.index ? 'current' : '');
       bar.appendChild(el('span', { class: cls }));
     }
@@ -204,14 +222,21 @@
   }
 
   function renderQuestion(focusMode) {
-    var q = QUESTIONS[state.index];
+    var qIdx = state.activeIndices[state.index];
+    var q = QUESTIONS[qIdx];
+    var total = state.activeIndices.length;
+    var isReview = state.mode === 'review';
     stage.innerHTML = '';
 
     var card = el('div', { class: 'fq-card' });
 
+    var counterText = isReview
+      ? 'مراجعة الأخطاء · السؤال ' + (state.index + 1) + ' من ' + total
+      : 'السؤال ' + (state.index + 1) + ' من ' + total;
+
     var head = el('div', { class: 'fq-head' }, [
       el('div', { class: 'fq-head-top' }, [
-        el('span', { class: 'fq-counter', text: 'السؤال ' + (state.index + 1) + ' من ' + QUESTIONS.length }),
+        el('span', { class: 'fq-counter', text: counterText }),
         el('span', { class: 'fq-lesson-pill', text: q.lessonLabel })
       ]),
       renderProgress()
@@ -324,19 +349,19 @@
 
       body.appendChild(fb);
 
-      var isLast = state.index === QUESTIONS.length - 1;
+      var isLast = state.index === state.activeIndices.length - 1;
       var nextBtn = el('button', {
         type: 'button',
         class: 'btn btn-primary',
         id: 'fq-next-btn',
-        text: isLast ? 'عرض النتيجة' : 'السؤال التالي'
+        text: isLast ? (state.mode === 'review' ? 'عرض نتيجة المراجعة' : 'عرض النتيجة') : 'السؤال التالي'
       });
       nextBtn.addEventListener('click', function () {
         state.index += 1;
         state.selected = null;
         state.submitted = false;
         state.validationError = false;
-        if (state.index < QUESTIONS.length) {
+        if (state.index < state.activeIndices.length) {
           renderQuestion('heading');
         } else {
           renderResult();
@@ -361,7 +386,7 @@
         state.validationError = false;
         var ok = state.selected === q.correct;
         state.results[state.index] = {
-          questionIndex: state.index,
+          questionIndex: qIdx,
           chosen: state.selected,
           correct: ok
         };
@@ -389,40 +414,83 @@
     }
   }
 
+  function formatReviewSummary(correctCount, totalCount) {
+    if (correctCount === 0) {
+      return 'لم تُجب إجابة صحيحة عن أي سؤال من ' + totalCount + ' في المراجعة.';
+    }
+    if (correctCount === 1) {
+      return 'أجبت إجابة صحيحة عن سؤال واحد من ' + totalCount + ' في المراجعة.';
+    }
+    if (correctCount === 2) {
+      return 'أجبت إجابة صحيحة عن سؤالين من ' + totalCount + ' في المراجعة.';
+    }
+    return 'أجبت إجابة صحيحة عن ' + correctCount + ' أسئلة من ' + totalCount + ' في المراجعة.';
+  }
+
   function renderResult() {
     stage.innerHTML = '';
 
+    var isReview = state.mode === 'review';
+    var total = state.activeIndices.length;
     var score = state.results.filter(function (r) { return r && r.correct; }).length;
-    var wrongCount = QUESTIONS.length - score;
+    var wrongCount = total - score;
+
+    if (!isReview) {
+      state.originalScore = score;
+      state.originalWrongIndices = [];
+      state.results.forEach(function (r) {
+        if (r && !r.correct) state.originalWrongIndices.push(r.questionIndex);
+      });
+    }
 
     var card = el('div', { class: 'fq-card' });
     var head = el('div', { class: 'fq-head' }, [
       el('div', { class: 'fq-head-top' }, [
-        el('span', { class: 'fq-counter', text: 'النتيجة النهائية' }),
-        el('span', { class: 'fq-lesson-pill', text: 'اكتمل الاختبار' })
+        el('span', { class: 'fq-counter', text: isReview ? 'نتيجة المراجعة' : 'النتيجة النهائية' }),
+        el('span', { class: 'fq-lesson-pill', text: isReview ? 'مراجعة الأسئلة الخاطئة' : 'اكتمل الاختبار' })
       ])
     ]);
     card.appendChild(head);
 
     var body = el('div', { class: 'fq-body' });
 
-    var resultBox = el('div', { class: 'sim-result fq-result-box', tabindex: '-1' }, [
-      el('div', { class: 'score', text: score + ' من ' + QUESTIONS.length }),
-      el('p', {
-        text: score === QUESTIONS.length
-          ? 'أحسنت! أجبت عن جميع الأسئلة إجابة صحيحة.'
-          : (wrongCount === 1
-            ? 'أجبت عن 4 أسئلة إجابة صحيحة، ويمكنك مراجعة السؤال الذي أخطأت فيه عبر الرابط أدناه.'
-            : 'أجبت عن ' + score + ' من ' + QUESTIONS.length + ' إجابة صحيحة. راجع روابط الدروس للأسئلة التي أخطأت فيها أدناه.')
-      })
-    ]);
-    body.appendChild(resultBox);
+    if (isReview) {
+      var reviewBox = el('div', { class: 'sim-result fq-result-box', tabindex: '-1' }, [
+        el('div', { class: 'fq-score-label', text: 'نتيجة المراجعة' }),
+        el('div', { class: 'score', text: score + ' من ' + total }),
+        el('p', { text: formatReviewSummary(score, total) })
+      ]);
+      body.appendChild(reviewBox);
 
-    body.appendChild(el('h2', { class: 'fq-summary-title', text: 'ملخص الأسئلة وروابط المراجعة' }));
+      var origBanner = el('div', { class: 'fq-original-score-box' }, [
+        el('span', { class: 'fq-original-badge', text: 'الدرجة الأصلية من ' + QUESTIONS.length }),
+        el('strong', { class: 'fq-original-num', text: state.originalScore + ' من ' + QUESTIONS.length }),
+        el('span', { class: 'fq-original-note', text: 'تبقى الدرجة الأصلية من آخر محاولة كاملة محفوظة كما هي ولا تتغير بالمراجعة.' })
+      ]);
+      body.appendChild(origBanner);
+    } else {
+      var resultBox = el('div', { class: 'sim-result fq-result-box', tabindex: '-1' }, [
+        el('div', { class: 'score', text: score + ' من ' + QUESTIONS.length }),
+        el('p', {
+          text: score === QUESTIONS.length
+            ? 'أحسنت! أجبت عن جميع الأسئلة إجابة صحيحة.'
+            : (wrongCount === 1
+              ? 'أجبت عن 4 أسئلة إجابة صحيحة، ويمكنك مراجعة السؤال الذي أخطأت فيه أدناه أو إعادته مباشرة.'
+              : 'أجبت عن ' + score + ' من ' + QUESTIONS.length + ' إجابة صحيحة. يمكنك إعادة أسئلة المراجعة فقط أو مراجعة روابط الدروس أدناه.')
+        })
+      ]);
+      body.appendChild(resultBox);
+    }
+
+    body.appendChild(el('h2', {
+      class: 'fq-summary-title',
+      text: isReview ? 'ملخص أسئلة المراجعة وروابط الدروس' : 'ملخص الأسئلة وروابط المراجعة'
+    }));
 
     var list = el('ul', { class: 'fq-summary-list' });
-    QUESTIONS.forEach(function (q, idx) {
-      var res = state.results[idx];
+    state.activeIndices.forEach(function (qIdx, pos) {
+      var q = QUESTIONS[qIdx];
+      var res = state.results[pos];
       var ok = res && res.correct;
       var item = el('li', { class: 'fq-summary-item ' + (ok ? 'is-ok' : 'is-wrong') });
 
@@ -431,7 +499,7 @@
           class: 'fq-summary-badge ' + (ok ? 'is-ok' : 'is-wrong'),
           text: ok ? 'إجابة صحيحة' : 'تحتاج مراجعة'
         }),
-        el('strong', { text: 'السؤال ' + (idx + 1) + ': ' + q.lessonLabel })
+        el('strong', { text: 'السؤال ' + (qIdx + 1) + ': ' + q.lessonLabel })
       ]);
       item.appendChild(top);
 
@@ -441,23 +509,31 @@
         document.createTextNode(q.options[q.correct])
       ]));
 
-      if (!ok) {
-        item.appendChild(el('p', { class: 'fq-summary-review' }, [
-          el('a', { class: 'fq-review-link is-highlight', href: q.reviewHref, text: q.reviewLabel })
-        ]));
-      } else {
-        item.appendChild(el('p', { class: 'fq-summary-review' }, [
-          el('a', { class: 'fq-review-link', href: q.reviewHref, text: q.reviewLabel })
-        ]));
-      }
+      item.appendChild(el('p', { class: 'fq-summary-review' }, [
+        el('a', { class: 'fq-review-link' + (!ok ? ' is-highlight' : ''), href: q.reviewHref, text: q.reviewLabel })
+      ]));
 
       list.appendChild(item);
     });
     body.appendChild(list);
 
+    var actions = [];
+    if (!isReview && wrongCount > 0) {
+      var reviewOnlyBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        id: 'fq-review-only-btn',
+        text: 'أعد أسئلة المراجعة فقط'
+      });
+      reviewOnlyBtn.addEventListener('click', function () {
+        startReview();
+      });
+      actions.push(reviewOnlyBtn);
+    }
+
     var retryBtn = el('button', {
       type: 'button',
-      class: 'btn btn-primary',
+      class: 'btn ' + (!isReview && wrongCount > 0 ? 'btn-outline' : 'btn-primary'),
       id: 'fq-retry-btn',
       text: 'أعد الاختبار'
     });
@@ -465,20 +541,27 @@
       reset();
       announce('تمت إعادة الاختبار إلى السؤال الأول.');
     });
+    actions.push(retryBtn);
 
     var backLink = el('a', {
       class: 'btn btn-outline',
       href: 'lessons/05.html',
       text: 'العودة إلى الدرس الخامس'
     });
+    actions.push(backLink);
 
-    body.appendChild(el('div', { class: 'sim-actions fq-result-actions' }, [retryBtn, backLink]));
+    body.appendChild(el('div', { class: 'sim-actions fq-result-actions' }, actions));
 
     card.appendChild(body);
     stage.appendChild(card);
 
-    resultBox.focus({ preventScroll: true });
-    announce('انتهى الاختبار. نتيجتك ' + score + ' من ' + QUESTIONS.length + '.');
+    var focusTarget = stage.querySelector('.fq-result-box');
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+    if (isReview) {
+      announce(formatReviewSummary(score, total) + ' الدرجة الأصلية ' + state.originalScore + ' من ' + QUESTIONS.length + '.');
+    } else {
+      announce('انتهى الاختبار. نتيجتك ' + score + ' من ' + QUESTIONS.length + '.');
+    }
   }
 
   reset();
