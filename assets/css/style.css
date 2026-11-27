@@ -2006,3 +2006,238 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   gap: .6rem;
   margin-top: .75rem;
 }
+
+
+/* ==========================================================
+   تمرين «كوّن بلاغك» ومراجعة القرارات داخل المحاكاة
+   ========================================================== */
+.report-lead { color: var(--ink-soft); margin-bottom: 1rem; }
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .65rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 640px) {
+  .report-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.report-card {
+  width: 100%;
+  min-height: 54px;
+  text-align: start;
+  font: inherit;
+  font-size: .98rem;
+  line-height: 1.55;
+  padding: .8rem .95rem;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.report-card:hover { border-color: var(--petrol); }
+.report-card[aria-pressed="true"] {
+  border-color: var(--petrol);
+  background: var(--info-bg);
+  box-shadow: 0 0 0 1px var(--petrol);
+}
+.report-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 100%;
+}
+.report-card-title {
+  font-size: .85rem;
+  font-weight: 800;
+  color: var(--petrol);
+}
+.report-card-check {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 6px;
+  border: 2px solid var(--line);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+  font-weight: 800;
+  color: transparent;
+}
+.report-card[aria-pressed="true"] .report-card-check {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+.report-card-text {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.report-draft {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-inline-start: 5px solid var(--navy);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.report-draft-label {
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: .35rem;
+}
+.report-draft-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.report-draft-missing {
+  margin: .65rem 0 0;
+  padding: .55rem .8rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border-inline-start: 4px solid #b78103;
+  font-size: .94rem;
+  font-weight: 700;
+  color: #5c3d00;
+}
+
+.report-feedback {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.report-feedback-title {
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 .65rem;
+  font-size: 1.02rem;
+}
+.report-eval-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .85rem;
+  display: grid;
+  gap: .55rem;
+}
+.report-eval-item {
+  border-radius: 10px;
+  padding: .65rem .85rem;
+  border-inline-start: 4px solid var(--line);
+  background: var(--cream);
+}
+.report-eval-item.is-ok { background: var(--info-bg); border-color: var(--petrol); }
+.report-eval-item.is-hearsay { background: #eef3f7; border-color: var(--navy); }
+.report-eval-item.is-bad { background: var(--red-bg); border-color: var(--red); }
+.report-eval-item.is-miss { background: var(--warn-bg); border-color: #b78103; }
+
+.report-eval-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin-bottom: .2rem;
+}
+.report-eval-badge {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 800;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--navy);
+}
+.report-eval-item.is-ok .report-eval-badge { color: var(--petrol); border-color: var(--petrol); }
+.report-eval-item.is-hearsay .report-eval-badge { color: var(--navy); border-color: var(--navy); }
+.report-eval-item.is-bad .report-eval-badge { color: var(--red); border-color: var(--red); }
+.report-eval-item.is-miss .report-eval-badge { color: #7a5200; border-color: #b78103; }
+
+.report-eval-quote { font-weight: 700; color: var(--navy); }
+.report-eval-why { margin: 0; font-size: .95rem; color: var(--ink); line-height: 1.65; }
+
+.report-rule-note {
+  background: var(--info-bg);
+  border-radius: 10px;
+  padding: .75rem .95rem;
+  font-size: .95rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sim-review-box {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin: 1.15rem 0;
+}
+.sim-review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+.sim-review-head h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.sim-review-pill {
+  font-size: .8rem;
+  font-weight: 700;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--navy);
+  border: 1px solid var(--line);
+}
+.sim-review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .5rem;
+}
+.sim-review-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line);
+  border-radius: 10px;
+  padding: .6rem .85rem;
+}
+.sim-review-item.is-ok { border-inline-start-color: var(--petrol); }
+.sim-review-item.is-warn { border-inline-start-color: #b78103; }
+.sim-review-item.is-bad { border-inline-start-color: var(--red); }
+.sim-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin-bottom: .2rem;
+}
+.sim-review-status {
+  font-size: .8rem;
+  font-weight: 800;
+  padding: .08rem .5rem;
+  border-radius: 999px;
+}
+.sim-review-item.is-ok .sim-review-status { background: var(--info-bg); color: var(--petrol); }
+.sim-review-item.is-warn .sim-review-status { background: var(--warn-bg); color: #7a5200; }
+.sim-review-item.is-bad .sim-review-status { background: var(--red-bg); color: var(--red); }
+.sim-review-item p { margin: 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.6; }
