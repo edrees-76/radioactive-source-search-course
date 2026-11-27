@@ -2579,3 +2579,268 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   .fq-head { padding: .85rem .9rem; }
   .fq-option { padding: .75rem .8rem; gap: .6rem; }
 }
+
+
+/* ==========================================================
+   قاموس المصطلحات المصوّر
+   ========================================================== */
+.gl-lead {
+  margin: .65rem 0 0;
+  max-width: 44rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+.gl-section { padding-top: 1.75rem; }
+
+.gl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .85rem 1.25rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.75rem;
+}
+.gl-search-field { flex: 1 1 20rem; min-width: 0; }
+.gl-search-label {
+  display: block;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: .4rem;
+  font-size: 1rem;
+}
+.gl-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.gl-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.gl-search-input:focus {
+  border-color: var(--petrol);
+  background: #fff;
+}
+.gl-clear-inline {
+  flex: none;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--petrol);
+  background: var(--info-bg);
+  border: 1.5px solid var(--petrol-light);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.gl-clear-inline:hover { background: var(--petrol); color: #fff; }
+.gl-count {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.gl-empty {
+  background: #fff;
+  border: 1.5px dashed var(--petrol-light);
+  border-radius: var(--radius);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+.gl-empty-msg {
+  margin: 0 0 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.gl-pairs {
+  display: grid;
+  gap: 2rem;
+}
+.gl-pair-head {
+  margin-bottom: .9rem;
+}
+.gl-pair-head h2 {
+  margin: 0 0 .2rem;
+  font-size: clamp(1.18rem, 1.05rem + .6vw, 1.4rem);
+  color: var(--navy);
+}
+.gl-pair-sub {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.gl-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .gl-pair-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gl-card {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.25rem;
+  min-width: 0;
+}
+.gl-card-top {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.gl-card-num {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--yellow);
+  font-weight: 800;
+  font-size: .95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gl-card-top h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.gl-def {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.gl-example {
+  background: var(--info-bg);
+  border-inline-start: 4px solid var(--petrol);
+  border-radius: 8px;
+  padding: .75rem .9rem;
+  font-size: .94rem;
+}
+.gl-example strong {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--navy);
+}
+.gl-example p { margin: 0; }
+
+.gl-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.gl-svg-box {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .65rem;
+}
+.gl-svg-box svg {
+  width: 100%;
+  height: auto;
+}
+.gl-figcap {
+  font-size: .88rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.gl-rate-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  background: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 10px;
+  padding: .9rem .75rem;
+  text-align: center;
+}
+.gl-rate-eq-line {
+  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+  font-weight: 800;
+  color: var(--yellow);
+  white-space: nowrap;
+  unicode-bidi: isolate;
+  line-height: 1.3;
+}
+.gl-rate-sub-line {
+  font-size: .88rem;
+  color: #dbe8e7;
+  line-height: 1.5;
+}
+
+.gl-insp-wrap { margin-bottom: 0; }
+.gl-insp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  margin-bottom: .45rem;
+}
+.gl-insp-dev {
+  font-size: .84rem;
+  font-weight: 700;
+  color: #cfe3e2;
+}
+
+.gl-card-foot {
+  margin-top: auto;
+  padding-top: .35rem;
+}
+.gl-lesson-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--petrol);
+  color: var(--petrol);
+  font-weight: 700;
+  font-size: .94rem;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.gl-lesson-link:hover {
+  background: var(--petrol);
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .site-nav a {
+    padding: .42rem .48rem;
+    font-size: .83rem;
+  }
+}
