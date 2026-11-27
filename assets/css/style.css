@@ -1719,3 +1719,102 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   background: var(--info-bg);
   color: var(--petrol);
 }
+
+/* شاشات Inspector 1000 الثلاث */
+.insp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+.insp-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+}
+.insp-chart-wrap {
+  background: #04161d;
+  border: 1px solid rgba(95, 169, 173, .3);
+  border-radius: 8px;
+  padding: .65rem .75rem;
+  margin-bottom: .6rem;
+}
+.insp-chart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .65rem;
+  align-items: center;
+}
+@media (min-width: 560px) {
+  .insp-chart-layout.has-readout {
+    grid-template-columns: 1fr auto;
+  }
+}
+.insp-cps-box {
+  background: #0a2e3b;
+  border: 1px solid var(--petrol-light);
+  border-radius: 8px;
+  padding: .55rem .85rem;
+  text-align: center;
+}
+.insp-cps-num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--yellow);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.insp-cps-label {
+  display: block;
+  font-size: .84rem;
+  color: #cfe3e2;
+  margin-top: .15rem;
+}
+.insp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.insp-axis-html {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #cfe3e2;
+  line-height: 1.4;
+}
+.insp-y-html {
+  margin-bottom: .3rem;
+  text-align: start;
+}
+.insp-x-html {
+  margin-top: .3rem;
+  text-align: center;
+}
+.insp-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(95, 169, 173, .35);
+  margin-bottom: .6rem;
+}
+.insp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+  color: #fff;
+  background: #04161d;
+}
+.insp-table th, .insp-table td {
+  padding: .5rem .65rem;
+  text-align: start;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.insp-table th {
+  background: #0a2e3b;
+  color: var(--yellow);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.insp-table tr:last-child td { border-bottom: 0; }
