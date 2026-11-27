@@ -1778,17 +1778,20 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   width: 100%;
   height: auto;
   display: block;
-  overflow: visible;
 }
-.insp-axis-label {
-  font-size: 16px;
+.insp-axis-html {
+  font-size: .88rem;
   font-weight: 700;
-  fill: #cfe3e2;
+  color: #cfe3e2;
+  line-height: 1.4;
 }
-@media (max-width: 599.98px) {
-  .insp-axis-label {
-    font-size: 19px;
-  }
+.insp-y-html {
+  margin-bottom: .3rem;
+  text-align: start;
+}
+.insp-x-html {
+  margin-top: .3rem;
+  text-align: center;
 }
 .insp-table-wrap {
   overflow-x: auto;

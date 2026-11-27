@@ -612,28 +612,30 @@
       if (scr.id === "spectrum") {
         visualHtml =
           '<div class="insp-chart-wrap">' +
-            '<svg class="insp-svg" viewBox="0 0 360 165" role="img" aria-label="طيف تعليمي افتراضي يظهر قممًا عند نطاقات طاقة محددة">' +
-              '<line x1="54" y1="14" x2="54" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
-              '<line x1="54" y1="124" x2="345" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
-              '<path d="M56 122 L82 119 L98 115 L114 74 L126 116 L154 118 L178 44 L192 114 L224 117 L256 30 L272 115 L306 120 L340 122 Z" fill="rgba(95,169,173,0.45)" stroke="#5fa9ad" stroke-width="2"/>' +
-              '<circle cx="114" cy="74" r="3.5" fill="#F4C21B"/>' +
-              '<circle cx="178" cy="44" r="3.5" fill="#F4C21B"/>' +
-              '<circle cx="256" cy="30" r="3.5" fill="#F4C21B"/>' +
-              '<text x="200" y="152" class="insp-axis-label" text-anchor="middle">الطاقة</text>' +
-              '<text x="24" y="70" class="insp-axis-label" text-anchor="middle" transform="rotate(-90 24 70)">عدد العدّات</text>' +
+            '<div class="insp-axis-html insp-y-html">المحور الرأسي: عدد العدّات</div>' +
+            '<svg class="insp-svg" viewBox="0 0 340 126" role="img" aria-label="طيف تعليمي افتراضي يظهر قممًا عند نطاقات طاقة محددة">' +
+              '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+              '<line x1="16" y1="114" x2="328" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+              '<path d="M18 112 L48 109 L68 105 L86 62 L100 106 L132 108 L160 36 L176 104 L212 107 L248 22 L266 105 L302 110 L326 112 Z" fill="rgba(95,169,173,0.45)" stroke="#5fa9ad" stroke-width="2"/>' +
+              '<circle cx="86" cy="62" r="3.5" fill="#F4C21B"/>' +
+              '<circle cx="160" cy="36" r="3.5" fill="#F4C21B"/>' +
+              '<circle cx="248" cy="22" r="3.5" fill="#F4C21B"/>' +
             "</svg>" +
+            '<div class="insp-axis-html insp-x-html">المحور الأفقي: الطاقة</div>' +
           "</div>";
       } else if (scr.id === "timeseries") {
         visualHtml =
           '<div class="insp-chart-wrap">' +
             '<div class="insp-chart-layout has-readout">' +
-              '<svg class="insp-svg" viewBox="0 0 310 165" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
-                '<line x1="58" y1="14" x2="58" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
-                '<line x1="58" y1="124" x2="296" y2="124" stroke="#cfe3e2" stroke-width="1.5"/>' +
-                '<path d="M60 114 L80 112 L100 115 L122 110 L142 113 L160 64 L182 48 L206 44 L230 50 L256 46 L292 52 L292 124 L60 124 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
-                '<text x="177" y="152" class="insp-axis-label" text-anchor="middle">الزمن</text>' +
-                '<text x="22" y="70" class="insp-axis-label" text-anchor="middle" transform="rotate(-90 22 70)">معدل العدّ (cps)</text>' +
-              "</svg>" +
+              "<div>" +
+                '<div class="insp-axis-html insp-y-html">المحور الرأسي: معدل العدّ (<bdi dir="ltr">cps</bdi>)</div>' +
+                '<svg class="insp-svg" viewBox="0 0 290 126" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
+                  '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                  '<line x1="16" y1="114" x2="278" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                  '<path d="M18 104 L42 102 L64 105 L88 100 L110 103 L130 54 L154 38 L180 34 L208 40 L238 36 L274 42 L274 114 L18 114 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
+                "</svg>" +
+                '<div class="insp-axis-html insp-x-html">المحور الأفقي: الزمن</div>' +
+              "</div>" +
               '<div class="insp-cps-box">' +
                 '<span class="insp-cps-num"><bdi dir="ltr">' + scr.cpsValue + "</bdi></span>" +
                 '<span class="insp-cps-label">' + scr.cpsCaption + "</span>" +
