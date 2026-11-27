@@ -136,7 +136,19 @@
 </ul>
 <div class="box box-info" id="exposure-vs-contamination">
   <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>التعرّض الإشعاعي والتلوّث الإشعاعي</span></div>
-  <p>يحدث التعرّض الإشعاعي عندما يتلقى الجسم إشعاعًا. وقد يأتي الإشعاع من مصدر خارج الجسم أو من مادة مشعة داخله. أما التلوّث الإشعاعي فهو وجود مادة مشعة في مكان غير مقصود، مثل سطح أو ملابس أو على الجلد أو داخل الجسم.</p>
+  <div class="qd-group" data-qd-group>
+    <p>يحدث <button type="button" class="qd-trigger" data-qd-trigger aria-expanded="false" aria-controls="qd-exposure">التعرّض الإشعاعي</button> عندما يتلقى الجسم إشعاعًا. وقد يأتي الإشعاع من مصدر خارج الجسم أو من مادة مشعة داخله. أما <button type="button" class="qd-trigger" data-qd-trigger aria-expanded="false" aria-controls="qd-contamination">التلوّث الإشعاعي</button> فهو وجود مادة مشعة في مكان غير مقصود، مثل سطح أو ملابس أو على الجلد أو داخل الجسم.</p>
+    <div class="qd-box" id="qd-exposure" hidden>
+      <p class="qd-title">تعريف سريع: التعرّض الإشعاعي</p>
+      <p class="qd-text">تلقّي الجسم إشعاعًا من مصدر خارجه أو من مادة مشعة داخله.</p>
+      <a class="qd-glossary-link" href="../glossary.html#exposure">اعرض المصطلح في القاموس</a>
+    </div>
+    <div class="qd-box" id="qd-contamination" hidden>
+      <p class="qd-title">تعريف سريع: التلوّث الإشعاعي</p>
+      <p class="qd-text">وجود مادة مشعة في مكان غير مقصود، مثل سطح أو ملابس أو على الجلد أو داخل الجسم.</p>
+      <a class="qd-glossary-link" href="../glossary.html#contamination">اعرض المصطلح في القاموس</a>
+    </div>
+  </div>
   <div class="quiz-box" data-quiz>
     <p class="quiz-question" id="q-exposure-label"><strong>مراجعة سريعة:</strong> هل يمكن أن يتعرّض شخص للإشعاع دون أن يتلوّث؟</p>
     <div class="quiz-options" role="group" aria-labelledby="q-exposure-label">
