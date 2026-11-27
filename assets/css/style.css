@@ -507,7 +507,7 @@ strong { font-weight: 700; color: var(--navy); }
 }
 
 /* حتى لا يغطي الرأس الثابت العناوين عند الانتقال إليها */
-section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
+section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 
 .sources p { margin-bottom: .4rem; }
 .sources ul { margin: 0; padding-inline-start: 1.2em; }
@@ -2324,3 +2324,258 @@ section[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 }
 .footer-links a:hover,
 .footer-links a[aria-current="page"] { color: var(--yellow); }
+
+/* ==========================================================
+   الاختبار الختامي «اختبر فهمك» + دعوة الاختبار في الدرس 5
+   ========================================================== */
+.lesson-quiz-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.lesson-quiz-cta-text { flex: 1 1 18rem; }
+.lesson-quiz-cta-text h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+.lesson-quiz-cta-text p { margin: 0; font-size: 1rem; }
+
+.fq-intro {
+  color: var(--ink-soft);
+  margin-bottom: 1.35rem;
+}
+.fq-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.fq-head {
+  background: var(--navy);
+  color: #fff;
+  padding: .95rem 1.25rem;
+}
+.fq-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+.fq-counter { font-weight: 800; font-size: 1.05rem; }
+.fq-lesson-pill {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.fq-body { padding: 1.25rem; }
+.fq-scene { margin-bottom: 1rem; }
+
+.fq-chart-card {
+  margin: 0 0 1.25rem;
+  padding: .95rem 1rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.fq-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+.fq-chart-head strong { color: var(--navy); font-size: 1rem; }
+.fq-axis-html {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.fq-y-html {
+  margin-bottom: .35rem;
+  text-align: start;
+}
+.fq-x-html {
+  margin-top: .35rem;
+  text-align: center;
+}
+.fq-chart-svg-wrap { width: 100%; overflow: hidden; }
+.fq-chart-svg { width: 100%; height: auto; display: block; }
+.fq-chart-caption {
+  margin-top: .65rem;
+  font-size: .95rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.fq-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fq-question {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+  padding: 0;
+}
+.fq-options {
+  display: grid;
+  gap: .65rem;
+}
+.fq-option {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .85rem 1rem;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.fq-option:hover { border-color: var(--petrol); }
+.fq-option:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.fq-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.fq-letter {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: .95rem;
+}
+.fq-opt-text {
+  flex: 1 1 12rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.fq-option.is-selected {
+  border-color: var(--petrol);
+  background: var(--info-bg);
+}
+.fq-option.is-selected .fq-letter {
+  background: var(--petrol);
+  color: #fff;
+}
+.fq-option.is-correct {
+  border-color: #1B7A43;
+  background: #EAF6EE;
+}
+.fq-option.is-correct .fq-letter {
+  background: #1B7A43;
+  color: #fff;
+}
+.fq-option.is-wrong {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.fq-option.is-wrong .fq-letter {
+  background: var(--red);
+  color: #fff;
+}
+.fq-tag {
+  font-size: .82rem;
+  font-weight: 800;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+}
+.fq-tag.is-ok { background: #1B7A43; color: #fff; }
+.fq-tag.is-no { background: var(--red); color: #fff; }
+
+.fq-feedback { margin-top: 1.1rem; }
+.fq-correct-line,
+.fq-why-wrong,
+.fq-review-row { margin: .5rem 0 0; }
+.fq-review-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--petrol);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fq-review-link:hover { color: var(--navy); }
+.fq-review-link.is-highlight { color: var(--red); }
+
+.fq-summary-title {
+  margin: 1.5rem 0 .75rem;
+  font-size: 1.2rem;
+}
+.fq-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .75rem;
+}
+.fq-summary-item {
+  padding: .95rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+}
+.fq-summary-item.is-ok {
+  border-color: #8FC6A5;
+  background: #F4FBF6;
+}
+.fq-summary-item.is-wrong {
+  border-color: #E3A7A3;
+  background: #FFF6F5;
+}
+.fq-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .4rem;
+}
+.fq-summary-badge {
+  font-size: .82rem;
+  font-weight: 800;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+}
+.fq-summary-badge.is-ok { background: #1B7A43; color: #fff; }
+.fq-summary-badge.is-wrong { background: var(--red); color: #fff; }
+.fq-summary-q { margin: .25rem 0; font-weight: 700; color: var(--navy); }
+.fq-summary-ans { margin: .25rem 0; font-size: .96rem; }
+.fq-summary-review { margin: .4rem 0 0; }
+.fq-result-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 480px) {
+  .fq-body { padding: 1rem .85rem; }
+  .fq-head { padding: .85rem .9rem; }
+  .fq-option { padding: .75rem .8rem; gap: .6rem; }
+}
