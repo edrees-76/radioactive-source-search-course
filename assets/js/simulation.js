@@ -70,6 +70,57 @@
     }
   ];
 
+  var REPORT_CARDS = [
+    {
+      id: 'place_time',
+      kind: 'confirmed',
+      title: 'مكان المشاهدة ووقتها',
+      text: 'أثناء عملي الآن في ساحة الخردة، بين قطع الخردة في الموقع.',
+      reportLine: 'أثناء عملي الآن في ساحة الخردة، لاحظتُ جسمًا مشبوهًا بين قطع الخردة.',
+      why: 'معلومة مؤكدة شاهدتها بنفسك؛ تحديد المكان والوقت يساعد الجهة المختصة على الوصول سريعًا.'
+    },
+    {
+      id: 'description',
+      kind: 'confirmed',
+      title: 'وصف الجسم من مكانك',
+      text: 'جسم معدني صغير عليه ملصق تحذيري يحمل رمز الإشعاع ثلاثي الشفرات.',
+      reportLine: 'الجسم معدني صغير، وعليه ملصق تحذيري يحمل رمز الإشعاع ثلاثي الشفرات.',
+      why: 'وصف دقيق لما رأيته من مكانك دون اقتراب، وهو كافٍ للجهة المختصة.'
+    },
+    {
+      id: 'safety_state',
+      kind: 'confirmed',
+      title: 'موقفك وتنبيه من حولك',
+      text: 'ابتعدتُ عن الجسم وأبلغ الآن من مكان آمن، ونبّهتُ من حولي للابتعاد.',
+      reportLine: 'أنا أبتعد حاليًا عن الجسم وأتصل من مكان آمن، وقد نبّهتُ من حولي للابتعاد.',
+      why: 'حقيقة مؤكدة تصف ما فعلته وموقعك الحالي أثناء الاتصال، دون الجزم بعزل الموقع بالكامل.'
+    },
+    {
+      id: 'colleague_claim',
+      kind: 'hearsay',
+      title: 'معلومة نقلها زميل',
+      text: 'قال زميل إن هذه الشحنة وصلت إلى الساحة صباح اليوم.',
+      reportLine: 'أخبرني زميل أن هذه الشحنة وصلت إلى الساحة صباح اليوم.',
+      why: 'معلومة سمعتها ولم تشاهدها بنفسك؛ تُقبل في البلاغ بشرط نسبتها إلى قائلها، مثل: «أخبرني زميل أن هذه الشحنة وصلت إلى الساحة صباح اليوم».'
+    },
+    {
+      id: 'no_touch',
+      kind: 'guess',
+      title: 'جزم بما لم يثبت',
+      text: 'لم يلمس أحد الجسم.',
+      reportLine: null,
+      why: 'إذا لم تعرف هل لمس أحد الجسم، فقل: لا أعلم إن كان أحد قد لمسه.'
+    },
+    {
+      id: 'material_type',
+      kind: 'guess',
+      title: 'تخمين نوع المادة',
+      text: 'أنا متأكد من نوع المادة المشعة.',
+      reportLine: null,
+      why: 'تُستبعد لأنها تخمين خارج دور الشاهد؛ رؤية الرمز التحذيري لا تكفي لمعرفة نوع المادة أو خطورتها.'
+    }
+  ];
+
   var RULES = [
     'تعرّف على العلامات',
     'ابتعد',
@@ -79,11 +130,22 @@
   // ترتيب أولي مخلوط ثابت (ليس الترتيب الصحيح)
   var START_ORDER = [2, 0, 3, 1];
 
-  var TOTAL = STEPS.length + 1;
+  // تسلسل الشاشات: 0..3 (خطوات 1-4)، 'report' (كوّن بلاغك)، 4 (الخطوة 5)، 'order' (الخلاصة)، 'result' (النتيجة)
+  var FLOW = [0, 1, 2, 3, 'report', 4, 'order', 'result'];
+  var TOTAL = FLOW.length - 1; // 7 خطوات قبل النتيجة النهائية
   var state;
 
   function reset() {
-    state = { step: 0, answers: [], order: START_ORDER.slice(), orderChecked: false, orderOk: false };
+    state = {
+      flowIdx: 0,
+      answers: [],
+      reportSelected: [],
+      reportSubmitted: false,
+      reportError: false,
+      order: START_ORDER.slice(),
+      orderChecked: false,
+      orderOk: false
+    };
     render();
   }
 
@@ -101,7 +163,7 @@
   function progress() {
     var p = el('div', { class: 'sim-progress', 'aria-hidden': 'true' });
     for (var i = 0; i < TOTAL; i++) {
-      var cls = i < state.step ? 'done' : (i === state.step ? 'current' : '');
+      var cls = i < state.flowIdx ? 'done' : (i === state.flowIdx ? 'current' : '');
       p.appendChild(el('span', { class: cls }));
     }
     return p;
@@ -120,11 +182,11 @@
     root.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  function renderStep(body) {
-    var s = STEPS[state.step];
-    var answered = state.answers[state.step];
+  function renderStep(body, stepIdx) {
+    var s = STEPS[stepIdx];
+    var answered = state.answers[stepIdx];
 
-    body.appendChild(el('p', { class: 'sim-step-label', text: 'الخطوة ' + (state.step + 1) + ' من ' + TOTAL }));
+    body.appendChild(el('p', { class: 'sim-step-label', text: 'الخطوة ' + (state.flowIdx + 1) + ' من ' + TOTAL }));
     body.appendChild(el('h3', { text: s.title }));
     body.appendChild(el('div', { class: 'sim-scene' }, [el('p', { text: s.scene, style: 'margin:0' })]));
     body.appendChild(el('p', { text: s.question, style: 'font-weight:700;margin-bottom:.6rem' }));
@@ -146,7 +208,7 @@
         }
       } else {
         btn.addEventListener('click', function () {
-          state.answers[state.step] = i;
+          state.answers[stepIdx] = i;
           render('feedback');
         });
       }
@@ -161,11 +223,176 @@
         el('p', { text: s.explain })
       ]);
       body.appendChild(fb);
-      var next = el('button', { type: 'button', class: 'btn btn-primary',
-        text: state.step + 1 < STEPS.length ? 'الخطوة التالية' : 'إلى الخلاصة' });
-      next.addEventListener('click', function () { state.step++; render('heading'); });
+      var next = el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        text: stepIdx === 3 ? 'كوّن بلاغك' : (FLOW[state.flowIdx + 1] === 'order' ? 'إلى الخلاصة' : 'الخطوة التالية')
+      });
+      next.addEventListener('click', function () { state.flowIdx++; render('heading'); });
       body.appendChild(el('div', { class: 'sim-actions' }, [next]));
     }
+  }
+
+  function isSelected(id) {
+    return state.reportSelected.indexOf(id) !== -1;
+  }
+
+  function toggleCard(id) {
+    var idx = state.reportSelected.indexOf(id);
+    if (idx === -1) state.reportSelected.push(id);
+    else state.reportSelected.splice(idx, 1);
+    state.reportError = false;
+  }
+
+  function buildDraftText() {
+    var parts = [];
+    REPORT_CARDS.forEach(function (c) {
+      if (isSelected(c.id) && c.reportLine) parts.push(c.reportLine);
+    });
+    if (!parts.length) return '';
+    return parts.join(' ');
+  }
+
+  function missingCoreNote() {
+    var hasPlace = isSelected('place_time');
+    var hasDesc = isSelected('description');
+    if (hasPlace && hasDesc) return '';
+    if (!hasPlace && !hasDesc) {
+      return 'ملاحظة: ينقص هذا البلاغ تحديد مكان المشاهدة ووقتها ووصف الجسم؛ يُنصح بتعديل اختياراتك لإضافتهما.';
+    }
+    if (!hasPlace) {
+      return 'ملاحظة: ينقص هذا البلاغ تحديد مكان المشاهدة ووقتها؛ يُنصح بتعديل اختياراتك لإضافته.';
+    }
+    return 'ملاحظة: ينقص هذا البلاغ وصف الجسم؛ يُنصح بتعديل اختياراتك لإضافته.';
+  }
+
+  function renderReport(body) {
+    body.appendChild(el('p', { class: 'sim-step-label', text: 'الخطوة ' + (state.flowIdx + 1) + ' من ' + TOTAL + ' · تمرين تفاعلي' }));
+    body.appendChild(el('h3', { text: 'كوّن بلاغك' }));
+    body.appendChild(el('p', {
+      class: 'report-lead',
+      text: 'أنت تتصل بالجهة المختصة بصفتك شاهدًا. اختر البطاقات التي تصلح لتضمينها في بلاغك، وميّز بين ما شاهدته بنفسك وما سمعته من غيرك وما لم يثبت.'
+    }));
+
+    if (!state.reportSubmitted) {
+      var grid = el('div', { class: 'report-grid', role: 'group', 'aria-label': 'بطاقات معلومات البلاغ' });
+      REPORT_CARDS.forEach(function (card) {
+        var pressed = isSelected(card.id);
+        var btn = el('button', {
+          type: 'button',
+          class: 'report-card',
+          'aria-pressed': pressed ? 'true' : 'false',
+          'data-card-id': card.id
+        }, [
+          el('div', { class: 'report-card-top' }, [
+            el('span', { class: 'report-card-title', text: card.title }),
+            el('span', { class: 'report-card-check', 'aria-hidden': 'true', text: pressed ? '✓' : '' })
+          ]),
+          el('span', { class: 'report-card-text', text: card.text })
+        ]);
+        btn.addEventListener('click', function () {
+          toggleCard(card.id);
+          render();
+          var target = root.querySelector('[data-card-id="' + card.id + '"]');
+          if (target) target.focus({ preventScroll: true });
+        });
+        grid.appendChild(btn);
+      });
+      body.appendChild(grid);
+
+      if (state.reportError) {
+        body.appendChild(el('div', { class: 'sim-feedback no', role: 'status', tabindex: '-1' }, [
+          el('div', { class: 'verdict', text: 'اختر بطاقة واحدة على الأقل.' }),
+          el('p', { text: 'اضغط على البطاقات التي ترى أنها مناسبة للبلاغ ثم اضغط «كوّن البلاغ».' })
+        ]));
+      }
+
+      var submitBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'كوّن البلاغ' });
+      submitBtn.addEventListener('click', function () {
+        if (!state.reportSelected.length) {
+          state.reportError = true;
+          render('feedback');
+          return;
+        }
+        state.reportSubmitted = true;
+        render('report-feedback');
+      });
+      body.appendChild(el('div', { class: 'sim-actions' }, [submitBtn]));
+      return;
+    }
+
+    // مرحلة عرض نموذج البلاغ والتصحيح
+    var draft = buildDraftText();
+    var missingNote = missingCoreNote();
+    var draftBox = el('div', { class: 'report-draft' });
+    if (draft) {
+      draftBox.appendChild(el('div', { class: 'report-draft-label', text: 'نموذج البلاغ القصير (من المعلومات المؤكدة والمنسوبة لقائلها):' }));
+      draftBox.appendChild(el('p', { class: 'report-draft-text', text: draft }));
+      if (missingNote) {
+        draftBox.appendChild(el('p', { class: 'report-draft-missing', text: missingNote }));
+      }
+    } else {
+      draftBox.appendChild(el('div', { class: 'report-draft-label', text: 'لم يتكوّن بلاغ مؤكد بعد' }));
+      draftBox.appendChild(el('p', {
+        class: 'report-draft-text',
+        text: 'الخيارات التي حددتها تعتمد على التخمين أو الجزم بما لم يثبت، ولذلك استُبعدت من البلاغ. عدّل اختياراتك لإضافة المكان والوصف المؤكدين.'
+      }));
+    }
+    body.appendChild(draftBox);
+
+    var fb = el('div', { class: 'report-feedback', role: 'status', 'aria-live': 'polite', tabindex: '-1' });
+    fb.appendChild(el('p', { class: 'report-feedback-title', text: 'مراجعة اختيارات البلاغ:' }));
+
+    var evalList = el('ul', { class: 'report-eval-list' });
+    REPORT_CARDS.forEach(function (card) {
+      var chosen = isSelected(card.id);
+      if (!chosen && card.kind !== 'confirmed') return;
+
+      var itemCls = 'report-eval-item ';
+      var badge = '';
+      if (chosen && card.kind === 'confirmed') {
+        itemCls += 'is-ok';
+        badge = 'مؤكد — أُدرج في البلاغ';
+      } else if (chosen && card.kind === 'hearsay') {
+        itemCls += 'is-hearsay';
+        badge = 'منقول — نُسب إلى الزميل';
+      } else if (chosen && card.kind === 'guess') {
+        itemCls += 'is-bad';
+        badge = 'يحتاج تصحيحًا — استُبعد';
+      } else if (!chosen && card.kind === 'confirmed') {
+        itemCls += 'is-miss';
+        badge = 'معلومة مؤكدة مفقودة — يُفضّل إضافتها';
+      }
+
+      evalList.appendChild(el('li', { class: itemCls }, [
+        el('div', { class: 'report-eval-head' }, [
+          el('span', { class: 'report-eval-badge', text: badge }),
+          el('span', { class: 'report-eval-quote', text: card.title })
+        ]),
+        el('p', { class: 'report-eval-why', text: card.why })
+      ]));
+    });
+    fb.appendChild(evalList);
+
+    fb.appendChild(el('p', {
+      class: 'report-rule-note',
+      text: 'القاعدة الذهبية للبلاغ: اذكر ما رأيته بعينك، واستبعد التخمينات غير المؤكدة، وإذا نقل لك زميل معلومة فانسبها إليه صراحة، مثل: «أخبرني زميل أن هذه الشحنة وصلت إلى الساحة صباح اليوم».'
+    }));
+    body.appendChild(fb);
+
+    var editBtn = el('button', { type: 'button', class: 'btn btn-outline', text: 'عدّل اختياراتك' });
+    editBtn.addEventListener('click', function () {
+      state.reportSubmitted = false;
+      render('heading');
+    });
+
+    var contBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'تابع المحاكاة' });
+    contBtn.addEventListener('click', function () {
+      state.flowIdx++;
+      render('heading');
+    });
+
+    body.appendChild(el('div', { class: 'sim-actions' }, [editBtn, contBtn]));
   }
 
   var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
@@ -226,7 +453,7 @@
       actions.appendChild(check);
     } else {
       var fin = el('button', { type: 'button', class: 'btn btn-primary', text: 'عرض النتيجة' });
-      fin.addEventListener('click', function () { state.step++; render('heading'); });
+      fin.addEventListener('click', function () { state.flowIdx++; render('heading'); });
       actions.appendChild(fin);
     }
     body.appendChild(actions);
@@ -252,6 +479,40 @@
     });
     body.appendChild(ul);
 
+    // مراجعة بصرية مستقلة لاختيارات «كوّن بلاغك»
+    var reviewBox = el('div', { class: 'sim-review-box' });
+    reviewBox.appendChild(el('div', { class: 'sim-review-head' }, [
+      el('h4', { text: 'مراجعة تمرين «كوّن بلاغك»' }),
+      el('span', { class: 'sim-review-pill', text: 'ملاحظة تعليمية مستقلة' })
+    ]));
+
+    var rList = el('ul', { class: 'sim-review-list' });
+    REPORT_CARDS.forEach(function (card) {
+      var chosen = isSelected(card.id);
+      var cls = 'sim-review-item ';
+      var status = '';
+      if (card.kind === 'confirmed') {
+        if (chosen) { cls += 'is-ok'; status = 'اختيار مناسب'; }
+        else { cls += 'is-warn'; status = 'يستحق المراجعة (معلومة مؤكدة لم تُختر)'; }
+      } else if (card.kind === 'hearsay') {
+        if (chosen) { cls += 'is-ok'; status = 'مناسب مع النسبة للزميل'; }
+        else { cls += 'is-ok'; status = 'اختياري (يُقبل إذا نُسب لقائله)'; }
+      } else {
+        if (chosen) { cls += 'is-bad'; status = 'يستحق المراجعة (تخمين استُبعد)'; }
+        else { cls += 'is-ok'; status = 'قرار مناسب (استبعدتَ التخمين)'; }
+      }
+
+      rList.appendChild(el('li', { class: cls }, [
+        el('div', { class: 'sim-review-meta' }, [
+          el('span', { class: 'sim-review-status', text: status }),
+          el('strong', { text: card.title })
+        ]),
+        el('p', { text: card.why })
+      ]));
+    });
+    reviewBox.appendChild(rList);
+    body.appendChild(reviewBox);
+
     body.appendChild(el('div', { class: 'box box-warn' }, [
       el('div', { class: 'box-label', text: 'تنويه' }),
       el('p', { text: 'هذه محاكاة تعليمية مبسّطة. في الموقف الحقيقي اتبع تعليمات الجهة المختصة.' })
@@ -266,8 +527,10 @@
     root.innerHTML = '';
     root.appendChild(header());
     var body = el('div', { class: 'sim-body' });
-    if (state.step < STEPS.length) renderStep(body);
-    else if (state.step === STEPS.length) renderOrder(body);
+    var current = FLOW[state.flowIdx];
+    if (typeof current === 'number') renderStep(body, current);
+    else if (current === 'report') renderReport(body);
+    else if (current === 'order') renderOrder(body);
     else renderResult(body);
     root.appendChild(body);
 
@@ -276,6 +539,12 @@
       if (fb) {
         fb.focus({ preventScroll: true });
         fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    } else if (focusMode === 'report-feedback') {
+      var rfb = body.querySelector('.report-feedback');
+      if (rfb) {
+        rfb.focus({ preventScroll: true });
+        rfb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
     } else if (focusMode === 'heading') {
       focusHeading(body);
