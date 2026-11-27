@@ -28,7 +28,7 @@
     </div>
     <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
       <ul>
-        <li><a href="home.html" aria-current="page">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="references.html">المراجع</a></li>
+        <li><a href="home.html" aria-current="page">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="references.html">المراجع</a></li><li class="nav-exit"><a href="index.html" data-exit-link>خروج</a></li>
       </ul>
     </nav>
   </div>
@@ -40,7 +40,13 @@
         <p class="hero-kicker">دورة تدريبية</p>
         <h1>البحث وتأمين المصادر المشعة</h1>
         <p>لتعزيز المعرفة والمهارات العملية في مجال البحث عن المصادر المشعة وتأمينها، والتعامل الآمن معها عند العثور عليها.</p>
-        <a class="btn btn-light" href="lessons/01.html">ابدأ التعلّم</a>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="lessons/01.html">ابدأ التعلّم</a>
+          <a class="btn btn-resume" id="resume-link" href="lessons/01.html" hidden>
+            <span class="resume-label">تابع من حيث توقفت</span>
+            <span class="resume-lesson" id="resume-lesson-name"></span>
+          </a>
+        </div>
       </div>
       <figure class="hero-media">
         <img src="assets/img/hero-field.jpg" alt="أجهزة الكشف الإشعاعي وفريق البحث الميداني">
