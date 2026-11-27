@@ -3334,3 +3334,97 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .sr-summary strong {
   color: #fff;
 }
+
+/* ==========================================================
+   بطاقات القاموس (معرّفات وتمرير) + التعريفات السريعة في الدروس
+   ========================================================== */
+.gl-card[id] {
+  scroll-margin-top: 96px;
+}
+.gl-card:target {
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .18), var(--shadow);
+}
+
+.qd-group {
+  margin-bottom: 1rem;
+}
+.qd-group > p:last-of-type {
+  margin-bottom: .5rem;
+}
+
+.qd-trigger {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(15, 94, 102, .08);
+  border: 0;
+  border-bottom: 2px dashed var(--petrol);
+  border-radius: 5px;
+  padding: .05em .35em;
+  margin: 0;
+  cursor: pointer;
+  line-height: inherit;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.qd-trigger:hover {
+  background: rgba(15, 94, 102, .16);
+  color: var(--navy);
+}
+.qd-trigger[aria-expanded="true"] {
+  background: var(--petrol);
+  color: #fff;
+  border-bottom-color: var(--yellow);
+}
+.qd-trigger:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.qd-box {
+  background: #fff;
+  border: 1.5px solid var(--petrol);
+  border-inline-start: 4px solid var(--yellow);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin: .45rem 0 .85rem;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.qd-title {
+  margin: 0 0 .25rem;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--petrol);
+}
+.qd-text {
+  margin: 0 0 .65rem;
+  font-size: .98rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.qd-glossary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--petrol);
+  background: var(--info-bg);
+  color: var(--navy);
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.qd-glossary-link:hover {
+  background: var(--petrol);
+  color: #fff;
+}
+.qd-glossary-link:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}

@@ -470,4 +470,33 @@
     if (clearBtn) clearBtn.addEventListener('click', clearSearch);
     if (emptyClearBtn) emptyClearBtn.addEventListener('click', clearSearch);
   }
+
+  // ---------- التعريفات السريعة داخل الدروس ----------
+  var qdTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-qd-trigger]'));
+  if (qdTriggers.length) {
+    qdTriggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('aria-controls');
+        var box = targetId ? document.getElementById(targetId) : null;
+        if (!box) return;
+
+        var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        var group = btn.closest('[data-qd-group]');
+        if (group && !isExpanded) {
+          var siblings = group.querySelectorAll('[data-qd-trigger][aria-expanded="true"]');
+          Array.prototype.forEach.call(siblings, function (otherBtn) {
+            if (otherBtn === btn) return;
+            var otherId = otherBtn.getAttribute('aria-controls');
+            var otherBox = otherId ? document.getElementById(otherId) : null;
+            otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherBox) otherBox.hidden = true;
+          });
+        }
+
+        var nextOpen = !isExpanded;
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        box.hidden = !nextOpen;
+      });
+    });
+  }
 })();
