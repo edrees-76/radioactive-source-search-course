@@ -55,8 +55,8 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="lessons-title">
-    <div class="container narrow-wrap">
+  <section class="section" id="progress-path" aria-labelledby="lessons-title">
+    <div class="container">
       <div class="progress-head">
         <div class="progress-title-row">
           <h2 class="section-title" id="lessons-title">مسار التقدّم</h2>
@@ -68,70 +68,85 @@
         <p class="progress-note">يُحفظ تقدّمك محليًا في هذا المتصفح.</p>
         <p class="progress-storage-error" id="progress-storage-error" role="alert" hidden>تعذّر حفظ التقدّم في هذا المتصفح؛ يمكنك متابعة تصفّح الدروس بحرية.</p>
       </div>
-      <ol class="lesson-index" id="progress-lessons">
-        <li class="lesson-row" data-lesson-id="01">
-          <span class="row-num">الدرس 1</span>
-          <div class="lesson-row-main">
-            <div class="lesson-row-head">
-              <h3><a href="lessons/01.html">المصادر المشعة اليتيمة</a></h3>
+      <ol class="lesson-map" id="progress-lessons">
+        <li class="lesson-row lesson-station" data-lesson-id="01">
+          <div class="station-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M6 8h12M6 16h12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 9.5v-1M9.8 13.2l-.9.5M14.2 13.2l.9.5"/></svg>
+          </div>
+          <div class="station-card">
+            <span class="row-num">الدرس 1</span>
+            <h3><a href="lessons/01.html">المصادر المشعة اليتيمة</a></h3>
+            <p class="station-goal">معنى المصدر اليتيم وكيف تُفقد الرقابة عليه ويشكّل خطرًا.</p>
+            <div class="station-footer">
               <span class="lesson-status is-pending" data-lesson-status="01">
                 <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
                 <span class="status-text">لم يُحدَّد كمكتمل</span>
               </span>
             </div>
-            <p>ما المصدر اليتيم، وأين يُستخدم عادةً، ولماذا يشكّل خطرًا إذا خرج عن الرقابة.</p>
           </div>
         </li>
-        <li class="lesson-row" data-lesson-id="02">
-          <span class="row-num">الدرس 2</span>
-          <div class="lesson-row-main">
-            <div class="lesson-row-head">
-              <h3><a href="lessons/02.html">الكواشف وأجهزة القياس</a></h3>
+        <li class="lesson-row lesson-station" data-lesson-id="02">
+          <div class="station-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><rect x="8.5" y="6" width="7" height="5.5" rx="1"/><path d="M10 9.5h4"/><circle cx="12" cy="15.5" r="1.2"/><path d="M9 18h6"/></svg>
+          </div>
+          <div class="station-card">
+            <span class="row-num">الدرس 2</span>
+            <h3><a href="lessons/02.html">الكواشف وأجهزة القياس</a></h3>
+            <p class="station-goal">فئات الأجهزة وفهم القراءة وما يمكن استنتاجه منها.</p>
+            <div class="station-footer">
               <span class="lesson-status is-pending" data-lesson-status="02">
                 <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
                 <span class="status-text">لم يُحدَّد كمكتمل</span>
               </span>
             </div>
-            <p>فئات الأجهزة، والغرض من كل فئة في مراحل البحث المختلفة.</p>
           </div>
         </li>
-        <li class="lesson-row" data-lesson-id="03">
-          <span class="row-num">الدرس 3</span>
-          <div class="lesson-row-main">
-            <div class="lesson-row-head">
-              <h3><a href="lessons/03.html">الاستعداد والتخطيط</a></h3>
+        <li class="lesson-row lesson-station" data-lesson-id="03">
+          <div class="station-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M8.5 10l1.5 1.5 2.5-2.5M14 10h2.5M8.5 15l1.5 1.5 2.5-2.5M14 15h2.5"/></svg>
+          </div>
+          <div class="station-card">
+            <span class="row-num">الدرس 3</span>
+            <h3><a href="lessons/03.html">الاستعداد والتخطيط</a></h3>
+            <p class="station-goal">أدوار فريق البحث والتنسيق مع الجهات قبل بدء المهمة.</p>
+            <div class="station-footer">
               <span class="lesson-status is-pending" data-lesson-status="03">
                 <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
                 <span class="status-text">لم يُحدَّد كمكتمل</span>
               </span>
             </div>
-            <p>فريق البحث وأدواره، والتنسيق مع الجهات قبل بدء المهمة.</p>
           </div>
         </li>
-        <li class="lesson-row" data-lesson-id="04">
-          <span class="row-num">الدرس 4</span>
-          <div class="lesson-row-main">
-            <div class="lesson-row-head">
-              <h3><a href="lessons/04.html">التعامل مع المصدر وتأمينه</a></h3>
+        <li class="lesson-row lesson-station" data-lesson-id="04">
+          <div class="station-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+          </div>
+          <div class="station-card">
+            <span class="row-num">الدرس 4</span>
+            <h3><a href="lessons/04.html">التعامل مع المصدر وتأمينه</a></h3>
+            <p class="station-goal">دور الفريق المختص بعد الإبلاغ في التقييم والتوثيق والتأمين.</p>
+            <div class="station-footer">
               <span class="lesson-status is-pending" data-lesson-status="04">
                 <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
                 <span class="status-text">لم يُحدَّد كمكتمل</span>
               </span>
             </div>
-            <p>تقييم المخاطر، ووصف المصدر وتوثيقه، وتأمينه بالتنسيق مع الجهة الرقابية.</p>
           </div>
         </li>
-        <li class="lesson-row" data-lesson-id="05">
-          <span class="row-num">الدرس 5</span>
-          <div class="lesson-row-main">
-            <div class="lesson-row-head">
-              <h3><a href="lessons/05.html">التمرين العملي</a></h3>
+        <li class="lesson-row lesson-station" data-lesson-id="05">
+          <div class="station-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="station-card">
+            <span class="row-num">الدرس 5</span>
+            <h3><a href="lessons/05.html">التمرين العملي</a></h3>
+            <p class="station-goal">تطبيق دور الشاهد في محاكاة ميدانية لموقف جسم مشبوه.</p>
+            <div class="station-footer">
               <span class="lesson-status is-pending" data-lesson-status="05">
                 <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
                 <span class="status-text">لم يُحدَّد كمكتمل</span>
               </span>
             </div>
-            <p>محاكاة لموقف تصادف فيه جسمًا مشبوهًا، وتختار فيه التصرف الصحيح.</p>
           </div>
         </li>
       </ol>
