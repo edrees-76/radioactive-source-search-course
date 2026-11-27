@@ -520,7 +520,8 @@
 
     var again = el('button', { type: 'button', class: 'btn btn-outline', text: 'أعد المحاكاة' });
     again.addEventListener('click', function () { reset(); render('heading'); });
-    body.appendChild(el('div', { class: 'sim-actions' }, [again]));
+    var quizLink = el('a', { href: '../quiz.html', class: 'btn btn-primary', text: 'اختبر فهمك' });
+    body.appendChild(el('div', { class: 'sim-actions' }, [quizLink, again]));
   }
 
   function render(focusMode) {
