@@ -805,6 +805,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   }
 }
 
+#progress-path { scroll-margin-top: 5.5rem; }
 .narrow-wrap { max-width: 52rem; }
 .progress-head {
   margin-bottom: 1.1rem;
@@ -855,65 +856,136 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   font-size: .9rem;
   font-weight: 700;
 }
-.lesson-index {
+.lesson-map {
   list-style: none;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
-.lesson-row {
+.lesson-station {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .45rem 1rem;
+  grid-template-columns: 44px 1fr;
+  column-gap: .85rem;
   align-items: start;
-  padding: 1rem .35rem;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 0;
 }
-.lesson-row .row-num {
-  font-size: .88rem;
+.lesson-station:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 20.5px;
+  top: calc(.25rem + 44px + 6px);
+  bottom: calc(-1rem - .25rem + 6px);
+  width: 3px;
+  background: var(--line);
+  border-radius: 999px;
+}
+.lesson-station.is-completed:not(:last-child)::after {
+  background: #9ed0ad;
+}
+.station-node {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  margin-top: .25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--info-bg);
+  border: 2px solid #b5d2d4;
+  color: var(--petrol);
+  box-shadow: 0 2px 6px rgba(10, 46, 59, .08);
+}
+.station-node svg {
+  width: 22px;
+  height: 22px;
+}
+.lesson-station.is-completed .station-node {
+  background: #e6f4ea;
+  border-color: #9ed0ad;
+  color: #135e34;
+}
+.station-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: .9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.station-card:focus-within {
+  border-color: var(--petrol);
+}
+.lesson-station.is-completed .station-card {
+  border-color: #9ed0ad;
+  background: #f9fdf9;
+}
+.station-card .row-num {
+  align-self: flex-start;
+  font-size: .84rem;
   font-weight: 800;
   color: var(--petrol);
-  background: #e6f1f1;
-  padding: .2rem .65rem;
+  background: var(--info-bg);
+  padding: .15rem .65rem;
   border-radius: 999px;
   white-space: nowrap;
-  margin-top: .15rem;
 }
-.lesson-row-main {
-  min-width: 0;
+.lesson-station.is-completed .station-card .row-num {
+  background: #e6f4ea;
+  color: #135e34;
 }
-.lesson-row-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .45rem .85rem;
+.station-card h3 {
+  margin: .1rem 0 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
 }
-.lesson-row h3 { margin: 0; font-size: 1.15rem; }
-.lesson-row h3 a {
+.station-card h3 a {
   display: inline-block;
   padding: .15rem 0;
   color: var(--navy);
   text-decoration: none;
+  overflow-wrap: break-word;
 }
-.lesson-row h3 a:hover { color: var(--petrol); text-decoration: underline; }
-.lesson-row p { margin: .25rem 0 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.7; }
+.station-card h3 a:hover {
+  color: var(--petrol);
+  text-decoration: underline;
+}
+.station-goal {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.station-footer {
+  margin-top: .35rem;
+  padding-top: .45rem;
+  border-top: 1px solid var(--ivory);
+  display: flex;
+  flex-wrap: wrap;
+}
 .lesson-status {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  font-size: .84rem;
+  font-size: .8rem;
   font-weight: 700;
-  padding: .2rem .65rem;
+  padding: .2rem .6rem;
   border-radius: 999px;
-  white-space: nowrap;
+  max-width: 100%;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink-soft);
 }
 .lesson-status .status-icon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 .lesson-status.is-done {
@@ -921,28 +993,41 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   border-color: #9ed0ad;
   color: #135e34;
 }
-.lesson-row.is-completed .row-num {
-  background: #e6f4ea;
-  color: #135e34;
-}
-@media (max-width: 600px) {
-  .lesson-row {
-    grid-template-columns: 1fr;
-    gap: .45rem;
-    padding: 1rem .25rem;
+@media (min-width: 1024px) {
+  .lesson-map {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
   }
-  .lesson-row .row-num {
-    justify-self: start;
-    margin-top: 0;
-  }
-  .lesson-row-head {
+  .lesson-station {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: .4rem;
+    align-items: stretch;
   }
-  .lesson-row h3 a {
-    display: block;
-    padding: .35rem 0;
+  .lesson-station:not(:last-child)::after {
+    inset-inline-start: calc(50% + 34px);
+    top: 26.5px;
+    bottom: auto;
+    width: calc(100% + 1rem - 68px);
+    height: 3px;
+  }
+  .station-node {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto .85rem;
+  }
+  .station-node svg {
+    width: 26px;
+    height: 26px;
+  }
+  .station-card {
+    flex: 1;
+    padding: 1rem .95rem;
+  }
+  .station-footer {
+    margin-top: auto;
+    padding-top: .65rem;
   }
 }
 
