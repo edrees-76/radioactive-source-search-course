@@ -3698,3 +3698,113 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
     transform: none !important;
   }
 }
+
+/* ==========================================================
+   المؤثرات البصرية الثلاثة الإضافية (معاينة)
+   ========================================================== */
+
+/* 6. الدرس الأول — إبراز مسار «كيف يصبح المصدر يتيمًا؟» وإشارة نهايته */
+.orphan-connector {
+  position: relative;
+  overflow: visible;
+}
+.orphan-path-card.is-active .orphan-connector::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transform-origin: inline-start center;
+  animation: orphan-line-sweep .32s cubic-bezier(.22, 1, .36, 1) both;
+}
+.orphan-path-card.is-active.is-controlled .orphan-connector::before {
+  background: var(--petrol-light);
+  box-shadow: 0 0 0 2px rgba(15, 94, 102, .22);
+}
+.orphan-path-card.is-active.is-lost .orphan-connector::before {
+  background: repeating-linear-gradient(90deg, var(--red) 0 10px, transparent 10px 18px);
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, .18);
+}
+.orphan-path-card.is-active .orphan-connector::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -2px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: orphan-end-pulse .38s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+.orphan-path-card.is-active.is-controlled .orphan-connector::after {
+  background: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .25);
+}
+.orphan-path-card.is-active.is-lost .orphan-connector::after {
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, .24);
+}
+@keyframes orphan-line-sweep {
+  from { transform: scaleX(.18); opacity: .55; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+@keyframes orphan-end-pulse {
+  0%   { transform: translateY(-50%) scale(.5); opacity: 0; }
+  65%  { transform: translateY(-50%) scale(1.25); opacity: 1; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+/* 7. الدرس الخامس — إبراز الخطوة الجديدة في مؤشر الخطوات */
+@keyframes sim-step-highlight {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 194, 27, 0); }
+  45%  { transform: scale(1.16); box-shadow: 0 0 0 3px rgba(244, 194, 27, .48); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 194, 27, 0); }
+}
+.sim-progress span.current.is-just-entered {
+  animation: sim-step-highlight .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 8. القاموس المصوّر — إبراز إطار البطاقة المقصودة عند الوصول من تعريف سريع */
+@keyframes gl-target-highlight {
+  0% {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0), var(--shadow);
+  }
+  38% {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(244, 194, 27, .45), var(--shadow);
+  }
+  100% {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(15, 94, 102, .22), var(--shadow);
+  }
+}
+.gl-card.is-target-highlight {
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .22), var(--shadow);
+  animation: gl-target-highlight .75s cubic-bezier(.22, 1, .36, 1) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orphan-path-card.is-active .orphan-connector::before,
+  .orphan-path-card.is-active .orphan-connector::after,
+  .sim-progress span.current.is-just-entered,
+  .gl-card.is-target-highlight {
+    animation: none !important;
+  }
+  .orphan-path-card.is-active .orphan-connector::before {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .orphan-path-card.is-active .orphan-connector::after {
+    transform: translateY(-50%) !important;
+    opacity: 1 !important;
+  }
+  .sim-progress span.current {
+    box-shadow: 0 0 0 2px rgba(244, 194, 27, .55);
+  }
+  .gl-card:target,
+  .gl-card.is-target-highlight {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(15, 94, 102, .26), var(--shadow);
+  }
+}
