@@ -4,7 +4,37 @@
 
   var STORAGE_KEY = 'rss_last_lesson';
   var COMPLETED_KEY = 'rss_completed_lessons';
+  var JUST_COMPLETED_KEY = 'rss_just_completed_id';
+  var PREV_COUNT_KEY = 'rss_prev_completed_count';
   var TOTAL_LESSONS = 5;
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function readSession(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSession(key, val) {
+    try {
+      window.sessionStorage.setItem(key, String(val));
+    } catch (e) {
+      /* تجاهل أخطاء التخزين المؤقت */
+    }
+  }
+
+  function removeSession(key) {
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch (e) {
+      /* تجاهل أخطاء التخزين المؤقت */
+    }
+  }
   var LESSONS = {
     '01': { num: 1, href: 'lessons/01.html', title: 'المصادر المشعة اليتيمة' },
     '02': { num: 2, href: 'lessons/02.html', title: 'الكواشف وأجهزة القياس' },
@@ -168,6 +198,15 @@
     state.ids.forEach(function (id) { completedSet[id] = true; });
     var count = state.ids.length;
 
+    var justId = readSession(JUST_COMPLETED_KEY);
+    var prevCountRaw = readSession(PREV_COUNT_KEY);
+    var prevCount = prevCountRaw !== null ? Number(prevCountRaw) : null;
+    if (justId) {
+      removeSession(JUST_COMPLETED_KEY);
+      removeSession(PREV_COUNT_KEY);
+    }
+    var shouldAnimate = Boolean(justId && completedSet[justId] && !prefersReducedMotion());
+
     var summaryEl = document.getElementById('progress-summary');
     if (summaryEl) summaryEl.textContent = formatProgressSummary(count);
 
@@ -177,8 +216,50 @@
       barEl.setAttribute('aria-valuenow', String(count));
       barEl.setAttribute('aria-valuetext', count + ' من ' + TOTAL_LESSONS + ' دروس مكتملة');
     }
+
+    var targetWidth = Math.round((count / TOTAL_LESSONS) * 100) + '%';
+    var hasPrevForAnim = shouldAnimate && prevCount !== null && !isNaN(prevCount) && prevCount < count;
+
+    function setFillImmediate(w) {
+      if (!fillEl) return;
+      fillEl.style.transition = 'none';
+      fillEl.style.width = w;
+      void fillEl.offsetWidth;
+      fillEl.style.transition = '';
+    }
+
+    function observeOnceInView(el, onEnter) {
+      if (!el) return;
+      if (!('IntersectionObserver' in window)) {
+        onEnter();
+        return;
+      }
+      var triggered = false;
+      var obs = new window.IntersectionObserver(function (entries) {
+        if (triggered) return;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            triggered = true;
+            obs.disconnect();
+            onEnter();
+            break;
+          }
+        }
+      }, { threshold: 0.2 });
+      obs.observe(el);
+    }
+
     if (fillEl) {
-      fillEl.style.width = Math.round((count / TOTAL_LESSONS) * 100) + '%';
+      if (hasPrevForAnim) {
+        setFillImmediate(Math.round((prevCount / TOTAL_LESSONS) * 100) + '%');
+        observeOnceInView(barEl || fillEl, function () {
+          window.requestAnimationFrame(function () {
+            fillEl.style.width = targetWidth;
+          });
+        });
+      } else {
+        setFillImmediate(targetWidth);
+      }
     }
 
     var errEl = document.getElementById('progress-storage-error');
@@ -189,12 +270,19 @@
       var id = row.getAttribute('data-lesson-id');
       var done = Boolean(completedSet[id]);
       row.classList.toggle('is-completed', done);
+      row.classList.remove('is-just-completed');
       var badge = row.querySelector('[data-lesson-status]');
       if (badge) {
         badge.classList.toggle('is-done', done);
         badge.classList.toggle('is-pending', !done);
         badge.innerHTML = statusSvgMarkup(done) +
           '<span class="status-text">' + (done ? 'مكتمل' : 'لم يُحدَّد كمكتمل') + '</span>';
+      }
+      if (shouldAnimate && id === justId) {
+        observeOnceInView(badge || row, function () {
+          void row.offsetWidth;
+          row.classList.add('is-just-completed');
+        });
       }
     });
   }
@@ -253,6 +341,13 @@
           if (errEl) errEl.hidden = false;
           return;
         }
+        if (!exists) {
+          writeSession(JUST_COMPLETED_KEY, currentLessonId);
+          writeSession(PREV_COUNT_KEY, state.ids.length);
+        } else {
+          removeSession(JUST_COMPLETED_KEY);
+          removeSession(PREV_COUNT_KEY);
+        }
         syncLessonCompleteUI(exists ? 'تم إلغاء تحديد اكتمال الدرس' : 'تم تحديد الدرس كمكتمل');
       });
     }
@@ -262,7 +357,8 @@
   updateResumeLink();
   updateProgressPath();
 
-  window.addEventListener('pageshow', function () {
+  window.addEventListener('pageshow', function (e) {
+    if (!e || !e.persisted) return;
     if (currentLessonId) saveLastLesson(currentLessonId);
     updateResumeLink();
     updateProgressPath();
