@@ -616,10 +616,12 @@
             '<svg class="insp-svg" viewBox="0 0 340 126" role="img" aria-label="طيف تعليمي افتراضي يظهر قممًا عند نطاقات طاقة محددة">' +
               '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
               '<line x1="16" y1="114" x2="328" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
-              '<path d="M18 112 L48 109 L68 105 L86 62 L100 106 L132 108 L160 36 L176 104 L212 107 L248 22 L266 105 L302 110 L326 112 Z" fill="rgba(95,169,173,0.45)" stroke="#5fa9ad" stroke-width="2"/>' +
-              '<circle cx="86" cy="62" r="3.5" fill="#F4C21B"/>' +
-              '<circle cx="160" cy="36" r="3.5" fill="#F4C21B"/>' +
-              '<circle cx="248" cy="22" r="3.5" fill="#F4C21B"/>' +
+              '<g class="insp-curve-reveal">' +
+                '<path d="M18 112 L48 109 L68 105 L86 62 L100 106 L132 108 L160 36 L176 104 L212 107 L248 22 L266 105 L302 110 L326 112 Z" fill="rgba(95,169,173,0.45)" stroke="#5fa9ad" stroke-width="2"/>' +
+                '<circle cx="86" cy="62" r="3.5" fill="#F4C21B"/>' +
+                '<circle cx="160" cy="36" r="3.5" fill="#F4C21B"/>' +
+                '<circle cx="248" cy="22" r="3.5" fill="#F4C21B"/>' +
+              "</g>" +
             "</svg>" +
             '<div class="insp-axis-html insp-x-html">المحور الأفقي: الطاقة</div>' +
           "</div>";
@@ -632,7 +634,9 @@
                 '<svg class="insp-svg" viewBox="0 0 290 126" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
                   '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
                   '<line x1="16" y1="114" x2="278" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
-                  '<path d="M18 104 L42 102 L64 105 L88 100 L110 103 L130 54 L154 38 L180 34 L208 40 L238 36 L274 42 L274 114 L18 114 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
+                  '<g class="insp-curve-reveal">' +
+                    '<path d="M18 104 L42 102 L64 105 L88 100 L110 103 L130 54 L154 38 L180 34 L208 40 L238 36 L274 42 L274 114 L18 114 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
+                  "</g>" +
                 "</svg>" +
                 '<div class="insp-axis-html insp-x-html">المحور الأفقي: الزمن</div>' +
               "</div>" +

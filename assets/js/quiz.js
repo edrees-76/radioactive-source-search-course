@@ -221,14 +221,14 @@
     return bar;
   }
 
-  function renderQuestion(focusMode) {
+  function renderQuestion(focusMode, justSubmitted) {
     var qIdx = state.activeIndices[state.index];
     var q = QUESTIONS[qIdx];
     var total = state.activeIndices.length;
     var isReview = state.mode === 'review';
     stage.innerHTML = '';
 
-    var card = el('div', { class: 'fq-card' });
+    var card = el('div', { class: 'fq-card' + (justSubmitted ? ' is-just-submitted' : '') });
 
     var counterText = isReview
       ? 'مراجعة الأخطاء · السؤال ' + (state.index + 1) + ' من ' + total
@@ -390,7 +390,7 @@
           chosen: state.selected,
           correct: ok
         };
-        renderQuestion('feedback');
+        renderQuestion('feedback', true);
         announce((ok ? 'إجابة صحيحة. ' : 'إجابة غير صحيحة. ') + q.explain);
       });
       body.appendChild(el('div', { class: 'sim-actions' }, [checkBtn]));
@@ -402,8 +402,9 @@
     if (focusMode === 'feedback') {
       var fbEl = stage.querySelector('.fq-feedback');
       if (fbEl) {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         fbEl.focus({ preventScroll: true });
-        fbEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        fbEl.scrollIntoView({ block: 'nearest', behavior: prefersReduced ? 'auto' : 'smooth' });
       }
     } else if (focusMode === 'heading') {
       var leg = stage.querySelector('.fq-question');
@@ -455,7 +456,7 @@
     var body = el('div', { class: 'fq-body' });
 
     if (isReview) {
-      var reviewBox = el('div', { class: 'sim-result fq-result-box', tabindex: '-1' }, [
+      var reviewBox = el('div', { class: 'sim-result fq-result-box is-just-rendered', tabindex: '-1' }, [
         el('div', { class: 'fq-score-label', text: 'نتيجة المراجعة' }),
         el('div', { class: 'score', text: score + ' من ' + total }),
         el('p', { text: formatReviewSummary(score, total) })
@@ -469,7 +470,7 @@
       ]);
       body.appendChild(origBanner);
     } else {
-      var resultBox = el('div', { class: 'sim-result fq-result-box', tabindex: '-1' }, [
+      var resultBox = el('div', { class: 'sim-result fq-result-box is-just-rendered', tabindex: '-1' }, [
         el('div', { class: 'score', text: score + ' من ' + QUESTIONS.length }),
         el('p', {
           text: score === QUESTIONS.length

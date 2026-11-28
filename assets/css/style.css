@@ -3514,3 +3514,187 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   font-size: .82rem;
   color: #cfe3e2;
 }
+
+/* ==========================================================
+   المؤثرات البصرية الخمسة (معاينة)
+   ========================================================== */
+
+/* 1. صفحة الدخول — ظهور الدرع والعنوان والزر */
+@keyframes splash-shield-in {
+  from { opacity: 0; transform: translateY(8px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes splash-text-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes splash-btn-in {
+  from { opacity: .72; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.splash-v2 .splash-shield {
+  animation: splash-shield-in .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+.splash-v2 .splash-sub {
+  animation: splash-text-in .4s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+.splash-v2 h1 {
+  animation: splash-text-in .42s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+.splash-v2 .btn-enter {
+  animation: splash-btn-in .38s cubic-bezier(.22, 1, .36, 1) .16s both;
+}
+
+/* 2. خريطة الدروس — استجابة المحطة وإكمال الدرس */
+.progress-fill {
+  transition: width .45s cubic-bezier(.22, 1, .36, 1);
+}
+.station-node {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.station-card {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.station-card h3 a {
+  -webkit-tap-highlight-color: rgba(15, 94, 102, .14);
+}
+.station-card h3 a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lesson-station:hover .station-node,
+  .lesson-station:focus-within .station-node {
+    transform: translateY(-2px) scale(1.06);
+    border-color: var(--petrol);
+    box-shadow: 0 4px 12px rgba(10, 46, 59, .16);
+  }
+  .lesson-station.is-completed:hover .station-node,
+  .lesson-station.is-completed:focus-within .station-node {
+    border-color: #135e34;
+  }
+  .lesson-station:hover .station-card,
+  .lesson-station:focus-within .station-card {
+    transform: translateY(-3px);
+    border-color: var(--petrol);
+    box-shadow: 0 6px 18px rgba(10, 46, 59, .12);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .lesson-station:active .station-card {
+    transform: scale(.985);
+    border-color: var(--petrol);
+    background: #f2f8f8;
+  }
+  .lesson-station:active .station-node {
+    transform: scale(.94);
+    border-color: var(--petrol);
+  }
+  .lesson-station:focus-within .station-card {
+    border-color: var(--petrol);
+    box-shadow: 0 4px 14px rgba(10, 46, 59, .12);
+  }
+}
+@keyframes lesson-check-pop {
+  0%   { transform: scale(.75); }
+  60%  { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+@keyframes lesson-check-draw {
+  from { stroke-dashoffset: 16; }
+  to   { stroke-dashoffset: 0; }
+}
+.lesson-station.is-just-completed .lesson-status.is-done .status-icon {
+  animation: lesson-check-pop .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+.lesson-station.is-just-completed .lesson-status.is-done .status-icon path {
+  stroke-dasharray: 16;
+  animation: lesson-check-draw .36s ease-out .06s both;
+}
+
+/* 3. رسوم الكاشف — ظهور منحنى الطيف والرسم الزمني */
+@keyframes insp-reveal-ltr {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+.insp-curve-reveal {
+  animation: insp-reveal-ltr .65s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 4. «نفس القراءة، ماذا تعرف؟» — كشف المعلومة الإضافية */
+@keyframes sr-story-reveal {
+  0% {
+    opacity: .75;
+    transform: translateY(6px);
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(244, 194, 27, .35);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0);
+  }
+}
+.sr-story-box.is-just-revealed {
+  animation: sr-story-reveal .85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 5. الاختبار الختامي — التصحيح والنتيجة */
+@keyframes fq-tag-pop {
+  from { opacity: .6; transform: scale(.86); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes fq-feedback-in {
+  from { opacity: .78; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fq-result-in {
+  from { opacity: .72; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.fq-card.is-just-submitted .fq-tag {
+  animation: fq-tag-pop .28s cubic-bezier(.22, 1, .36, 1) both;
+}
+.fq-card.is-just-submitted .fq-feedback {
+  animation: fq-feedback-in .3s ease-out both;
+}
+.fq-result-box.is-just-rendered {
+  animation: fq-result-in .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-v2 .splash-shield,
+  .splash-v2 .splash-sub,
+  .splash-v2 h1,
+  .splash-v2 .btn-enter,
+  .insp-curve-reveal,
+  .sr-story-box.is-just-revealed,
+  .fq-card.is-just-submitted .fq-tag,
+  .fq-card.is-just-submitted .fq-feedback,
+  .fq-result-box.is-just-rendered,
+  .lesson-station.is-just-completed .lesson-status.is-done .status-icon,
+  .lesson-station.is-just-completed .lesson-status.is-done .status-icon path {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .insp-curve-reveal {
+    clip-path: none !important;
+  }
+  .lesson-station:hover .station-node,
+  .lesson-station:focus-within .station-node,
+  .lesson-station:hover .station-card,
+  .lesson-station:focus-within .station-card,
+  .lesson-station:active .station-card,
+  .lesson-station:active .station-node {
+    transform: none !important;
+  }
+}

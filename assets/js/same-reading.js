@@ -304,7 +304,10 @@
         render();
         announce("ظهرت المعلومة الإضافية من السجل والمرحلة الثانية من التمرين.");
         var storyBox = document.getElementById("sr-story-box");
-        if (storyBox) storyBox.focus();
+        if (storyBox) {
+          storyBox.classList.add("is-just-revealed");
+          storyBox.focus();
+        }
       });
     }
 
