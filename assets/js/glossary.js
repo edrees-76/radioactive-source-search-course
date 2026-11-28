@@ -80,4 +80,110 @@
   input.addEventListener('input', applyFilter);
   if (clearInline) clearInline.addEventListener('click', clearSearch);
   if (resetBtn) resetBtn.addEventListener('click', clearSearch);
+
+  var activeCleanup = null;
+  var highlightToken = 0;
+
+  function highlightTargetCard() {
+    if (activeCleanup) {
+      activeCleanup();
+      activeCleanup = null;
+    }
+    var myToken = ++highlightToken;
+    cards.forEach(function (c) { c.classList.remove('is-target-highlight'); });
+
+    var hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    var id = decodeURIComponent(hash.slice(1));
+    var target = document.getElementById(id);
+    if (!target || !target.hasAttribute('data-gl-card') || target.hidden) return;
+
+    var reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduceMotion) {
+      target.classList.add('is-target-highlight');
+      return;
+    }
+
+    var heading = target.querySelector('h3') || target;
+    var header = document.querySelector('.site-header');
+    var topOffset = header ? Math.ceil(header.getBoundingClientRect().height) : 80;
+    var triggered = false;
+    var observer = null;
+    var initialRafId = 0;
+    var triggerRafId = 0;
+
+    function isHeadingVisibleBelowHeader() {
+      var hdr = document.querySelector('.site-header');
+      var offset = hdr ? Math.ceil(hdr.getBoundingClientRect().height) : topOffset;
+      var rect = heading.getBoundingClientRect();
+      return rect.height > 0 && rect.top >= offset && rect.bottom <= window.innerHeight;
+    }
+
+    function cleanup() {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (initialRafId) {
+        window.cancelAnimationFrame(initialRafId);
+        initialRafId = 0;
+      }
+      if (triggerRafId) {
+        window.cancelAnimationFrame(triggerRafId);
+        triggerRafId = 0;
+      }
+      window.removeEventListener('scroll', checkVisible);
+      window.removeEventListener('load', checkVisible);
+    }
+
+    activeCleanup = cleanup;
+
+    function triggerOnce() {
+      if (triggered || myToken !== highlightToken) return;
+      triggered = true;
+      cleanup();
+      if (activeCleanup === cleanup) activeCleanup = null;
+      triggerRafId = window.requestAnimationFrame(function () {
+        triggerRafId = 0;
+        if (myToken !== highlightToken) return;
+        void target.offsetWidth;
+        target.classList.add('is-target-highlight');
+      });
+    }
+
+    function checkVisible() {
+      if (myToken !== highlightToken || triggered) return;
+      if (isHeadingVisibleBelowHeader()) triggerOnce();
+    }
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(function (entries) {
+        if (myToken !== highlightToken) return;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting && isHeadingVisibleBelowHeader()) {
+            triggerOnce();
+            break;
+          }
+        }
+      }, {
+        root: null,
+        rootMargin: '-' + topOffset + 'px 0px 0px 0px',
+        threshold: 0.1
+      });
+      observer.observe(heading);
+    } else {
+      triggerOnce();
+      return;
+    }
+
+    window.addEventListener('scroll', checkVisible, { passive: true });
+    window.addEventListener('load', checkVisible, { once: true });
+    initialRafId = window.requestAnimationFrame(function () {
+      initialRafId = 0;
+      checkVisible();
+    });
+  }
+
+  highlightTargetCard();
+  window.addEventListener('hashchange', highlightTargetCard);
 })();

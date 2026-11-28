@@ -134,6 +134,7 @@
   var FLOW = [0, 1, 2, 3, 'report', 4, 'order', 'result'];
   var TOTAL = FLOW.length - 1; // 7 خطوات قبل النتيجة النهائية
   var state;
+  var prevFlowIdx = -1;
 
   function reset() {
     state = {
@@ -160,19 +161,20 @@
     return n;
   }
 
-  function progress() {
+  function progress(animateCurrent) {
     var p = el('div', { class: 'sim-progress', 'aria-hidden': 'true' });
     for (var i = 0; i < TOTAL; i++) {
       var cls = i < state.flowIdx ? 'done' : (i === state.flowIdx ? 'current' : '');
+      if (animateCurrent && i === state.flowIdx) cls += ' is-just-entered';
       p.appendChild(el('span', { class: cls }));
     }
     return p;
   }
 
-  function header() {
+  function header(animateCurrent) {
     return el('div', { class: 'sim-head' }, [
       el('div', { class: 'role', text: 'دورك: عامل في ساحة خردة، ولست من الجهة المختصة' }),
-      progress()
+      progress(animateCurrent)
     ]);
   }
 
@@ -525,8 +527,10 @@
   }
 
   function render(focusMode) {
+    var stepChanged = prevFlowIdx !== -1 && prevFlowIdx !== state.flowIdx;
+    prevFlowIdx = state.flowIdx;
     root.innerHTML = '';
-    root.appendChild(header());
+    root.appendChild(header(stepChanged));
     var body = el('div', { class: 'sim-body' });
     var current = FLOW[state.flowIdx];
     if (typeof current === 'number') renderStep(body, current);
