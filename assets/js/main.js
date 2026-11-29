@@ -404,6 +404,10 @@
     var options = Array.prototype.slice.call(quiz.querySelectorAll('.quiz-option'));
     var feedback = quiz.querySelector('.quiz-feedback');
     var verdict = quiz.querySelector('.quiz-verdict');
+    var explainEl = quiz.querySelector('.quiz-explain');
+    var hasCustomExplain = options.some(function (opt) {
+      return opt.hasAttribute('data-explain');
+    });
     var retryBtn = quiz.querySelector('.quiz-retry');
 
     if (!options.length || !feedback || !verdict) return;
@@ -419,6 +423,7 @@
       feedback.hidden = true;
       feedback.classList.remove('ok', 'no');
       verdict.textContent = '';
+      if (hasCustomExplain && explainEl) explainEl.textContent = '';
       options[0].focus();
     }
 
@@ -451,6 +456,10 @@
         feedback.classList.remove('ok', 'no');
         feedback.classList.add(isCorrect ? 'ok' : 'no');
         verdict.textContent = isCorrect ? 'إجابة صحيحة' : 'إجابة غير صحيحة';
+        if (hasCustomExplain && explainEl) {
+          var customExplain = btn.getAttribute('data-explain');
+          if (customExplain !== null) explainEl.textContent = customExplain;
+        }
         feedback.hidden = false;
       });
     });
