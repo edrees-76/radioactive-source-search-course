@@ -628,22 +628,25 @@
       } else if (scr.id === "timeseries") {
         visualHtml =
           '<div class="insp-chart-wrap">' +
-            '<div class="insp-chart-layout has-readout">' +
-              "<div>" +
-                '<div class="insp-axis-html insp-y-html">المحور الرأسي: معدل العدّ (<bdi dir="ltr">cps</bdi>)</div>' +
-                '<svg class="insp-svg" viewBox="0 0 290 126" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
-                  '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
-                  '<line x1="16" y1="114" x2="278" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
-                  '<g class="insp-curve-reveal">' +
-                    '<path d="M18 104 L42 102 L64 105 L88 100 L110 103 L130 54 L154 38 L180 34 L208 40 L238 36 L274 42 L274 114 L18 114 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
-                  "</g>" +
-                "</svg>" +
-                '<div class="insp-axis-html insp-x-html">المحور الأفقي: الزمن</div>' +
+            '<div class="insp-timeseries-grid">' +
+              '<div class="insp-chart-layout has-readout">' +
+                "<div>" +
+                  '<div class="insp-axis-html insp-y-html">المحور الرأسي: معدل العدّ (<bdi dir="ltr">cps</bdi>)</div>' +
+                  '<svg class="insp-svg" viewBox="0 0 290 126" role="img" aria-label="رسم زمني افتراضي يوضح تغيّر معدل العدّ بوحدة cps مع الزمن">' +
+                    '<line x1="16" y1="10" x2="16" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                    '<line x1="16" y1="114" x2="278" y2="114" stroke="#cfe3e2" stroke-width="1.5"/>' +
+                    '<g class="insp-curve-reveal">' +
+                      '<path d="M18 104 L42 102 L64 105 L88 100 L110 103 L130 54 L154 38 L180 34 L208 40 L238 36 L274 42 L274 114 L18 114 Z" fill="rgba(34,197,94,0.42)" stroke="#22c55e" stroke-width="2"/>' +
+                    "</g>" +
+                  "</svg>" +
+                  '<div class="insp-axis-html insp-x-html">المحور الأفقي: الزمن</div>' +
+                "</div>" +
+                '<div class="insp-cps-box">' +
+                  '<span class="insp-cps-num"><bdi dir="ltr">' + scr.cpsValue + "</bdi></span>" +
+                  '<span class="insp-cps-label">' + scr.cpsCaption + "</span>" +
+                "</div>" +
               "</div>" +
-              '<div class="insp-cps-box">' +
-                '<span class="insp-cps-num"><bdi dir="ltr">' + scr.cpsValue + "</bdi></span>" +
-                '<span class="insp-cps-label">' + scr.cpsCaption + "</span>" +
-              "</div>" +
+              '<a class="insp-guide-link" href="../assets/refs/inspector-1000-guide.pdf" target="_blank" rel="noopener">فتح دليل <bdi dir="ltr">Inspector 1000</bdi> المنشور في الموقع (PDF)</a>' +
             "</div>" +
           "</div>";
       } else {

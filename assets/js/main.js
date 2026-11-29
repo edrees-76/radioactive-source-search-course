@@ -595,4 +595,33 @@
       });
     });
   }
+
+  // ---------- عرض الصور الثانوية عند الطلب ----------
+  var mediaToggles = Array.prototype.slice.call(document.querySelectorAll('[data-media-toggle]'));
+  if (mediaToggles.length) {
+    mediaToggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('aria-controls');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        var nextOpen = !isExpanded;
+        if (nextOpen) {
+          var lazyImgs = panel.querySelectorAll('img[data-src]');
+          Array.prototype.forEach.call(lazyImgs, function (img) {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          });
+        }
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        panel.hidden = !nextOpen;
+        var labelEl = btn.querySelector('[data-toggle-label]');
+        var openLbl = btn.getAttribute('data-open-label');
+        var closeLbl = btn.getAttribute('data-close-label');
+        if (labelEl && openLbl && closeLbl) {
+          labelEl.textContent = nextOpen ? closeLbl : openLbl;
+        }
+      });
+    });
+  }
 })();

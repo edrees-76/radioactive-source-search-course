@@ -3808,3 +3808,93 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
     box-shadow: 0 0 0 3px rgba(15, 94, 102, .26), var(--shadow);
   }
 }
+
+/* ---------- صور الدروس الميدانية ---------- */
+.lesson-media-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 1.25rem 0;
+  box-shadow: var(--shadow);
+}
+.lesson-media-figure {
+  margin: 0;
+}
+.lesson-media-portrait {
+  width: min(100%, 360px);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+.lesson-media-wide {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+.lesson-media-caption {
+  margin: .7rem 0 0;
+  font-size: .96rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.6;
+}
+.lesson-media-source {
+  margin: .25rem 0 0;
+  font-size: .84rem;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.55;
+}
+.lesson-media-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: .85rem;
+}
+.lesson-media-toggle {
+  min-height: 44px;
+  font-size: .95rem;
+  padding: .5rem 1.15rem;
+  gap: .45rem;
+}
+.lesson-media-toggle .chev {
+  width: 18px;
+  height: 18px;
+  transition: transform .2s ease;
+}
+.lesson-media-toggle[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.lesson-media-secondary {
+  margin-top: .95rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--line);
+}
+
+/* تنسيق الرسم الزمني في بطاقة Inspector 1000 */
+.insp-timeseries-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+  align-items: start;
+}
+.insp-timeseries-grid .insp-chart-layout.has-readout {
+  grid-template-columns: 1fr;
+}
+.insp-guide-link {
+  display: inline-block;
+  margin-top: .2rem;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--yellow);
+  text-decoration: underline;
+  line-height: 1.5;
+}
+.insp-guide-link:hover {
+  color: #fff;
+}
