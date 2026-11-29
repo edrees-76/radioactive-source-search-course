@@ -53,14 +53,16 @@
     btn.addEventListener("click", function () {
       var isOk = btn.dataset.correct === "true";
       qOpts.forEach(function (b) {
-        b.classList.remove("is-selected", "is-wrong", "is-right");
-        if (b.dataset.correct === "true") b.classList.add("is-right");
+        b.classList.remove("is-selected", "is-wrong", "is-correct");
+        if (b.dataset.correct === "true") b.classList.add("is-correct");
       });
       btn.classList.add("is-selected");
       if (!isOk) btn.classList.add("is-wrong");
 
       var verdictTxt = isOk ? "إجابة صحيحة" : "إجابة غير صحيحة";
       qVerdict.textContent = verdictTxt;
+      qFb.classList.remove("ok", "no");
+      qFb.classList.add(isOk ? "ok" : "no");
       qFb.hidden = false;
       announce(verdictTxt + ". المعلومات غير كافية. توقف الجهاز عن الاستخدام يخبرنا بحالة استخدامه. ولتحديد ما إذا كان المصدر يتيمًا، نحتاج إلى معرفة وضعه تحت الرقابة.");
     });
@@ -69,8 +71,9 @@
   retryBtn.addEventListener("click", function () {
     setPath(null);
     qOpts.forEach(function (b) {
-      b.classList.remove("is-selected", "is-wrong", "is-right");
+      b.classList.remove("is-selected", "is-wrong", "is-correct");
     });
+    qFb.classList.remove("ok", "no");
     qFb.hidden = true;
     qVerdict.textContent = "";
     announce("أُعيد الرسم وسؤال الفهم إلى حالتهما الأولى.");

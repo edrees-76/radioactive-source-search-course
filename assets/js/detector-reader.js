@@ -844,11 +844,13 @@
         var fb = document.getElementById("generic-q-fb");
         var verdict = document.getElementById("generic-q-verdict");
         Array.prototype.forEach.call(stage.querySelectorAll("[data-qopt]"), function (btn) {
-          btn.classList.remove("is-selected", "is-wrong", "is-right");
-          if (btn.dataset.correct === "true") btn.classList.add("is-right");
+          btn.classList.remove("is-selected", "is-wrong", "is-correct");
+          if (btn.dataset.correct === "true") btn.classList.add("is-correct");
         });
         b.classList.add("is-selected");
         if (!isOk) b.classList.add("is-wrong");
+        fb.classList.remove("ok", "no");
+        fb.classList.add(isOk ? "ok" : "no");
         verdict.textContent = isOk ? "إجابة صحيحة" : "إجابة غير صحيحة";
         fb.hidden = false;
       });
