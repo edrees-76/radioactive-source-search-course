@@ -3811,6 +3811,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 
 /* ---------- صور الدروس الميدانية ---------- */
 .lesson-media-card {
+  scroll-margin-top: 5.5rem;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -3874,6 +3875,114 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   margin-top: .95rem;
   padding-top: .95rem;
   border-top: 1px solid var(--line);
+}
+.lesson-media-symbol {
+  display: block;
+  width: min(100%, 160px);
+  height: auto;
+  margin-inline: auto;
+  padding: .65rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 46, 59, .88);
+}
+.media-lightbox[hidden] {
+  display: none;
+}
+.media-lightbox-dialog {
+  position: relative;
+  width: min(94vw, 1080px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+.media-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.media-lightbox-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.media-lightbox-close,
+.media-lightbox-zoom,
+.media-lightbox-full {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--navy);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.media-lightbox-close:hover,
+.media-lightbox-close:focus-visible,
+.media-lightbox-zoom:hover,
+.media-lightbox-zoom:focus-visible,
+.media-lightbox-zoom[aria-pressed="true"],
+.media-lightbox-full:hover,
+.media-lightbox-full:focus-visible {
+  background: var(--navy);
+  color: #fff;
+}
+.media-lightbox-stage {
+  overflow: auto;
+  max-height: calc(92vh - 9.5rem);
+  border-radius: 6px;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
+}
+.media-lightbox-img {
+  max-width: 100%;
+  max-height: calc(92vh - 9.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+  margin-inline: auto;
+}
+.media-lightbox-stage.is-zoomed .media-lightbox-img {
+  max-width: none;
+  max-height: none;
+  width: 220%;
+  min-width: 720px;
+}
+.media-lightbox-caption {
+  margin: 0;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* تنسيق الرسم الزمني في بطاقة Inspector 1000 */

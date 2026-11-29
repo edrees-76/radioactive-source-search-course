@@ -624,4 +624,111 @@
       });
     });
   }
+
+  // ---------- نافذة تكبير الصور ----------
+  var lightboxTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-media-lightbox]'));
+  if (lightboxTriggers.length) {
+    var lbModal = document.createElement('div');
+    lbModal.className = 'media-lightbox';
+    lbModal.setAttribute('role', 'dialog');
+    lbModal.setAttribute('aria-modal', 'true');
+    lbModal.setAttribute('aria-labelledby', 'media-lightbox-caption');
+    lbModal.hidden = true;
+    lbModal.innerHTML =
+      '<div class="media-lightbox-dialog">' +
+        '<div class="media-lightbox-bar">' +
+          '<button type="button" class="media-lightbox-close" aria-label="إغلاق نافذة التكبير">إغلاق ✕</button>' +
+          '<div class="media-lightbox-tools">' +
+            '<button type="button" class="media-lightbox-zoom" aria-pressed="false">تكبير فعلي ×2</button>' +
+            '<a class="media-lightbox-full" href="" target="_blank" rel="noopener">فتح الصورة بدقة كاملة</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="media-lightbox-stage" dir="ltr">' +
+          '<img class="media-lightbox-img" alt="">' +
+        '</div>' +
+        '<p class="media-lightbox-caption" id="media-lightbox-caption"></p>' +
+      '</div>';
+    document.body.appendChild(lbModal);
+
+    var lbClose = lbModal.querySelector('.media-lightbox-close');
+    var lbZoom = lbModal.querySelector('.media-lightbox-zoom');
+    var lbFull = lbModal.querySelector('.media-lightbox-full');
+    var lbStage = lbModal.querySelector('.media-lightbox-stage');
+    var lbImg = lbModal.querySelector('.media-lightbox-img');
+    var lbCaption = lbModal.querySelector('.media-lightbox-caption');
+    var lbReturnEl = null;
+
+    function setZoomState(zoomed) {
+      lbStage.classList.toggle('is-zoomed', zoomed);
+      lbZoom.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+      lbZoom.textContent = zoomed ? 'عرض كامل الصورة' : 'تكبير فعلي ×2';
+      if (zoomed) {
+        lbStage.scrollLeft = Math.max(0, (lbStage.scrollWidth - lbStage.clientWidth) * 0.32);
+        lbStage.scrollTop = Math.max(0, (lbStage.scrollHeight - lbStage.clientHeight) * 0.45);
+      } else {
+        lbStage.scrollLeft = 0;
+        lbStage.scrollTop = 0;
+      }
+    }
+
+    function closeLightbox() {
+      if (lbModal.hidden) return;
+      setZoomState(false);
+      lbModal.hidden = true;
+      document.body.style.overflow = '';
+      if (lbReturnEl && typeof lbReturnEl.focus === 'function') {
+        lbReturnEl.focus();
+      }
+      lbReturnEl = null;
+    }
+
+    lbZoom.addEventListener('click', function () {
+      setZoomState(!lbStage.classList.contains('is-zoomed'));
+    });
+
+    lightboxTriggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var src = btn.getAttribute('data-lightbox-src') || '';
+        lbReturnEl = btn;
+        lbImg.src = src;
+        lbImg.alt = btn.getAttribute('data-lightbox-alt') || '';
+        lbFull.href = src;
+        lbCaption.textContent = btn.getAttribute('data-lightbox-caption') || '';
+        setZoomState(false);
+        lbModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbModal.addEventListener('click', function (e) {
+      if (e.target === lbModal) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lbModal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(
+          lbModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+        );
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !lbModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !lbModal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 })();
