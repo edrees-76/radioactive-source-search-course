@@ -8,6 +8,10 @@
 
   var LETTERS = ['أ', 'ب', 'ج'];
 
+  function getScrollBehavior() {
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+  }
+
   var QUESTION = 'بمقارنة الرسمين أعلاه، أيّ عبارة تصف كل رسم وصفًا صحيحًا؟';
 
   var OPTIONS = [
@@ -206,7 +210,7 @@
       var fbEl = stage.querySelector('.fq-feedback');
       if (fbEl) {
         fbEl.focus({ preventScroll: true });
-        fbEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        fbEl.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
       }
     } else if (focusMode === 'heading') {
       var leg = stage.querySelector('.fq-question');

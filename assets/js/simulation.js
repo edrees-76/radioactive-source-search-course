@@ -178,10 +178,14 @@
     ]);
   }
 
+  function getScrollBehavior() {
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+  }
+
   function focusHeading(body) {
     var h = body.querySelector('h3');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    root.scrollIntoView({ block: 'start', behavior: getScrollBehavior() });
   }
 
   function renderStep(body, stepIdx) {
@@ -543,13 +547,13 @@
       var fb = body.querySelector('.sim-feedback');
       if (fb) {
         fb.focus({ preventScroll: true });
-        fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        fb.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
       }
     } else if (focusMode === 'report-feedback') {
       var rfb = body.querySelector('.report-feedback');
       if (rfb) {
         rfb.focus({ preventScroll: true });
-        rfb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        rfb.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
       }
     } else if (focusMode === 'heading') {
       focusHeading(body);
