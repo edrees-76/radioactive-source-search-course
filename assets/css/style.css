@@ -738,7 +738,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
     justify-content: center;
     background-image:
       linear-gradient(to left, rgba(10, 46, 59, .96) 0%, rgba(10, 46, 59, .91) 34%, rgba(10, 46, 59, .54) 58%, rgba(10, 46, 59, .14) 100%),
-      url('../img/hero-field.jpg');
+      url('../img/hero-field.webp');
     background-size: cover;
     background-position: left center;
     padding: 2rem 2.5rem;
