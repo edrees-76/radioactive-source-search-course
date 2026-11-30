@@ -8,6 +8,10 @@
 
   var LETTERS = ['أ', 'ب', 'ج'];
 
+  function getScrollBehavior() {
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+  }
+
   var SCENARIO =
     'أثناء الإعداد للبلاغ في ساحة الخردة، قال لك زميل إن الشحنة التي تضم الجسم المشبوه وصلت صباح اليوم، وقال لك زميل آخر إنها وصلت بعد الظهر. أنت لم ترَ وصول الشحنة بنفسك.';
 
@@ -210,7 +214,7 @@
       var fbEl = stage.querySelector('.fq-feedback');
       if (fbEl) {
         fbEl.focus({ preventScroll: true });
-        fbEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        fbEl.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
       }
     } else if (focusMode === 'heading') {
       var leg = stage.querySelector('.fq-question');
