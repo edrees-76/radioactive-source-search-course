@@ -4139,6 +4139,31 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   border: 1px solid var(--line);
   background: var(--ivory);
 }
+.lesson-media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+.lesson-media-grid .lesson-media-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lesson-media-grid .lesson-media-figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.lesson-media-grid .lesson-media-source {
+  margin-top: auto;
+  padding-top: .4rem;
+}
+@media (min-width: 720px) {
+  .lesson-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .media-lightbox {
   position: fixed;
   inset: 0;
