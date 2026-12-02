@@ -4028,3 +4028,49 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .insp-guide-link:hover {
   color: #fff;
 }
+
+/* ==========================================================
+   متابعة اختيارية بعد نتيجة المحاكاة: ماذا حدث بعد البلاغ؟
+   ========================================================== */
+.sim-followup-intro {
+  margin: 0 0 .75rem;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.sim-followup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.sim-followup-panel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.sim-followup-source {
+  margin: 0 0 .75rem;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--petrol);
+  background: var(--info-bg);
+  border-inline-start: 4px solid var(--petrol);
+  border-radius: 8px;
+  padding: .5rem .75rem;
+}
+.sim-followup-block p {
+  margin: 0 0 .75rem;
+  line-height: 1.7;
+}
+.sim-followup-link {
+  margin: .9rem 0 0;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.sim-followup-link a {
+  font-weight: 700;
+  color: var(--petrol);
+  text-decoration: underline;
+}
+.sim-followup-link a:hover {
+  color: var(--navy);
+}

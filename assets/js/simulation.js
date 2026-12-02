@@ -133,6 +133,20 @@
   // تسلسل الشاشات: 0..3 (خطوات 1-4)، 'report' (كوّن بلاغك)، 4 (الخطوة 5)، 'order' (الخلاصة)، 'result' (النتيجة)
   var FLOW = [0, 1, 2, 3, 'report', 4, 'order', 'result'];
   var TOTAL = FLOW.length - 1; // 7 خطوات قبل النتيجة النهائية
+  var FOLLOWUP_DATA = {
+    sourceNote: 'مقتبس بتصرّف من دراسة الحالة (AAEA Case_Study_Orphan_Source.pdf) وملف البحث الإداري (AAEA Administrative Searches for Orphan Sources.pdf).',
+    knownAtReport: 'أطلقت بوابة الرصد عند مدخل ساحة الخردة إنذارًا عند وصول مركبة تحمل خردة. وأظهرت المعاينة الأولية جسمًا يحمل علامة تحذير إشعاعي من دون بطاقة تعريف ظاهرة. أبلغت إدارة الساحة الجهة المختصة (دراسة الحالة، ص 2–5).',
+    revealedLater: 'بعد الاسترداد، تحقّق المختصون من الرقم التسلسلي للمصدر واسم المصنّع، وربطوا الجهاز بمنشأة طبية كانت تستخدمه للعلاج الإشعاعي (دراسة الحالة، ص 16–18). وفي البحث الإداري، تُعدّ المقابلات إحدى طرق جمع المعلومات عند الحاجة (البحث الإداري، ص 25).',
+    question: 'متى أصبح منشأ الجهاز معلومًا، وما الدليل الذي أتاح التحقق منه؟',
+    options: [
+      'أ. وقت البلاغ مباشرة، من خلال علامة التحذير الإشعاعي الظاهرة على الجسم.',
+      'ب. بعد الاسترداد، عندما تحقّق المختصون من الرقم التسلسلي للمصدر واسم المصنّع وربطوا الجهاز بمنشأة طبية.',
+      'ج. فور إطلاق بوابة الرصد للإنذار عند مدخل ساحة الخردة.'
+    ],
+    correct: 1,
+    explainOk: 'وقت البلاغ لم يكن معلومًا سوى إنذار البوابة ووجود علامة تحذير إشعاعي من دون بطاقة تعريف ظاهرة (دراسة الحالة، ص 2–5). ولم يصبح منشأ الجهاز معلومًا إلا بعد الاسترداد، عندما تحقّق المختصون من الرقم التسلسلي للمصدر واسم المصنّع وربطوا الجهاز بالمنشأة الطبية (دراسة الحالة، ص 18).',
+    explainWrong: 'عند البلاغ وإطلاق إنذار البوابة، لم يكن على الجسم سوى علامة تحذير إشعاعي من دون بطاقة تعريف ظاهرة، فلم يكن منشؤه معلومًا بعد (دراسة الحالة، ص 2–5). أصبح منشأ الجهاز معلومًا بعد الاسترداد، عندما تحقّق المختصون من الرقم التسلسلي للمصدر واسم المصنّع وربطوا الجهاز بالمنشأة الطبية (دراسة الحالة، ص 18).'
+  };
   var state;
   var prevFlowIdx = -1;
 
@@ -145,7 +159,9 @@
       reportError: false,
       order: START_ORDER.slice(),
       orderChecked: false,
-      orderOk: false
+      orderOk: false,
+      followupOpen: false,
+      followupAnswer: null
     };
     render();
   }
@@ -519,6 +535,121 @@
     reviewBox.appendChild(rList);
     body.appendChild(reviewBox);
 
+    // قسم اختياري: ماذا حدث بعد البلاغ؟ (مستقل تمامًا عن درجة المحاكاة وإكمال الدرس)
+    var followupBox = el('section', {
+      class: 'sim-review-box sim-followup-box',
+      'aria-labelledby': 'sim-followup-h'
+    });
+    followupBox.appendChild(el('div', { class: 'sim-review-head' }, [
+      el('h4', { id: 'sim-followup-h', text: 'ماذا حدث بعد البلاغ؟' }),
+      el('span', { class: 'sim-review-pill', text: 'متابعة اختيارية' })
+    ]));
+    followupBox.appendChild(el('p', {
+      class: 'sim-followup-intro',
+      text: 'نشاط اختياري مستقل عن درجة المحاكاة وإكمال الدرس؛ يمكنك فتحه أو تخطّيه مباشرة إلى الاختبار.'
+    }));
+
+    var toggleBtn = el('button', {
+      type: 'button',
+      class: 'btn btn-outline sim-followup-toggle',
+      'aria-expanded': state.followupOpen ? 'true' : 'false',
+      'aria-controls': 'sim-followup-panel',
+      text: state.followupOpen ? 'إخفاء المتابعة الإدارية' : 'عرض المتابعة الإدارية (اختياري)'
+    });
+    toggleBtn.addEventListener('click', function () {
+      state.followupOpen = !state.followupOpen;
+      render();
+      var btn = root.querySelector('.sim-followup-toggle');
+      if (btn) btn.focus({ preventScroll: true });
+    });
+    followupBox.appendChild(el('div', { class: 'sim-followup-actions' }, [toggleBtn]));
+
+    var panel = el('div', { id: 'sim-followup-panel', class: 'sim-followup-panel' });
+    if (!state.followupOpen) panel.hidden = true;
+    panel.appendChild(el('p', { class: 'sim-followup-source', text: FOLLOWUP_DATA.sourceNote }));
+
+    panel.appendChild(el('div', { class: 'sim-followup-block' }, [
+      el('p', null, [
+        el('strong', { text: 'ما كان معلومًا وقت البلاغ: ' }),
+        document.createTextNode(FOLLOWUP_DATA.knownAtReport)
+      ]),
+      el('p', null, [
+        el('strong', { text: 'ما اتضح لاحقًا من مراجعة السجلات: ' }),
+        document.createTextNode(FOLLOWUP_DATA.revealedLater)
+      ])
+    ]));
+
+    var qBox = el('div', { class: 'quiz-box' });
+    qBox.appendChild(el('p', { class: 'quiz-question', id: 'sim-followup-q-label' }, [
+      el('strong', { text: 'سؤال المتابعة: ' }),
+      document.createTextNode(FOLLOWUP_DATA.question)
+    ]));
+
+    var qOpts = el('div', {
+      class: 'quiz-options',
+      role: 'group',
+      'aria-labelledby': 'sim-followup-q-label'
+    });
+    FOLLOWUP_DATA.options.forEach(function (optText, idx) {
+      var optBtn = el('button', { type: 'button', class: 'quiz-option' });
+      optBtn.appendChild(el('span', { text: optText }));
+      if (state.followupAnswer !== null) {
+        optBtn.disabled = true;
+        if (idx === FOLLOWUP_DATA.correct) {
+          optBtn.classList.add('is-correct');
+          optBtn.appendChild(el('span', { class: 'quiz-tag', text: 'الإجابة الصحيحة' }));
+        } else if (idx === state.followupAnswer) {
+          optBtn.classList.add('is-wrong');
+          optBtn.appendChild(el('span', { class: 'quiz-tag', text: 'اختيارك' }));
+        }
+      } else {
+        optBtn.addEventListener('click', function () {
+          state.followupAnswer = idx;
+          render('followup-feedback');
+        });
+      }
+      qOpts.appendChild(optBtn);
+    });
+    qBox.appendChild(qOpts);
+
+    if (state.followupAnswer !== null) {
+      var isRight = state.followupAnswer === FOLLOWUP_DATA.correct;
+      var qFb = el('div', {
+        class: 'quiz-feedback ' + (isRight ? 'ok' : 'no'),
+        role: 'status',
+        'aria-live': 'polite',
+        tabindex: '-1'
+      }, [
+        el('p', { class: 'quiz-verdict', text: isRight ? 'إجابة صحيحة.' : 'إجابة غير دقيقة.' }),
+        el('p', { class: 'quiz-explain', text: isRight ? FOLLOWUP_DATA.explainOk : FOLLOWUP_DATA.explainWrong })
+      ]);
+      var retryBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-outline quiz-retry',
+        text: 'أعد السؤال'
+      });
+      retryBtn.addEventListener('click', function () {
+        state.followupAnswer = null;
+        render();
+        var firstOpt = root.querySelector('#sim-followup-panel .quiz-option');
+        if (firstOpt) firstOpt.focus({ preventScroll: true });
+      });
+      qFb.appendChild(retryBtn);
+      qBox.appendChild(qFb);
+    }
+
+    panel.appendChild(qBox);
+
+    var lesson3Link = el('p', { class: 'sim-followup-link' }, [
+      el('a', { href: '03.html#roles', text: 'راجع الأدوار الأساسية وتوثيق الملاحظات في الدرس الثالث' }),
+      document.createTextNode('.')
+    ]);
+    panel.appendChild(lesson3Link);
+
+    followupBox.appendChild(panel);
+
+    body.appendChild(followupBox);
+
     body.appendChild(el('div', { class: 'box box-warn' }, [
       el('div', { class: 'box-label', text: 'تنويه' }),
       el('p', { text: 'هذه محاكاة تعليمية مبسّطة. في الموقف الحقيقي اتبع تعليمات الجهة المختصة.' })
@@ -554,6 +685,12 @@
       if (rfb) {
         rfb.focus({ preventScroll: true });
         rfb.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
+      }
+    } else if (focusMode === 'followup-feedback') {
+      var ffb = body.querySelector('#sim-followup-panel .quiz-feedback');
+      if (ffb) {
+        ffb.focus({ preventScroll: true });
+        ffb.scrollIntoView({ block: 'nearest', behavior: getScrollBehavior() });
       }
     } else if (focusMode === 'heading') {
       focusHeading(body);
