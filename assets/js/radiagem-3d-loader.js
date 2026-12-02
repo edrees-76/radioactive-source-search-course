@@ -33,9 +33,13 @@
     setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
   }
 
+  function isPanelOpen() {
+    return !panel.hidden && toggleBtn.getAttribute('aria-expanded') === 'true';
+  }
+
   function ensureViewerLoaded() {
     if (viewerApi) {
-      viewerApi.setActive(true);
+      viewerApi.setActive(isPanelOpen());
       return Promise.resolve(viewerApi);
     }
     if (loadFailed) {
@@ -61,7 +65,7 @@
         setStatus('', false);
         if (stage) stage.hidden = false;
         if (fallbackEl) fallbackEl.hidden = true;
-        api.setActive(true);
+        api.setActive(isPanelOpen());
         return api;
       })
       .catch(function () {
@@ -78,7 +82,7 @@
 
     if (expanded) {
       ensureViewerLoaded().then(function () {
-        if (stage && !stage.hidden) {
+        if (isPanelOpen() && stage && !stage.hidden) {
           stage.focus({ preventScroll: true });
         }
       });
