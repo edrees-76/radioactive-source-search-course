@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="sy-title sy-desc">
+  <title id="sy-title">رسم توضيحي لبيئة العمل في ساحة خردة</title>
+  <desc id="sy-desc">رسم توضيحي لبيئة العمل في ساحة خردة يبيّن رافعة وشاحنة تفريغ وأكوامًا متنوّعة من السيارات المضغوطة والبراميل والأجهزة المنزلية والأسلاك والبطاريات.</desc>
+  <defs>
+    <style>
+      .t-h { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #102a43; text-anchor: middle; }
+      .t-b { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #102a43; text-anchor: middle; }
+      .t-s { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #334e68; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Sky and Ground -->
+  <rect x="0" y="0" width="760" height="360" rx="12" fill="#f8fafc"/>
+  <rect x="12" y="12" width="736" height="336" rx="10" fill="#eef6fb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="12" y="218" width="736" height="130" rx="0" fill="#e2e8f0"/>
+  <line x1="12" y1="218" x2="748" y2="218" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="380" y="42" class="t-h">بيئة العمل في ساحة الخردة وتنوّع المواد غير المعالجة</text>
+
+  <!-- Crane (Left) -->
+  <rect x="52" y="188" width="68" height="30" rx="4" fill="#1d4ed8"/>
+  <rect x="64" y="165" width="34" height="24" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+  <circle cx="68" cy="221" r="8" fill="#334155"/>
+  <circle cx="104" cy="221" r="8" fill="#334155"/>
+  <path d="M 98 175 L 175 85 L 235 125" fill="none" stroke="#1e40af" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="235" y1="125" x2="235" y2="148" stroke="#334155" stroke-width="2.5"/>
+  <path d="M 225 148 L 235 140 L 245 148" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <rect x="210" y="151" width="52" height="20" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/>
+
+  <!-- Dump Truck (Right) -->
+  <rect x="595" y="175" width="74" height="43" rx="4" fill="#b91c1c"/>
+  <rect x="556" y="185" width="38" height="33" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <rect x="562" y="191" width="22" height="14" rx="2" fill="#e0f2fe"/>
+  <circle cx="574" cy="221" r="8" fill="#1e293b"/>
+  <circle cx="614" cy="221" r="8" fill="#1e293b"/>
+  <circle cx="650" cy="221" r="8" fill="#1e293b"/>
+  <polygon points="602,173 688,138 702,173 610,189" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Four Scrap Piles -->
+  <g transform="translate(28, 236)">
+    <rect x="0" y="0" width="164" height="94" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <rect x="30" y="14" width="44" height="16" rx="4" fill="#ef4444" opacity="0.85"/>
+    <rect x="62" y="22" width="48" height="15" rx="4" fill="#64748b"/>
+    <rect x="90" y="12" width="42" height="14" rx="4" fill="#f59e0b" opacity="0.85"/>
+    <text x="82" y="59" class="t-b">سيارات مضغوطة</text>
+    <text x="82" y="80" class="t-s">وهياكل معدنية</text>
+  </g>
+
+  <g transform="translate(208, 236)">
+    <rect x="0" y="0" width="164" height="94" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <rect x="36" y="12" width="22" height="28" rx="3" fill="#b45309"/>
+    <rect x="66" y="14" width="22" height="26" rx="3" fill="#0f766e"/>
+    <rect x="96" y="18" width="36" height="8" rx="3" fill="#64748b"/>
+    <rect x="96" y="29" width="36" height="8" rx="3" fill="#475569"/>
+    <text x="82" y="59" class="t-b">براميل وأنابيب</text>
+    <text x="82" y="80" class="t-s">ومخلفات صناعية</text>
+  </g>
+
+  <g transform="translate(388, 236)">
+    <rect x="0" y="0" width="164" height="94" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <rect x="38" y="12" width="26" height="28" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <circle cx="51" cy="28" r="6" fill="#94a3b8"/>
+    <rect x="70" y="14" width="26" height="26" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+    <rect x="102" y="18" width="24" height="22" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="82" y="59" class="t-b">أجهزة منزلية</text>
+    <text x="82" y="80" class="t-s">ومعدات قديمة</text>
+  </g>
+
+  <g transform="translate(568, 236)">
+    <rect x="0" y="0" width="164" height="94" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <path d="M 34 34 Q 50 12 66 30 T 96 26" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <path d="M 38 22 Q 57 38 77 18 T 102 32" fill="none" stroke="#0284c7" stroke-width="2"/>
+    <rect x="106" y="16" width="24" height="20" rx="2" fill="#334155"/>
+    <text x="82" y="59" class="t-b">أسلاك وبطاريات</text>
+    <text x="82" y="80" class="t-s">وخردة متشابكة</text>
+  </g>
+</svg>
