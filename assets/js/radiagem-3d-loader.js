@@ -1,105 +1,137 @@
-/* محمّل عارض Radiagem 2000 مع SG-2R ثلاثي الأبعاد — يُحمّل المكتبة والنموذج عند الضغط على الزر فقط */
+/* محمّل العارض ثلاثي الأبعاد للأجهزة — يُحمّل المكتبة والنموذج المطلوب عند الضغط على الزر فقط */
 (function () {
   'use strict';
 
-  var toggleBtn = document.querySelector('[data-radiagem-3d-toggle]');
-  var panel = document.getElementById('radiagem-3d-panel');
-  if (!toggleBtn || !panel) return;
+  function setupPanelViewer(config) {
+    var toggleBtn = document.querySelector(config.toggleSelector);
+    var panel = document.getElementById(config.panelId);
+    if (!toggleBtn || !panel) return;
 
-  var stage = panel.querySelector('[data-radiagem-3d-stage]');
-  var statusEl = panel.querySelector('[data-radiagem-3d-status]');
-  var fallbackEl = panel.querySelector('[data-radiagem-3d-fallback]');
-  var resetBtn = panel.querySelector('[data-radiagem-3d-reset]');
-  var labelsToggleBtn = panel.querySelector('[data-radiagem-3d-labels-toggle]');
-  var closeBtn = panel.querySelector('[data-radiagem-3d-close]');
+    var stage = panel.querySelector('[data-radiagem-3d-stage]');
+    var statusEl = panel.querySelector('[data-radiagem-3d-status]');
+    var fallbackEl = panel.querySelector('[data-radiagem-3d-fallback]');
+    var resetBtn = panel.querySelector('[data-radiagem-3d-reset]');
+    var labelsToggleBtn = panel.querySelector('[data-radiagem-3d-labels-toggle]');
+    var closeBtn = panel.querySelector('[data-radiagem-3d-close]');
 
-  var viewerApi = null;
-  var loadingPromise = null;
-  var loadFailed = false;
+    var viewerApi = null;
+    var loadingPromise = null;
+    var loadFailed = false;
 
-  function setStatus(text, isError) {
-    if (!statusEl) return;
-    statusEl.textContent = text;
-    statusEl.hidden = !text;
-    statusEl.classList.toggle('is-error', Boolean(isError));
-  }
-
-  function showFallback(reason) {
-    loadFailed = true;
-    if (stage) stage.hidden = true;
-    if (resetBtn) resetBtn.hidden = true;
-    if (labelsToggleBtn) labelsToggleBtn.hidden = true;
-    if (fallbackEl) fallbackEl.hidden = false;
-    setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
-  }
-
-  function isPanelOpen() {
-    return !panel.hidden && toggleBtn.getAttribute('aria-expanded') === 'true';
-  }
-
-  function ensureViewerLoaded() {
-    if (viewerApi) {
-      viewerApi.setActive(isPanelOpen());
-      return Promise.resolve(viewerApi);
+    function setStatus(text, isError) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.hidden = !text;
+      statusEl.classList.toggle('is-error', Boolean(isError));
     }
-    if (loadFailed) {
-      return Promise.resolve(null);
+
+    function showFallback(reason) {
+      loadFailed = true;
+      if (stage) stage.hidden = true;
+      if (resetBtn) resetBtn.hidden = true;
+      if (labelsToggleBtn) labelsToggleBtn.hidden = true;
+      if (fallbackEl) fallbackEl.hidden = false;
+      setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
     }
-    if (loadingPromise) return loadingPromise;
 
-    setStatus('جاري تحميل النموذج ثلاثي الأبعاد…', false);
+    function isPanelOpen() {
+      return !panel.hidden && toggleBtn.getAttribute('aria-expanded') === 'true';
+    }
 
-    loadingPromise = import('./radiagem-3d-viewer.js')
-      .then(function (mod) {
+    function ensureViewerLoaded() {
+      if (viewerApi) {
+        viewerApi.setActive(isPanelOpen());
+        return Promise.resolve(viewerApi);
+      }
+      if (loadFailed) {
+        return Promise.resolve(null);
+      }
+      if (loadingPromise) return loadingPromise;
+
+      setStatus('جاري تحميل النموذج ثلاثي الأبعاد…', false);
+
+      loadingPromise = config.loadViewer({
+        stage: stage,
+        resetBtn: resetBtn,
+        labelsToggleBtn: labelsToggleBtn
+      })
+        .then(function (api) {
+          viewerApi = api;
+          setStatus('', false);
+          if (stage) stage.hidden = false;
+          if (fallbackEl) fallbackEl.hidden = true;
+          api.setActive(isPanelOpen());
+          return api;
+        })
+        .catch(function () {
+          showFallback('تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.');
+          return null;
+        });
+
+      return loadingPromise;
+    }
+
+    function setExpanded(expanded) {
+      toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      panel.hidden = !expanded;
+
+      if (expanded) {
+        ensureViewerLoaded().then(function () {
+          if (isPanelOpen() && stage && !stage.hidden) {
+            stage.focus({ preventScroll: true });
+          }
+        });
+      } else if (viewerApi) {
+        viewerApi.setActive(false);
+      }
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      var isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setExpanded(!isOpen);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setExpanded(false);
+        toggleBtn.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  setupPanelViewer({
+    toggleSelector: '[data-radiagem-3d-toggle]',
+    panelId: 'radiagem-3d-panel',
+    loadViewer: function (opts) {
+      return import('./radiagem-3d-viewer.js').then(function (mod) {
         if (!mod || typeof mod.initRadiagemViewer !== 'function') {
           throw new Error('تعذر تهيئة وحدة العرض ثلاثي الأبعاد.');
         }
-        return mod.initRadiagemViewer({
-          stage: stage,
-          resetBtn: resetBtn,
-          labelsToggleBtn: labelsToggleBtn
-        });
-      })
-      .then(function (api) {
-        viewerApi = api;
-        setStatus('', false);
-        if (stage) stage.hidden = false;
-        if (fallbackEl) fallbackEl.hidden = true;
-        api.setActive(isPanelOpen());
-        return api;
-      })
-      .catch(function () {
-        showFallback('تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.');
-        return null;
+        return mod.initRadiagemViewer(opts);
       });
-
-    return loadingPromise;
-  }
-
-  function setExpanded(expanded) {
-    toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    panel.hidden = !expanded;
-
-    if (expanded) {
-      ensureViewerLoaded().then(function () {
-        if (isPanelOpen() && stage && !stage.hidden) {
-          stage.focus({ preventScroll: true });
-        }
-      });
-    } else if (viewerApi) {
-      viewerApi.setActive(false);
     }
-  }
-
-  toggleBtn.addEventListener('click', function () {
-    var isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-    setExpanded(!isOpen);
   });
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function () {
-      setExpanded(false);
-      toggleBtn.focus({ preventScroll: true });
-    });
-  }
+  setupPanelViewer({
+    toggleSelector: '[data-radeye-3d-toggle]',
+    panelId: 'radeye-3d-panel',
+    loadViewer: function (opts) {
+      return Promise.all([
+        import('./radiagem-3d-viewer.js'),
+        import('./radeye-3d-model.js')
+      ]).then(function (mods) {
+        var viewerMod = mods[0];
+        var modelMod = mods[1];
+        if (!viewerMod || typeof viewerMod.initDevice3DViewer !== 'function' || !modelMod || typeof modelMod.buildRadeyeModel !== 'function') {
+          throw new Error('تعذر تهيئة نموذج RadEye PRD-ER ثلاثي الأبعاد.');
+        }
+        return viewerMod.initDevice3DViewer({
+          stage: opts.stage,
+          resetBtn: opts.resetBtn,
+          labelsToggleBtn: opts.labelsToggleBtn,
+          buildModel: modelMod.buildRadeyeModel
+        });
+      });
+    }
+  });
 })();
