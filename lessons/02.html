@@ -174,10 +174,43 @@
   </div>
 </div>
 <div class="device-grid">
-  <figure class="device-card">
+  <figure class="device-card" id="card-radeye-prd-er">
     <div class="device-img"><img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367" loading="lazy" decoding="async"></div>
-    <figcaption><strong class="device-name"><bdi>RadEye PRD-ER</bdi></strong><span class="device-role">كاشف إشعاع شخصي يُرتدى طوال البحث، وينبّه حامله عند ارتفاع مستويات الإشعاع.</span><a class="btn-doc" href="../assets/docs/radeye-prd-er.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن RadEye PRD-ER، يفتح في تبويب جديد</span></a></figcaption>
+    <figcaption><strong class="device-name"><bdi>RadEye PRD-ER</bdi></strong><span class="device-role">كاشف إشعاع شخصي يُرتدى طوال البحث، وينبّه حامله عند ارتفاع مستويات الإشعاع.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-radeye-3d-toggle aria-expanded="false" aria-controls="radeye-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/radeye-prd-er.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن RadEye PRD-ER، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
+  <div class="radiagem-3d-panel" id="radeye-3d-panel" hidden>
+    <div class="radiagem-3d-head">
+      <div class="radiagem-3d-title-wrap">
+        <h4><bdi dir="ltr">RadEye PRD-ER</bdi> مع الغطاء الواقي</h4>
+        <span class="edu-badge">نموذج توضيحي</span>
+      </div>
+      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+    </div>
+    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="radiagem-3d-controls">
+      <div class="radiagem-3d-btns">
+        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+      </div>
+      <p class="radiagem-3d-hint">اسحب بالفأرة أو أفقيًا باللمس للتدوير يدويًا، أو استخدم مفاتيح الأسهم (← ↑ ↓ →) عند التركيز على النموذج، ومفتاح <kbd>R</kbd> لإعادة المنظور.</p>
+    </div>
+    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز RadEye PRD-ER مع الغطاء الواقي. استخدم مفاتيح الأسهم للتدوير ومفتاح R لإعادة المنظور.">
+      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
+      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات</small></span>
+      <span class="radiagem-3d-pin" data-label-id="battery" hidden><strong>غطاء البطارية</strong><small>حجرة البطارية الخلفية</small></span>
+    </div>
+    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
+      <div class="radiagem-3d-fallback-img">
+        <img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367">
+        <span class="radiagem-3d-pin is-static-radeye-screen"><strong>الشاشة</strong></span>
+      </div>
+      <ul class="radiagem-3d-legend">
+        <li><strong>الشاشة:</strong> شاشة <bdi dir="ltr">LCD</bdi> الأمامية لعرض القراءة والمؤشر النسبي وحالة البطارية.</li>
+        <li><strong>غطاء البطارية:</strong> حجرة البطارية الخلفية الظاهرة من فتحة الغطاء الواقي في المنظور الخلفي.</li>
+      </ul>
+    </div>
+    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية مثل انحناءات الغطاء الواقي وتفاصيل مشبك الظهر وملصق البيانات الخلفي تقريبية. تستند الواجهة والظهر وهيئة الغطاء الواقي الموحّدة إلى صورة الجهاز في البطاقة و<a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=20" target="_blank" rel="noopener">دليل Thermo Scientific RadEye PRD-ER، رقم <bdi dir="ltr">DB-066 E</bdi>، صفحة PDF رقم <bdi dir="ltr">20</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-4</bdi>)</a>، كما يستند موضع غطاء البطارية في أسفل الظهر إلى <a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=18" target="_blank" rel="noopener">صفحة PDF رقم <bdi dir="ltr">18</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-2</bdi>)</a> من الدليل نفسه.</p>
+  </div>
   <figure class="device-card">
     <div class="device-img"><img src="../assets/img/devices/packeye.jpg" alt="صورة حقيبة الظهر PackEye مع وحدة المؤشر المتصلة بها" width="446" height="334" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>PackEye</bdi></strong><span class="device-role">حقيبة ظهر للبحث الواسع عن مصادر غاما والنيوترونات.</span><a class="btn-doc" href="../assets/docs/packeye.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن PackEye، يفتح في تبويب جديد</span></a></figcaption>

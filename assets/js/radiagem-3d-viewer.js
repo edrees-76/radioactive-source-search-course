@@ -553,13 +553,17 @@ function createCableAndJunction() {
   return group;
 }
 
-export function initRadiagemViewer(options) {
+export function initDevice3DViewer(options) {
   var stage = options.stage;
   var resetBtn = options.resetBtn;
   var labelsToggleBtn = options.labelsToggleBtn;
+  var buildSceneModel = options.buildModel;
 
   if (!stage) {
     return Promise.reject(new Error('Missing stage element'));
+  }
+  if (typeof buildSceneModel !== 'function') {
+    return Promise.reject(new Error('Missing model builder'));
   }
 
   var canvas = stage.querySelector('canvas');
@@ -603,25 +607,6 @@ export function initRadiagemViewer(options) {
   rimLight.position.set(4.0, -1.5, -3.0);
   scene.add(rimLight);
 
-  // تجميع النموذج الكامل
-  var assembly = new THREE.Group();
-  var radiagem = createRadiagemUnit();
-  radiagem.position.set(-0.85, 0.32, 0);
-  radiagem.rotation.z = 0.08;
-  assembly.add(radiagem);
-
-  var sg2r = createSG2RProbe();
-  sg2r.position.set(0.92, 0.10, 0);
-  assembly.add(sg2r);
-
-  var cable = createCableAndJunction();
-  assembly.add(cable);
-
-  // توسيط التجميع عموديًا
-  assembly.position.y = 0.18;
-  scene.add(assembly);
-
-  // نقاط مرجعية للتسميات العربية (تُحدّث ديناميكيًا لتشير فقط إلى الأجزاء الظاهرة من كل زاوية)
   var leadersSvg = stage.querySelector('[data-radiagem-3d-leaders]');
   var svgNS = 'http://www.w3.org/2000/svg';
 
@@ -637,65 +622,17 @@ export function initRadiagemViewer(options) {
     return { line: line, dot: dot };
   }
 
-  var labelDefs = [
-    {
-      id: 'screen',
-      el: stage.querySelector('[data-label-id="screen"]'),
-      anchor: new THREE.Object3D(),
-      parent: radiagem,
-      localNormal: new THREE.Vector3(0, 0, 1),
-      minFacing: 0.14,
-      offsetY: -46,
-      preferSide: -1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'device',
-      el: stage.querySelector('[data-label-id="device"]'),
-      anchor: new THREE.Object3D(),
-      parent: radiagem,
-      trackSurface: 'box',
-      offsetY: 44,
-      preferSide: -1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'battery',
-      el: stage.querySelector('[data-label-id="battery"]'),
-      anchor: new THREE.Object3D(),
-      parent: radiagem,
-      localNormal: new THREE.Vector3(0, 0, -1),
-      minFacing: 0.18,
-      offsetY: 36,
-      preferSide: 1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'probe',
-      el: stage.querySelector('[data-label-id="probe"]'),
-      anchor: new THREE.Object3D(),
-      parent: sg2r,
-      trackSurface: 'cylinder',
-      offsetY: -22,
-      preferSide: 1,
-      leader: createLeaderPair()
-    }
-  ];
+  var modelSpec = buildSceneModel(stage, createLeaderPair);
+  var assembly = modelSpec.assembly;
+  scene.add(assembly);
 
-  labelDefs[0].anchor.position.set(0, 0.44, 0.27);
-  radiagem.add(labelDefs[0].anchor);
+  var labelDefs = modelSpec.labelDefs || [];
+  var DEFAULT_YAW = typeof modelSpec.defaultYaw === 'number' ? modelSpec.defaultYaw : -0.22;
+  var DEFAULT_PITCH = typeof modelSpec.defaultPitch === 'number' ? modelSpec.defaultPitch : 0.12;
+  var getCameraZ = typeof modelSpec.getCameraZ === 'function'
+    ? modelSpec.getCameraZ
+    : function (width) { return width < 420 ? 7.2 : 6.0; };
 
-  labelDefs[1].anchor.position.set(0, -0.32, 0.27);
-  radiagem.add(labelDefs[1].anchor);
-
-  labelDefs[2].anchor.position.set(0, -0.34, -0.30);
-  radiagem.add(labelDefs[2].anchor);
-
-  labelDefs[3].anchor.position.set(0, 0.85, 0.33);
-  sg2r.add(labelDefs[3].anchor);
-
-  var DEFAULT_YAW = -0.22;
-  var DEFAULT_PITCH = 0.12;
   var targetYaw = DEFAULT_YAW;
   var targetPitch = DEFAULT_PITCH;
   var currentYaw = DEFAULT_YAW;
@@ -801,8 +738,8 @@ export function initRadiagemViewer(options) {
     var height = stage.clientHeight || 300;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    // تقريب أو إبعاد طفيف حسب نسبة العرض لضمان ظهور الجهاز والمجس كاملين
-    camera.position.z = width < 420 ? 7.2 : 6.0;
+    // تقريب أو إبعاد طفيف حسب نسبة العرض لضمان ظهور الجهاز كاملًا
+    camera.position.z = getCameraZ(width);
     camera.updateProjectionMatrix();
   }
 
@@ -997,4 +934,98 @@ export function initRadiagemViewer(options) {
     },
     resetView: resetView
   };
+}
+
+function buildRadiagemModel(stage, createLeaderPair) {
+  var assembly = new THREE.Group();
+  var radiagem = createRadiagemUnit();
+  radiagem.position.set(-0.85, 0.32, 0);
+  radiagem.rotation.z = 0.08;
+  assembly.add(radiagem);
+
+  var sg2r = createSG2RProbe();
+  sg2r.position.set(0.92, 0.10, 0);
+  assembly.add(sg2r);
+
+  var cable = createCableAndJunction();
+  assembly.add(cable);
+
+  // توسيط التجميع عموديًا
+  assembly.position.y = 0.18;
+
+  var labelDefs = [
+    {
+      id: 'screen',
+      el: stage.querySelector('[data-label-id="screen"]'),
+      anchor: new THREE.Object3D(),
+      parent: radiagem,
+      localNormal: new THREE.Vector3(0, 0, 1),
+      minFacing: 0.14,
+      offsetY: -46,
+      preferSide: -1,
+      leader: createLeaderPair()
+    },
+    {
+      id: 'device',
+      el: stage.querySelector('[data-label-id="device"]'),
+      anchor: new THREE.Object3D(),
+      parent: radiagem,
+      trackSurface: 'box',
+      offsetY: 44,
+      preferSide: -1,
+      leader: createLeaderPair()
+    },
+    {
+      id: 'battery',
+      el: stage.querySelector('[data-label-id="battery"]'),
+      anchor: new THREE.Object3D(),
+      parent: radiagem,
+      localNormal: new THREE.Vector3(0, 0, -1),
+      minFacing: 0.18,
+      offsetY: 36,
+      preferSide: 1,
+      leader: createLeaderPair()
+    },
+    {
+      id: 'probe',
+      el: stage.querySelector('[data-label-id="probe"]'),
+      anchor: new THREE.Object3D(),
+      parent: sg2r,
+      trackSurface: 'cylinder',
+      offsetY: -22,
+      preferSide: 1,
+      leader: createLeaderPair()
+    }
+  ];
+
+  labelDefs[0].anchor.position.set(0, 0.44, 0.27);
+  radiagem.add(labelDefs[0].anchor);
+
+  labelDefs[1].anchor.position.set(0, -0.32, 0.27);
+  radiagem.add(labelDefs[1].anchor);
+
+  labelDefs[2].anchor.position.set(0, -0.34, -0.30);
+  radiagem.add(labelDefs[2].anchor);
+
+  labelDefs[3].anchor.position.set(0, 0.85, 0.33);
+  sg2r.add(labelDefs[3].anchor);
+
+  return {
+    assembly: assembly,
+    labelDefs: labelDefs,
+    defaultYaw: -0.22,
+    defaultPitch: 0.12,
+    getCameraZ: function (width) {
+      return width < 420 ? 7.2 : 6.0;
+    }
+  };
+}
+
+export function initRadiagemViewer(options) {
+  return initDevice3DViewer({
+    stage: options.stage,
+    resetBtn: options.resetBtn,
+    labelsToggleBtn: options.labelsToggleBtn,
+    buildModel: buildRadiagemModel
+  });
 }
