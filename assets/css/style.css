@@ -4331,3 +4331,249 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .sim-followup-link a:hover {
   color: var(--navy);
 }
+
+
+/* ---------- مستكشف الجهاز ثلاثي الأبعاد (Radiagem 2000 + SG-2R) ---------- */
+.device-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.device-actions .btn-doc {
+  margin-top: 0;
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.btn-doc-3d {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-doc-3d:hover,
+.btn-doc-3d:focus-visible {
+  background: var(--petrol);
+  color: #fff;
+}
+
+.radiagem-3d-panel {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1.5px solid var(--petrol-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.radiagem-3d-panel[hidden] {
+  display: none;
+}
+.radiagem-3d-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+}
+.radiagem-3d-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.radiagem-3d-title-wrap h4 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.radiagem-3d-close {
+  min-height: 40px;
+  padding: .35rem .85rem;
+  font-size: .92rem;
+}
+.radiagem-3d-status {
+  margin: 0;
+  padding: .55rem .8rem;
+  border-radius: 8px;
+  background: var(--info-bg);
+  color: var(--navy);
+  font-size: .94rem;
+  font-weight: 700;
+}
+.radiagem-3d-status.is-error {
+  background: var(--warn-bg);
+  color: #5c3d00;
+}
+.radiagem-3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .85rem;
+}
+.radiagem-3d-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.radiagem-3d-btns .btn {
+  min-height: 42px;
+  padding: .4rem .85rem;
+  font-size: .92rem;
+}
+.radiagem-3d-hint {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.radiagem-3d-hint kbd {
+  display: inline-block;
+  padding: .05rem .35rem;
+  font-size: .82rem;
+  font-family: inherit;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.radiagem-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 54vw, 410px);
+  background: #f4f1e8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.radiagem-3d-stage:active {
+  cursor: grabbing;
+}
+.radiagem-3d-stage:focus-visible {
+  outline: 3px solid var(--petrol-light);
+  outline-offset: 2px;
+}
+.radiagem-3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.radiagem-3d-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.radiagem-3d-leaders[hidden] {
+  display: none;
+}
+.radiagem-3d-line {
+  stroke: rgba(10, 46, 59, .78);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.radiagem-3d-dot {
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.radiagem-3d-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .05rem;
+  padding: .24rem .55rem;
+  border-radius: 999px;
+  background: rgba(10, 46, 59, .9);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  font-size: .82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  z-index: 2;
+}
+.radiagem-3d-pin[hidden] {
+  display: none;
+}
+.radiagem-3d-pin strong {
+  font-weight: 800;
+  color: #fff;
+}
+.radiagem-3d-pin small {
+  font-size: .72rem;
+  color: #fff;
+  opacity: .92;
+}
+
+.radiagem-3d-fallback {
+  display: grid;
+  gap: .85rem;
+}
+.radiagem-3d-fallback[hidden] {
+  display: none;
+}
+.radiagem-3d-fallback-img {
+  position: relative;
+  max-width: 420px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: .5rem;
+}
+.radiagem-3d-fallback-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.radiagem-3d-pin.is-static-screen { left: 37%; top: 31%; }
+.radiagem-3d-pin.is-static-device { left: 42%; top: 20%; }
+.radiagem-3d-pin.is-static-probe { left: 70%; top: 32%; }
+
+.radiagem-3d-legend {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.radiagem-3d-note {
+  margin: 0;
+  padding: .6rem .8rem;
+  border-radius: 8px;
+  background: var(--ivory);
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.radiagem-3d-note a {
+  color: var(--petrol);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .radiagem-3d-panel {
+    padding: .8rem .75rem;
+  }
+  .radiagem-3d-pin small {
+    display: none;
+  }
+  .radiagem-3d-pin {
+    font-size: .76rem;
+    padding: .2rem .45rem;
+  }
+}
