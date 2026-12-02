@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="lc-title lc-desc">
+  <title id="lc-title">دورة حياة المصادر المشعة المغلقة وموقع توقف الاستخدام</title>
+  <desc id="lc-desc">رسم تعليمي مبسّط يوضح مراحل دورة حياة المصدر المشع المغلق تحت الرقابة التنظيمية من الإنتاج حتى التخلص، مع فرع تعليمي يوضح فقدان الرقابة.</desc>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#183446"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/>
+    </marker>
+    <style>
+      .t-head { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #102a43; text-anchor: middle; }
+      .t-box  { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 16.5px; font-weight: 700; fill: #102a43; text-anchor: middle; }
+      .t-sub  { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0f5c6e; text-anchor: middle; }
+      .t-warn { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #912018; text-anchor: middle; }
+      .t-leg  { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #243b53; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="560" rx="12" fill="#fbfaf7"/>
+  <rect x="10" y="10" width="740" height="540" rx="10" fill="none" stroke="#d9e2ec" stroke-width="1.2"/>
+
+  <text x="380" y="40" class="t-head">دورة حياة المصدر المشع المغلق</text>
+
+  <!-- 1. Production & Manufacture -->
+  <rect x="260" y="58" width="240" height="40" rx="8" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="380" y="84" class="t-box">الإنتاج وتصنيع الجهاز</text>
+  <line x1="380" y1="98" x2="380" y2="118" stroke="#183446" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 2. Distribution & Installation -->
+  <rect x="260" y="120" width="240" height="40" rx="8" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.6"/>
+  <text x="380" y="146" class="t-box">التوزيع والتركيب والتشغيل</text>
+  <line x1="380" y1="160" x2="380" y2="180" stroke="#183446" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 3. Active Life -->
+  <rect x="245" y="182" width="270" height="56" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="380" y="216" class="t-box">الاستخدام • التخزين • الصيانة</text>
+  <line x1="380" y1="238" x2="380" y2="262" stroke="#183446" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 4. Decommissioning / Disused -->
+  <rect x="225" y="264" width="310" height="64" rx="8" fill="#e0f2fe" stroke="#0f5c6e" stroke-width="2.6"/>
+  <text x="380" y="292" class="t-box">توقف الاستخدام</text>
+  <text x="380" y="316" class="t-sub">مرحلة طبيعية تحت الرقابة التنظيمية</text>
+  <line x1="380" y1="328" x2="380" y2="352" stroke="#183446" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 5. Conditioning, Storage, Disposal -->
+  <rect x="235" y="354" width="290" height="86" rx="8" fill="#e8eef5" stroke="#486581" stroke-width="1.6"/>
+  <text x="380" y="382" class="t-box">التكييف للتخزين والتخلص</text>
+  <line x1="260" y1="396" x2="500" y2="396" stroke="#9fb3c8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="380" y="423" class="t-box">التخزين الآمن ← التخلص النهائي</text>
+
+  <!-- Right Loop: Reuse / Transfer -->
+  <path d="M 515 210 L 560 210 L 560 296 L 535 296" fill="none" stroke="#0f5c6e" stroke-width="1.6"/>
+  <rect x="550" y="182" width="184" height="52" rx="8" fill="#eef6f8" stroke="#0f5c6e" stroke-width="1.5"/>
+  <text x="642" y="214" class="t-box">نقل أو إعادة استخدام</text>
+  <path d="M 642 182 L 642 140 L 502 140" fill="none" stroke="#0f5c6e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Left Upper Loop: Recycling -->
+  <path d="M 245 210 L 122 210 L 122 172" fill="none" stroke="#0f5c6e" stroke-width="1.6"/>
+  <rect x="34" y="122" width="176" height="46" rx="8" fill="#eef6f8" stroke="#0f5c6e" stroke-width="1.5"/>
+  <text x="122" y="151" class="t-box">إعادة التدوير</text>
+  <path d="M 122 122 L 122 78 L 258 78" fill="none" stroke="#0f5c6e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Left Lower Branch: Loss of Control (Educational Scenario Addition) -->
+  <path d="M 225 296 L 194 296" fill="none" stroke="#b42318" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+  <rect x="24" y="260" width="168" height="84" rx="8" fill="#fef2f2" stroke="#b42318" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="108" y="286" class="t-warn">فقدان الرقابة</text>
+  <text x="108" y="306" style="font-family: Tahoma, 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #7a271a; text-anchor: middle;">إضافة تعليمية للدرس</text>
+  <rect x="40" y="314" width="136" height="24" rx="5" fill="#b42318"/>
+  <text x="108" y="330" style="font-family: Tahoma, 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle;">يصبح المصدر يتيمًا</text>
+
+  <!-- Legend -->
+  <rect x="24" y="492" width="712" height="40" rx="7" fill="#f0f4f8" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="686" y1="512" x2="720" y2="512" stroke="#0f5c6e" stroke-width="2.8"/>
+  <text x="536" y="517" class="t-leg">مسار خاضع للرقابة (توقف الاستخدام ≠ يتيم)</text>
+  <line x1="330" y1="512" x2="364" y2="512" stroke="#b42318" stroke-width="2.8" stroke-dasharray="5,4"/>
+  <text x="180" y="517" class="t-leg">فقدان الرقابة (يتحوّل إلى يتيم)</text>
+</svg>

@@ -3920,6 +3920,20 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   text-align: center;
   line-height: 1.55;
 }
+.lesson-media-summary {
+  margin: .65rem 0 0;
+  font-size: .95rem;
+  color: var(--ink);
+  line-height: 1.7;
+  text-align: start;
+}
+.device-ref {
+  display: block;
+  margin-top: .5rem;
+  font-size: .84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
 .lesson-media-actions {
   display: flex;
   justify-content: center;
