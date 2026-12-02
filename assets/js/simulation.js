@@ -134,7 +134,6 @@
   var FLOW = [0, 1, 2, 3, 'report', 4, 'order', 'result'];
   var TOTAL = FLOW.length - 1; // 7 خطوات قبل النتيجة النهائية
   var FOLLOWUP_DATA = {
-    sourceNote: 'مقتبس بتصرّف من دراسة الحالة (AAEA Case_Study_Orphan_Source.pdf) وملف البحث الإداري (AAEA Administrative Searches for Orphan Sources.pdf).',
     knownAtReport: 'أطلقت بوابة الرصد عند مدخل ساحة الخردة إنذارًا عند وصول مركبة تحمل خردة. وأظهرت المعاينة الأولية جسمًا يحمل علامة تحذير إشعاعي من دون بطاقة تعريف ظاهرة. أبلغت إدارة الساحة الجهة المختصة (دراسة الحالة، ص 2–5).',
     revealedLater: 'بعد الاسترداد، تحقّق المختصون من الرقم التسلسلي للمصدر واسم المصنّع، وربطوا الجهاز بمنشأة طبية كانت تستخدمه للعلاج الإشعاعي (دراسة الحالة، ص 16–18). وفي البحث الإداري، تُعدّ المقابلات إحدى طرق جمع المعلومات عند الحاجة (البحث الإداري، ص 25).',
     question: 'متى أصبح منشأ الجهاز معلومًا، وما الدليل الذي أتاح التحقق منه؟',
@@ -566,7 +565,19 @@
 
     var panel = el('div', { id: 'sim-followup-panel', class: 'sim-followup-panel' });
     if (!state.followupOpen) panel.hidden = true;
-    panel.appendChild(el('p', { class: 'sim-followup-source', text: FOLLOWUP_DATA.sourceNote }));
+    panel.appendChild(el('p', { class: 'sim-followup-source' }, [
+      document.createTextNode('مقتبس بتصرّف من '),
+      el('a', {
+        href: '../references.html#ref-amman-case-study',
+        text: 'دراسة الحالة (AAEA Case_Study_Orphan_Source.pdf، ص 2–5 و16–18)'
+      }),
+      document.createTextNode(' وملف '),
+      el('a', {
+        href: '../references.html#ref-amman-admin-search',
+        text: 'البحث الإداري (AAEA Administrative Searches for Orphan Sources.pdf، ص 25 للمقابلات)'
+      }),
+      document.createTextNode('.')
+    ]));
 
     panel.appendChild(el('div', { class: 'sim-followup-block' }, [
       el('p', null, [
