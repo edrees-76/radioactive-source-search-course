@@ -3587,30 +3587,188 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
    المؤثرات البصرية الخمسة (معاينة)
    ========================================================== */
 
-/* 1. صفحة الدخول — ظهور الدرع والعنوان والزر */
-@keyframes splash-shield-in {
-  from { opacity: 0; transform: translateY(8px) scale(.94); }
-  to   { opacity: 1; transform: none; }
+/* 1. صفحة الدخول — غلاف سينمائي متعدد الطبقات مع ظهور فوري للعنوان والزر */
+.splash-v2--cinematic {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
-@keyframes splash-text-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+.splash-v2--cinematic .splash-sub,
+.splash-v2--cinematic h1,
+.splash-v2--cinematic .btn-enter {
+  opacity: 1;
 }
-@keyframes splash-btn-in {
-  from { opacity: .72; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+@keyframes cover-photo-settle {
+  from { transform: scale(1.08) translate3d(-1.4%, 0.6%, 0); }
+  to   { transform: none; }
 }
-.splash-v2 .splash-shield {
-  animation: splash-shield-in .45s cubic-bezier(.22, 1, .36, 1) both;
+@keyframes cover-light-settle {
+  from { opacity: .92; transform: translate3d(-3.5%, 0, 0) scale(1.06); }
+  to   { opacity: .55; transform: none; }
 }
-.splash-v2 .splash-sub {
-  animation: splash-text-in .4s cubic-bezier(.22, 1, .36, 1) .08s both;
+@keyframes cover-frame-settle {
+  from { opacity: .25; transform: scale(1.015); }
+  to   { opacity: .85; transform: none; }
 }
-.splash-v2 h1 {
-  animation: splash-text-in .42s cubic-bezier(.22, 1, .36, 1) .12s both;
+@keyframes cover-orgs-settle {
+  from { transform: translateY(-8px); }
+  to   { transform: none; }
 }
-.splash-v2 .btn-enter {
-  animation: splash-btn-in .38s cubic-bezier(.22, 1, .36, 1) .16s both;
+@keyframes cover-shield-settle {
+  from { transform: translateY(6px) scale(.93); }
+  to   { transform: none; }
+}
+@keyframes cover-fg-settle {
+  from { transform: translateY(5px); }
+  to   { transform: none; }
+}
+@keyframes cover-mobile-photo-settle {
+  from { transform: scale(1.07) translate3d(0, 1.5%, 0); }
+  to   { transform: none; }
+}
+.cover-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.cover-stage__photo {
+  position: absolute;
+  inset: 0;
+  transform-origin: 28% 48%;
+  will-change: transform;
+  animation: cover-photo-settle .95s cubic-bezier(.22, 1, .36, 1) both;
+}
+.cover-stage__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+.cover-stage__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to left,
+      rgba(10, 46, 59, .96) 0%,
+      rgba(10, 46, 59, .90) 34%,
+      rgba(10, 46, 59, .52) 58%,
+      rgba(10, 46, 59, .14) 100%
+    );
+}
+.cover-stage__light {
+  position: absolute;
+  inset: -8% -4%;
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 24% 38%,
+      rgba(95, 169, 173, .22) 0%,
+      rgba(244, 194, 27, .07) 42%,
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+  opacity: .55;
+  will-change: transform, opacity;
+  animation: cover-light-settle .95s cubic-bezier(.22, 1, .36, 1) both;
+}
+.cover-stage__frame {
+  position: absolute;
+  inset: 1.15rem;
+  border: 1px solid rgba(95, 169, 173, .14);
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: .85;
+  animation: cover-frame-settle .85s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.cover-stage__frame::before,
+.cover-stage__frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(244, 194, 27, .42);
+  border-style: solid;
+}
+.cover-stage__frame::before {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 14px;
+}
+.cover-stage__frame::after {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 14px;
+}
+.splash-v2--cinematic .orgs-bar {
+  position: relative;
+  z-index: 3;
+  animation: cover-orgs-settle .65s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.splash-v2--cinematic .splash-panel {
+  position: relative;
+  z-index: 3;
+}
+.splash-v2--cinematic .splash-shield {
+  animation: cover-shield-settle .65s cubic-bezier(.22, 1, .36, 1) .03s both;
+}
+.splash-v2--cinematic .splash-sub {
+  animation: cover-fg-settle .55s cubic-bezier(.22, 1, .36, 1) .05s both;
+}
+.splash-v2--cinematic h1 {
+  animation: cover-fg-settle .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+.splash-v2--cinematic .btn-enter {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+  box-shadow: 0 8px 22px rgba(10, 46, 59, .35);
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  animation: cover-fg-settle .55s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.splash-v2--cinematic .btn-enter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(10, 46, 59, .45);
+}
+.splash-v2--cinematic .btn-enter:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.splash-v2--cinematic .splash-photo-mobile {
+  position: relative;
+  z-index: 1;
+}
+.splash-v2--cinematic .splash-photo-mobile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 46, 59, .78) 0%, rgba(10, 46, 59, .12) 34%, rgba(10, 46, 59, .24) 100%),
+    radial-gradient(ellipse 65% 55% at 50% 35%, rgba(95, 169, 173, .16), transparent 72%);
+}
+.splash-v2--cinematic .splash-photo-mobile img {
+  transform-origin: center 50%;
+  will-change: transform;
+  animation: cover-mobile-photo-settle .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (min-width: 768px) {
+  .splash-v2--cinematic {
+    background-image: none;
+    background-color: var(--navy);
+  }
+  .splash-v2--cinematic .cover-stage {
+    display: block;
+  }
+  .splash-v2--cinematic .orgs-bar {
+    position: absolute;
+    z-index: 4;
+  }
 }
 
 /* 2. خريطة الدروس — استجابة المحطة وإكمال الدرس */
@@ -3739,10 +3897,16 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-v2 .splash-shield,
-  .splash-v2 .splash-sub,
-  .splash-v2 h1,
-  .splash-v2 .btn-enter,
+  .splash-v2--cinematic .cover-stage__photo,
+  .splash-v2--cinematic .cover-stage__light,
+  .splash-v2--cinematic .cover-stage__frame,
+  .splash-v2--cinematic .orgs-bar,
+  .splash-v2--cinematic .splash-shield,
+  .splash-v2--cinematic .splash-sub,
+  .splash-v2--cinematic h1,
+  .splash-v2--cinematic .btn-enter,
+  .splash-v2--cinematic .designer-credit,
+  .splash-v2--cinematic .splash-photo-mobile img,
   .insp-curve-reveal,
   .sr-story-box.is-just-revealed,
   .fq-card.is-just-submitted .fq-tag,
@@ -3753,6 +3917,13 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .splash-v2--cinematic .cover-stage__light {
+    opacity: .55 !important;
+  }
+  .splash-v2--cinematic .cover-stage__frame {
+    opacity: .85 !important;
   }
   .insp-curve-reveal {
     clip-path: none !important;
