@@ -602,6 +602,53 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   background: #fff; color: var(--petrol); border: 1.5px solid var(--petrol);
 }
 .btn-doc-outline:hover, .btn-doc-outline:focus-visible { background: var(--petrol); color: #fff; }
+.ref-item:target {
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .18), var(--shadow);
+  scroll-margin-top: 96px;
+}
+.ref-pages.is-site { background: #e6f4ea; color: #14532d; }
+.ref-pages.is-info { background: #f1f5f9; color: #334155; }
+.ref-group-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 2rem 0 .75rem;
+  padding-bottom: .45rem;
+  border-bottom: 2px solid var(--line);
+  scroll-margin-top: 96px;
+}
+.lesson-body > section[id] { scroll-margin-top: 96px; }
+.ref-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  margin: .15rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.ref-facts li strong { color: var(--navy); font-weight: 700; }
+.ref-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .65rem;
+  margin-top: .25rem;
+  padding-top: .45rem;
+  border-top: 1px dashed var(--line);
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.ref-related a { font-weight: 700; }
+.toc-group-label {
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--petrol);
+  margin: .75rem 0 .25rem;
+  list-style: none;
+}
 
 /* ==========================================================
    تحديث صفحة الدخول والصفحة الرئيسية

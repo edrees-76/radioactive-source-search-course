@@ -476,7 +476,8 @@
     var emptyBox = document.getElementById('ref-empty');
     var emptyClearBtn = document.getElementById('ref-empty-clear');
     var statusEl = document.getElementById('ref-search-status');
-    var sections = Array.prototype.slice.call(document.querySelectorAll('section[id^="lesson-"]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.lesson-body > section[id]'));
+    var currentRefsHeading = document.getElementById('current-refs');
     var items = Array.prototype.slice.call(document.querySelectorAll('.ref-item'));
     var tocNavs = Array.prototype.slice.call(document.querySelectorAll('.lesson-aside .toc, .toc-mobile .toc'));
     var tocAside = document.querySelector('.lesson-aside');
@@ -499,10 +500,14 @@
     var indexedItems = items.map(function (item) {
       var titleEl = item.querySelector('.ref-title');
       var metaEl = item.querySelector('.ref-meta');
+      var factsEl = item.querySelector('.ref-facts');
+      var badgeEl = item.querySelector('.ref-pages');
       var extra = item.getAttribute('data-search') || '';
       var combined = [
         titleEl ? titleEl.textContent : '',
         metaEl ? metaEl.textContent : '',
+        factsEl ? factsEl.textContent : '',
+        badgeEl ? badgeEl.textContent : '',
         extra
       ].join(' ');
       var norm = normalizeText(combined);
@@ -529,6 +534,7 @@
         if (matched) visibleCount += 1;
       });
 
+      var lessonSecVisible = 0;
       sections.forEach(function (sec) {
         var lists = Array.prototype.slice.call(sec.querySelectorAll('.ref-list'));
         var secVisible = 0;
@@ -543,6 +549,9 @@
         });
         sec.hidden = secVisible === 0;
         var secId = sec.getAttribute('id');
+        if (secId && secId.indexOf('lesson-') === 0 && !sec.hidden) {
+          lessonSecVisible += 1;
+        }
         if (secId) {
           tocNavs.forEach(function (tocNav) {
             var tocLink = tocNav.querySelector('a[href="#' + secId + '"]');
@@ -552,6 +561,10 @@
           });
         }
       });
+
+      if (currentRefsHeading) {
+        currentRefsHeading.hidden = lessonSecVisible === 0;
+      }
 
       if (tocAside) tocAside.hidden = visibleCount === 0;
       if (tocMobileBox) tocMobileBox.hidden = visibleCount === 0;
@@ -570,6 +583,63 @@
       filterRefs();
       searchInput.focus();
     }
+
+    function revealRefTarget(id) {
+      if (!id) return null;
+      var target = document.getElementById(id);
+      if (!target || !target.classList.contains('ref-item')) return null;
+
+      target.hidden = false;
+      var ul = target.closest('.ref-list');
+      if (ul) {
+        ul.hidden = false;
+        var prev = ul.previousElementSibling;
+        if (prev && prev.tagName === 'H3') {
+          prev.hidden = false;
+        }
+      }
+      var sec = target.closest('section[id]');
+      if (sec) {
+        sec.hidden = false;
+        var secId = sec.getAttribute('id');
+        if (secId) {
+          if (secId.indexOf('lesson-') === 0 && currentRefsHeading) {
+            currentRefsHeading.hidden = false;
+          }
+          tocNavs.forEach(function (tocNav) {
+            var tocLink = tocNav.querySelector('a[href="#' + secId + '"]');
+            if (tocLink && tocLink.parentElement) {
+              tocLink.parentElement.hidden = false;
+            }
+          });
+        }
+      }
+      return target;
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('.ref-related a[href^="#"]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href');
+      var targetId = href ? href.slice(1) : '';
+      var target = revealRefTarget(targetId);
+      if (target) {
+        if (!target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+        }
+        window.setTimeout(function () {
+          target.focus({ preventScroll: true });
+        }, 0);
+      }
+    });
+
+    window.addEventListener('hashchange', function () {
+      var hashId = window.location.hash ? window.location.hash.slice(1) : '';
+      var target = revealRefTarget(hashId);
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
 
     searchInput.addEventListener('input', filterRefs);
     if (clearBtn) clearBtn.addEventListener('click', clearSearch);
