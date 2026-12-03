@@ -217,4 +217,12 @@
     'buildPackeyeModel',
     'تعذر تهيئة نموذج PackEye FHT1377 ثلاثي الأبعاد.'
   );
+
+  setupProbeViewer(
+    '[data-radiagem-2000-3d-toggle]',
+    'radiagem-2000-3d-panel',
+    './radiagem-2000-3d-model.js',
+    'buildRadiagem2000Model',
+    'تعذر تهيئة نموذج Radiagem 2000 ثلاثي الأبعاد.'
+  );
 })();
