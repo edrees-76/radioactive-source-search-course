@@ -4550,6 +4550,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .radiagem-3d-pin.is-static-probe { left: 70%; top: 32%; }
 .radiagem-3d-pin.is-static-radeye-screen { left: 50%; top: 28%; }
 .radiagem-3d-pin.is-static-inspector-screen { left: 57%; top: 34%; }
+.radiagem-3d-pin.is-static-spir-ace-screen { left: 58%; top: 56%; }
 
 .radiagem-3d-legend {
   margin: 0;
