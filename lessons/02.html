@@ -376,10 +376,44 @@
     </div>
     <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=14" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">14</bdi> (الصفحة المطبوعة <bdi dir="ltr">13</bdi>)</a>.</p>
   </div>
-  <figure class="device-card">
+  <figure class="device-card" id="card-tele-sttc">
     <div class="device-img"><img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465" loading="lazy" decoding="async"></div>
-    <figcaption><strong class="device-name"><bdi>Tele-STTC</bdi></strong><span class="device-role">مجس غاما على عمود تلسكوبي، يتيح القياس مع زيادة المسافة عن المصدر.</span><a class="btn-doc" href="../assets/docs/tele-sttc.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن Tele-STTC، يفتح في تبويب جديد</span></a></figcaption>
+    <figcaption><strong class="device-name"><bdi>Tele-STTC</bdi></strong><span class="device-role">مجس غاما على عمود تلسكوبي، يتيح القياس مع زيادة المسافة عن المصدر.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-tele-sttc-3d-toggle aria-expanded="false" aria-controls="tele-sttc-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/tele-sttc.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن Tele-STTC، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
+  <div class="radiagem-3d-panel" id="tele-sttc-3d-panel" hidden>
+    <div class="radiagem-3d-head">
+      <div class="radiagem-3d-title-wrap">
+        <h4>مجس <bdi dir="ltr">Tele-STTC</bdi></h4>
+        <span class="edu-badge">نموذج توضيحي</span>
+      </div>
+      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+    </div>
+    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="radiagem-3d-controls">
+      <div class="radiagem-3d-btns">
+        <button type="button" class="btn btn-outline" data-tele-sttc-mode="folded" aria-pressed="true">مطوي</button>
+        <button type="button" class="btn btn-outline" data-tele-sttc-mode="extended" aria-pressed="false">ممدود</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+      </div>
+      <p class="radiagem-3d-hint">اسحب بالفأرة أو أفقيًا باللمس للتدوير <bdi dir="ltr">360°</bdi> في الاتجاهين، وبدّل بين «مطوي» و«ممدود»، أو استخدم مفاتيح الأسهم (← ↑ ↓ →) عند التركيز، ومفتاح <kbd>R</kbd> لإعادة المنظور.</p>
+    </div>
+    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس Tele-STTC. استخدم مفاتيح الأسهم للتدوير ومفتاح R لإعادة المنظور.">
+      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
+      <span class="radiagem-3d-pin" data-label-id="probe-head" hidden><strong>رأس المجس</strong><small>كاشف GM موصول بالعمود</small></span>
+      <span class="radiagem-3d-pin" data-label-id="device-holder" hidden><strong>حامل الجهاز</strong><small>يثبّت Radiagem 2000 على العمود</small></span>
+    </div>
+    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
+      <div class="radiagem-3d-fallback-img">
+        <img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465">
+      </div>
+      <ul class="radiagem-3d-legend">
+        <li><strong>رأس المجس:</strong> كاشف غايغر–مولر المعدني في طرف العمود التلسكوبي.</li>
+        <li><strong>حامل الجهاز:</strong> المشبك المعدني المثبّت على العمود لتثبيت وحدة <bdi dir="ltr">Radiagem 2000</bdi>.</li>
+      </ul>
+    </div>
+    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد تقريبية. يستند الشكل إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=15" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">15</bdi> (الصفحة المطبوعة <bdi dir="ltr">14</bdi>)</a>، و<a href="../assets/amman-workshop-pdfs/AAEA%20Radiation%20detection%20instruments%20overview.pdf#page=21" target="_blank" rel="noopener">عرض ورشة عمّان «نظرة عامة على أجهزة الكشف الإشعاعي»، ص <bdi dir="ltr">21</bdi></a>.</p>
+  </div>
 </div></section>
 <section id="detector-reader" aria-labelledby="detector-reader-h">
   <h2 id="detector-reader-h">اقرأ شاشة الكاشف</h2>

@@ -4425,6 +4425,11 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   padding: .4rem .85rem;
   font-size: .92rem;
 }
+.radiagem-3d-btns .btn[data-tele-sttc-mode][aria-pressed="true"] {
+  background: var(--petrol);
+  color: #fff;
+  border-color: var(--petrol);
+}
 .radiagem-3d-hint {
   margin: 0;
   font-size: .88rem;

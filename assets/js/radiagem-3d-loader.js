@@ -32,6 +32,9 @@
       if (resetBtn) resetBtn.hidden = true;
       if (surfaceBtn) surfaceBtn.hidden = true;
       if (labelsToggleBtn) labelsToggleBtn.hidden = true;
+      panel.querySelectorAll('[data-tele-sttc-mode]').forEach(function (btn) {
+        btn.hidden = true;
+      });
       if (fallbackEl) fallbackEl.hidden = false;
       setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
     }
@@ -56,7 +59,8 @@
         stage: stage,
         resetBtn: resetBtn,
         surfaceBtn: surfaceBtn,
-        labelsToggleBtn: labelsToggleBtn
+        labelsToggleBtn: labelsToggleBtn,
+        panel: panel
       })
         .then(function (api) {
           viewerApi = api;
@@ -158,6 +162,7 @@
             resetBtn: opts.resetBtn,
             surfaceBtn: opts.surfaceBtn,
             labelsToggleBtn: opts.labelsToggleBtn,
+            panel: opts.panel,
             buildModel: modelMod[exportName]
           });
         });
@@ -187,5 +192,13 @@
     './inspector1000-3d-model.js',
     'buildInspector1000Model',
     'تعذر تهيئة نموذج Inspector 1000 ثلاثي الأبعاد.'
+  );
+
+  setupProbeViewer(
+    '[data-tele-sttc-3d-toggle]',
+    'tele-sttc-3d-panel',
+    './tele-sttc-3d-model.js',
+    'buildTeleSttcModel',
+    'تعذر تهيئة نموذج Tele-STTC ثلاثي الأبعاد.'
   );
 })();
