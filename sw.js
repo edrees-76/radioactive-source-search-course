@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v3';
+var CACHE_VERSION = 'v4';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -37,7 +37,6 @@ var PRECACHE = [
   'glossary.html',
   'references.html',
   'help.html',
-  'certificate.html',
 
   'assets/css/style.css',
 
@@ -48,7 +47,6 @@ var PRECACHE = [
   'assets/fonts/cairo-latin-700-normal.woff2',
   'assets/fonts/cairo-latin-800-normal.woff2',
 
-  'assets/js/certificate.js',
   'assets/js/detector-reader.js',
   'assets/js/glossary.js',
   'assets/js/inspector1000-3d-model.js',

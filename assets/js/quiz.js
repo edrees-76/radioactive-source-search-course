@@ -21,8 +21,6 @@
   var LESSON_COUNT = 5;
   var PER_LESSON = 2;
   var PASS_MARK = 8;
-  var CERT_KEY = 'rss_quiz_certificate';
-  var CERT_NAME_MAX = 80;
 
   var state;
   var lastDrawKey = '';
@@ -85,9 +83,7 @@
       originalScore: null,
       originalTotal: items.length,
       originalWrongIndices: [],
-      originalPassed: false,
-      passedAt: null,
-      certFormOpen: false
+      originalPassed: false
     };
     renderQuestion('heading');
   }
@@ -106,7 +102,6 @@
     state.submitted = false;
     state.validationError = false;
     state.results = [];
-    state.certFormOpen = false;
     renderQuestion('heading');
     announce('بدأت مراجعة الأسئلة التي تحتاج تثبيتًا. السؤال 1 من ' + state.activeIndices.length + '.');
   }
@@ -428,119 +423,6 @@
     ]);
   }
 
-  function saveCertificate(name) {
-    try {
-      window.sessionStorage.setItem(CERT_KEY, JSON.stringify({
-        name: name,
-        score: state.originalScore,
-        total: state.originalTotal,
-        date: state.passedAt
-      }));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function buildCertificateBlock() {
-    var wrap = el('div', { class: 'fq-cert' });
-    wrap.appendChild(el('h2', { class: 'fq-cert-title', text: 'شهادة إتمام التدريب' }));
-    wrap.appendChild(el('p', {
-      class: 'fq-cert-intro',
-      text: 'يمكنك طباعة شهادة إتمام تدريب إلكتروني ذاتي باسمك. لا تمثل الشهادة ترخيصًا أو تأهيلًا للعمل الميداني.'
-    }));
-
-    var toggle = el('button', {
-      type: 'button',
-      class: 'btn btn-outline',
-      id: 'fq-cert-toggle',
-      'aria-expanded': state.certFormOpen ? 'true' : 'false',
-      'aria-controls': 'fq-cert-panel',
-      text: 'اطبع شهادة إتمام'
-    });
-    wrap.appendChild(toggle);
-
-    var panel = el('div', { class: 'fq-cert-panel', id: 'fq-cert-panel' });
-    if (!state.certFormOpen) panel.hidden = true;
-
-    var form = el('form', { class: 'fq-cert-form', novalidate: 'novalidate' });
-    var field = el('div', { class: 'fq-cert-field' });
-    field.appendChild(el('label', { 'for': 'fq-cert-name', text: 'اسم المتدرّب كما سيظهر في الشهادة' }));
-    var input = el('input', {
-      type: 'text',
-      id: 'fq-cert-name',
-      name: 'trainee-name',
-      autocomplete: 'name',
-      maxlength: String(CERT_NAME_MAX),
-      'aria-describedby': 'fq-cert-hint',
-      dir: 'auto'
-    });
-    field.appendChild(input);
-    field.appendChild(el('p', {
-      class: 'fq-cert-hint',
-      id: 'fq-cert-hint',
-      text: 'لا يُرسل الاسم إلى أي خادم؛ يُحفظ مؤقتًا في هذا المتصفح لعرض الشهادة فقط.'
-    }));
-    var errEl = el('p', { class: 'fq-cert-error', id: 'fq-cert-error', role: 'alert' });
-    errEl.hidden = true;
-    field.appendChild(errEl);
-    form.appendChild(field);
-
-    var submit = el('button', { type: 'submit', class: 'btn btn-primary', id: 'fq-cert-open', text: 'افتح الشهادة للطباعة' });
-    form.appendChild(el('div', { class: 'fq-cert-actions' }, [submit]));
-    panel.appendChild(form);
-    wrap.appendChild(panel);
-
-    function showError(msg) {
-      errEl.textContent = msg;
-      errEl.hidden = false;
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', 'fq-cert-hint fq-cert-error');
-      input.focus();
-    }
-
-    toggle.addEventListener('click', function () {
-      state.certFormOpen = !state.certFormOpen;
-      panel.hidden = !state.certFormOpen;
-      toggle.setAttribute('aria-expanded', state.certFormOpen ? 'true' : 'false');
-      if (state.certFormOpen) input.focus();
-    });
-
-    input.addEventListener('input', function () {
-      if (!errEl.hidden) {
-        errEl.hidden = true;
-        input.removeAttribute('aria-invalid');
-        input.setAttribute('aria-describedby', 'fq-cert-hint');
-      }
-    });
-
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var name = input.value.replace(/\s+/g, ' ').trim().slice(0, CERT_NAME_MAX);
-      if (!name) {
-        showError('اكتب اسم المتدرّب أولًا.');
-        return;
-      }
-      if (!saveCertificate(name)) {
-        showError('تعذّر حفظ بيانات الشهادة في هذا المتصفح. تحقق من إعدادات التخزين ثم حاول مرة أخرى.');
-        return;
-      }
-      var win = null;
-      try {
-        win = window.open('certificate.html', '_blank');
-      } catch (e) {
-        win = null;
-      }
-      if (win) {
-        announce('فُتحت الشهادة في نافذة جديدة.');
-      } else {
-        window.location.href = 'certificate.html';
-      }
-    });
-
-    return wrap;
-  }
-
   function renderResult() {
     stage.innerHTML = '';
 
@@ -553,7 +435,6 @@
       state.originalScore = score;
       state.originalTotal = total;
       state.originalPassed = score >= PASS_MARK;
-      state.passedAt = state.originalPassed ? new Date().toISOString() : null;
       state.originalWrongIndices = [];
       state.results.forEach(function (r) {
         if (r && !r.correct) state.originalWrongIndices.push(r.itemIndex);
@@ -598,10 +479,6 @@
         })
       ]);
       body.appendChild(resultBox);
-    }
-
-    if (state.originalPassed) {
-      body.appendChild(buildCertificateBlock());
     }
 
     body.appendChild(el('h2', {
