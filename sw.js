@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v4';
+var CACHE_VERSION = 'v5';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -58,6 +58,7 @@ var PRECACHE = [
   'assets/js/radeye-3d-model.js',
   'assets/js/radiagem-2000-3d-model.js',
   'assets/js/radiagem-3d-loader.js',
+  'assets/js/radiagem-3d-model.js',
   'assets/js/radiagem-3d-viewer.js',
   'assets/js/sab100-3d-model.js',
   'assets/js/sabg15-3d-model.js',

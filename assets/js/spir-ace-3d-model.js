@@ -1,437 +1,472 @@
-/* نموذج تعليمي مبسّط ثلاثي الأبعاد لجهاز SPIR-Ace لتحديد النظائر المشعة */
+/* نموذج تعليمي توضيحي ثلاثي الأبعاد لجهاز SPIR-Ace لتحديد النظائر المشعة (Mirion)
+   الأبعاد تقريبية (≈ 206 × 153 × 57 مم، وحدة النموذج ≈ 100 مم) والشكل مستند إلى صورة البطاقة:
+   عمود أيسر مقوّس يحمل أسطوانة الكاشف، حزوز طولية، لوح أيمن بالزرين والمؤشرات والشاشة،
+   وواقيات مطاطية في الزوايا الأربع. ما يظهر على الشاشة قراءة وطيف توضيحيان محايدان. */
 import * as THREE from '../vendor/three.module.min.js';
 
+var BODY_X0 = -0.70;   // الحافة اليسرى (العمود المقوّس)
+var BODY_X1 = 0.70;    // الحافة اليمنى
+var BODY_ZH = 0.27;    // نصف السماكة
+var BODY_YH = 0.85;    // نصف الارتفاع (دون رأس الكاشف)
+var SPINE_X = BODY_X0 + BODY_ZH; // محور العمود المقوّس ورأس الكاشف
+
+function canvasTexture(c, aniso) {
+  var tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = aniso || 4;
+  return tex;
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+// شاشة توضيحية محايدة: قراءة غاما/نيوترون وطيف خلفية عام (دون إنذارات أو إعدادات)
 function createSpirAceScreenTexture() {
   var c = document.createElement('canvas');
   c.width = 480;
-  c.height = 640;
+  c.height = 656;
   var ctx = c.getContext('2d');
+  var W = c.width;
 
-  // خلفية الشاشة الداكنة
-  ctx.fillStyle = '#0d1014';
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#121820';
+  ctx.fillRect(0, 0, W, c.height);
 
-  // شريط الحالة العلوي (ساعة وبطارية)
-  ctx.fillStyle = '#14181e';
-  ctx.fillRect(0, 0, c.width, 28);
-  ctx.fillStyle = '#9aa4b0';
-  ctx.font = '14px Arial, sans-serif';
+  // شريط الحالة
+  ctx.fillStyle = '#1a1f26';
+  ctx.fillRect(0, 0, W, 30);
+  ctx.fillStyle = '#aab3bd';
+  ctx.font = '16px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('SPIR-Ace', 12, 21);
   ctx.textAlign = 'right';
-  ctx.fillText('11:04', c.width - 14, 20);
+  ctx.fillText('10:24', W - 54, 21);
+  ctx.strokeStyle = '#aab3bd';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(W - 44, 9, 30, 14);
+  ctx.fillStyle = '#4ade80';
+  ctx.fillRect(W - 41, 12, 22, 8);
+  ctx.fillStyle = '#aab3bd';
+  ctx.fillRect(W - 13, 13, 3, 6);
 
-  // شريط الإنذار الأحمر High Alarm (مطابق لصورة البطاقة ونشرة Mirion ص 3)
-  ctx.fillStyle = '#b91c1c';
-  ctx.fillRect(8, 32, c.width - 16, 46);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 28px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('High Alarm G', c.width / 2, 65);
-
-  // صندوق قراءتي الغاما G والنيوترون N
-  ctx.fillStyle = '#181d24';
-  ctx.fillRect(8, 82, c.width - 16, 110);
+  // شريط العنوان (محايد)
+  ctx.fillStyle = '#3b4a5c';
+  ctx.fillRect(8, 36, W - 16, 40);
   ctx.fillStyle = '#e5e7eb';
-  ctx.font = 'bold 34px Arial, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('G', 24, 130);
-  ctx.fillText('N', 24, 178);
+  ctx.font = 'bold 22px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Measurement', W / 2, 64);
 
-  ctx.font = 'bold 46px monospace';
+  // قراءتا G و N
+  ctx.fillStyle = '#141a21';
+  ctx.fillRect(8, 82, W - 16, 118);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = 'bold 34px Arial, sans-serif';
+  ctx.fillText('G', 22, 132);
+  ctx.fillText('N', 22, 184);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('0.569', c.width - 74, 132);
-  ctx.font = '18px Arial, sans-serif';
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillText('μSv/h', c.width - 18, 130);
-
-  ctx.font = 'bold 38px monospace';
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillText('0.00', c.width - 74, 180);
-  ctx.font = '18px Arial, sans-serif';
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillText('cps', c.width - 18, 180);
-
-  // شريط التأكيد الرمادي
-  ctx.fillStyle = '#9ca3af';
-  ctx.fillRect(8, 196, c.width - 16, 30);
-  ctx.fillStyle = '#111827';
-  ctx.font = 'bold 16px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('Evt #287 - Confirm Identification', c.width / 2, 217);
-
-  // تبويبات Trend / Spectrum / Radar
-  ctx.fillStyle = '#1f2937';
-  ctx.fillRect(8, 230, c.width - 16, 26);
-  ctx.fillStyle = '#d1d5db';
-  ctx.font = '14px Arial, sans-serif';
-  ctx.fillText('Trend          Spectrum          Radar', c.width / 2, 248);
-
-  // منطقة الرسم البياني الملون (أخضر / أصفر / أحمر)
-  ctx.fillStyle = '#090c10';
-  ctx.fillRect(8, 260, c.width - 16, 224);
-
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '15px Arial, sans-serif';
+  ctx.font = 'bold 54px Arial, sans-serif';
+  ctx.fillText('0.12', W - 104, 136);
+  ctx.font = 'bold 40px Arial, sans-serif';
+  ctx.fillText('0.00', W - 104, 186);
+  ctx.font = '20px Arial, sans-serif';
+  ctx.fillStyle = '#aab3bd';
   ctx.textAlign = 'left';
-  ctx.fillText('G counts : 750 cps', 20, 284);
+  ctx.fillText('µSv/h', W - 96, 132);
+  ctx.fillText('cps', W - 96, 184);
 
-  // خطوط الشبكة الأفقية
+  // شريط فاصل وتبويبات
+  ctx.fillStyle = '#8b939c';
+  ctx.fillRect(8, 206, W - 16, 30);
+  ctx.fillStyle = '#111827';
+  ctx.font = 'bold 17px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Spectrum  ·  Live 60 s', W / 2, 227);
+
+  // منطقة الطيف
+  var px = 20, py = 248, pw = W - 40, ph = 300;
+  ctx.fillStyle = '#0c1219';
+  ctx.fillRect(8, py - 6, W - 16, ph + 52);
   ctx.strokeStyle = '#26303d';
   ctx.lineWidth = 1;
-  [310, 355, 400, 445].forEach(function (y) {
+  for (var g = 0; g <= 4; g++) {
+    var gy = py + (ph * g) / 4;
     ctx.beginPath();
-    ctx.moveTo(18, y);
-    ctx.lineTo(c.width - 54, y);
+    ctx.moveTo(px, gy);
+    ctx.lineTo(px + pw, gy);
     ctx.stroke();
-  });
-
-  // أعمدة المخطط المتصاعد (أخضر -> أصفر -> أحمر)
-  var bars = [
-    { h: 36, col: '#16a34a' }, { h: 38, col: '#16a34a' }, { h: 42, col: '#16a34a' },
-    { h: 45, col: '#16a34a' }, { h: 52, col: '#16a34a' }, { h: 86, col: '#eab308' },
-    { h: 108, col: '#eab308' }, { h: 122, col: '#eab308' }, { h: 130, col: '#eab308' },
-    { h: 136, col: '#dc2626' }, { h: 140, col: '#dc2626' }, { h: 144, col: '#dc2626' },
-    { h: 142, col: '#dc2626' }
-  ];
-  var bx = 24;
-  var bw = 28;
-  var baseY = 468;
-  bars.forEach(function (b) {
-    ctx.fillStyle = b.col;
-    ctx.fillRect(bx, baseY - b.h, bw - 2, b.h);
-    bx += bw;
-  });
-
+  }
+  for (var gx = 0; gx <= 3; gx++) {
+    var xx = px + (pw * gx) / 3;
+    ctx.beginPath();
+    ctx.moveTo(xx, py);
+    ctx.lineTo(xx, py + ph);
+    ctx.stroke();
+  }
+  // طيف خلفية توضيحي: استمرارية متناقصة مع قمم عامة
+  function spec(t) {
+    var e = t * 3000;
+    var cont = Math.exp(-e / 420) * 0.78 + Math.exp(-e / 1500) * 0.16 + 0.03;
+    var bump = Math.exp(-Math.pow((e - 90) / 40, 2)) * 0.18;
+    var p1 = Math.exp(-Math.pow((e - 610) / 28, 2)) * 0.22;
+    var p2 = Math.exp(-Math.pow((e - 1460) / 40, 2)) * 0.16;
+    var p3 = Math.exp(-Math.pow((e - 2610) / 55, 2)) * 0.07;
+    var low = e < 30 ? e / 30 : 1;
+    return Math.min(1, (cont + bump + p1 + p2 + p3) * low);
+  }
+  ctx.beginPath();
+  ctx.moveTo(px, py + ph);
+  for (var i = 0; i <= pw; i += 2) {
+    var t = i / pw;
+    var noise = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+    var v = spec(t) * (1 + noise * 0.06);
+    ctx.lineTo(px + i, py + ph - Math.max(0, v) * (ph - 10));
+  }
+  ctx.lineTo(px + pw, py + ph);
+  ctx.closePath();
+  var grad = ctx.createLinearGradient(0, py, 0, py + ph);
+  grad.addColorStop(0, '#5fd0ff');
+  grad.addColorStop(1, '#1590b0');
+  ctx.fillStyle = grad;
+  ctx.fill();
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px monospace';
-  ctx.textAlign = 'right';
-  ctx.fillText('10,000', c.width - 14, 314);
-  ctx.fillText('1,000', c.width - 14, 360);
-  ctx.fillText('100', c.width - 14, 406);
-  ctx.fillText('10', c.width - 14, 452);
-
-  // شريطا تحديد النظائر السفليان
-  ctx.fillStyle = '#b91c1c';
-  ctx.fillRect(8, 492, c.width - 16, 44);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 24px Arial, sans-serif';
+  ctx.font = '14px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ['0', '1000', '2000', '3000 keV'].forEach(function (lbl, k) {
+    ctx.fillText(lbl, Math.min(px + (pw * k) / 3, W - 46), py + ph + 20);
+  });
   ctx.textAlign = 'left';
-  ctx.fillText('IND', 20, 523);
-  ctx.textAlign = 'center';
-  ctx.fillText('Am-241', c.width / 2, 523);
-  ctx.textAlign = 'right';
-  ctx.fillText('10', c.width - 20, 523);
+  ctx.fillText('counts', px + 4, py + 18);
 
-  ctx.fillStyle = '#4d7c0f';
-  ctx.fillRect(8, 540, c.width - 16, 44);
-  ctx.fillStyle = '#ffffff';
-  ctx.textAlign = 'left';
-  ctx.fillText('NORM', 20, 571);
+  // شريط سفلي
+  ctx.fillStyle = '#1a1f26';
+  ctx.fillRect(0, c.height - 58, W, 58);
+  ctx.fillStyle = '#d1d5db';
+  ctx.font = '17px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('Ra-226', c.width / 2, 571);
-  ctx.textAlign = 'right';
-  ctx.fillText('3', c.width - 20, 571);
+  ['Trend', 'Spectrum', 'Radar'].forEach(function (lbl, k) {
+    var cx = W * (k + 0.5) / 3;
+    if (k === 1) {
+      ctx.fillStyle = '#334155';
+      roundRectPath(ctx, cx - 62, c.height - 48, 124, 38, 6);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+    } else {
+      ctx.fillStyle = '#9ca3af';
+    }
+    ctx.fillText(lbl, cx, c.height - 23);
+  });
 
-  // شريط التنقل السفلي
-  ctx.fillStyle = '#090c10';
-  ctx.fillRect(8, 588, c.width - 16, 44);
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '15px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('SPIR-Ace', c.width / 2, 616);
-
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
+  return canvasTexture(c, 8);
 }
 
+// نص الجانب المقوّس: MIRION و SPIR-Ace عموديًا (كما في صورة البطاقة)
 function createSpineBrandingTexture() {
   var c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 768;
+  c.width = 128;
+  c.height = 1024;
   var ctx = c.getContext('2d');
-
   ctx.clearRect(0, 0, c.width, c.height);
 
-  // شعار MIRION العمودي أعلى الجانب الأيسر من الواجهة
   ctx.save();
-  ctx.translate(116, 175);
+  ctx.translate(64, 300);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = 'bold 30px Arial, sans-serif';
+  ctx.fillStyle = '#a9afb6';
+  ctx.font = 'bold 34px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('MIRION', 0, 10);
+  ctx.fillText('M I R I O N', 0, 12);
   ctx.restore();
 
-  // اسم الجهاز SPIR-Ace عموديًا أسفل الشعار (مطابق لصورة البطاقة)
   ctx.save();
-  ctx.translate(118, 495);
+  ctx.translate(64, 700);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#7b828b';
-  ctx.font = 'bold 50px Arial, sans-serif';
+  ctx.fillStyle = '#6f757d';
+  ctx.font = 'bold 64px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SPIR-Ace', 0, 16);
+  ctx.fillText('SPIR-Ace', 0, 22);
   ctx.restore();
 
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  return canvasTexture(c);
 }
 
-function createButtonTexture(labelText, isPower) {
+function createButtonTexture(kind) {
   var c = document.createElement('canvas');
-  c.width = 160;
-  c.height = 96;
+  c.width = 128;
+  c.height = 80;
   var ctx = c.getContext('2d');
-
-  ctx.fillStyle = '#25292e';
+  var g = ctx.createLinearGradient(0, 0, 0, c.height);
+  g.addColorStop(0, '#3a3f45');
+  g.addColorStop(1, '#25292e');
+  ctx.fillStyle = g;
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = '#474e57';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
-
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.fillStyle = '#cbd5e1';
-  ctx.lineWidth = 4;
-
-  if (isPower) {
+  ctx.strokeStyle = '#c4cad1';
+  ctx.fillStyle = '#c4cad1';
+  ctx.lineWidth = 5;
+  if (kind === 'power') {
     ctx.beginPath();
-    ctx.arc(c.width / 2, c.height / 2 + 3, 18, -Math.PI * 0.25, Math.PI * 1.25);
+    ctx.arc(64, 43, 17, -Math.PI * 0.28, Math.PI * 1.28);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(c.width / 2, c.height / 2 - 22);
-    ctx.lineTo(c.width / 2, c.height / 2 + 2);
+    ctx.moveTo(64, 20);
+    ctx.lineTo(64, 42);
     ctx.stroke();
   } else {
-    ctx.font = 'bold 32px Arial, sans-serif';
+    ctx.font = 'bold 30px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(labelText, c.width / 2, c.height / 2 + 11);
+    ctx.fillText('Acq', 64, 51);
   }
+  return canvasTexture(c);
+}
 
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+function createLedLabelTexture() {
+  var c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  var ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#9aa1a9';
+  ctx.font = 'bold 26px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('G', 46, 42);
+  ctx.fillText('N', 46, 106);
+  ctx.fillText('GPS', 166, 106);
+  return canvasTexture(c);
+}
+
+function roundedRectShape(x0, y0, x1, y1, r) {
+  var s = new THREE.Shape();
+  s.moveTo(x0 + r, y0);
+  s.lineTo(x1 - r, y0);
+  s.quadraticCurveTo(x1, y0, x1, y0 + r);
+  s.lineTo(x1, y1 - r);
+  s.quadraticCurveTo(x1, y1, x1 - r, y1);
+  s.lineTo(x0 + r, y1);
+  s.quadraticCurveTo(x0, y1, x0, y1 - r);
+  s.lineTo(x0, y0 + r);
+  s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  return s;
+}
+
+// مقطع أفقي (منظر علوي) بزاويتين يسريين نصف قطرهما rL ويمنيين rR، يُبثق رأسيًا بارتفاع h
+function sectionGeometry(x0, x1, zh, rL, rR, h, bevel) {
+  var b = bevel;
+  var a0 = x0 + b, a1 = x1 - b, z = zh - b;
+  var l = Math.min(rL, z) - b * 0.5, r = Math.max(rR - b, 0.004);
+  var s = new THREE.Shape();
+  s.moveTo(a0 + l, -z);
+  s.lineTo(a1 - r, -z);
+  s.quadraticCurveTo(a1, -z, a1, -z + r);
+  s.lineTo(a1, z - r);
+  s.quadraticCurveTo(a1, z, a1 - r, z);
+  s.lineTo(a0 + l, z);
+  s.absarc(a0 + l, z - l, l, Math.PI / 2, Math.PI, false);
+  s.lineTo(a0, -z + l);
+  s.absarc(a0 + l, -z + l, l, Math.PI, Math.PI * 1.5, false);
+  var geo = new THREE.ExtrudeGeometry(s, {
+    depth: h - 2 * b,
+    bevelEnabled: true,
+    bevelThickness: b,
+    bevelSize: b,
+    bevelSegments: 3,
+    curveSegments: 18
+  });
+  geo.rotateX(-Math.PI / 2);         // (x, s, d) → (x, d, -s)
+  geo.translate(0, -(h - 2 * b) / 2, 0);
+  return geo;
 }
 
 function createSpirAceUnit() {
   var unit = new THREE.Group();
 
-  var bodyMat = new THREE.MeshStandardMaterial({
-    color: 0x34383e,
-    roughness: 0.62,
-    metalness: 0.14
-  });
-  var bumperMat = new THREE.MeshStandardMaterial({
-    color: 0x16181b,
-    roughness: 0.80,
-    metalness: 0.08
-  });
-  var seamMat = new THREE.MeshStandardMaterial({
-    color: 0x111316,
-    roughness: 0.85,
-    metalness: 0.05
-  });
-  var capTopMat = new THREE.MeshStandardMaterial({
-    color: 0xc2c7cc,
-    roughness: 0.45,
-    metalness: 0.12
-  });
-  var metalMat = new THREE.MeshStandardMaterial({
-    color: 0x9aa2aa,
-    roughness: 0.35,
-    metalness: 0.72
-  });
-  var bezelMat = new THREE.MeshStandardMaterial({
-    color: 0x0f1114,
-    roughness: 0.40,
-    metalness: 0.10
-  });
+  var bodyMat = new THREE.MeshStandardMaterial({ color: 0x3b3f45, roughness: 0.68, metalness: 0.08 });
+  var panelMat = new THREE.MeshStandardMaterial({ color: 0x30343a, roughness: 0.6, metalness: 0.08 });
+  var rubberMat = new THREE.MeshStandardMaterial({ color: 0x17191c, roughness: 0.86, metalness: 0.02 });
+  var headMat = new THREE.MeshStandardMaterial({ color: 0x1c1e21, roughness: 0.55, metalness: 0.1 });
+  var capTopMat = new THREE.MeshStandardMaterial({ color: 0x8d9298, roughness: 0.5, metalness: 0.1 });
+  var slotMat = new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: 0.9, metalness: 0 });
+  var metalMat = new THREE.MeshStandardMaterial({ color: 0x9aa2aa, roughness: 0.35, metalness: 0.75 });
+  var bezelMat = new THREE.MeshPhysicalMaterial({ color: 0x08090b, roughness: 0.18, metalness: 0.0, clearcoat: 0.8, clearcoatRoughness: 0.15 });
 
-  // القسم الأيمن الرئيسي الحامل للشاشة والأزرار (أبعاده مستندة إلى 206 × 153 × 57 مم)
-  var mainBody = new THREE.Mesh(
-    new THREE.BoxGeometry(1.06, 1.66, 0.42),
+  var front = BODY_ZH;
+
+  // 1. الهيكل: مقطع بعمود أيسر نصف دائري (يضم الكاشف) وزوايا يمنى صغيرة
+  var body = new THREE.Mesh(
+    sectionGeometry(BODY_X0, BODY_X1, BODY_ZH, BODY_ZH, 0.07, BODY_YH * 2, 0.035),
     bodyMat
   );
-  mainBody.position.set(0.20, -0.06, 0);
-  unit.add(mainBody);
+  unit.add(body);
 
-  // العمود الأيسر الأسطواني/المقوّس الذي يضم أنبوب الكاشف (مطابق للقطة 004 و005 و007)
-  var spineCyl = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.285, 0.285, 1.66, 28),
-    bodyMat
-  );
-  spineCyl.position.set(-0.42, -0.06, 0);
-  unit.add(spineCyl);
-
-  // وصلة انتقالية ناعمة بين العمود الأيسر والقسم الأيمن
-  var bridgeBody = new THREE.Mesh(
-    new THREE.BoxGeometry(0.26, 1.64, 0.44),
-    bodyMat
-  );
-  bridgeBody.position.set(-0.28, -0.06, 0);
-  unit.add(bridgeBody);
-
-  // حزوز طولية بارزة على الواجهة اليسرى (مطابقة لصورة البطاقة ولقطات 004/007)
-  [-0.25, -0.21, -0.17, -0.13].forEach(function (rx) {
-    var rib = new THREE.Mesh(
-      new THREE.BoxGeometry(0.016, 1.50, 0.022),
-      bodyMat
-    );
-    rib.position.set(rx, -0.06, 0.224);
+  // 2. الحزوز الطولية على الجزء الأمامي من العمود المقوّس
+  var ribGeo = new THREE.CylinderGeometry(0.013, 0.013, 1.32, 8);
+  var ribAngles = [-0.62, -0.46, -0.30, -0.14];
+  ribAngles.forEach(function (th) {
+    var rib = new THREE.Mesh(ribGeo, bodyMat);
+    rib.position.set(SPINE_X + Math.sin(th) * (BODY_ZH - 0.004), -0.02, Math.cos(th) * (BODY_ZH - 0.004));
+    unit.add(rib);
+  });
+  [-0.40, -0.345].forEach(function (rx) {
+    var rib = new THREE.Mesh(ribGeo, bodyMat);
+    rib.position.set(rx, -0.02, front - 0.003);
     unit.add(rib);
   });
 
-  // شعار MIRION ونص SPIR-Ace على الواجهة اليسرى
-  var brandingMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.32, 1.24),
-    new THREE.MeshBasicMaterial({
-      map: createSpineBrandingTexture(),
-      transparent: true
+  // 3. نص MIRION و SPIR-Ace على سطح العمود المقوّس (المواجه للأمام-اليسار)
+  var brand = new THREE.Mesh(
+    new THREE.CylinderGeometry(BODY_ZH + 0.002, BODY_ZH + 0.002, 1.30, 16, 1, true, -1.38, 0.58),
+    new THREE.MeshStandardMaterial({
+      map: createSpineBrandingTexture(), transparent: true, roughness: 0.7, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2
     })
   );
-  brandingMesh.position.set(-0.44, -0.06, 0.288);
-  unit.add(brandingMesh);
+  brand.position.set(SPINE_X, -0.06, 0);
+  unit.add(brand);
 
-  // خط الفاصل المحيطي بين نصفي الغلاف الأمامي والخلفي (مطابق للقطة 005)
-  var topSeam = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.014, 0.014), seamMat);
-  topSeam.position.set(0.20, 0.772, 0);
-  unit.add(topSeam);
-
-  var rightSeam = new THREE.Mesh(new THREE.BoxGeometry(0.014, 1.65, 0.014), seamMat);
-  rightSeam.position.set(0.732, -0.06, 0);
-  unit.add(rightSeam);
-
-  var bottomSeam = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.014, 0.014), seamMat);
-  bottomSeam.position.set(0.20, -0.892, 0);
-  unit.add(bottomSeam);
-
-  // رأس الكاشف الأسطواني البارز أعلى اليسار (مطابق لصورة البطاقة ولقطات 005 و007)
-  var headCollar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.255, 0.265, 0.08, 32),
-    bumperMat
-  );
-  headCollar.position.set(-0.42, 0.80, 0);
-  unit.add(headCollar);
-
-  var headBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.232, 0.242, 0.26, 32),
-    bumperMat
-  );
-  headBody.position.set(-0.42, 0.96, 0);
-  unit.add(headBody);
-
-  // الغطاء العلوي الرمادي الفاتح لرأس الكاشف مع نقرة المنتصف (مطابق للقطة 005)
-  var headTopPlate = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.185, 0.185, 0.012, 32),
-    capTopMat
-  );
-  headTopPlate.position.set(-0.42, 1.092, 0);
-  unit.add(headTopPlate);
-
-  var headDimple = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.016, 0.016, 0.014, 16),
-    seamMat
-  );
-  headDimple.position.set(-0.42, 1.094, 0);
-  unit.add(headDimple);
-
-  // الواقيات المطاطية الأربع في الزوايا مع مسامير التثبيت (تلتف للأمام والخلف، مطابقة للقطات 004 و005 و007)
-  var screwGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14);
-  screwGeo.rotateX(Math.PI / 2);
-
-  var cornerSpecs = [
-    { x: -0.64, y: 0.68, w: 0.24, h: 0.24, d: 0.50, screwX: -0.66, screwY: 0.70, screwZ: 0.252 },
-    { x: 0.65, y: 0.68, w: 0.22, h: 0.24, d: 0.48, screwX: 0.67, screwY: 0.70, screwZ: 0.242 },
-    { x: -0.64, y: -0.80, w: 0.24, h: 0.24, d: 0.50, screwX: -0.66, screwY: -0.82, screwZ: 0.252 },
-    { x: 0.65, y: -0.80, w: 0.22, h: 0.24, d: 0.48, screwX: 0.67, screwY: -0.82, screwZ: 0.242 }
-  ];
-
-  cornerSpecs.forEach(function (cs) {
-    var bumper = new THREE.Mesh(new THREE.BoxGeometry(cs.w, cs.h, cs.d), bumperMat);
-    bumper.position.set(cs.x, cs.y, 0);
-    unit.add(bumper);
-
-    var scFront = new THREE.Mesh(screwGeo, metalMat);
-    scFront.position.set(cs.screwX, cs.screwY, cs.screwZ);
-    unit.add(scFront);
+  // 4. اللوح الأيمن البارز قليلًا (الأزرار والمؤشرات والشاشة)
+  var panelGeo = new THREE.ExtrudeGeometry(roundedRectShape(-0.27, -0.80, 0.60, 0.80, 0.05), {
+    depth: 0.008, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 2, curveSegments: 6
   });
+  var panel = new THREE.Mesh(panelGeo, panelMat);
+  panel.position.z = front - 0.006;
+  unit.add(panel);
+  var panelFront = front + 0.012;
 
-  // مسند حزام اليد على الحافة اليسرى (ظاهر في لقطة 004)
-  var strapBar = new THREE.Mesh(
-    new THREE.BoxGeometry(0.055, 1.24, 0.22),
-    bumperMat
-  );
-  strapBar.position.set(-0.73, -0.06, 0);
-  unit.add(strapBar);
-
-  // الشاشة الملونة وإطارها (مطابقة لصورة البطاقة)
-  var screenBezel = new THREE.Mesh(
-    new THREE.BoxGeometry(0.84, 1.12, 0.025),
-    bezelMat
-  );
-  screenBezel.position.set(0.26, -0.25, 0.208);
-  unit.add(screenBezel);
-
-  var screenMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.76, 1.02),
-    new THREE.MeshBasicMaterial({ map: createSpirAceScreenTexture() })
-  );
-  screenMesh.position.set(0.26, -0.25, 0.223);
-  unit.add(screenMesh);
-
-  // فتحات السماعة/المنفذ الصوتي الأفقية أعلى يسار الأزرار (مطابقة لصورة البطاقة)
-  [0.57, 0.48].forEach(function (sy) {
-    var slot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.028, 0.018), seamMat);
-    slot.position.set(-0.04, sy, 0.212);
+  // فتحتا السماعة يسار الزرين
+  [0.71, 0.60].forEach(function (sy) {
+    var slot = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.026, 0.01), slotMat);
+    slot.position.set(-0.19, sy, panelFront + 0.001);
     unit.add(slot);
   });
 
-  // زرّا التحكم الفيزيائيان أعلى الشاشة (مطابقان لصورة البطاقة ولقطات 005/007)
-  var btnPower = new THREE.Mesh(
-    new THREE.BoxGeometry(0.16, 0.092, 0.032),
-    new THREE.MeshStandardMaterial({
-      map: createButtonTexture('', true),
-      roughness: 0.45,
-      metalness: 0.15
-    })
-  );
-  btnPower.position.set(0.14, 0.59, 0.216);
-  unit.add(btnPower);
-
-  var btnAcq = new THREE.Mesh(
-    new THREE.BoxGeometry(0.16, 0.092, 0.032),
-    new THREE.MeshStandardMaterial({
-      map: createButtonTexture('Acq', false),
-      roughness: 0.45,
-      metalness: 0.15
-    })
-  );
-  btnAcq.position.set(0.14, 0.46, 0.216);
-  unit.add(btnAcq);
-
-  // مؤشرات LED الأربعة للإنذار والحالة يمين الزرّين (مطابقة لصورة البطاقة)
-  var ledSpecs = [
-    { x: 0.34, y: 0.59, color: 0xef4444, emissive: 0x991b1b }, // G أحمر
-    { x: 0.50, y: 0.59, color: 0x22c55e, emissive: 0x15803d }, // OK أخضر
-    { x: 0.34, y: 0.46, color: 0x3b82f6, emissive: 0x1d4ed8 }, // N أزرق
-    { x: 0.50, y: 0.46, color: 0x4b5563, emissive: 0x111827 }  // GPS
-  ];
-  var ledGeo = new THREE.SphereGeometry(0.022, 14, 14);
-  ledSpecs.forEach(function (ls) {
-    var ledMat = new THREE.MeshStandardMaterial({
-      color: ls.color,
-      emissive: ls.emissive,
-      emissiveIntensity: 0.65,
-      roughness: 0.25
-    });
-    var led = new THREE.Mesh(ledGeo, ledMat);
-    led.position.set(ls.x, ls.y, 0.216);
-    unit.add(led);
+  // 5. زرّا التحكم المطاطيان
+  var btnGeo = new THREE.ExtrudeGeometry(roundedRectShape(-0.085, -0.052, 0.085, 0.052, 0.02), {
+    depth: 0.02, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 4
+  });
+  var btnSideMat = new THREE.MeshStandardMaterial({ color: 0x24282d, roughness: 0.7 });
+  [{ y: 0.705, kind: 'power' }, { y: 0.575, kind: 'acq' }].forEach(function (b) {
+    var btn = new THREE.Mesh(btnGeo, btnSideMat);
+    btn.position.set(-0.04, b.y, panelFront - 0.004);
+    unit.add(btn);
+    var face = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.16, 0.098),
+      new THREE.MeshStandardMaterial({ map: createButtonTexture(b.kind), roughness: 0.6 })
+    );
+    face.position.set(-0.04, b.y, panelFront + 0.0245);
+    unit.add(face);
   });
 
-  // التنبيه: الظهر مبسّط لعدم توفر صورة خلفية واضحة للطراز المعروض
-  // لذا يتبع الشكل الخارجي للجسم (العمود الأيسر + القسم الأيمن + الواقيات) دون تفاصيل غير موثّقة
+  // 6. مؤشرات LED (أحمر/أخضر في الصف العلوي، أزرق ومؤشر GPS في الصف السفلي)
+  var ledGeo = new THREE.SphereGeometry(0.019, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+  ledGeo.rotateX(Math.PI / 2);
+  [
+    { x: 0.12, y: 0.71, c: 0xef4444, e: 0x7f1d1d },
+    { x: 0.30, y: 0.71, c: 0x22c55e, e: 0x14532d },
+    { x: 0.12, y: 0.585, c: 0x3b82f6, e: 0x1e3a8a },
+    { x: 0.30, y: 0.585, c: 0x5b6169, e: 0x000000 }
+  ].forEach(function (l) {
+    var led = new THREE.Mesh(ledGeo, new THREE.MeshStandardMaterial({
+      color: l.c, emissive: l.e, emissiveIntensity: 0.9, roughness: 0.2
+    }));
+    led.position.set(l.x, l.y, panelFront);
+    unit.add(led);
+  });
+  var ledLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.36, 0.18),
+    new THREE.MeshBasicMaterial({ map: createLedLabelTexture(), transparent: true, depthWrite: false })
+  );
+  ledLbl.position.set(0.20, 0.645, panelFront + 0.001);
+  unit.add(ledLbl);
+
+  // 7. الشاشة: إطار أسود لامع غائر قليلًا مع زجاج يعكس الضوء
+  var bezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(-0.205, -0.765, 0.555, 0.43, 0.035), {
+    depth: 0.004, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.006, bevelSegments: 1, curveSegments: 4
+  });
+  var bezel = new THREE.Mesh(bezelGeo, bezelMat);
+  bezel.position.z = panelFront - 0.002;
+  unit.add(bezel);
+  var screenTex = createSpirAceScreenTexture();
+  var screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.64, 0.875),
+    new THREE.MeshStandardMaterial({
+      color: 0x000000, emissive: 0xffffff, emissiveMap: screenTex,
+      roughness: 0.12, metalness: 0.0
+    })
+  );
+  screen.position.set(0.175, -0.175, panelFront + 0.0075);
+  unit.add(screen);
+
+  // 8. رأس الكاشف الأسطواني فوق العمود الأيسر (نفس المحور)
+  var top = BODY_YH;
+  var headProfile = [
+    [0.0, 0.0], [0.262, 0.0], [0.262, 0.04], [0.274, 0.05], [0.274, 0.15], [0.262, 0.16],
+    [0.262, 0.175], [0.286, 0.185], [0.286, 0.34], [0.278, 0.355], [0.238, 0.358],
+    [0.228, 0.348], [0.0, 0.348]
+  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+  var head = new THREE.Mesh(new THREE.LatheGeometry(headProfile, 40), headMat);
+  head.position.set(SPINE_X, top - 0.02, 0);
+  unit.add(head);
+  var headTop = new THREE.Mesh(new THREE.CircleGeometry(0.226, 36), capTopMat);
+  headTop.rotation.x = -Math.PI / 2;
+  headTop.position.set(SPINE_X, top - 0.02 + 0.349, 0);
+  unit.add(headTop);
+
+  // 9. الواقيات المطاطية في الزوايا الأربع (تلتف حول الأمام والخلف والجوانب)
+  var bumperL = sectionGeometry(BODY_X0 - 0.035, -0.36, BODY_ZH + 0.035, BODY_ZH + 0.035, 0.03, 0.24, 0.03);
+  var bumperR = sectionGeometry(0.50, BODY_X1 + 0.035, BODY_ZH + 0.035, 0.03, 0.08, 0.24, 0.03);
+  var screwGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.012, 14);
+  screwGeo.rotateX(Math.PI / 2);
+  var screwHeadGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.014, 6);
+  screwHeadGeo.rotateX(Math.PI / 2);
+  [
+    { g: bumperL, y: top - 0.10, sx: -0.43 },
+    { g: bumperL, y: -top + 0.09, sx: -0.43 },
+    { g: bumperR, y: top - 0.09, sx: 0.635 },
+    { g: bumperR, y: -top + 0.09, sx: 0.635 }
+  ].forEach(function (b) {
+    var bm = new THREE.Mesh(b.g, rubberMat);
+    bm.position.y = b.y;
+    unit.add(bm);
+    var sc = new THREE.Mesh(screwGeo, metalMat);
+    sc.position.set(b.sx, b.y + (b.y > 0 ? 0.03 : -0.03), BODY_ZH + 0.036);
+    unit.add(sc);
+    var scBack = sc.clone();
+    scBack.position.z = -BODY_ZH - 0.036;
+    unit.add(scBack);
+  });
+
+  // 10. فتحتا تثبيت حزام اليد على الجانب الأيسر
+  [0.30, -0.42].forEach(function (sy) {
+    var s = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.20, 0.07), slotMat);
+    s.position.set(BODY_X0 - 0.001, sy, 0);
+    unit.add(s);
+  });
+
+  // 11. غطاء منفذ صغير أسفل الجهاز
+  var port = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.12), rubberMat);
+  port.position.set(0.12, -top - 0.005, 0);
+  unit.add(port);
+
+  // 12. الظهر: لوح مسطّح مبسّط (لا توجد صورة خلفية موثّقة للطراز)
+  var backPlate = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(roundedRectShape(-0.30, -0.62, 0.52, 0.62, 0.06), {
+      depth: 0.006, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.01, bevelSegments: 2, curveSegments: 6
+    }),
+    panelMat
+  );
+  backPlate.rotation.y = Math.PI;
+  backPlate.position.set(0.22, 0, -BODY_ZH + 0.004);
+  unit.add(backPlate);
 
   return unit;
 }
@@ -439,90 +474,41 @@ function createSpirAceUnit() {
 export function buildSpirAceModel(stage, createLeaderPair) {
   var assembly = new THREE.Group();
   var spirAce = createSpirAceUnit();
-  spirAce.position.set(0.02, -0.04, 0);
   assembly.add(spirAce);
 
+  function def(id, normal, minFacing, offsetY, side) {
+    return {
+      id: id,
+      el: stage.querySelector('[data-label-id="' + id + '"]'),
+      anchor: new THREE.Object3D(),
+      parent: spirAce,
+      localNormal: normal,
+      minFacing: minFacing,
+      offsetY: offsetY,
+      preferSide: side,
+      leader: createLeaderPair()
+    };
+  }
+
   var labelDefs = [
-    {
-      id: 'detector',
-      el: stage.querySelector('[data-label-id="detector"]'),
-      anchor: new THREE.Object3D(),
-      parent: spirAce,
-      localNormal: new THREE.Vector3(0, 0.45, 0.89),
-      minFacing: 0.14,
-      offsetY: -36,
-      preferSide: -1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'buttons',
-      el: stage.querySelector('[data-label-id="buttons"]'),
-      anchor: new THREE.Object3D(),
-      parent: spirAce,
-      localNormal: new THREE.Vector3(0, 0, 1),
-      minFacing: 0.20,
-      offsetY: -54,
-      preferSide: -1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'leds',
-      el: stage.querySelector('[data-label-id="leds"]'),
-      anchor: new THREE.Object3D(),
-      parent: spirAce,
-      localNormal: new THREE.Vector3(0, 0, 1),
-      minFacing: 0.20,
-      offsetY: -44,
-      preferSide: 1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'screen',
-      el: stage.querySelector('[data-label-id="screen"]'),
-      anchor: new THREE.Object3D(),
-      parent: spirAce,
-      localNormal: new THREE.Vector3(0, 0, 1),
-      minFacing: 0.20,
-      offsetY: 42,
-      preferSide: 1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'back-surface',
-      el: stage.querySelector('[data-label-id="back-surface"]'),
-      anchor: new THREE.Object3D(),
-      parent: spirAce,
-      localNormal: new THREE.Vector3(0, 0, -1),
-      minFacing: 0.25,
-      offsetY: 16,
-      preferSide: 1,
-      leader: createLeaderPair()
-    }
+    def('detector', new THREE.Vector3(0, 0.45, 0.89), 0.14, -36, -1),
+    def('buttons', new THREE.Vector3(0, 0, 1), 0.2, -54, -1),
+    def('leds', new THREE.Vector3(0, 0, 1), 0.2, -44, 1),
+    def('screen', new THREE.Vector3(0, 0, 1), 0.2, 42, 1),
+    def('back-surface', new THREE.Vector3(0, 0, -1), 0.25, 16, 1)
   ];
 
-  // تثبيت نقاط الإشارة على الأجزاء الخارجية المحددة نفسها
-  labelDefs[0].anchor.position.set(-0.42, 0.96, 0.22); // رأس الكاشف
-  spirAce.add(labelDefs[0].anchor);
-
-  labelDefs[1].anchor.position.set(0.14, 0.52, 0.23);  // زرّا التحكم
-  spirAce.add(labelDefs[1].anchor);
-
-  labelDefs[2].anchor.position.set(0.42, 0.53, 0.23);  // مؤشرات الإنذار
-  spirAce.add(labelDefs[2].anchor);
-
-  labelDefs[3].anchor.position.set(0.26, -0.20, 0.23); // الشاشة
-  spirAce.add(labelDefs[3].anchor);
-
-  labelDefs[4].anchor.position.set(0.05, 0.02, -0.23); // السطح الخلفي المبسط
-  spirAce.add(labelDefs[4].anchor);
+  labelDefs[0].anchor.position.set(SPINE_X, BODY_YH + 0.22, 0.29); // رأس الكاشف
+  labelDefs[1].anchor.position.set(-0.04, 0.64, 0.31);              // زرّا التحكم
+  labelDefs[2].anchor.position.set(0.21, 0.65, 0.29);               // مؤشرات LED
+  labelDefs[3].anchor.position.set(0.175, -0.12, 0.30);             // الشاشة
+  labelDefs[4].anchor.position.set(0.10, 0.0, -0.285);              // الظهر المبسّط
+  labelDefs.forEach(function (d) { spirAce.add(d.anchor); });
 
   return {
     assembly: assembly,
     labelDefs: labelDefs,
-    defaultYaw: -0.22,
-    defaultPitch: 0.10,
-    getCameraZ: function (width) {
-      return width < 420 ? 5.6 : 4.5;
-    }
+    defaultYaw: 0.55,
+    defaultPitch: 0.18
   };
 }

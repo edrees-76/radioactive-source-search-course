@@ -1,546 +1,454 @@
-/* نموذج تعليمي توضيحي ثلاثي الأبعاد لجهاز Inspector 1000 مع المجس المثبّت أعلاه */
+/* نموذج تعليمي توضيحي ثلاثي الأبعاد لجهاز InSpector 1000 (Canberra/Mirion) مع مجس يوديد الصوديوم المثبّت
+   الشكل والنِّسب مأخوذة من صورة البطاقة ودليل الدورة (inspector-1000-guide.pdf ص 6 و12 و19):
+   وجه بيج بحافة يمنى منحنية، مقبض داكن ثنائي اللون بلوحة أزرار رمادية، حزام يد، شاشة أفقية بإطار فاتح،
+   مجس خلف الجانب الأيمن بغطاء أحمر، موصلات سفلية وكابل حلزوني. ما يظهر على الشاشة توضيحي محايد. */
 import * as THREE from '../vendor/three.module.min.js';
 
+var FRONT_Z = 0.25; // الوجه الأمامي البيج
+
+function canvasTexture(c, aniso) {
+  var tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = aniso || 4;
+  return tex;
+}
+
+// شاشة توضيحية محايدة: طيف غاما عام وقراءة معدل عدّ
 function createInspectorScreenTexture() {
   var c = document.createElement('canvas');
   c.width = 512;
   c.height = 384;
   var ctx = c.getContext('2d');
+  var W = c.width;
 
-  // خلفية الشاشة السوداء
-  ctx.fillStyle = '#070908';
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#050706';
+  ctx.fillRect(0, 0, W, c.height);
 
-  // مقياس الجرعة/العدّ أعلى اليسار
   ctx.fillStyle = '#d6dde2';
-  ctx.font = 'bold 18px Arial, sans-serif';
+  ctx.font = 'bold 17px Arial, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('50 cps', 14, 26);
+  ctx.fillText('50 cps', 12, 24);
 
-  // رسم بياني أخضر متدرج لمعدل العدّ (مطابق لصورة البطاقة ودليل الدورة ص 2)
-  ctx.fillStyle = '#56b836';
+  // طيف توضيحي باللون الأخضر (استمرارية متناقصة مع قمة كهروضوئية عامة)
+  var x0 = 10, x1 = W - 10, base = 226, top = 34;
   ctx.beginPath();
-  ctx.moveTo(14, 224);
-  var heights = [
-    18, 22, 16, 26, 20, 18, 28, 22, 24, 19,
-    25, 21, 30, 24, 146, 158, 152, 164, 154, 168,
-    162, 156, 166, 160, 152, 164, 158, 148, 156, 150
-  ];
-  var startX = 14;
-  var stepW = 484 / heights.length;
-  for (var i = 0; i < heights.length; i++) {
-    var x = startX + i * stepW;
-    var y = 224 - heights[i];
-    ctx.lineTo(x, y);
-    ctx.lineTo(x + stepW, y);
+  ctx.moveTo(x0, base);
+  for (var x = x0; x <= x1; x += 2) {
+    var t = (x - x0) / (x1 - x0);
+    var cont = 0.10 + 0.55 * Math.exp(-t * 2.4) + 0.12 * Math.exp(-Math.pow((t - 0.20) / 0.06, 2));
+    var edge = t < 0.47 ? 0.06 * (t / 0.47) : 0;
+    var peak = 0.62 * Math.exp(-Math.pow((t - 0.55) / 0.022, 2));
+    var n = ((Math.sin(x * 78.233) * 43758.5453) % 1) * 0.035;
+    var v = Math.min(1, cont + edge + peak + n) * (t < 0.03 ? t / 0.03 : 1);
+    ctx.lineTo(x, base - v * (base - top));
   }
-  ctx.lineTo(startX + heights.length * stepW, 224);
+  ctx.lineTo(x1, base);
   ctx.closePath();
+  ctx.fillStyle = '#58bd3a';
   ctx.fill();
 
-  // شريط القاعدة السفلي للمعلومات
-  ctx.strokeStyle = '#606870';
+  ctx.strokeStyle = '#5e666e';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(10, 232);
-  ctx.lineTo(c.width - 10, 232);
+  ctx.moveTo(8, 234);
+  ctx.lineTo(W - 8, 234);
   ctx.stroke();
 
-  // رمز الذرة/المعلومات على اليسار
+  // رمز الذرة
   ctx.strokeStyle = '#d8dee4';
   ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.ellipse(54, 280, 26, 11, 0.55, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(54, 280, 26, 11, -0.55, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(54, 280, 11, 26, 0, 0, Math.PI * 2);
-  ctx.stroke();
+  [0.55, -0.55, Math.PI / 2].forEach(function (a) {
+    ctx.beginPath();
+    ctx.ellipse(52, 282, 26, 10, a, 0, Math.PI * 2);
+    ctx.stroke();
+  });
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 26px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('i', 54, 289);
+  ctx.beginPath();
+  ctx.arc(52, 282, 4, 0, Math.PI * 2);
+  ctx.fill();
 
-  // مربع القراءة الرقمية الوسطي
+  // صندوق القراءة
   ctx.strokeStyle = '#e2e6ea';
   ctx.lineWidth = 3;
-  ctx.strokeRect(116, 252, 344, 56);
+  ctx.strokeRect(112, 254, 350, 56);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 38px monospace';
+  ctx.font = 'bold 38px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('42.71 cps', 288, 293);
+  ctx.fillText('42.71 cps', 287, 295);
 
-  // شريط الحالة السفلي
+  // شريط الحالة
   ctx.fillStyle = '#c8b43a';
-  ctx.font = 'bold 18px Arial, sans-serif';
+  ctx.font = 'bold 17px Arial, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Idle', 18, 360);
-
-  // أيقونات الصوت والبطارية والمساعدة أسفل اليمين
+  ctx.fillText('Idle', 16, 362);
   ctx.fillStyle = '#d6c242';
-  ctx.fillRect(286, 344, 18, 16);
-  ctx.fillStyle = '#6ea8dc';
-  ctx.fillRect(322, 344, 20, 16);
-  ctx.fillStyle = '#3366cc';
-  ctx.fillRect(356, 344, 48, 16);
+  ctx.beginPath();
+  ctx.moveTo(290, 346); ctx.lineTo(298, 346); ctx.lineTo(308, 338); ctx.lineTo(308, 366);
+  ctx.lineTo(298, 358); ctx.lineTo(290, 358); ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#9fc4e8';
+  ctx.beginPath();
+  ctx.moveTo(326, 364); ctx.lineTo(337, 342); ctx.lineTo(348, 364); ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#d0d6dc';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(362, 344, 46, 18);
+  ctx.fillStyle = '#2f62c9';
+  ctx.fillRect(365, 347, 40, 12);
   ctx.fillStyle = '#9aa8b8';
   ctx.beginPath();
-  ctx.arc(432, 352, 11, 0, Math.PI * 2);
+  ctx.arc(434, 353, 11, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#070908';
+  ctx.fillStyle = '#050706';
   ctx.font = 'bold 15px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('?', 432, 357);
+  ctx.fillText('?', 434, 358);
 
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
+  return canvasTexture(c, 8);
 }
 
-function createFrontBrandingTexture() {
-  var c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
-  var ctx = c.getContext('2d');
-
-  ctx.clearRect(0, 0, c.width, c.height);
-
-  // شعار CANBERRA الأحمر أعلى اليمين
-  ctx.fillStyle = '#c2272d';
-  ctx.beginPath();
-  ctx.moveTo(356, 34);
-  ctx.lineTo(372, 62);
-  ctx.lineTo(340, 62);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#d8d4cb';
-  ctx.beginPath();
-  ctx.arc(356, 56, 5, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#c2272d';
-  ctx.font = 'bold 20px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('CANBERRA', 356, 82);
-
-  // اسم الطراز أسفل الشاشة
-  ctx.fillStyle = '#2b2e33';
-  ctx.font = 'bold 30px Georgia, serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('InSpector', 252, 356);
-
-  ctx.fillStyle = '#c2272d';
-  ctx.font = 'italic bold 30px Arial, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('1000', 262, 356);
-
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
-function createKeypadTexture() {
+// شعار الشركة كما يظهر على الجهاز: حرف A أحمر وكلمة CANBERRA
+function createCanberraTexture() {
   var c = document.createElement('canvas');
   c.width = 256;
-  c.height = 768;
+  c.height = 128;
   var ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#c3242b';
+  ctx.font = 'bold 58px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('A', 18, 62);
+  ctx.font = 'bold 30px Arial, sans-serif';
+  ctx.fillText('CANBERRA', 18, 104);
+  return canvasTexture(c);
+}
 
-  ctx.fillStyle = '#5a6066';
-  ctx.fillRect(0, 0, c.width, c.height);
+function createModelNameTexture() {
+  var c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 96;
+  var ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.textBaseline = 'alphabetic';
+  var x = 8;
+  var parts = [
+    { t: 'I', f: 'bold 50px Georgia, serif', col: '#6e2a2e' },
+    { t: 'N', f: 'bold 34px Georgia, serif', col: '#6e2a2e' },
+    { t: 'S', f: 'bold 50px Georgia, serif', col: '#6e2a2e' },
+    { t: 'PECTOR', f: 'bold 34px Georgia, serif', col: '#6e2a2e' },
+    { t: ' 1000', f: 'italic bold 48px Arial, sans-serif', col: '#c3242b' }
+  ];
+  parts.forEach(function (p) {
+    ctx.font = p.f;
+    ctx.fillStyle = p.col;
+    ctx.fillText(p.t, x, 66);
+    x += ctx.measureText(p.t).width + 1;
+  });
+  return canvasTexture(c);
+}
 
-  function drawCircleBtn(cx, cy, r, fill, ringColor, symbol) {
+function createIconTexture(kind, bg, ring) {
+  var c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  var ctx = c.getContext('2d');
+  var g = ctx.createRadialGradient(54, 50, 6, 64, 64, 64);
+  g.addColorStop(0, bg[0]);
+  g.addColorStop(1, bg[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  if (ring) {
+    ctx.strokeStyle = ring;
+    ctx.lineWidth = 9;
     ctx.beginPath();
-    ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#3c4146';
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-
-    if (ringColor) {
-      ctx.strokeStyle = ringColor;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-
-    if (symbol === 'power') {
-      ctx.strokeStyle = '#d6dce2';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 0.48, -Math.PI * 0.3, Math.PI * 1.3);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - r * 0.62);
-      ctx.lineTo(cx, cy - r * 0.05);
-      ctx.stroke();
-    } else if (symbol === 'up' || symbol === 'down' || symbol === 'left' || symbol === 'right') {
-      ctx.fillStyle = '#e2e6ea';
-      ctx.beginPath();
-      var s = r * 0.46;
-      if (symbol === 'up') {
-        ctx.moveTo(cx, cy - s);
-        ctx.lineTo(cx + s, cy + s * 0.7);
-        ctx.lineTo(cx - s, cy + s * 0.7);
-      } else if (symbol === 'down') {
-        ctx.moveTo(cx, cy + s);
-        ctx.lineTo(cx + s, cy - s * 0.7);
-        ctx.lineTo(cx - s, cy - s * 0.7);
-      } else if (symbol === 'left') {
-        ctx.moveTo(cx - s, cy);
-        ctx.lineTo(cx + s * 0.7, cy - s);
-        ctx.lineTo(cx + s * 0.7, cy + s);
-      } else {
-        ctx.moveTo(cx + s, cy);
-        ctx.lineTo(cx - s * 0.7, cy - s);
-        ctx.lineTo(cx - s * 0.7, cy + s);
-      }
-      ctx.closePath();
-      ctx.fill();
-    } else if (symbol === 'home') {
-      ctx.strokeStyle = '#e2e6ea';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.moveTo(cx - 14, cy + 2);
-      ctx.lineTo(cx, cy - 13);
-      ctx.lineTo(cx + 14, cy + 2);
-      ctx.stroke();
-      ctx.strokeRect(cx - 10, cy + 2, 20, 13);
-    }
+    ctx.arc(64, 64, 54, 0, Math.PI * 2);
+    ctx.stroke();
   }
+  ctx.strokeStyle = '#eef1f3';
+  ctx.fillStyle = '#eef1f3';
+  ctx.lineWidth = 7;
+  ctx.lineJoin = 'round';
+  var s = 26;
+  ctx.beginPath();
+  if (kind === 'power') {
+    ctx.arc(64, 68, 26, -Math.PI * 0.3, Math.PI * 1.3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(64, 30);
+    ctx.lineTo(64, 64);
+    ctx.stroke();
+  } else if (kind === 'home') {
+    ctx.moveTo(36, 66); ctx.lineTo(64, 40); ctx.lineTo(92, 66);
+    ctx.stroke();
+    ctx.strokeRect(46, 64, 36, 26);
+  } else if (kind) {
+    var pts = {
+      up: [[64, 64 - s], [64 + s, 64 + s * 0.6], [64 - s, 64 + s * 0.6]],
+      down: [[64, 64 + s], [64 + s, 64 - s * 0.6], [64 - s, 64 - s * 0.6]],
+      left: [[64 - s, 64], [64 + s * 0.6, 64 - s], [64 + s * 0.6, 64 + s]],
+      right: [[64 + s, 64], [64 - s * 0.6, 64 - s], [64 - s * 0.6, 64 + s]]
+    }[kind];
+    ctx.lineWidth = 6;
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    ctx.lineTo(pts[1][0], pts[1][1]);
+    ctx.lineTo(pts[2][0], pts[2][1]);
+    ctx.closePath();
+    ctx.stroke();
+  }
+  return canvasTexture(c);
+}
 
-  // 1. زر التشغيل/الإيقاف في الأعلى (دليل الدورة ص 6 و12)
-  drawCircleBtn(118, 66, 22, '#6c737a', '#9aa2aa', 'power');
+function roundedRectShape(x0, y0, x1, y1, r) {
+  var s = new THREE.Shape();
+  s.moveTo(x0 + r, y0);
+  s.lineTo(x1 - r, y0);
+  s.quadraticCurveTo(x1, y0, x1, y0 + r);
+  s.lineTo(x1, y1 - r);
+  s.quadraticCurveTo(x1, y1, x1 - r, y1);
+  s.lineTo(x0 + r, y1);
+  s.quadraticCurveTo(x0, y1, x0, y1 - r);
+  s.lineTo(x0, y0 + r);
+  s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  return s;
+}
 
-  // 2. مؤشر شحن البطارية أسفل زر التشغيل
-  ctx.fillStyle = '#2d3237';
-  ctx.fillRect(109, 114, 18, 28);
-  ctx.fillStyle = '#8b949c';
-  ctx.fillRect(114, 118, 8, 20);
-
-  // 3. الزر الأخضر الدائري (إدخال/بدء/تخزين)
-  drawCircleBtn(122, 198, 30, '#3a8c4a', '#9cd4a4', null);
-
-  // 4-7. أزرار الأسهم الأربعة (أعلى، يسار، يمين، أسفل)
-  drawCircleBtn(126, 294, 26, '#6e767e', '#b4bcc4', 'up');
-  drawCircleBtn(78, 354, 26, '#6e767e', '#b4bcc4', 'left');
-  drawCircleBtn(168, 354, 26, '#6e767e', '#b4bcc4', 'right');
-  drawCircleBtn(126, 414, 26, '#6e767e', '#b4bcc4', 'down');
-
-  // 8. زر الشاشة الرئيسية (المنزل) في الأسفل
-  drawCircleBtn(136, 514, 30, '#6e767e', '#b4bcc4', 'home');
-
-  var tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
+function extrude(shape, zFront, depth, bevel, segs) {
+  var geo = new THREE.ExtrudeGeometry(shape, {
+    depth: depth - 2 * bevel,
+    bevelEnabled: bevel > 0,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: segs || 3,
+    curveSegments: 20
+  });
+  geo.translate(0, 0, zFront - depth + bevel);
+  return geo;
 }
 
 function createInspectorUnit() {
   var unit = new THREE.Group();
 
-  var beigeMat = new THREE.MeshStandardMaterial({
-    color: 0xd6d1c7,
-    roughness: 0.42,
-    metalness: 0.08
-  });
-  var gripMat = new THREE.MeshStandardMaterial({
-    color: 0x33373c,
-    roughness: 0.65,
-    metalness: 0.08
-  });
-  var keypadBezelMat = new THREE.MeshStandardMaterial({
-    color: 0x565c62,
-    roughness: 0.52,
-    metalness: 0.12
-  });
-  var darkDetailMat = new THREE.MeshStandardMaterial({
-    color: 0x1d2024,
-    roughness: 0.55,
-    metalness: 0.15
-  });
-  var metalMat = new THREE.MeshStandardMaterial({
-    color: 0xc2c7cc,
-    roughness: 0.34,
-    metalness: 0.62
-  });
-  var redCapMat = new THREE.MeshStandardMaterial({
-    color: 0xc82228,
-    roughness: 0.42,
-    metalness: 0.08
-  });
+  var beigeMat = new THREE.MeshStandardMaterial({ color: 0xd9d5cc, roughness: 0.5, metalness: 0.04 });
+  var gripDarkMat = new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: 0.72, metalness: 0.05 });
+  var gripGreyMat = new THREE.MeshStandardMaterial({ color: 0x606366, roughness: 0.75, metalness: 0.05 });
+  var keypadMat = new THREE.MeshStandardMaterial({ color: 0x8b9295, roughness: 0.55, metalness: 0.06 });
+  var frameMat = new THREE.MeshStandardMaterial({ color: 0xb9bbb8, roughness: 0.45, metalness: 0.08 });
+  var blackMat = new THREE.MeshStandardMaterial({ color: 0x141517, roughness: 0.6, metalness: 0.1 });
+  var aluMat = new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 0.28, metalness: 0.8 });
+  var redCapMat = new THREE.MeshStandardMaterial({ color: 0xc4232a, roughness: 0.62, metalness: 0.02 });
+  var strapMat = new THREE.MeshStandardMaterial({ color: 0x161719, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
 
-  // 1. الهيكل الرئيسي البيج المائل بانحناءته المميزة على اليمين والأسفل
-  var bodyShape = new THREE.Shape();
-  bodyShape.moveTo(-0.24, 0.78);
-  bodyShape.lineTo(0.48, 0.78);
-  bodyShape.quadraticCurveTo(0.84, 0.78, 0.84, 0.28);
-  bodyShape.quadraticCurveTo(0.84, -0.34, 0.24, -0.78);
-  bodyShape.lineTo(-0.34, -0.78);
-  bodyShape.quadraticCurveTo(-0.20, -0.10, -0.24, 0.78);
+  // 1. الوجه البيج بحافته اليمنى المنتفخة وانحناءته السفلية
+  var face = new THREE.Shape();
+  face.moveTo(-0.52, 1.05);
+  face.lineTo(0.60, 1.05);
+  face.quadraticCurveTo(0.88, 1.05, 0.90, 0.78);
+  face.quadraticCurveTo(0.96, 0.30, 0.90, -0.22);
+  face.bezierCurveTo(0.86, -0.55, 0.64, -0.92, 0.30, -1.09);
+  face.lineTo(-0.52, -1.09);
+  face.closePath();
+  unit.add(new THREE.Mesh(extrude(face, FRONT_Z, 0.50, 0.045), beigeMat));
 
-  var bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
-    depth: 0.34,
-    bevelEnabled: true,
-    bevelThickness: 0.035,
-    bevelSize: 0.035,
-    bevelSegments: 3
+  // 2. المقبض الداكن (علوي أسود وسفلي رمادي) أعرض من الجسم ليشكّل مقبضًا خلفيًا
+  var split = function (s, rev) {
+    if (!rev) {
+      s.quadraticCurveTo(-0.70, -0.16, -0.46, -0.72);
+    } else {
+      s.quadraticCurveTo(-0.70, -0.16, -0.955, -0.05);
+    }
+  };
+  var gripUp = new THREE.Shape();
+  gripUp.moveTo(-0.46, 1.06);
+  gripUp.lineTo(-0.80, 1.05);
+  gripUp.quadraticCurveTo(-0.97, 1.04, -0.975, 0.84);
+  gripUp.lineTo(-0.955, -0.05);
+  split(gripUp, false);
+  gripUp.closePath();
+  var gripLow = new THREE.Shape();
+  gripLow.moveTo(-0.46, -0.72);
+  split(gripLow, true);
+  gripLow.quadraticCurveTo(-0.93, -0.50, -0.95, -0.86);
+  gripLow.quadraticCurveTo(-0.95, -1.08, -0.76, -1.09);
+  gripLow.lineTo(-0.46, -1.10);
+  gripLow.closePath();
+  unit.add(new THREE.Mesh(extrude(gripUp, FRONT_Z + 0.03, 0.66, 0.11, 5), gripDarkMat));
+  unit.add(new THREE.Mesh(extrude(gripLow, FRONT_Z + 0.03, 0.66, 0.11, 5), gripGreyMat));
+
+  // 3. لوحة الأزرار الرمادية المنحنية (دليل الدورة ص 6)
+  var kp = new THREE.Shape();
+  kp.moveTo(-0.62, 0.99);
+  kp.lineTo(-0.47, 0.99);
+  kp.quadraticCurveTo(-0.39, 0.40, -0.46, -0.42);
+  kp.quadraticCurveTo(-0.49, -0.63, -0.60, -0.63);
+  kp.quadraticCurveTo(-0.70, -0.62, -0.70, -0.45);
+  kp.lineTo(-0.70, 0.91);
+  kp.quadraticCurveTo(-0.70, 0.99, -0.62, 0.99);
+  unit.add(new THREE.Mesh(extrude(kp, FRONT_Z + 0.06, 0.10, 0.015, 2), keypadMat));
+  var kpFront = FRONT_Z + 0.06;
+
+  var btnSideMat = new THREE.MeshStandardMaterial({ color: 0x6d7479, roughness: 0.5 });
+  var greyBg = ['#8a9297', '#626a70'];
+  [
+    { x: -0.585, y: 0.865, r: 0.048, k: 'power', bg: greyBg, ring: '#b8c0c4' },
+    { x: -0.560, y: 0.585, r: 0.084, k: null, bg: ['#7c8a84', '#5c6862'], ring: '#a9e2b4' },
+    { x: -0.580, y: 0.41, r: 0.05, k: 'up', bg: greyBg, ring: '#b8c0c4' },
+    { x: -0.643, y: 0.255, r: 0.05, k: 'left', bg: greyBg, ring: '#b8c0c4' },
+    { x: -0.512, y: 0.255, r: 0.05, k: 'right', bg: greyBg, ring: '#b8c0c4' },
+    { x: -0.580, y: 0.10, r: 0.05, k: 'down', bg: greyBg, ring: '#b8c0c4' },
+    { x: -0.565, y: -0.12, r: 0.07, k: 'home', bg: greyBg, ring: '#b8c0c4' }
+  ].forEach(function (b) {
+    var side = new THREE.CylinderGeometry(b.r, b.r * 1.08, 0.022, 28, 1, true);
+    side.rotateX(Math.PI / 2);
+    var sm = new THREE.Mesh(side, btnSideMat);
+    sm.position.set(b.x, b.y, kpFront + 0.011);
+    unit.add(sm);
+    var cap = new THREE.Mesh(
+      new THREE.CircleGeometry(b.r, 28),
+      new THREE.MeshStandardMaterial({ map: createIconTexture(b.k, b.bg, b.ring), roughness: 0.45 })
+    );
+    cap.position.set(b.x, b.y, kpFront + 0.022);
+    unit.add(cap);
   });
-  bodyGeo.translate(0, 0, -0.17);
-  var bodyMesh = new THREE.Mesh(bodyGeo, beigeMat);
-  unit.add(bodyMesh);
+  // مؤشر شحن البطارية الصغير
+  var batLed = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.012), new THREE.MeshStandardMaterial({ color: 0x4d5559, roughness: 0.3 }));
+  batLed.position.set(-0.585, 0.735, kpFront + 0.006);
+  unit.add(batLed);
 
-  // ملصق الشعار واسم الطراز على الواجهة البيج
-  var brandMat = new THREE.MeshStandardMaterial({
-    map: createFrontBrandingTexture(),
-    transparent: true,
-    roughness: 0.4,
-    metalness: 0.05
-  });
-  var brandPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.04), brandMat);
-  brandPlane.position.set(0.24, 0.20, 0.212);
-  unit.add(brandPlane);
+  // 4. الشاشة الأفقية بإطار رمادي فاتح مشطوف
+  var frameOuter = roundedRectShape(-0.32, 0.08, 0.62, 0.81, 0.06);
+  frameOuter.holes.push(roundedRectShape(-0.265, 0.135, 0.565, 0.755, 0.02));
+  unit.add(new THREE.Mesh(extrude(frameOuter, FRONT_Z + 0.025, 0.06, 0.015, 2), frameMat));
+  var screenBack = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.63), blackMat);
+  screenBack.position.set(0.15, 0.445, FRONT_Z + 0.004);
+  unit.add(screenBack);
+  var screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.80, 0.60),
+    new THREE.MeshStandardMaterial({
+      color: 0x000000, emissive: 0xffffff, emissiveMap: createInspectorScreenTexture(),
+      roughness: 0.12, metalness: 0
+    })
+  );
+  screen.position.set(0.15, 0.445, FRONT_Z + 0.006);
+  unit.add(screen);
 
-  // 2. المقبض الجانبي الداكن على اليسار + لوحة الأزرار المنحنية
-  var gripShape = new THREE.Shape();
-  gripShape.moveTo(-0.62, 0.75);
-  gripShape.lineTo(-0.24, 0.78);
-  gripShape.quadraticCurveTo(-0.20, -0.10, -0.34, -0.78);
-  gripShape.lineTo(-0.60, -0.78);
-  gripShape.quadraticCurveTo(-0.74, -0.74, -0.72, -0.44);
-  gripShape.quadraticCurveTo(-0.64, -0.05, -0.72, 0.42);
-  gripShape.quadraticCurveTo(-0.75, 0.70, -0.62, 0.75);
+  // 5. الشعار واسم الطراز
+  var logo = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.15),
+    new THREE.MeshStandardMaterial({ map: createCanberraTexture(), transparent: true, roughness: 0.5, depthWrite: false }));
+  logo.position.set(0.66, 0.90, FRONT_Z + 0.046);
+  unit.add(logo);
+  var name = new THREE.Mesh(new THREE.PlaneGeometry(0.70, 0.13),
+    new THREE.MeshStandardMaterial({ map: createModelNameTexture(), transparent: true, roughness: 0.5, depthWrite: false }));
+  name.position.set(0.31, -0.06, FRONT_Z + 0.046);
+  unit.add(name);
 
-  var gripGeo = new THREE.ExtrudeGeometry(gripShape, {
-    depth: 0.32,
-    bevelEnabled: true,
-    bevelThickness: 0.03,
-    bevelSize: 0.03,
-    bevelSegments: 3
-  });
-  gripGeo.translate(0, 0, -0.16);
-  var gripMesh = new THREE.Mesh(gripGeo, gripMat);
-  unit.add(gripMesh);
-
-  // لوحة الأزرار اليسرى (دليل الدورة ص 6 و12)
-  var keypadShape = new THREE.Shape();
-  keypadShape.moveTo(-0.48, 0.71);
-  keypadShape.lineTo(-0.24, 0.74);
-  keypadShape.quadraticCurveTo(-0.20, -0.05, -0.33, -0.62);
-  keypadShape.lineTo(-0.52, -0.58);
-  keypadShape.quadraticCurveTo(-0.46, 0.04, -0.48, 0.71);
-
-  var keypadGeo = new THREE.ExtrudeGeometry(keypadShape, {
-    depth: 0.03,
-    bevelEnabled: true,
-    bevelThickness: 0.012,
-    bevelSize: 0.012,
-    bevelSegments: 2
-  });
-  keypadGeo.translate(0, 0, 0.175);
-  var keypadMesh = new THREE.Mesh(keypadGeo, keypadBezelMat);
-  unit.add(keypadMesh);
-
-  var keypadFaceMat = new THREE.MeshStandardMaterial({
-    map: createKeypadTexture(),
-    roughness: 0.45,
-    metalness: 0.08
-  });
-  var keypadFace = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 1.06), keypadFaceMat);
-  keypadFace.position.set(-0.36, 0.08, 0.220);
-  keypadFace.rotation.z = -0.04;
-  unit.add(keypadFace);
-
-  // 3. الشاشة الملونة باللمس وإطارها الغائر
-  var screenBezel = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.52, 0.028), darkDetailMat);
-  screenBezel.position.set(0.21, 0.24, 0.202);
-  unit.add(screenBezel);
-
-  var screenMat = new THREE.MeshStandardMaterial({
-    map: createInspectorScreenTexture(),
-    roughness: 0.22,
-    metalness: 0.05,
-    emissive: new THREE.Color(0x0b160c),
-    emissiveIntensity: 0.32
-  });
-  var screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.46), screenMat);
-  screenMesh.position.set(0.21, 0.24, 0.218);
-  unit.add(screenMesh);
-
-  // 4. حزام المعصم المرن على الجانب الأيسر
+  // 6. حزام اليد (شريط مسطّح) مع إبزيم
   var strapCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.68, 0.58, 0.0),
-    new THREE.Vector3(-0.98, 0.40, 0.05),
-    new THREE.Vector3(-1.08, 0.02, 0.02),
-    new THREE.Vector3(-0.96, -0.44, -0.04),
-    new THREE.Vector3(-0.66, -0.68, 0.0)
+    new THREE.Vector3(-0.93, 0.92, -0.04),
+    new THREE.Vector3(-1.12, 0.80, -0.02),
+    new THREE.Vector3(-1.27, 0.42, 0.0),
+    new THREE.Vector3(-1.30, -0.08, 0.01),
+    new THREE.Vector3(-1.22, -0.58, 0.0),
+    new THREE.Vector3(-1.06, -0.90, -0.02),
+    new THREE.Vector3(-0.92, -0.97, -0.04)
   ]);
-  var strapGeo = new THREE.TubeGeometry(strapCurve, 32, 0.028, 8, false);
-  var strapMesh = new THREE.Mesh(strapGeo, darkDetailMat);
-  unit.add(strapMesh);
+  var strapShape = roundedRectShape(-0.009, -0.07, 0.009, 0.07, 0.004);
+  var strapGeo = new THREE.ExtrudeGeometry(strapShape, { steps: 60, bevelEnabled: false, extrudePath: strapCurve });
+  unit.add(new THREE.Mesh(strapGeo, strapMat));
+  var buckle = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.09, 0.15), new THREE.MeshStandardMaterial({ color: 0xc9cdd0, roughness: 0.4, metalness: 0.2 }));
+  buckle.position.copy(strapCurve.getPoint(0.12));
+  buckle.rotation.z = 0.45;
+  unit.add(buckle);
 
-  var strapRingTop = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 16), metalMat);
-  strapRingTop.position.set(-0.69, 0.59, 0);
-  strapRingTop.rotation.y = Math.PI / 2;
-  unit.add(strapRingTop);
+  // 7. المجس: أنبوب ألمنيوم خلف الجانب الأيمن وغطاء أحمر علوي وموصل سفلي
+  var probe = new THREE.Group();
+  probe.position.set(0.66, 0, -0.16);
+  var tubeProfile = [
+    [0.0, -1.30], [0.045, -1.30], [0.045, -1.22], [0.062, -1.20], [0.062, -1.05], [0.12, -1.03],
+    [0.19, -1.00], [0.205, -0.96], [0.205, 0.95], [0.0, 0.95]
+  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+  probe.add(new THREE.Mesh(new THREE.LatheGeometry(tubeProfile, 36), aluMat));
+  var band = new THREE.Mesh(new THREE.CylinderGeometry(0.208, 0.208, 0.06, 36), new THREE.MeshStandardMaterial({ color: 0x8c9196, roughness: 0.4, metalness: 0.6 }));
+  band.position.y = -0.90;
+  probe.add(band);
+  var boot = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.12, 16), blackMat);
+  boot.position.y = -1.36;
+  probe.add(boot);
+  var capProfile = [
+    [0.0, 0.0], [0.275, 0.0], [0.29, 0.03], [0.29, 0.62], [0.275, 0.68], [0.23, 0.70], [0.0, 0.70]
+  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+  var cap = new THREE.Mesh(new THREE.LatheGeometry(capProfile, 40), redCapMat);
+  cap.position.y = 0.93;
+  probe.add(cap);
+  unit.add(probe);
+  // حامل المجس على ظهر الجسم
+  var mount = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.95, 0.08), gripDarkMat);
+  mount.position.set(0.50, 0.15, -0.27);
+  unit.add(mount);
 
-  // 5. المجس المثبّت أعلى يمين الجهاز (كاشف يوديد الصوديوم بالغطاء الأحمر)
-  var probeGroup = new THREE.Group();
-  probeGroup.position.set(0.69, 0.08, -0.02);
+  // 8. الموصل السفلي ومقبضا التثبيت الأسودان
+  var conn = new THREE.Group();
+  conn.position.set(-0.06, -1.09, 0.02);
+  var cSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 20), aluMat);
+  cSleeve.position.y = -0.07;
+  conn.add(cSleeve);
+  var cBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.048, 0.12, 16), blackMat);
+  cBoot.position.y = -0.19;
+  conn.add(cBoot);
+  unit.add(conn);
+  var knobGeo = new THREE.SphereGeometry(0.065, 18, 12);
+  knobGeo.scale(1, 1, 0.55);
+  [-0.22, 0.10].forEach(function (kx) {
+    var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.08, 10), aluMat);
+    stem.position.set(kx, -1.12, 0.04);
+    unit.add(stem);
+    var knob = new THREE.Mesh(knobGeo, blackMat);
+    knob.position.set(kx, -1.19, 0.04);
+    unit.add(knob);
+  });
 
-  // الأسطوانة المعدنية السفلية للمجس
-  var probeTube = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.165, 0.165, 1.44, 28),
-    metalMat
-  );
-  probeTube.position.y = -0.14;
-  probeGroup.add(probeTube);
-
-  // الغطاء الأحمر الواقي أعلى المجس (مطابق لصورة البطاقة ودليل الدورة ص 2)
-  var redCap = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.215, 0.21, 0.62, 28),
-    redCapMat
-  );
-  redCap.position.y = 0.84;
-  probeGroup.add(redCap);
-
-  var redCapTop = new THREE.Mesh(
-    new THREE.SphereGeometry(0.215, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
-    redCapMat
-  );
-  redCapTop.scale.set(1, 0.22, 1);
-  redCapTop.position.y = 1.15;
-  probeGroup.add(redCapTop);
-
-  // موصل المجس السفلي
-  var probeConn = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.06, 0.06, 0.14, 18),
-    metalMat
-  );
-  probeConn.position.y = -0.92;
-  probeGroup.add(probeConn);
-
-  unit.add(probeGroup);
-
-  // 6. الموصلات السفلية والكابل الحلزوني الواصل بين الجهاز والمجس
-  var unitConn = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.065, 0.065, 0.12, 18),
-    metalMat
-  );
-  unitConn.position.set(0.08, -0.83, 0);
-  unit.add(unitConn);
-
-  // أغطية الحماية المطاطية الصغيرة بجانب الموصل السفلي
-  var cap1 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.06, 14), darkDetailMat);
-  cap1.position.set(-0.06, -0.85, 0.02);
-  unit.add(cap1);
-  var cap2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.06, 14), darkDetailMat);
-  cap2.position.set(0.22, -0.85, 0.02);
-  unit.add(cap2);
-
-  // الكابل الحلزوني الأسود أسفل الجهاز
-  var coilPoints = [];
-  var coilSegs = 80;
-  for (var s = 0; s <= coilSegs; s++) {
-    var t = s / coilSegs;
-    var bx = 0.08 + t * 0.61;
-    var by = -0.88 - Math.sin(t * Math.PI) * 0.34;
-    var bz = 0;
-    // التفاف حلزوني في الجزء الأوسط من الكابل
-    var envelope = Math.sin(t * Math.PI);
-    var angle = t * Math.PI * 22;
-    var r = 0.042 * envelope;
-    coilPoints.push(new THREE.Vector3(
-      bx,
-      by + Math.cos(angle) * r,
-      bz + Math.sin(angle) * r
-    ));
+  // 9. الكابل الحلزوني بين الموصل السفلي وموصل المجس
+  var basePath = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.06, -1.34, 0.02),
+    new THREE.Vector3(-0.05, -1.62, 0.0),
+    new THREE.Vector3(0.10, -1.86, -0.05),
+    new THREE.Vector3(0.42, -1.86, -0.12),
+    new THREE.Vector3(0.64, -1.62, -0.15),
+    new THREE.Vector3(0.66, -1.40, -0.16)
+  ]);
+  var N = 700;
+  var frames = basePath.computeFrenetFrames(N, false);
+  var coilPts = [];
+  for (var i = 0; i <= N; i++) {
+    var t = i / N;
+    var p = basePath.getPointAt(t);
+    var env = Math.min(1, t / 0.06, (1 - t) / 0.06);
+    var a = t * Math.PI * 2 * 30;
+    var r = 0.042 * Math.max(0, env);
+    p.addScaledVector(frames.normals[i], Math.cos(a) * r).addScaledVector(frames.binormals[i], Math.sin(a) * r);
+    coilPts.push(p);
   }
-  var coilCurve = new THREE.CatmullRomCurve3(coilPoints);
-  var coilGeo = new THREE.TubeGeometry(coilCurve, 120, 0.022, 8, false);
-  var coilMesh = new THREE.Mesh(coilGeo, darkDetailMat);
-  unit.add(coilMesh);
-
-  // 7. الظهر (الشكل 102 من دليل Canberra ص 168 / المطبوعة 152): الغطاء الخلفي المغلق لحجرة البطارية
-  // إطار/حافة فاصلة داكنة (تمثيل موضع الحشية المطاطية أسفل الغطاء المغلق)
-  var gasketRim = new THREE.Mesh(
-    new THREE.BoxGeometry(0.92, 0.60, 0.016),
-    darkDetailMat
+  var coil = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 900, 0.014, 6, false),
+    new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.45, metalness: 0.1 })
   );
-  gasketRim.position.set(0.08, 0.22, -0.212);
-  unit.add(gasketRim);
+  unit.add(coil);
 
-  // لوح الغطاء الخلفي المغلق بلون الهيكل مع التجويف الطولي الظاهر في الشكل 102
-  var backCoverPlate = new THREE.Mesh(
-    new THREE.BoxGeometry(0.88, 0.56, 0.032),
-    beigeMat
-  );
-  backCoverPlate.position.set(0.08, 0.22, -0.226);
-  unit.add(backCoverPlate);
-
-  // التجويف الطولي في الغطاء الخلفي (مطابق للشكل 102)
-  var recessFrameMat = new THREE.MeshStandardMaterial({
-    color: 0xa7a196,
-    roughness: 0.58,
-    metalness: 0.08
-  });
-  var recessInnerMat = new THREE.MeshStandardMaterial({
-    color: 0x6f6b63,
-    roughness: 0.68,
-    metalness: 0.1
-  });
-  var recessOuter = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.12, 0.014),
-    recessFrameMat
-  );
-  recessOuter.position.set(0.08, 0.30, -0.240);
-  unit.add(recessOuter);
-
-  var recessInner = new THREE.Mesh(
-    new THREE.BoxGeometry(0.56, 0.075, 0.012),
-    recessInnerMat
-  );
-  recessInner.position.set(0.08, 0.30, -0.244);
-  unit.add(recessInner);
-
-  // البراغي الستة للغطاء الخلفي بتوزيع 3 + 3 على الحافتين الطوليتين (وفق الشكل 102)
-  var screwGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.018, 12);
+  // 10. الظهر (الشكل 102 من دليل Canberra): غطاء حجرة البطارية المغلق ببراغيه
+  var backZ = FRONT_Z - 0.50;
+  var cover = new THREE.Mesh(extrude(roundedRectShape(-0.36, -0.28, 0.40, 0.66, 0.05), backZ + 0.005, 0.03, 0.01, 2), beigeMat);
+  unit.add(cover);
+  var gasket = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.96, 0.01), blackMat);
+  gasket.position.set(0.02, 0.19, backZ - 0.001);
+  unit.add(gasket);
+  var recess = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.012), new THREE.MeshStandardMaterial({ color: 0x8f8a80, roughness: 0.65 }));
+  recess.position.set(0.02, 0.40, backZ - 0.03);
+  unit.add(recess);
+  var screwGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.014, 12);
   screwGeo.rotateX(Math.PI / 2);
-  var coverScrews = [
-    [-0.28, 0.44],
-    [0.08, 0.44],
-    [0.44, 0.44],
-    [-0.28, 0.00],
-    [0.08, 0.00],
-    [0.44, 0.00]
-  ];
-  coverScrews.forEach(function (pos) {
-    var sc = new THREE.Mesh(screwGeo, metalMat);
-    sc.position.set(pos[0], pos[1], -0.246);
+  [[-0.30, 0.60], [0.02, 0.60], [0.34, 0.60], [-0.30, -0.22], [0.02, -0.22], [0.34, -0.22]].forEach(function (s) {
+    var sc = new THREE.Mesh(screwGeo, aluMat);
+    sc.position.set(s[0], s[1], backZ - 0.032);
     unit.add(sc);
-  });
-
-  // قطعة تثبيت المجس على جانب المجس مع البراغي الثلاثة (وفق الخطوة 5 والشكل 102)
-  var mountPlate = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.66, 0.09), gripMat);
-  mountPlate.position.set(0.65, 0.14, -0.18);
-  unit.add(mountPlate);
-
-  [-0.08, 0.14, 0.36].forEach(function (sy) {
-    var mScrew = new THREE.Mesh(screwGeo, metalMat);
-    mScrew.position.set(0.65, sy, -0.232);
-    unit.add(mScrew);
-  });
-
-  // مثبتات حزام اليد الثلاثة على جانب المقبض (وفق الشكل 102)
-  [-0.36, 0.04, 0.44].forEach(function (sy) {
-    var hScrew = new THREE.Mesh(screwGeo, metalMat);
-    hScrew.position.set(-0.50, sy, -0.205);
-    unit.add(hScrew);
   });
 
   return unit;
@@ -549,8 +457,6 @@ function createInspectorUnit() {
 export function buildInspector1000Model(stage, createLeaderPair) {
   var assembly = new THREE.Group();
   var inspector = createInspectorUnit();
-  // توسيط التجميع عموديًا بحيث يظهر المجس والكابل بالكامل داخل الإطار
-  inspector.position.set(-0.06, -0.05, 0);
   assembly.add(inspector);
 
   var labelDefs = [
@@ -561,8 +467,8 @@ export function buildInspector1000Model(stage, createLeaderPair) {
       parent: inspector,
       localNormal: new THREE.Vector3(0, 0, 1),
       minFacing: 0.22,
-      offsetY: -76,
-      preferSide: -1,
+      offsetY: 96,
+      preferSide: 1,
       leader: createLeaderPair()
     },
     {
@@ -578,20 +484,15 @@ export function buildInspector1000Model(stage, createLeaderPair) {
     }
   ];
 
-  // نقطة إشارة التسمية تنتهي على الشاشة من الأمام وعلى الغطاء الخلفي من الخلف
-  labelDefs[0].anchor.position.set(0.18, 0.28, 0.22);
+  labelDefs[0].anchor.position.set(0.46, 0.22, FRONT_Z + 0.01);
   inspector.add(labelDefs[0].anchor);
-
-  labelDefs[1].anchor.position.set(0.08, 0.18, -0.25);
+  labelDefs[1].anchor.position.set(0.02, 0.15, FRONT_Z - 0.56);
   inspector.add(labelDefs[1].anchor);
 
   return {
     assembly: assembly,
     labelDefs: labelDefs,
-    defaultYaw: -0.18,
-    defaultPitch: 0.08,
-    getCameraZ: function (width) {
-      return width < 420 ? 6.2 : 5.0;
-    }
+    defaultYaw: 0.14,
+    defaultPitch: 0.06
   };
 }
