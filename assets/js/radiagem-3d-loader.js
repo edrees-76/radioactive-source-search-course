@@ -11,6 +11,7 @@
     var statusEl = panel.querySelector('[data-radiagem-3d-status]');
     var fallbackEl = panel.querySelector('[data-radiagem-3d-fallback]');
     var resetBtn = panel.querySelector('[data-radiagem-3d-reset]');
+    var surfaceBtn = panel.querySelector('[data-radiagem-3d-surface]');
     var labelsToggleBtn = panel.querySelector('[data-radiagem-3d-labels-toggle]');
     var closeBtn = panel.querySelector('[data-radiagem-3d-close]');
 
@@ -29,6 +30,7 @@
       loadFailed = true;
       if (stage) stage.hidden = true;
       if (resetBtn) resetBtn.hidden = true;
+      if (surfaceBtn) surfaceBtn.hidden = true;
       if (labelsToggleBtn) labelsToggleBtn.hidden = true;
       if (fallbackEl) fallbackEl.hidden = false;
       setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
@@ -53,6 +55,7 @@
       loadingPromise = config.loadViewer({
         stage: stage,
         resetBtn: resetBtn,
+        surfaceBtn: surfaceBtn,
         labelsToggleBtn: labelsToggleBtn
       })
         .then(function (api) {
@@ -128,10 +131,53 @@
         return viewerMod.initDevice3DViewer({
           stage: opts.stage,
           resetBtn: opts.resetBtn,
+          surfaceBtn: opts.surfaceBtn,
           labelsToggleBtn: opts.labelsToggleBtn,
           buildModel: modelMod.buildRadeyeModel
         });
       });
     }
   });
+
+  function setupProbeViewer(toggleSelector, panelId, modelPath, exportName, errMsg) {
+    setupPanelViewer({
+      toggleSelector: toggleSelector,
+      panelId: panelId,
+      loadViewer: function (opts) {
+        return Promise.all([
+          import('./radiagem-3d-viewer.js'),
+          import(modelPath)
+        ]).then(function (mods) {
+          var viewerMod = mods[0];
+          var modelMod = mods[1];
+          if (!viewerMod || typeof viewerMod.initDevice3DViewer !== 'function' || !modelMod || typeof modelMod[exportName] !== 'function') {
+            throw new Error(errMsg);
+          }
+          return viewerMod.initDevice3DViewer({
+            stage: opts.stage,
+            resetBtn: opts.resetBtn,
+            surfaceBtn: opts.surfaceBtn,
+            labelsToggleBtn: opts.labelsToggleBtn,
+            buildModel: modelMod[exportName]
+          });
+        });
+      }
+    });
+  }
+
+  setupProbeViewer(
+    '[data-sabg15-3d-toggle]',
+    'sabg15-3d-panel',
+    './sabg15-3d-model.js',
+    'buildSabg15Model',
+    'تعذر تهيئة نموذج SABG-15+ ثلاثي الأبعاد.'
+  );
+
+  setupProbeViewer(
+    '[data-sab100-3d-toggle]',
+    'sab100-3d-panel',
+    './sab100-3d-model.js',
+    'buildSab100Model',
+    'تعذر تهيئة نموذج SAB-100 ثلاثي الأبعاد.'
+  );
 })();

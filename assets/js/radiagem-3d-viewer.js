@@ -556,6 +556,7 @@ function createCableAndJunction() {
 export function initDevice3DViewer(options) {
   var stage = options.stage;
   var resetBtn = options.resetBtn;
+  var surfaceBtn = options.surfaceBtn;
   var labelsToggleBtn = options.labelsToggleBtn;
   var buildSceneModel = options.buildModel;
 
@@ -629,6 +630,10 @@ export function initDevice3DViewer(options) {
   var labelDefs = modelSpec.labelDefs || [];
   var DEFAULT_YAW = typeof modelSpec.defaultYaw === 'number' ? modelSpec.defaultYaw : -0.22;
   var DEFAULT_PITCH = typeof modelSpec.defaultPitch === 'number' ? modelSpec.defaultPitch : 0.12;
+  var MIN_PITCH = typeof modelSpec.minPitch === 'number' ? modelSpec.minPitch : -0.95;
+  var MAX_PITCH = typeof modelSpec.maxPitch === 'number' ? modelSpec.maxPitch : 0.95;
+  var BOTTOM_VIEW_YAW = typeof modelSpec.bottomViewYaw === 'number' ? modelSpec.bottomViewYaw : 0;
+  var BOTTOM_VIEW_PITCH = typeof modelSpec.bottomViewPitch === 'number' ? modelSpec.bottomViewPitch : -Math.PI / 2;
   var getCameraZ = typeof modelSpec.getCameraZ === 'function'
     ? modelSpec.getCameraZ
     : function (width) { return width < 420 ? 7.2 : 6.0; };
@@ -672,7 +677,7 @@ export function initDevice3DViewer(options) {
     targetYaw += dx * 0.011;
     // عند اللمس نقتصر على التدوير الأفقي كي يبقى التمرير العمودي للصفحة سلسًا
     if (dragPointerType !== 'touch') {
-      targetPitch = Math.max(-0.95, Math.min(0.95, targetPitch + dy * 0.009));
+      targetPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, targetPitch + dy * 0.009));
     }
   }, { passive: true });
 
@@ -693,9 +698,9 @@ export function initDevice3DViewer(options) {
     } else if (e.key === 'ArrowRight') {
       targetYaw += 0.18;
     } else if (e.key === 'ArrowUp') {
-      targetPitch = Math.max(-0.95, targetPitch - 0.14);
+      targetPitch = Math.max(MIN_PITCH, targetPitch - 0.14);
     } else if (e.key === 'ArrowDown') {
-      targetPitch = Math.min(0.95, targetPitch + 0.14);
+      targetPitch = Math.min(MAX_PITCH, targetPitch + 0.14);
     } else if (e.key === 'Home' || e.key === 'r' || e.key === 'R') {
       resetView();
     } else {
@@ -716,8 +721,17 @@ export function initDevice3DViewer(options) {
     targetPitch = DEFAULT_PITCH;
   }
 
+  function viewSurface() {
+    currentYaw = normalizeAngle(currentYaw);
+    targetYaw = BOTTOM_VIEW_YAW;
+    targetPitch = BOTTOM_VIEW_PITCH;
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener('click', resetView);
+  }
+  if (surfaceBtn) {
+    surfaceBtn.addEventListener('click', viewSurface);
   }
 
   var labelsVisible = true;
@@ -932,7 +946,8 @@ export function initDevice3DViewer(options) {
         rafId = 0;
       }
     },
-    resetView: resetView
+    resetView: resetView,
+    viewSurface: viewSurface
   };
 }
 
