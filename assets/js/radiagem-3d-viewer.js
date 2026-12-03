@@ -623,7 +623,7 @@ export function initDevice3DViewer(options) {
     return { line: line, dot: dot };
   }
 
-  var modelSpec = buildSceneModel(stage, createLeaderPair);
+  var modelSpec = buildSceneModel(stage, createLeaderPair, options);
   var assembly = modelSpec.assembly;
   scene.add(assembly);
 
@@ -910,6 +910,14 @@ export function initDevice3DViewer(options) {
 
   function tick() {
     if (!active) return;
+    if (typeof modelSpec.onFrame === 'function') {
+      modelSpec.onFrame();
+    }
+    var desiredZ = getCameraZ(stage.clientWidth || 320);
+    if (Math.abs(desiredZ - camera.position.z) > 0.005) {
+      camera.position.z += (desiredZ - camera.position.z) * 0.16;
+    }
+
     currentYaw += (targetYaw - currentYaw) * 0.16;
     currentPitch += (targetPitch - currentPitch) * 0.16;
 
