@@ -201,4 +201,12 @@
     'buildTeleSttcModel',
     'تعذر تهيئة نموذج Tele-STTC ثلاثي الأبعاد.'
   );
+
+  setupProbeViewer(
+    '[data-spir-ace-3d-toggle]',
+    'spir-ace-3d-panel',
+    './spir-ace-3d-model.js',
+    'buildSpirAceModel',
+    'تعذر تهيئة نموذج SPIR-Ace ثلاثي الأبعاد.'
+  );
 })();
