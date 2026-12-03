@@ -273,14 +273,76 @@
     </div>
     <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية تقريبية. الواجهة والمجس وجهة التوصيل مستندة إلى صورة الجهاز في الدرس، و<a href="../assets/refs/03d-radiagem-2000-guide-public.pdf" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) <bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية</a> (مكونات الجهاز وجهة التوصيل ص <bdi dir="ltr">6</bdi>، صور وتفاصيل مجس <bdi dir="ltr">SG-2R</bdi> ص <bdi dir="ltr">12</bdi>–<bdi dir="ltr">13</bdi>، التوصيل بالكابل ص <bdi dir="ltr">20</bdi>، زر تمييز الطاقة ص <bdi dir="ltr">22</bdi>)، و<a href="../references.html#ref-amman-detectors">عرض نظرة عامة على أجهزة الكشف الإشعاعي، ص <bdi dir="ltr">14</bdi></a>؛ أما الظهر فهو تمثيل توضيحي لحجرة البطارية المذكورة في وثيقة اعتماد الطراز رقم <bdi dir="ltr">59275-14</bdi> ودليل الدورة (<bdi dir="ltr">03d</bdi> ص <bdi dir="ltr">6</bdi>)، وشكل الغطاء والمثبتات تقريبي.</p>
   </div>
-  <figure class="device-card">
+  <figure class="device-card" id="card-sabg-15">
     <div class="device-img"><img src="../assets/img/devices/sabg-15.jpg" alt="صورة مجس SABG-15+ الدائري بمقبض أبيض" width="243" height="181" loading="lazy" decoding="async"></div>
-    <figcaption><strong class="device-name"><bdi>SABG-15+</bdi></strong><span class="device-role">مجس لرصد تلوث الأسطح بألفا وبيتا وغاما.</span><a class="btn-doc" href="../assets/docs/sabg-15-plus.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SABG-15+، يفتح في تبويب جديد</span></a></figcaption>
+    <figcaption><strong class="device-name"><bdi>SABG-15+</bdi></strong><span class="device-role">مجس لرصد تلوث الأسطح بألفا وبيتا وغاما.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-sabg15-3d-toggle aria-expanded="false" aria-controls="sabg15-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/sabg-15-plus.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SABG-15+، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <figure class="device-card">
+  <div class="radiagem-3d-panel" id="sabg15-3d-panel" hidden>
+    <div class="radiagem-3d-head">
+      <div class="radiagem-3d-title-wrap">
+        <h4>مجس <bdi dir="ltr">SABG-15+</bdi></h4>
+        <span class="edu-badge">نموذج توضيحي</span>
+      </div>
+      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+    </div>
+    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="radiagem-3d-controls">
+      <div class="radiagem-3d-btns">
+        <button type="button" class="btn btn-outline" data-radiagem-3d-surface>عرض سطح القياس</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+      </div>
+      <p class="radiagem-3d-hint">اسحب بالفأرة أو أفقيًا باللمس للتدوير <bdi dir="ltr">360°</bdi> في الاتجاهين، أو استخدم زر «عرض سطح القياس» ومفاتيح الأسهم (← ↑ ↓ →) عند التركيز، ومفتاح <kbd>R</kbd> لإعادة المنظور.</p>
+    </div>
+    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SABG-15+. استخدم مفاتيح الأسهم للتدوير ومفتاح R لإعادة المنظور.">
+      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
+      <span class="radiagem-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس الدائري (15.5 سم²)</small></span>
+    </div>
+    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
+      <div class="radiagem-3d-fallback-img">
+        <img src="../assets/img/devices/sabg-15.jpg" alt="صورة مجس SABG-15+ الدائري بمقبض أبيض" width="243" height="181">
+      </div>
+      <ul class="radiagem-3d-legend">
+        <li><strong>سطح القياس:</strong> الوجه الحساس الدائري في أسفل الرأس الدائري بمساحة كشف <bdi dir="ltr">15.5</bdi> سم² وشبكة حماية معدنية.</li>
+      </ul>
+    </div>
+    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية، ويظهر المجس بدون الغطاء الأسود لإبراز الوجه الحساس الدائري في الأسفل. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=13" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">13</bdi> (الصفحة المطبوعة <bdi dir="ltr">12</bdi>)</a>.</p>
+  </div>
+  <figure class="device-card" id="card-sab-100">
     <div class="device-img"><img src="../assets/img/devices/sab-100.jpg" alt="صورة مجس SAB-100 بقاعدته المسطحة العريضة" width="540" height="405" loading="lazy" decoding="async"></div>
-    <figcaption><strong class="device-name"><bdi>SAB-100</bdi></strong><span class="device-role">مجس ألفا وبيتا بمساحة سطح كبيرة لرصد التلوث.</span><a class="btn-doc" href="../assets/docs/sab-100.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SAB-100، يفتح في تبويب جديد</span></a></figcaption>
+    <figcaption><strong class="device-name"><bdi>SAB-100</bdi></strong><span class="device-role">مجس ألفا وبيتا بمساحة سطح كبيرة لرصد التلوث.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-sab100-3d-toggle aria-expanded="false" aria-controls="sab100-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/sab-100.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SAB-100، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
+  <div class="radiagem-3d-panel" id="sab100-3d-panel" hidden>
+    <div class="radiagem-3d-head">
+      <div class="radiagem-3d-title-wrap">
+        <h4>مجس <bdi dir="ltr">SAB-100</bdi></h4>
+        <span class="edu-badge">نموذج توضيحي</span>
+      </div>
+      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+    </div>
+    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="radiagem-3d-controls">
+      <div class="radiagem-3d-btns">
+        <button type="button" class="btn btn-outline" data-radiagem-3d-surface>عرض سطح القياس</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+      </div>
+      <p class="radiagem-3d-hint">اسحب بالفأرة أو أفقيًا باللمس للتدوير <bdi dir="ltr">360°</bdi> في الاتجاهين، أو استخدم زر «عرض سطح القياس» ومفاتيح الأسهم (← ↑ ↓ →) عند التركيز، ومفتاح <kbd>R</kbd> لإعادة المنظور.</p>
+    </div>
+    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SAB-100. استخدم مفاتيح الأسهم للتدوير ومفتاح R لإعادة المنظور.">
+      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
+      <span class="radiagem-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس المستطيل (100 سم²)</small></span>
+    </div>
+    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
+      <div class="radiagem-3d-fallback-img">
+        <img src="../assets/img/devices/sab-100.jpg" alt="صورة مجس SAB-100 بقاعدته المسطحة العريضة" width="540" height="405">
+      </div>
+      <ul class="radiagem-3d-legend">
+        <li><strong>سطح القياس:</strong> الوجه الحساس المستطيل في أسفل القاعدة العريضة بمساحة كشف <bdi dir="ltr">100</bdi> سم² وإطار وشبكة حماية معدنية.</li>
+      </ul>
+    </div>
+    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=14" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">14</bdi> (الصفحة المطبوعة <bdi dir="ltr">13</bdi>)</a>.</p>
+  </div>
   <figure class="device-card">
     <div class="device-img"><img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>Tele-STTC</bdi></strong><span class="device-role">مجس غاما على عمود تلسكوبي، يتيح القياس مع زيادة المسافة عن المصدر.</span><a class="btn-doc" href="../assets/docs/tele-sttc.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن Tele-STTC، يفتح في تبويب جديد</span></a></figcaption>
