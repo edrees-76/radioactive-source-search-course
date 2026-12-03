@@ -2,12 +2,12 @@
    الهدف: أن يعمل الموقع في قاعة التدريب دون إنترنت بعد زيارة واحدة.
 
    الاستراتيجية:
-   - صفحات HTML: الشبكة أولاً، وعند انقطاعها تُعرض النسخة المحفوظة.
-   - الملفات الثابتة (CSS/JS/الخطوط/الصور/three.js): «المحفوظ مع التحديث
-     في الخلفية» (stale-while-revalidate): تُعرض النسخة المحفوظة فوراً، وفي
-     الوقت نفسه تُجلب نسخة جديدة من الشبكة وتحل محلها في الذاكرة.
-     النتيجة: أي تعديل منشور يظهر للزائر في زيارته التالية تلقائياً.
-   - ملفات PDF: لا تُحفظ مسبقاً (حجمها كبير)، بل تُحفظ بعد فتحها أول مرة.
+   - صفحات HTML وملفات CSS وJS: الشبكة أولاً، وعند انقطاعها تُعرض النسخة
+     المحفوظة. هكذا تبقى الصفحة وملفاتها من الإصدار نفسه دائماً بعد أي نشر.
+   - الخطوط والصور وthree.js: «المحفوظ مع التحديث في الخلفية»
+     (stale-while-revalidate): تُعرض النسخة المحفوظة فوراً وتُحدَّث في الخلفية.
+   - ملفات PDF: لا تُحفظ مسبقاً (حجمها كبير). الشبكة أولاً، وتُحفظ نسختها
+     بعد فتحها لتعمل دون إنترنت؛ فإذا عُدّل ملف PDF بالاسم نفسه وصل التعديل.
 
    متى أرفع CACHE_VERSION؟ ليس مع كل تعديل؛ فقط عند حذف ملفات أو إعادة
    تسميتها (لتُمسح النسخ القديمة من الذاكرة)، أو لفرض حفظ مسبق جديد كامل.
@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v1';
+var CACHE_VERSION = 'v3';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -37,6 +37,7 @@ var PRECACHE = [
   'glossary.html',
   'references.html',
   'help.html',
+  'certificate.html',
 
   'assets/css/style.css',
 
@@ -47,6 +48,7 @@ var PRECACHE = [
   'assets/fonts/cairo-latin-700-normal.woff2',
   'assets/fonts/cairo-latin-800-normal.woff2',
 
+  'assets/js/certificate.js',
   'assets/js/detector-reader.js',
   'assets/js/glossary.js',
   'assets/js/inspector1000-3d-model.js',
@@ -54,6 +56,7 @@ var PRECACHE = [
   'assets/js/orphan-diagram.js',
   'assets/js/packeye-3d-model.js',
   'assets/js/quiz.js',
+  'assets/js/quiz-bank.js',
   'assets/js/radeye-3d-model.js',
   'assets/js/radiagem-2000-3d-model.js',
   'assets/js/radiagem-3d-loader.js',
@@ -66,8 +69,10 @@ var PRECACHE = [
   'assets/js/spir-ace-3d-model.js',
   'assets/js/tele-sttc-3d-model.js',
   'assets/js/two-accounts.js',
+  'assets/js/what-now.js',
   'assets/js/what-you-know.js',
   'assets/js/which-detector.js',
+  'assets/js/who-does-what.js',
   'assets/vendor/three.module.min.js',
 
   'assets/img/hero-field.webp',
@@ -157,29 +162,18 @@ self.addEventListener('activate', function (event) {
   );
 });
 
-/* الشبكة أولاً لصفحات HTML، ثم النسخة المحفوظة */
-function networkFirst(request) {
-  return fetch(request).then(function (response) {
+/* الشبكة أولاً (HTML وCSS وJS وPDF)، ثم النسخة المحفوظة عند انقطاعها */
+function networkFirst(event, request, cacheName) {
+  /* طلبات التنقل لا تقبل خيارات إضافية في fetch */
+  var pending = request.mode === 'navigate' ? fetch(request) : fetch(request, { cache: 'no-cache' });
+  return pending.then(function (response) {
     if (isCacheable(response)) {
-      putInCache(STATIC_CACHE, request, response.clone());
+      event.waitUntil(putInCache(cacheName, request, response.clone()));
     }
     return response;
   }).catch(function () {
     return caches.match(request, { ignoreSearch: true }).then(function (cached) {
       return cached || Response.error();
-    });
-  });
-}
-
-/* المحفوظ أولاً لملفات PDF: تُحفظ بعد فتحها أول مرة ثم تُعرض من الذاكرة */
-function cacheFirst(request, cacheName) {
-  return caches.match(request).then(function (cached) {
-    if (cached) return cached;
-    return fetch(request).then(function (response) {
-      if (isCacheable(response)) {
-        putInCache(cacheName, request, response.clone());
-      }
-      return response;
     });
   });
 }
@@ -214,11 +208,11 @@ self.addEventListener('fetch', function (event) {
   if (request.headers.has('range')) return;
 
   if (isPdf(url)) {
-    event.respondWith(cacheFirst(request, DOCS_CACHE));
+    event.respondWith(networkFirst(event, request, DOCS_CACHE));
     return;
   }
-  if (isHtmlNavigation(request)) {
-    event.respondWith(networkFirst(request));
+  if (isHtmlNavigation(request) || /\.(?:css|js|mjs|html)$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(event, request, STATIC_CACHE));
     return;
   }
   event.respondWith(staleWhileRevalidate(event, request));

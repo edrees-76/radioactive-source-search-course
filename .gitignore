@@ -1,7 +1,6 @@
-node_modules/
+node_modules
 test-results/
 playwright-report/
 blob-report/
-
-# حزمة التدريب (scripts/build-offline-bundle.py)
 dist/
+__pycache__/

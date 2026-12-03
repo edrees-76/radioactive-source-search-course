@@ -67,3 +67,27 @@ test.describe('Broken local links', () => {
     });
   }
 });
+
+// 3) قائمة PRECACHE في sw.js تطابق الصفحات وملفات CSS/JS/الخطوط/الصور/three.js
+//    (ملف جديد غير مضاف إليها لا يعمل دون إنترنت). نفس قاعدة scripts/build-offline-bundle.py
+test('sw.js PRECACHE matches site files', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const m = src.match(/var PRECACHE = \[([\s\S]*?)\];/);
+  expect(m, 'PRECACHE list not found in sw.js').toBeTruthy();
+  const listed = [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]).filter((p) => p !== './');
+
+  const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    return e.isDirectory() ? walk(rel) : [rel];
+  });
+  const assetDirs = ['assets/css', 'assets/js', 'assets/img', 'assets/fonts', 'assets/vendor'];
+  const expected = [
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
+    ...fs.readdirSync(path.join(ROOT, 'lessons')).filter((f) => f.endsWith('.html')).map((f) => `lessons/${f}`),
+    ...assetDirs.flatMap((d) => walk(d)).filter((f) => !/\.(txt|md)$/i.test(f)),
+  ];
+  const missing = expected.filter((f) => !listed.includes(f));
+  const stale = listed.filter((f) => !fs.existsSync(path.join(ROOT, f)));
+  expect(missing, 'files missing from PRECACHE in sw.js').toEqual([]);
+  expect(stale, 'PRECACHE lists files that do not exist').toEqual([]);
+});

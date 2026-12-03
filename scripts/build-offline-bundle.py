@@ -25,7 +25,10 @@ TOP = 'course-offline'
 PORT = 8765
 
 EXCLUDE_DIRS = {'.git', 'node_modules', 'tests', 'dist', 'scripts',
-                'testsprite_tests', '__pycache__', '.github', '.vscode', '.idea'}
+                'testsprite_tests', '__pycache__', '.github', '.vscode', '.idea',
+                'playwright-report', 'test-results', 'blob-report'}
+# ملفات التطوير في الجذر لا تدخل حزمة التدريب
+EXCLUDE_ROOT_FILES = {'package.json', 'package-lock.json', 'playwright.config.js'}
 EXCLUDE_EXT = {'.pyc', '.zip'}
 # امتدادات مضغوطة أصلاً: تُخزَّن دون ضغط لتسريع البناء والفك
 STORED_EXT = {'.pdf', '.webp', '.jpg', '.jpeg', '.png', '.woff2', '.zip'}
@@ -184,6 +187,8 @@ def collect_files():
                 continue  # .git (ملف في worktree) و .gitignore وغيرها
             if os.path.splitext(name)[1].lower() in EXCLUDE_EXT:
                 continue
+            if dirpath == ROOT and name in EXCLUDE_ROOT_FILES:
+                continue
             full = os.path.join(dirpath, name)
             files.append(os.path.relpath(full, ROOT).replace(os.sep, '/'))
     return files
@@ -206,7 +211,8 @@ def check_precache(files):
             errors.append('sw.js يحفظ ملفاً غير موجود: ' + path)
     for path in files:
         in_dirs = any(path.startswith(d + '/') for d in PRECACHE_DIRS)
-        is_page = path.endswith('.html')
+        # الصفحات: ملفات HTML في الجذر وفي lessons/ فقط
+        is_page = path.endswith('.html') and (path.count('/') == 0 or path.startswith('lessons/'))
         if (in_dirs or is_page) and os.path.splitext(path)[1].lower() not in PRECACHE_SKIP_EXT:
             if path not in listed:
                 errors.append('ملف غير موجود في PRECACHE داخل sw.js: ' + path)
@@ -214,6 +220,11 @@ def check_precache(files):
 
 
 def main():
+    # طباعة العربية دون أخطاء ترميز في نافذة أوامر ويندوز
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except (AttributeError, ValueError):
+        pass
     files = collect_files()
     errors = check_precache(files)
     if errors:
@@ -221,6 +232,9 @@ def main():
             print('خطأ: ' + e)
         print('عدّل قائمة PRECACHE في sw.js (وارفع CACHE_VERSION) ثم أعد التشغيل.')
         return 1
+    if '--check' in sys.argv:
+        print('قائمة PRECACHE مطابقة للملفات.')
+        return 0
 
     os.makedirs(DIST, exist_ok=True)
     tmp = ZIP_PATH + '.tmp'

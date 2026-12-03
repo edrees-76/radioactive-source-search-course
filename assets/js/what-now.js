@@ -193,12 +193,12 @@
         '<span class="wyk-progress">الخطوة ' + (state.index + 1) + " من " + STEPS.length + "</span>" +
         '<span class="edu-badge">سيناريو تدريبي · دور الشاهد</span>' +
       "</div>" +
-      '<div class="wyk-scenario">' +
+      '<div class="wyk-scenario" id="wn-scenario-text">' +
         '<span class="wyk-scenario-label">' + item.title + "</span>" +
         item.scenario +
       "</div>" +
       '<div class="sr-stage-box">' +
-        '<fieldset class="fq-fieldset">' +
+        '<fieldset class="fq-fieldset" aria-describedby="wn-scenario-text">' +
           '<legend class="fq-question">' + item.question + "</legend>" +
           '<div class="fq-options">' + optionsHtml + "</div>" +
         "</fieldset>" +

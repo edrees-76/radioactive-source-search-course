@@ -165,12 +165,12 @@
         '<span class="wyk-progress">المهمة ' + (state.index + 1) + " من " + TASKS.length + "</span>" +
         '<span class="edu-badge">نشاط تفاعلي · أدوار الفريق</span>' +
       "</div>" +
-      '<div class="wyk-scenario">' +
+      '<div class="wyk-scenario" id="wdw-task-text">' +
         '<span class="wyk-scenario-label">' + item.title + ":</span>" +
         item.task +
       "</div>" +
       '<div class="sr-stage-box">' +
-        '<fieldset class="fq-fieldset">' +
+        '<fieldset class="fq-fieldset" aria-describedby="wdw-task-text">' +
           '<legend class="fq-question">مَن المسؤول عن هذه المهمة في خطة البحث؟</legend>' +
           '<div class="fq-options">' + optionsHtml + "</div>" +
         "</fieldset>" +

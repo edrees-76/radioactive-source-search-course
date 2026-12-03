@@ -219,7 +219,7 @@
     var body = el('div', { class: 'fq-body' });
 
     if (q.scenario) {
-      body.appendChild(el('div', { class: 'sim-scene fq-scene' }, [
+      body.appendChild(el('div', { class: 'sim-scene fq-scene', id: 'fq-scenario-text' }, [
         el('p', { text: 'الموقف: ' + q.scenario, style: 'margin:0' })
       ]));
     }
@@ -228,7 +228,9 @@
       body.appendChild(buildChartFigure(q));
     }
 
-    var fieldset = el('fieldset', { class: 'fq-fieldset' });
+    var fieldset = el('fieldset', q.scenario
+      ? { class: 'fq-fieldset', 'aria-describedby': 'fq-scenario-text' }
+      : { class: 'fq-fieldset' });
     var legend = el('legend', { class: 'fq-question', text: q.question });
     fieldset.appendChild(legend);
 
