@@ -66,7 +66,7 @@
     if (emptyBox) {
       emptyBox.hidden = visibleCount > 0;
       if (visibleCount === 0 && emptyMsg) {
-        emptyMsg.textContent = 'لم نعثر على مصطلح يطابق «' + raw.trim() + '». جرّب كلمة أخرى أو امسح البحث لعرض المصطلحات الستة.';
+        emptyMsg.textContent = 'لم نعثر على مصطلح يطابق «' + raw.trim() + '». جرّب كلمة أخرى أو امسح البحث لعرض جميع المصطلحات.';
       }
     }
   }

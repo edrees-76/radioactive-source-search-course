@@ -4645,3 +4645,9 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
     padding: .2rem .45rem;
   }
 }
+
+/* ===== المرحلة 5: رموز الكميات التشغيلية في القاموس =====
+   يمنع انكسار الرمز (مثل H*(10) وHp(10)) على سطرين في الشاشات الضيقة. */
+.gl-symbol {
+  white-space: nowrap;
+}
