@@ -209,4 +209,12 @@
     'buildSpirAceModel',
     'تعذر تهيئة نموذج SPIR-Ace ثلاثي الأبعاد.'
   );
+
+  setupProbeViewer(
+    '[data-packeye-3d-toggle]',
+    'packeye-3d-panel',
+    './packeye-3d-model.js',
+    'buildPackeyeModel',
+    'تعذر تهيئة نموذج PackEye FHT1377 ثلاثي الأبعاد.'
+  );
 })();
