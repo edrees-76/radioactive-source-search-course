@@ -1,4 +1,5 @@
-/* الاختبار الختامي: «اختبر فهمك» — 5 أسئلة مستقلة عن درجة المحاكاة وحفظ آخر درس */
+/* الاختبار الختامي: «اختبر فهمك» — 10 أسئلة تُسحب من بنك الأسئلة (سؤالان من كل درس)،
+   مستقل عن درجة المحاكاة وحفظ آخر درس. بنك الأسئلة في assets/js/quiz-bank.js */
 (function () {
   'use strict';
 
@@ -6,121 +7,87 @@
   var liveEl = document.getElementById('fq-live');
   if (!stage || !liveEl) return;
 
-  var LETTERS = ['أ', 'ب', 'ج'];
+  var BANK = window.FQ_BANK;
+  if (!BANK || !BANK.length) {
+    stage.innerHTML = '';
+    var missing = document.createElement('p');
+    missing.className = 'noscript-note';
+    missing.textContent = 'تعذّر تحميل أسئلة الاختبار. أعد تحميل الصفحة ثم حاول مرة أخرى.';
+    stage.appendChild(missing);
+    return;
+  }
 
-  var QUESTIONS = [
-    {
-      id: 'q1',
-      lessonLabel: 'الدرس الأول — التعرّض والتلوّث',
-      scenario: 'تعرّض شخص لإشعاع صادر عن مصدر مختوم سليم، دون انتقال مادة مشعة إليه.',
-      question: 'كيف تصف الموقف؟',
-      options: [
-        'حدث تلوّث إشعاعي لأن الشخص تلقى إشعاعًا من المصدر.',
-        'حدث تعرّض إشعاعي دون تلوّث إشعاعي.',
-        'حدث تعرّض وتلوّث معًا بمجرد وجود مصدر مختوم في المكان.'
-      ],
-      correct: 1,
-      explain: 'يمكن أن يصل الإشعاع إلى الشخص دون انتقال المادة المشعة إليه، فالمصدر المختوم السليم يبعث إشعاعًا دون أن ينشر مادة مشعة. أما التلوّث الإشعاعي فيعني وجود المادة المشعة في مكان غير مقصود، مثل على الجسم أو الملابس أو داخله.',
-      wrongReasons: {
-        0: 'نص السؤال يذكر أن المصدر مختوم سليم ولم تنتقل مادة مشعة إلى الشخص؛ وتلقي الإشعاع وحده يصف التعرّض الإشعاعي لا التلوّث.',
-        2: 'وجود مصدر مختوم سليم قد يسبّب تعرّضًا إذا وصل إشعاعه إلى الشخص، لكنه لا يسبّب تلوّثًا ما لم تخرج مادة مشعة وتنتقل إلى مكان غير مقصود.'
-      },
-      reviewHref: 'lessons/01.html#exposure-vs-contamination',
-      reviewLabel: 'مراجعة قسم «التعرّض الإشعاعي والتلوّث الإشعاعي» في الدرس الأول'
-    },
-    {
-      id: 'q2',
-      lessonLabel: 'الدرس الثاني — قراءة شاشة الكاشف',
-      scenario: null,
-      hasChart: true,
-      chartCaption: 'وصف الرسم: يوضح الرسم الزمني ارتفاعًا تدريجيًا في معدل العدّ الذي يسجله الكاشف من نحو 15 عدّة في الثانية (cps) إلى نحو 85 عدّة في الثانية خلال دقيقة واحدة — مثال تعليمي افتراضي.',
-      question: 'ما الذي يمكنك قوله اعتمادًا على الرسم وحده؟',
-      options: [
-        'ارتفع معدل العدّ الذي سجّله الكاشف.',
-        'الكاشف اقترب من مصدر مشع معيّن في المكان.',
-        'المادة المشعة هي مصدر صناعي خطير.'
-      ],
-      correct: 0,
-      explain: 'الرسم يبيّن تغيّر القراءة التي سجّلها الكاشف فقط، أما سبب الارتفاع وهوية المادة فيحتاجان إلى تحقق.',
-      wrongReasons: {
-        1: 'الرسم يبيّن تغيّر معدل العدّ عبر الزمن فقط، ولا يثبت سبب هذا الارتفاع (مثل الاقتراب من مصدر أو تغيّر الظروف)، فذلك استنتاج يحتاج إلى تحقق.',
-        2: 'ارتفاع معدل العدّ وحده لا يحدّد هوية النظير أو نوع المادة أو مستوى خطورتها؛ فالتعرّف على النظير يتطلب تحليلًا طيفيًا وتحققًا مختصًا.'
-      },
-      reviewHref: 'lessons/02.html#what-you-know',
-      reviewLabel: 'مراجعة تمرين «ماذا تعرف فعلًا؟» في الدرس الثاني'
-    },
-    {
-      id: 'q3',
-      lessonLabel: 'الدرس الثالث — الاستعداد والتخطيط',
-      scenario: null,
-      question: 'لماذا يُحدَّد دور كل مشارك وآلية التواصل في خطة مكتوبة قبل بدء البحث الميداني؟',
-      options: [
-        'ليتمكّن أي عضو من تبديل دوره وتنفيذ مهام الآخرين دون تنسيق مسبق.',
-        'للاستغناء عن إذن الدخول والتنسيق مع ممثل المنشأة في الموقع.',
-        'لضمان وضوح المسؤوليات، ومعرفة كل عضو كيفية التواصل ومتى يتوقف العمل.'
-      ],
-      correct: 2,
-      explain: 'بحسب الدرس الثالث، لا يبدأ البحث بجهاز قياس في الميدان، بل بقرار من الجهة الرقابية وخطة مكتوبة تحدد من سيشارك، وما دوره، وكيف سيتواصل الجميع، ومتى يتوقف العمل، مما يضمن وضوح الدور والتنسيق المسبق قبل التنفيذ.',
-      wrongReasons: {
-        0: 'نص الدرس يؤكد أن لكل عضو دورًا واضحًا ومحددًا في الخطة المكتوبة، وليس تبديل الأدوار أو العمل دون تنسيق مسبق.',
-        1: 'الخطة المكتوبة لا تُغني عن التنسيق مع المنشأة؛ إذ ينص الدرس على الحصول على إذن دخول كتابي والاستعانة بممثل المنشأة وخرائط الموقع قبل المهمة.'
-      },
-      reviewHref: 'lessons/03.html#why',
-      reviewLabel: 'مراجعة قسم «لماذا نخطط أولًا؟» في الدرس الثالث'
-    },
-    {
-      id: 'q4',
-      lessonLabel: 'الدرس الرابع — دور الفريق المختص',
-      scenario: null,
-      question: 'بعد بلاغ عن جسم مشتبه فيه، من يتولى تقييم الخطر واتخاذ القرار بشأن تأمين الموقع؟',
-      options: [
-        'الشاهد الذي اكتشف الجسم بالتعاون مع زملائه في الموقع.',
-        'الفريق المختص وفق إجراءات الجهة المسؤولة.',
-        'مالك المنشأة وحده دون التنسيق مع الجهة الرقابية.'
-      ],
-      correct: 1,
-      explain: 'ينقل الشاهد ما لاحظه من مكان آمن، ويتولى الفريق الميداني المختص تقييم المخاطر وتأمين المصدر بالتنسيق مع الجهة الرقابية ووفق إجراءاتها.',
-      wrongReasons: {
-        0: 'دور الشاهد أو الجمهور يقتصر على عدم الاقتراب وعدم اللمس وإبعاد الآخرين والإبلاغ من مكان آمن، وليس تقييم الخطر أو تأمين الموقع.',
-        2: 'تقييم المخاطر وتأمين المصدر مسؤولية الفريق الميداني المختص بالتنسيق مع الجهة الرقابية ووفق إجراءاتها، وليس قرارًا منفردًا لمالك المنشأة.'
-      },
-      reviewHref: 'lessons/04.html#who',
-      reviewLabel: 'مراجعة قسم «لمن هذه المهام؟» في الدرس الرابع'
-    },
-    {
-      id: 'q5',
-      lessonLabel: 'الدرس الخامس — «كوّن بلاغك»',
-      scenario: 'أخبر زميل الشاهد بأن الشحنة وصلت صباحًا، والشاهد لم ير وصولها.',
-      question: 'أي صياغة تنقل المعلومة بدقة؟',
-      options: [
-        '«أخبرني زميل أن الشحنة وصلت صباح اليوم».',
-        '«وصلت الشحنة صباح اليوم، وقد شاهدت ذلك بنفسي».',
-        '«أنا متأكد أن الشحنة وصلت صباح اليوم دون الحاجة لذكر المصدر».'
-      ],
-      correct: 0,
-      explain: 'بهذه الصياغة يعرف متلقي البلاغ مصدر المعلومة ويميّزها عمّا شاهده المبلّغ بنفسه، وهو ما يطبّقه تمرين «كوّن بلاغك» بنسب المعلومة المنقولة إلى قائلها.',
-      wrongReasons: {
-        1: 'نص السؤال يذكر بوضوح أن الشاهد لم يرَ وصول الشحنة، لذا فإن الإفادة بأنه شاهد وصولها بنفسه غير دقيقة.',
-        2: 'الجزم بمعلومة منقولة دون نسبتها إلى قائلها يخلط بين ما لاحظه الشاهد بنفسه وما سمعه من غيره.'
-      },
-      reviewHref: 'lessons/05.html#simulation',
-      reviewLabel: 'مراجعة «المحاكاة: بلاغ من ساحة خردة» في الدرس الخامس'
-    }
-  ];
+  var LETTERS = ['أ', 'ب', 'ج'];
+  var LESSON_COUNT = 5;
+  var PER_LESSON = 2;
+  var PASS_MARK = 8;
+  var CERT_KEY = 'rss_quiz_certificate';
+  var CERT_NAME_MAX = 80;
 
   var state;
+  var lastDrawKey = '';
+
+  // خلط Fisher–Yates لنسخة من المصفوفة باستخدام Math.random
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  // ترتيب عرض الخيارات: مصفوفة من الفهارس الأصلية (الحروف أ/ب/ج تبقى ثابتة في مواضعها)
+  function optionOrder(q) {
+    return shuffle(q.options.map(function (_, i) { return i; }));
+  }
+
+  // سحب سؤالين عشوائيين من كل درس، مرتّبة حسب الدروس
+  function drawItems() {
+    var items;
+    var key;
+    var attempts = 0;
+    do {
+      items = [];
+      for (var lesson = 1; lesson <= LESSON_COUNT; lesson++) {
+        var pool = [];
+        BANK.forEach(function (q, bi) {
+          if (q.lesson === lesson) pool.push(bi);
+        });
+        shuffle(pool).slice(0, PER_LESSON).forEach(function (bi) {
+          items.push({ bankIndex: bi, order: optionOrder(BANK[bi]) });
+        });
+      }
+      key = items.map(function (it) { return BANK[it.bankIndex].id; }).join(',');
+      attempts += 1;
+    } while (key === lastDrawKey && attempts < 20);
+    lastDrawKey = key;
+    return items;
+  }
+
+  function itemAt(pos) {
+    return state.items[state.activeIndices[pos]];
+  }
 
   function reset() {
+    var items = drawItems();
     state = {
       mode: 'full',
-      activeIndices: QUESTIONS.map(function (_, i) { return i; }),
+      items: items,
+      activeIndices: items.map(function (_, i) { return i; }),
       index: 0,
       selected: null,
       submitted: false,
       validationError: false,
       results: [],
       originalScore: null,
-      originalWrongIndices: []
+      originalTotal: items.length,
+      originalWrongIndices: [],
+      originalPassed: false,
+      passedAt: null,
+      certFormOpen: false
     };
     renderQuestion('heading');
   }
@@ -129,11 +96,17 @@
     if (!state.originalWrongIndices || !state.originalWrongIndices.length) return;
     state.mode = 'review';
     state.activeIndices = state.originalWrongIndices.slice();
+    // الأسئلة نفسها، مع إعادة خلط ترتيب الخيارات
+    state.activeIndices.forEach(function (itemIdx) {
+      var it = state.items[itemIdx];
+      it.order = optionOrder(BANK[it.bankIndex]);
+    });
     state.index = 0;
     state.selected = null;
     state.submitted = false;
     state.validationError = false;
     state.results = [];
+    state.certFormOpen = false;
     renderQuestion('heading');
     announce('بدأت مراجعة الأسئلة التي تحتاج تثبيتًا. السؤال 1 من ' + state.activeIndices.length + '.');
   }
@@ -157,7 +130,7 @@
     return node;
   }
 
-  function buildChartFigure() {
+  function buildChartFigure(q) {
     var fig = el('figure', { class: 'fq-chart-card' });
 
     var head = el('div', { class: 'fq-chart-head' }, [
@@ -204,7 +177,7 @@
 
     var cap = el('figcaption', {
       class: 'fq-chart-caption',
-      text: QUESTIONS[1].chartCaption
+      text: q.chartCaption
     });
     fig.appendChild(cap);
 
@@ -222,8 +195,8 @@
   }
 
   function renderQuestion(focusMode, justSubmitted) {
-    var qIdx = state.activeIndices[state.index];
-    var q = QUESTIONS[qIdx];
+    var item = itemAt(state.index);
+    var q = BANK[item.bankIndex];
     var total = state.activeIndices.length;
     var isReview = state.mode === 'review';
     stage.innerHTML = '';
@@ -246,24 +219,28 @@
     var body = el('div', { class: 'fq-body' });
 
     if (q.scenario) {
-      body.appendChild(el('div', { class: 'sim-scene fq-scene' }, [
+      body.appendChild(el('div', { class: 'sim-scene fq-scene', id: 'fq-scenario-text' }, [
         el('p', { text: 'الموقف: ' + q.scenario, style: 'margin:0' })
       ]));
     }
 
     if (q.hasChart) {
-      body.appendChild(buildChartFigure());
+      body.appendChild(buildChartFigure(q));
     }
 
-    var fieldset = el('fieldset', { class: 'fq-fieldset' });
+    var fieldset = el('fieldset', q.scenario
+      ? { class: 'fq-fieldset', 'aria-describedby': 'fq-scenario-text' }
+      : { class: 'fq-fieldset' });
     var legend = el('legend', { class: 'fq-question', text: q.question });
     fieldset.appendChild(legend);
 
     var optionsList = el('div', { class: 'fq-options' });
-    q.options.forEach(function (optText, idx) {
-      var inputId = q.id + '-opt-' + idx;
-      var isSelected = state.selected === idx;
-      var isCorrect = idx === q.correct;
+    // pos = موضع العرض (يحدد الحرف)، orig = الفهرس الأصلي في البنك (يحدد الصحة والتعليل)
+    item.order.forEach(function (orig, pos) {
+      var optText = q.options[orig];
+      var inputId = q.id + '-opt-' + pos;
+      var isSelected = state.selected === orig;
+      var isCorrect = orig === q.correct;
 
       var labelCls = 'fq-option';
       if (isSelected) labelCls += ' is-selected';
@@ -277,7 +254,7 @@
         type: 'radio',
         name: q.id,
         id: inputId,
-        value: String(idx),
+        value: String(orig),
         class: 'fq-radio'
       });
       if (isSelected) radio.checked = true;
@@ -285,7 +262,7 @@
 
       radio.addEventListener('change', function () {
         if (state.submitted) return;
-        state.selected = idx;
+        state.selected = orig;
         state.validationError = false;
         renderQuestion();
         var renewed = document.getElementById(inputId);
@@ -293,7 +270,7 @@
       });
 
       label.appendChild(radio);
-      label.appendChild(el('span', { class: 'fq-letter', 'aria-hidden': 'true', text: LETTERS[idx] }));
+      label.appendChild(el('span', { class: 'fq-letter', 'aria-hidden': 'true', text: LETTERS[pos] }));
       label.appendChild(el('span', { class: 'fq-opt-text', text: optText }));
 
       if (state.submitted) {
@@ -386,7 +363,7 @@
         state.validationError = false;
         var ok = state.selected === q.correct;
         state.results[state.index] = {
-          questionIndex: qIdx,
+          itemIndex: state.activeIndices[state.index],
           chosen: state.selected,
           correct: ok
         };
@@ -415,17 +392,153 @@
     }
   }
 
-  function formatReviewSummary(correctCount, totalCount) {
+  // Arabic counted-noun phrase for "question(s)": 1 → سؤال واحد، 2 → سؤالين،
+  // 3–10 → n أسئلة، 11+ → n سؤالًا.
+  function formatQuestionCount(n) {
+    if (n === 1) return 'سؤال واحد';
+    if (n === 2) return 'سؤالين';
+    if (n >= 3 && n <= 10) return n + ' أسئلة';
+    return n + ' سؤالًا';
+  }
+
+  // "أجبت إجابة صحيحة عن X من Y" with correct agreement (no trailing period).
+  function formatCorrectCount(correctCount, totalCount) {
     if (correctCount === 0) {
-      return 'لم تُجب إجابة صحيحة عن أي سؤال من ' + totalCount + ' في المراجعة.';
+      return 'لم تُجب إجابة صحيحة عن أي سؤال من ' + totalCount;
     }
-    if (correctCount === 1) {
-      return 'أجبت إجابة صحيحة عن سؤال واحد من ' + totalCount + ' في المراجعة.';
+    return 'أجبت إجابة صحيحة عن ' + formatQuestionCount(correctCount) + ' من ' + totalCount;
+  }
+
+  function formatReviewSummary(correctCount, totalCount) {
+    return formatCorrectCount(correctCount, totalCount) + ' في المراجعة.';
+  }
+
+  function passVerdictText(passed) {
+    return passed
+      ? 'اجتزت الاختبار'
+      : 'لم تجتز بعد — تحتاج ' + PASS_MARK + ' من ' + state.originalTotal;
+  }
+
+  function renderPassVerdict(passed) {
+    return el('p', { class: 'fq-pass-verdict ' + (passed ? 'is-pass' : 'is-fail') }, [
+      el('strong', { text: passVerdictText(passed) }),
+      document.createTextNode(passed
+        ? ' (درجة النجاح ' + PASS_MARK + ' من ' + state.originalTotal + ').'
+        : '.')
+    ]);
+  }
+
+  function saveCertificate(name) {
+    try {
+      window.sessionStorage.setItem(CERT_KEY, JSON.stringify({
+        name: name,
+        score: state.originalScore,
+        total: state.originalTotal,
+        date: state.passedAt
+      }));
+      return true;
+    } catch (e) {
+      return false;
     }
-    if (correctCount === 2) {
-      return 'أجبت إجابة صحيحة عن سؤالين من ' + totalCount + ' في المراجعة.';
+  }
+
+  function buildCertificateBlock() {
+    var wrap = el('div', { class: 'fq-cert' });
+    wrap.appendChild(el('h2', { class: 'fq-cert-title', text: 'شهادة إتمام التدريب' }));
+    wrap.appendChild(el('p', {
+      class: 'fq-cert-intro',
+      text: 'يمكنك طباعة شهادة إتمام تدريب إلكتروني ذاتي باسمك. لا تمثل الشهادة ترخيصًا أو تأهيلًا للعمل الميداني.'
+    }));
+
+    var toggle = el('button', {
+      type: 'button',
+      class: 'btn btn-outline',
+      id: 'fq-cert-toggle',
+      'aria-expanded': state.certFormOpen ? 'true' : 'false',
+      'aria-controls': 'fq-cert-panel',
+      text: 'اطبع شهادة إتمام'
+    });
+    wrap.appendChild(toggle);
+
+    var panel = el('div', { class: 'fq-cert-panel', id: 'fq-cert-panel' });
+    if (!state.certFormOpen) panel.hidden = true;
+
+    var form = el('form', { class: 'fq-cert-form', novalidate: 'novalidate' });
+    var field = el('div', { class: 'fq-cert-field' });
+    field.appendChild(el('label', { 'for': 'fq-cert-name', text: 'اسم المتدرّب كما سيظهر في الشهادة' }));
+    var input = el('input', {
+      type: 'text',
+      id: 'fq-cert-name',
+      name: 'trainee-name',
+      autocomplete: 'name',
+      maxlength: String(CERT_NAME_MAX),
+      'aria-describedby': 'fq-cert-hint',
+      dir: 'auto'
+    });
+    field.appendChild(input);
+    field.appendChild(el('p', {
+      class: 'fq-cert-hint',
+      id: 'fq-cert-hint',
+      text: 'لا يُرسل الاسم إلى أي خادم؛ يُحفظ مؤقتًا في هذا المتصفح لعرض الشهادة فقط.'
+    }));
+    var errEl = el('p', { class: 'fq-cert-error', id: 'fq-cert-error', role: 'alert' });
+    errEl.hidden = true;
+    field.appendChild(errEl);
+    form.appendChild(field);
+
+    var submit = el('button', { type: 'submit', class: 'btn btn-primary', id: 'fq-cert-open', text: 'افتح الشهادة للطباعة' });
+    form.appendChild(el('div', { class: 'fq-cert-actions' }, [submit]));
+    panel.appendChild(form);
+    wrap.appendChild(panel);
+
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'fq-cert-hint fq-cert-error');
+      input.focus();
     }
-    return 'أجبت إجابة صحيحة عن ' + correctCount + ' أسئلة من ' + totalCount + ' في المراجعة.';
+
+    toggle.addEventListener('click', function () {
+      state.certFormOpen = !state.certFormOpen;
+      panel.hidden = !state.certFormOpen;
+      toggle.setAttribute('aria-expanded', state.certFormOpen ? 'true' : 'false');
+      if (state.certFormOpen) input.focus();
+    });
+
+    input.addEventListener('input', function () {
+      if (!errEl.hidden) {
+        errEl.hidden = true;
+        input.removeAttribute('aria-invalid');
+        input.setAttribute('aria-describedby', 'fq-cert-hint');
+      }
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = input.value.replace(/\s+/g, ' ').trim().slice(0, CERT_NAME_MAX);
+      if (!name) {
+        showError('اكتب اسم المتدرّب أولًا.');
+        return;
+      }
+      if (!saveCertificate(name)) {
+        showError('تعذّر حفظ بيانات الشهادة في هذا المتصفح. تحقق من إعدادات التخزين ثم حاول مرة أخرى.');
+        return;
+      }
+      var win = null;
+      try {
+        win = window.open('certificate.html', '_blank');
+      } catch (e) {
+        win = null;
+      }
+      if (win) {
+        announce('فُتحت الشهادة في نافذة جديدة.');
+      } else {
+        window.location.href = 'certificate.html';
+      }
+    });
+
+    return wrap;
   }
 
   function renderResult() {
@@ -438,9 +551,12 @@
 
     if (!isReview) {
       state.originalScore = score;
+      state.originalTotal = total;
+      state.originalPassed = score >= PASS_MARK;
+      state.passedAt = state.originalPassed ? new Date().toISOString() : null;
       state.originalWrongIndices = [];
       state.results.forEach(function (r) {
-        if (r && !r.correct) state.originalWrongIndices.push(r.questionIndex);
+        if (r && !r.correct) state.originalWrongIndices.push(r.itemIndex);
       });
     }
 
@@ -464,23 +580,28 @@
       body.appendChild(reviewBox);
 
       var origBanner = el('div', { class: 'fq-original-score-box' }, [
-        el('span', { class: 'fq-original-badge', text: 'الدرجة الأصلية من ' + QUESTIONS.length }),
-        el('strong', { class: 'fq-original-num', text: state.originalScore + ' من ' + QUESTIONS.length }),
-        el('span', { class: 'fq-original-note', text: 'تبقى الدرجة الأصلية من آخر محاولة كاملة محفوظة كما هي ولا تتغير بالمراجعة.' })
+        el('span', { class: 'fq-original-badge', text: 'الدرجة الأصلية من ' + state.originalTotal }),
+        el('strong', { class: 'fq-original-num', text: state.originalScore + ' من ' + state.originalTotal }),
+        el('span', { class: 'fq-original-note', text: 'تبقى الدرجة الأصلية من آخر محاولة كاملة محفوظة كما هي ولا تتغير بالمراجعة. ' + passVerdictText(state.originalPassed) + '.' })
       ]);
       body.appendChild(origBanner);
     } else {
       var resultBox = el('div', { class: 'sim-result fq-result-box is-just-rendered', tabindex: '-1' }, [
-        el('div', { class: 'score', text: score + ' من ' + QUESTIONS.length }),
+        el('div', { class: 'score', text: score + ' من ' + total }),
+        renderPassVerdict(state.originalPassed),
         el('p', {
-          text: score === QUESTIONS.length
+          text: score === total
             ? 'أحسنت! أجبت عن جميع الأسئلة إجابة صحيحة.'
             : (wrongCount === 1
-              ? 'أجبت عن 4 أسئلة إجابة صحيحة، ويمكنك مراجعة السؤال الذي أخطأت فيه أدناه أو إعادته مباشرة.'
-              : 'أجبت عن ' + score + ' من ' + QUESTIONS.length + ' إجابة صحيحة. يمكنك إعادة أسئلة المراجعة فقط أو مراجعة روابط الدروس أدناه.')
+              ? formatCorrectCount(score, total) + '، ويمكنك مراجعة السؤال الذي أخطأت فيه أدناه أو إعادته مباشرة.'
+              : formatCorrectCount(score, total) + '. يمكنك إعادة أسئلة المراجعة فقط أو مراجعة روابط الدروس أدناه.')
         })
       ]);
       body.appendChild(resultBox);
+    }
+
+    if (state.originalPassed) {
+      body.appendChild(buildCertificateBlock());
     }
 
     body.appendChild(el('h2', {
@@ -489,8 +610,8 @@
     }));
 
     var list = el('ul', { class: 'fq-summary-list' });
-    state.activeIndices.forEach(function (qIdx, pos) {
-      var q = QUESTIONS[qIdx];
+    state.activeIndices.forEach(function (itemIdx, pos) {
+      var q = BANK[state.items[itemIdx].bankIndex];
       var res = state.results[pos];
       var ok = res && res.correct;
       var item = el('li', { class: 'fq-summary-item ' + (ok ? 'is-ok' : 'is-wrong') });
@@ -500,7 +621,7 @@
           class: 'fq-summary-badge ' + (ok ? 'is-ok' : 'is-wrong'),
           text: ok ? 'إجابة صحيحة' : 'تحتاج مراجعة'
         }),
-        el('strong', { text: 'السؤال ' + (qIdx + 1) + ': ' + q.lessonLabel })
+        el('strong', { text: 'السؤال ' + (itemIdx + 1) + ': ' + q.lessonLabel })
       ]);
       item.appendChild(top);
 
@@ -540,7 +661,7 @@
     });
     retryBtn.addEventListener('click', function () {
       reset();
-      announce('تمت إعادة الاختبار إلى السؤال الأول.');
+      announce('بدأ اختبار جديد بمجموعة أسئلة جديدة. السؤال 1 من ' + state.activeIndices.length + '.');
     });
     actions.push(retryBtn);
 
@@ -559,9 +680,9 @@
     var focusTarget = stage.querySelector('.fq-result-box');
     if (focusTarget) focusTarget.focus({ preventScroll: true });
     if (isReview) {
-      announce(formatReviewSummary(score, total) + ' الدرجة الأصلية ' + state.originalScore + ' من ' + QUESTIONS.length + '.');
+      announce(formatReviewSummary(score, total) + ' الدرجة الأصلية ' + state.originalScore + ' من ' + state.originalTotal + '.');
     } else {
-      announce('انتهى الاختبار. نتيجتك ' + score + ' من ' + QUESTIONS.length + '.');
+      announce('انتهى الاختبار. نتيجتك ' + score + ' من ' + total + '. ' + passVerdictText(state.originalPassed) + '.');
     }
   }
 

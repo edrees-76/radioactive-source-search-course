@@ -7,9 +7,7 @@
 <meta name="description" content="دليل سريع لاستخدام موقع دورة البحث وتأمين المصادر المشعة: الدخول، الدروس، قراءة شاشات الكواشف، المحاكاة، والمراجع.">
 <meta name="theme-color" content="#0A2E3B">
 <link rel="icon" type="image/svg+xml" href="assets/img/shield-mini.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap">
+<link rel="preload" href="assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -110,9 +108,9 @@
         <a class="help-jump-card" href="#progress-path"><strong>مسار التقدّم</strong><span>تحديد إكمال الدروس والمتابعة</span></a>
         <a class="help-jump-card" href="#lessons"><strong>الدروس والأنشطة</strong><span>الفهرس وأسئلة الفهم والرسوم</span></a>
         <a class="help-jump-card" href="#detector"><strong>اقرأ شاشة الكاشف</strong><span>الأجهزة، Inspector 1000، والتمرين</span></a>
-        <a class="help-jump-card" href="#glossary"><strong>قاموس المصطلحات المصوّر</strong><span>6 مصطلحات وبحث وروابط الدروس</span></a>
+        <a class="help-jump-card" href="#glossary"><strong>قاموس المصطلحات المصوّر</strong><span>8 مصطلحات وبحث وروابط الدروس</span></a>
         <a class="help-jump-card" href="#simulation"><strong>المحاكاة</strong><span>ساحة خردة و«كوّن بلاغك»</span></a>
-        <a class="help-jump-card" href="#final-quiz"><strong>اختبر فهمك</strong><span>الأسئلة الخمسة وروابط المراجعة</span></a>
+        <a class="help-jump-card" href="#final-quiz"><strong>اختبر فهمك</strong><span>عشرة أسئلة وروابط المراجعة</span></a>
         <a class="help-jump-card" href="#references"><strong>المراجع</strong><span>البحث وأنواع ملفات PDF</span></a>
         <a class="help-jump-card" href="#faq"><strong>أسئلة شائعة</strong><span>تنزيل PDF وزر المتابعة</span></a>
       </nav>
@@ -169,8 +167,8 @@
         <h2 id="glossary-h">قاموس المصطلحات المصوّر</h2>
         <p>تصل إلى <a href="glossary.html">صفحة قاموس المصطلحات المصوّر</a> مباشرةً من قائمة الموقع أعلى الصفحة (أو عبر زر <strong>«القائمة»</strong> على الهاتف):</p>
         <ol class="help-steps">
-          <li><strong>ستة مصطلحات أساسية:</strong> يضم القاموس ستة مصطلحات، لكل منها تعريف موجز ومثال من الدورة ورسم توضيحي.</li>
-          <li><strong>البحث ومسح البحث:</strong> اكتب كلمة مثل «التعرّض» أو اختصارًا مثل <bdi dir="ltr">cps</bdi> لتصفية البطاقات فورًا، واضغط زر <strong>«مسح البحث»</strong> (أو «مسح») لإعادة عرض المصطلحات الستة كاملة.</li>
+          <li><strong>ثمانية مصطلحات أساسية:</strong> يضم القاموس ثمانية مصطلحات، لكل منها تعريف موجز ومثال من الدورة ورسم توضيحي.</li>
+          <li><strong>البحث ومسح البحث:</strong> اكتب كلمة مثل «التعرّض» أو اختصارًا مثل <bdi dir="ltr">cps</bdi> لتصفية البطاقات فورًا، واضغط زر <strong>«مسح البحث»</strong> (أو «مسح») لإعادة عرض المصطلحات الثمانية كاملة.</li>
           <li><strong>الرجوع إلى الشرح في الدرس:</strong> أسفل كل بطاقة يوجد رابط <strong>«راجع الشرح في الدرس»</strong> الذي ينقلك مباشرةً إلى القسم المعني داخل الدرس.</li>
         </ol>
       </section>
@@ -188,12 +186,12 @@
 
       <section id="final-quiz" aria-labelledby="final-quiz-h">
         <h2 id="final-quiz-h">الاختبار الختامي «اختبر فهمك»</h2>
-        <p>اختبار قصير من خمسة أسئلة لمراجعة المفاهيم الأساسية بعد إتمام الدروس:</p>
+        <p>اختبار قصير من عشرة أسئلة تُختار عشوائيًا من بنك أسئلة الدروس الخمسة (سؤالان من كل درس)، لمراجعة المفاهيم الأساسية بعد إتمام الدروس. حدّ الاجتياز 8 من 10:</p>
         <ol class="help-steps">
           <li><strong>الوصول إلى الاختبار:</strong> اضغط زر <strong>«اختبر فهمك»</strong> في نهاية <a href="lessons/05.html">الدرس الخامس</a> بعد خلاصة المراجعة، أو من شاشة نتيجة محاكاة <strong>«بلاغ من ساحة خردة»</strong> (أو افتح <a href="quiz.html">صفحة الاختبار</a> مباشرة).</li>
-          <li><strong>الإجابة عن الأسئلة الخمسة:</strong> يظهر سؤال واحد في كل مرة مع ثلاثة خيارات. حدّد إجابتك ثم اضغط <strong>«تحقق من إجابتي»</strong> لقراءة التفسير الفوري، ثم انتقل بزر <strong>«السؤال التالي»</strong>.</li>
-          <li><strong>فتح روابط المراجعة:</strong> بعد التحقق من كل سؤال، وفي شاشة النتيجة النهائية (من <strong>5</strong>)، تظهر روابط مباشرة تنقلك إلى القسم المقصود في الدروس لمراجعة الفكرة.</li>
-          <li><strong>إعادة المحاولة:</strong> اضغط <strong>«أعد الاختبار»</strong> في شاشة النتيجة لتصفير الإجابات والدرجة والعودة إلى السؤال الأول. نتيجة هذا الاختبار مستقلة عن درجة المحاكاة ولا تغيّر آخر درس محفوظ.</li>
+          <li><strong>الإجابة عن الأسئلة العشرة:</strong> يظهر سؤال واحد في كل مرة مع ثلاثة خيارات يتغير ترتيبها في كل محاولة. حدّد إجابتك ثم اضغط <strong>«تحقق من إجابتي»</strong> لقراءة التفسير الفوري، ثم انتقل بزر <strong>«السؤال التالي»</strong>.</li>
+          <li><strong>فتح روابط المراجعة:</strong> بعد التحقق من كل سؤال، وفي شاشة النتيجة النهائية (من <strong>10</strong>)، تظهر روابط مباشرة تنقلك إلى القسم المقصود في الدروس لمراجعة الفكرة.</li>
+          <li><strong>إعادة المحاولة:</strong> اضغط <strong>«أعد الاختبار»</strong> في شاشة النتيجة لبدء محاولة جديدة بمجموعة أسئلة مختلفة، أو <strong>«أعد أسئلة المراجعة فقط»</strong> لإعادة الأسئلة التي أخطأت فيها. بعد الاجتياز يمكنك طباعة شهادة إتمام. نتيجة هذا الاختبار مستقلة عن درجة المحاكاة ولا تغيّر آخر درس محفوظ.</li>
         </ol>
       </section>
 

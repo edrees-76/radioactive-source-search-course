@@ -1,0 +1,52 @@
+// إعدادات Playwright للفحوص الآلية. التشغيل: npm test
+const { defineConfig } = require('@playwright/test');
+
+const PORT = 4173;
+const isCI = !!process.env.CI;
+
+// WebGL بالمعالج (SwiftShader) حتى تعمل النماذج ثلاثية الأبعاد في الخوادم بلا كرت شاشة
+const chromiumArgs = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+
+module.exports = defineConfig({
+  testDir: './tests',
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  fullyParallel: true,
+  forbidOnly: isCI,
+  // إعادة محاولة واحدة في GitHub فقط لامتصاص بطء الخادم العابر؛ محليًا يظهر الفشل فورًا
+  retries: isCI ? 1 : 0,
+  reporter: isCI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
+
+  use: {
+    baseURL: `http://127.0.0.1:${PORT}`,
+    browserName: 'chromium',
+    launchOptions: { args: chromiumArgs },
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+  },
+
+  projects: [
+    // فحوص لا تحتاج متصفحًا: صياغة JavaScript والروابط المكسورة
+    { name: 'static', testMatch: /static\.spec\.js/ },
+    // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
+    {
+      name: 'desktop',
+      testMatch: /(pages|lesson2-3d|quiz)\.spec\.js/,
+      use: { viewport: { width: 1366, height: 850 } },
+    },
+    // الجوال: كل الصفحات فقط
+    {
+      name: 'mobile',
+      testMatch: /pages\.spec\.js/,
+      use: { viewport: { width: 375, height: 740 } },
+    },
+  ],
+
+  // يشغّل خادم الملفات تلقائيًا قبل الفحوص ويوقفه بعدها
+  webServer: {
+    command: `node tests/helpers/static-server.js ${PORT}`,
+    url: `http://127.0.0.1:${PORT}/index.html`,
+    reuseExistingServer: !isCI,
+    timeout: 30_000,
+  },
+});

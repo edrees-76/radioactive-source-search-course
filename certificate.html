@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادة إتمام — البحث وتأمين المصادر المشعة</title>
+<meta name="description" content="شهادة إتمام تدريب إلكتروني ذاتي لدورة البحث وتأمين المصادر المشعة، تُعرض وتُطبع في المتصفح دون إرسال أي بيانات.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A2E3B">
+<link rel="icon" type="image/svg+xml" href="assets/img/shield-mini.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-wrap">
+    <div class="header-bar">
+      <a class="brand" href="home.html">
+        <img src="assets/img/shield-reversed.svg" alt="" width="42" height="42">
+        <span class="brand-name"><span class="l1">البحث وتأمين</span> <span class="l2">المصادر المشعة</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="label">القائمة</span>
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
+      <ul>
+        <li><a href="home.html">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="glossary.html">قاموس المصطلحات</a></li><li><a href="quiz.html">اختبر فهمك</a></li><li><a href="references.html">المراجع</a></li><li><a href="help.html">المساعدة</a></li><li class="nav-exit"><a href="index.html" data-exit-link>خروج</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="lesson-head cert-page-head">
+    <div class="container">
+      <p class="breadcrumb"><a href="home.html">الرئيسية</a> / <a href="quiz.html">اختبر فهمك</a> / شهادة الإتمام</p>
+      <h1>شهادة إتمام</h1>
+    </div>
+  </div>
+  <section class="section cert-section">
+    <div class="container">
+      <div class="cert-toolbar" id="cert-toolbar" hidden>
+        <button type="button" class="btn btn-primary" id="cert-print-btn">اطبع الشهادة</button>
+        <a class="btn btn-outline" href="quiz.html">العودة إلى الاختبار</a>
+        <p class="cert-toolbar-note">تُعرض الشهادة من بيانات محفوظة مؤقتًا في هذا المتصفح، ولا يُرسل أي شيء إلى خادم.</p>
+      </div>
+      <div class="cert-empty" id="cert-empty">
+        <p>لا توجد بيانات شهادة لعرضها. تظهر الشهادة بعد اجتياز الاختبار الختامي (8 من 10 على الأقل) وكتابة اسم المتدرّب في صفحة النتيجة.</p>
+        <p><a class="btn btn-primary" href="quiz.html">انتقل إلى الاختبار</a></p>
+      </div>
+      <article class="cert-sheet" id="cert-sheet" hidden aria-labelledby="cert-title">
+        <div class="cert-frame">
+          <div class="cert-orgs">
+            <div class="cert-org">
+              <img src="assets/img/logo-center.png" alt="" width="74" height="52">
+              <span>مركز القياسات الإشعاعية والتدريب</span>
+            </div>
+            <div class="cert-org">
+              <img src="assets/img/logo-aee.png" alt="" width="54" height="52">
+              <span>مؤسسة الطاقة الذرية</span>
+            </div>
+          </div>
+          <h2 class="cert-title" id="cert-title">شهادة إتمام</h2>
+          <p class="cert-course">دورة «البحث وتأمين المصادر المشعة»</p>
+          <p class="cert-line">تُمنح هذه الشهادة إلى</p>
+          <p class="cert-name" id="cert-name" dir="auto"></p>
+          <p class="cert-line">لاجتياز الاختبار الختامي للدورة التدريبية الإلكترونية.</p>
+          <dl class="cert-meta">
+            <div class="cert-meta-item">
+              <dt>النتيجة</dt>
+              <dd id="cert-score"></dd>
+            </div>
+            <div class="cert-meta-item">
+              <dt>التاريخ</dt>
+              <dd id="cert-date"></dd>
+            </div>
+          </dl>
+          <p class="cert-note">شهادة إتمام تدريب إلكتروني ذاتي — لا تمثل ترخيصًا أو تأهيلًا للعمل الميداني</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-orgs">
+      <span class="label">بتنظيم</span>
+      <span class="footer-org"><img src="assets/img/logo-center.png" alt="" width="44" height="44">مركز القياسات الإشعاعية والتدريب</span>
+      <span class="footer-org"><img src="assets/img/logo-aee.png" alt="" width="44" height="44">مؤسسة الطاقة الذرية</span>
+    </div>
+    <nav class="footer-links" aria-label="روابط مساعدة في التذييل">
+      <a href="home.html">الرئيسية</a>
+      <a href="quiz.html">اختبر فهمك</a>
+      <a href="references.html">المراجع</a>
+      <a href="help.html">المساعدة</a>
+      <a href="assets/docs/user-guide.pdf" target="_blank" rel="noopener">دليل الاستخدام (PDF)</a>
+    </nav>
+    <p class="footer-note">موقع تعليمي لمتدربي الدورة. في أي موقف حقيقي اتبع تعليمات الجهة المختصة.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/certificate.js"></script>
+</body>
+</html>

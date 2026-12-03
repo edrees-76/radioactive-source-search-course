@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  /* مسار هذا الملف، يُلتقط فوراً لأن document.currentScript يصبح null لاحقاً */
+  var MAIN_SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
+
   var STORAGE_KEY = 'rss_last_lesson';
   var COMPLETED_KEY = 'rss_completed_lessons';
   var JUST_COMPLETED_KEY = 'rss_just_completed_id';
@@ -809,5 +812,27 @@
         }
       }
     });
+  }
+
+  /* تسجيل عامل الخدمة (sw.js في جذر الموقع) ليعمل الموقع دون إنترنت.
+     يُحسب مسار sw.js من موقع main.js نفسه (assets/js/ → ../../) فيعمل
+     من صفحات الجذر ومن مجلد lessons/ ومن أي مسار فرعي للنشر. */
+  registerServiceWorker();
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (window.location.protocol === 'file:') return;
+    if (!MAIN_SCRIPT_SRC) return;
+    try {
+      var swUrl = new URL('../../sw.js', MAIN_SCRIPT_SRC).href;
+      var scope = new URL('../../', MAIN_SCRIPT_SRC).href;
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register(swUrl, { scope: scope }).catch(function () {
+          /* تجاهل فشل التسجيل: الموقع يعمل عادياً بدونه */
+        });
+      });
+    } catch (e) {
+      /* متصفح قديم لا يدعم URL: تجاهل */
+    }
   }
 })();
