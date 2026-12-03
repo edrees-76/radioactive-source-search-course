@@ -1,0 +1,69 @@
+// فحوص ثابتة لا تحتاج متصفحًا:
+// 1) صياغة كل ملفات JavaScript (مع فحص وحدات ES كوحدات فعلًا)
+// 2) الروابط والمصادر المحلية المكسورة في كل الصفحات
+const { test, expect } = require('@playwright/test');
+const { spawnSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const { ROOT, listPages } = require('./helpers/site');
+
+const JS_DIR = path.join(ROOT, 'assets', 'js'); // مجلد vendor خارج هذا المسار فلا يُفحص
+
+// الملف وحدة ES إذا احتوى سطرًا يبدأ بـ import أو export
+// (import('./x.js') الديناميكية لا تجعل الملف وحدة)
+function isModule(source) {
+  return /^\s*(import\s*[\w*{'"]|export\s)/m.test(source);
+}
+
+test.describe('JavaScript syntax', () => {
+  const files = fs.readdirSync(JS_DIR).filter((f) => f.endsWith('.js')).sort();
+
+  for (const file of files) {
+    test(file, () => {
+      const source = fs.readFileSync(path.join(JS_DIR, file), 'utf8');
+      const asModule = isModule(source);
+      // تنبيه: "node --check file.js" لا يكشف أخطاء ملفات الوحدات أحيانًا،
+      // لذلك نمرر الوحدات عبر stdin مع --input-type=module لتُفحص كوحدة فعلًا.
+      const args = asModule ? ['--input-type=module', '--check'] : ['--check', path.join(JS_DIR, file)];
+      const r = spawnSync(process.execPath, args, { input: asModule ? source : undefined, encoding: 'utf8' });
+      expect(r.status, `${file} (${asModule ? 'module' : 'script'}):\n${r.stderr}`).toBe(0);
+    });
+  }
+
+  test('3D viewer/model files are checked as ES modules', () => {
+    const threeD = files.filter((f) => /-3d-(model|viewer)\.js$/.test(f));
+    expect(threeD.length).toBeGreaterThanOrEqual(8);
+    for (const f of threeD) {
+      expect(isModule(fs.readFileSync(path.join(JS_DIR, f), 'utf8')), `${f} should be detected as module`).toBe(true);
+    }
+  });
+});
+
+test.describe('Broken local links', () => {
+  // روابط لا نفحصها: مواقع خارجية، بريد، مرساة داخل الصفحة، data:, javascript:, هاتف
+  const SKIP = /^(https?:|\/\/|mailto:|#|data:|javascript:|tel:)/i;
+
+  for (const page of listPages()) {
+    test(page, () => {
+      const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+      const broken = [];
+      const re = /\s(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+      let m;
+      while ((m = re.exec(html))) {
+        const ref = (m[1] ?? m[2]).trim();
+        if (!ref || SKIP.test(ref)) continue;
+        const clean = ref.split('#')[0].split('?')[0];
+        if (!clean) continue;
+        let decoded;
+        try {
+          decoded = decodeURIComponent(clean); // الأسماء العربية المرمّزة
+        } catch {
+          decoded = clean;
+        }
+        const target = path.normalize(path.join(ROOT, path.dirname(page), decoded));
+        if (!fs.existsSync(target)) broken.push(ref);
+      }
+      expect(broken, `Broken links in ${page}`).toEqual([]);
+    });
+  }
+});
