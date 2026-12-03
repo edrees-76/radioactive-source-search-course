@@ -415,17 +415,25 @@
     }
   }
 
-  function formatReviewSummary(correctCount, totalCount) {
+  // Arabic counted-noun phrase for "question(s)": 1 → سؤال واحد، 2 → سؤالين،
+  // 3–10 → n أسئلة، 11+ → n سؤالًا.
+  function formatQuestionCount(n) {
+    if (n === 1) return 'سؤال واحد';
+    if (n === 2) return 'سؤالين';
+    if (n >= 3 && n <= 10) return n + ' أسئلة';
+    return n + ' سؤالًا';
+  }
+
+  // "أجبت إجابة صحيحة عن X من Y" with correct agreement (no trailing period).
+  function formatCorrectCount(correctCount, totalCount) {
     if (correctCount === 0) {
-      return 'لم تُجب إجابة صحيحة عن أي سؤال من ' + totalCount + ' في المراجعة.';
+      return 'لم تُجب إجابة صحيحة عن أي سؤال من ' + totalCount;
     }
-    if (correctCount === 1) {
-      return 'أجبت إجابة صحيحة عن سؤال واحد من ' + totalCount + ' في المراجعة.';
-    }
-    if (correctCount === 2) {
-      return 'أجبت إجابة صحيحة عن سؤالين من ' + totalCount + ' في المراجعة.';
-    }
-    return 'أجبت إجابة صحيحة عن ' + correctCount + ' أسئلة من ' + totalCount + ' في المراجعة.';
+    return 'أجبت إجابة صحيحة عن ' + formatQuestionCount(correctCount) + ' من ' + totalCount;
+  }
+
+  function formatReviewSummary(correctCount, totalCount) {
+    return formatCorrectCount(correctCount, totalCount) + ' في المراجعة.';
   }
 
   function renderResult() {
@@ -476,8 +484,8 @@
           text: score === QUESTIONS.length
             ? 'أحسنت! أجبت عن جميع الأسئلة إجابة صحيحة.'
             : (wrongCount === 1
-              ? 'أجبت عن 4 أسئلة إجابة صحيحة، ويمكنك مراجعة السؤال الذي أخطأت فيه أدناه أو إعادته مباشرة.'
-              : 'أجبت عن ' + score + ' من ' + QUESTIONS.length + ' إجابة صحيحة. يمكنك إعادة أسئلة المراجعة فقط أو مراجعة روابط الدروس أدناه.')
+              ? formatCorrectCount(score, QUESTIONS.length) + '، ويمكنك مراجعة السؤال الذي أخطأت فيه أدناه أو إعادته مباشرة.'
+              : formatCorrectCount(score, QUESTIONS.length) + '. يمكنك إعادة أسئلة المراجعة فقط أو مراجعة روابط الدروس أدناه.')
         })
       ]);
       body.appendChild(resultBox);
