@@ -180,4 +180,12 @@
     'buildSab100Model',
     'تعذر تهيئة نموذج SAB-100 ثلاثي الأبعاد.'
   );
+
+  setupProbeViewer(
+    '[data-inspector1000-3d-toggle]',
+    'inspector1000-3d-panel',
+    './inspector1000-3d-model.js',
+    'buildInspector1000Model',
+    'تعذر تهيئة نموذج Inspector 1000 ثلاثي الأبعاد.'
+  );
 })();
