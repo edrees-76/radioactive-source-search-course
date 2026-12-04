@@ -4,6 +4,8 @@
 
   var root = document.getElementById('sim');
   if (!root) return;
+  // منطقة حية مخصصة لرسائل قصيرة (تغيّر الخطوة والحكم)، بدل جعل المحاكاة كلها منطقة حية
+  var liveEl = document.getElementById('sim-live');
 
   var LETTERS = ['أ', 'ب', 'ج'];
 
@@ -470,6 +472,7 @@
         render();
         var fb = root.querySelector('.sim-feedback');
         if (fb) { fb.setAttribute('tabindex', '-1'); fb.focus(); }
+        announce(state.orderOk ? 'ترتيب صحيح.' : 'الترتيب غير صحيح بعد.');
       });
       actions.appendChild(check);
     } else {
@@ -672,6 +675,18 @@
     body.appendChild(el('div', { class: 'sim-actions' }, [quizLink, again]));
   }
 
+  // تفريغ المنطقة الحية ثم تعيين النص بعد مهلة قصيرة، حتى تُعلَن الرسالة المكررة من جديد
+  var announceTimer = null;
+  function announce(text) {
+    if (!liveEl) return;
+    if (announceTimer) clearTimeout(announceTimer);
+    liveEl.textContent = '';
+    announceTimer = setTimeout(function () {
+      announceTimer = null;
+      liveEl.textContent = text;
+    }, 50);
+  }
+
   function render(focusMode) {
     var stepChanged = prevFlowIdx !== -1 && prevFlowIdx !== state.flowIdx;
     prevFlowIdx = state.flowIdx;
@@ -705,6 +720,12 @@
       }
     } else if (focusMode === 'heading') {
       focusHeading(body);
+    }
+
+    if (focusMode === 'heading') {
+      announce(current === 'result' ? 'انتهت المحاكاة.' : 'الخطوة ' + (state.flowIdx + 1) + ' من ' + TOTAL + '.');
+    } else if (focusMode === 'feedback' && typeof current === 'number') {
+      announce(state.answers[current] === STEPS[current].correct ? 'تصرف صحيح.' : 'ليس هذا التصرف الأفضل.');
     }
   }
 

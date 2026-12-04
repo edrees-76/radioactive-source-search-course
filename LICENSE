@@ -1,0 +1,31 @@
+جميع الحقوق محفوظة © 2026 مركز القياسات الإشعاعية والتدريب — مؤسسة الطاقة الذرية
+All rights reserved. Copyright © 2026 Radiation Measurements and Training Center — Libyan Atomic Energy Establishment
+
+تصميم وتنفيذ: م. إدريس فتح الله الهرى
+
+دورة «البحث وتأمين المصادر المشعة» (radioactive-source-search-course)
+
+لا يجوز نسخ محتوى هذا المستودع أو الموقع (النصوص، والأنشطة التفاعلية، وبنك الأسئلة،
+والنماذج ثلاثية الأبعاد، والرسوم، والتصميم، والكود البرمجي) أو تعديله أو إعادة نشره
+أو توزيعه، كليًا أو جزئيًا، لأي غرض، دون إذن كتابي مسبق من أصحاب الحقوق.
+
+يُسمح بتصفّح الموقع المنشور واستخدامه للتعلم الشخصي، وبطباعة صفحاته أو حفظها للاستخدام
+الشخصي غير التجاري.
+
+No part of this repository or website (text, interactive activities, question bank,
+3D models, graphics, design and source code) may be copied, modified, republished or
+distributed, in whole or in part, for any purpose, without prior written permission
+from the copyright holders. Browsing and using the published website for personal
+learning is permitted.
+
+استثناءات — مواد لأطراف أخرى تبقى خاضعة لتراخيص أصحابها:
+Exceptions — third-party material remains under its own owners' terms:
+
+- مكتبة three.js (assets/vendor/): ترخيص MIT — انظر assets/vendor/THREE-LICENSE.txt
+- خط Cairo (assets/fonts/): ترخيص SIL Open Font License 1.1 — انظر assets/fonts/LICENSE.txt
+- عروض ورشة عمّان (assets/amman-workshop-pdfs/) ووثائق الوكالة الدولية للطاقة الذرية
+  وأدلة الشركات المصنّعة للأجهزة المشار إليها أو المضمّنة في الموقع: حقوقها لأصحابها.
+- أسماء الأجهزة والعلامات التجارية الواردة في الموقع ملك لأصحابها، وتُذكر لأغراض تعليمية فقط.
+
+للاستفسار أو طلب الإذن: تواصل مع مركز القياسات الإشعاعية والتدريب، أو عبر مستودع GitHub
+https://github.com/edrees-76/radioactive-source-search-course

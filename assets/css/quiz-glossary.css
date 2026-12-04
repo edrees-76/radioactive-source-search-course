@@ -46,6 +46,16 @@
 
 .help-steps { padding-inline-start: 1.35rem; margin: 0 0 1rem; }
 .help-steps li { margin-bottom: .65rem; }
+.progress-reset {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+}
+.progress-reset p { margin: 0 0 .75rem; }
+.progress-reset-confirm { margin-top: .9rem; }
+.progress-reset .progress-reset-msg { margin: .75rem 0 0; font-weight: 700; color: var(--navy); }
 .help-list { padding-inline-start: 1.35rem; margin: 0 0 1rem; }
 .help-list li { margin-bottom: .55rem; }
 

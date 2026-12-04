@@ -17,8 +17,15 @@
   var qVerdict = document.getElementById("orphan-q-verdict");
   var retryBtn = document.getElementById("orphan-retry");
 
+  // تفريغ المنطقة الحية ثم تعيين النص بعد مهلة قصيرة، حتى تُعلَن الرسالة المكررة من جديد
+  var announceTimer = null;
   function announce(msg) {
-    liveEl.textContent = msg;
+    if (announceTimer) clearTimeout(announceTimer);
+    liveEl.textContent = "";
+    announceTimer = setTimeout(function () {
+      announceTimer = null;
+      liveEl.textContent = msg;
+    }, 50);
   }
 
   function setPath(which) {

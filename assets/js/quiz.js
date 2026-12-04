@@ -17,7 +17,11 @@
     return;
   }
 
-  var LETTERS = ['أ', 'ب', 'ج'];
+  var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+
+  function letterAt(pos) {
+    return LETTERS[pos] || String(pos + 1);
+  }
   var LESSON_COUNT = 5;
   var PER_LESSON = 2;
   var PASS_MARK = 8;
@@ -106,8 +110,15 @@
     announce('بدأت مراجعة الأسئلة التي تحتاج تثبيتًا. السؤال 1 من ' + state.activeIndices.length + '.');
   }
 
+  // تفريغ المنطقة الحية ثم تعيين النص بعد مهلة قصيرة، حتى تُعلَن الرسالة المكررة من جديد
+  var announceTimer = null;
   function announce(text) {
-    liveEl.textContent = text;
+    if (announceTimer) clearTimeout(announceTimer);
+    liveEl.textContent = '';
+    announceTimer = setTimeout(function () {
+      announceTimer = null;
+      liveEl.textContent = text;
+    }, 50);
   }
 
   function el(tag, attrs, children) {
@@ -259,13 +270,17 @@
         if (state.submitted) return;
         state.selected = orig;
         state.validationError = false;
-        renderQuestion();
-        var renewed = document.getElementById(inputId);
-        if (renewed) renewed.focus();
+        // تحديث البطاقة في مكانها دون إعادة بنائها، حتى يبقى التركيز والتنقل بالأسهم بين الخيارات طبيعيًا
+        Array.prototype.forEach.call(optionsList.querySelectorAll('.fq-option'), function (lbl) {
+          var r = lbl.querySelector('.fq-radio');
+          lbl.classList.toggle('is-selected', !!(r && r.checked));
+        });
+        var oldError = body.querySelector('.fq-validation');
+        if (oldError && oldError.parentNode) oldError.parentNode.removeChild(oldError);
       });
 
       label.appendChild(radio);
-      label.appendChild(el('span', { class: 'fq-letter', 'aria-hidden': 'true', text: LETTERS[pos] }));
+      label.appendChild(el('span', { class: 'fq-letter', 'aria-hidden': 'true', text: letterAt(pos) }));
       label.appendChild(el('span', { class: 'fq-opt-text', text: optText }));
 
       if (state.submitted) {
@@ -282,7 +297,7 @@
     body.appendChild(fieldset);
 
     if (state.validationError && !state.submitted) {
-      body.appendChild(el('div', { class: 'sim-feedback no fq-feedback', role: 'status', tabindex: '-1' }, [
+      body.appendChild(el('div', { class: 'sim-feedback no fq-feedback fq-validation', role: 'status', tabindex: '-1' }, [
         el('div', { class: 'verdict', text: 'اختر إجابة أولًا.' }),
         el('p', { text: 'حدّد أحد الخيارات الثلاثة ثم اضغط «تحقق من إجابتي».' })
       ]));

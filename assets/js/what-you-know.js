@@ -41,8 +41,15 @@
     results: []
   };
 
+  // تفريغ المنطقة الحية ثم تعيين النص بعد مهلة قصيرة، حتى تُعلَن الرسالة المكررة من جديد
+  var announceTimer = null;
   function announce(text) {
-    liveEl.textContent = text;
+    if (announceTimer) clearTimeout(announceTimer);
+    liveEl.textContent = "";
+    announceTimer = setTimeout(function () {
+      announceTimer = null;
+      liveEl.textContent = text;
+    }, 50);
   }
 
   function renderQuestion() {

@@ -472,6 +472,61 @@
     }
   });
 
+  // ---------- مسح التقدّم المحفوظ (صفحة المساعدة، للأجهزة المشتركة في قاعة التدريب) ----------
+  var resetBox = document.querySelector('[data-progress-reset]');
+  if (resetBox) {
+    var resetStart = resetBox.querySelector('[data-progress-reset-start]');
+    var resetConfirm = resetBox.querySelector('[data-progress-reset-confirm]');
+    var resetYes = resetBox.querySelector('[data-progress-reset-yes]');
+    var resetNo = resetBox.querySelector('[data-progress-reset-no]');
+    var resetMsg = resetBox.querySelector('[data-progress-reset-msg]');
+    var SITE_KEYS = [STORAGE_KEY, COMPLETED_KEY, JUST_COMPLETED_KEY, PREV_COUNT_KEY];
+
+    // يحذف مفاتيح الموقع المعروفة وأي مفتاح يبدأ بالبادئة rss_ من المخزن المحدد
+    function clearSiteKeys(storageName) {
+      var store = window[storageName];
+      var keys = SITE_KEYS.slice();
+      for (var i = 0; i < store.length; i++) {
+        var k = store.key(i);
+        if (k && k.indexOf('rss_') === 0 && keys.indexOf(k) === -1) keys.push(k);
+      }
+      keys.forEach(function (k) { store.removeItem(k); });
+    }
+
+    function setResetMsg(text) {
+      resetMsg.textContent = '';
+      setTimeout(function () { resetMsg.textContent = text; }, 50);
+    }
+
+    resetBox.hidden = false;
+
+    resetStart.addEventListener('click', function () {
+      resetMsg.textContent = '';
+      resetConfirm.hidden = false;
+      resetStart.setAttribute('aria-expanded', 'true');
+      resetYes.focus();
+    });
+
+    resetNo.addEventListener('click', function () {
+      resetConfirm.hidden = true;
+      resetStart.setAttribute('aria-expanded', 'false');
+      resetStart.focus();
+      setResetMsg('لم يُمسح شيء.');
+    });
+
+    resetYes.addEventListener('click', function () {
+      var ok = true;
+      try { clearSiteKeys('localStorage'); } catch (e) { ok = false; }
+      try { clearSiteKeys('sessionStorage'); } catch (e) { ok = false; }
+      resetConfirm.hidden = true;
+      resetStart.setAttribute('aria-expanded', 'false');
+      resetStart.focus();
+      setResetMsg(ok
+        ? 'تم مسح التقدّم المحفوظ على هذا الجهاز.'
+        : 'تعذّر مسح التقدّم المحفوظ في هذا المتصفح. يمكنك مسح بيانات الموقع من إعدادات المتصفح.');
+    });
+  }
+
   // ---------- البحث في صفحة المراجع ----------
   var searchInput = document.getElementById('ref-search-input');
   if (searchInput) {

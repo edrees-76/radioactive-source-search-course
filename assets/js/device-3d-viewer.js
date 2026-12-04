@@ -21,16 +21,23 @@
    ملاحظة: getCameraZ القديمة لم تعد مستخدمة؛ المسافة تُحسب من صندوق إحاطة النموذج. */
 import * as THREE from '../vendor/three.module.min.js';
 
-function supportsWebGL(canvas) {
+// يُفحص الدعم على لوحة مؤقتة كي لا تُقفَل خصائص سياق اللوحة الحقيقية قبل إنشاء WebGLRenderer
+function supportsWebGL() {
   try {
-    return Boolean(
-      window.WebGLRenderingContext &&
-      (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
+    var probe = document.createElement('canvas');
+    var gl = window.WebGLRenderingContext &&
+      (probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl'));
+    if (!gl) return false;
+    // تحرير سياق الفحص فورًا حتى لا يُحتسب ضمن حد السياقات النشطة في المتصفح
+    var lose = gl.getExtension && gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return true;
   } catch (e) {
     return false;
   }
 }
+
+var CONTEXT_LOST_MSG = 'تعذّر عرض النموذج مؤقتًا. أغلق العارض وأعد فتحه.';
 
 // ظل تلامس ناعم رخيص: مستوى بتدرّج شعاعي بدل خرائط الظل
 function createContactShadow() {
@@ -94,26 +101,102 @@ export function initDevice3DViewer(options) {
     return Promise.reject(new Error('Missing model builder'));
   }
 
+  if (!supportsWebGL()) {
+    return Promise.reject(new Error('WebGL not supported'));
+  }
+
+  var statusEl = panel ? panel.querySelector('[data-device-3d-status]') : null;
+
+  function setViewerStatus(text) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.hidden = !text;
+    statusEl.classList.toggle('is-error', Boolean(text));
+  }
+
+  // ===== اللوحة والعارض =====
+  // يُحرَّر سياق WebGL عند إغلاق اللوحة (المتصفحات تحدّ عدد السياقات النشطة، خاصة على الجوال)،
+  // ويُنشأ عارض جديد على لوحة جديدة عند إعادة الفتح، مع إبقاء المشهد والنموذج في الذاكرة.
   var canvas = stage.querySelector('canvas');
   if (!canvas) {
     canvas = document.createElement('canvas');
     stage.prepend(canvas);
   }
+  var renderer = null;
+  var contextLost = false;
 
-  if (!supportsWebGL(canvas)) {
-    return Promise.reject(new Error('WebGL not supported'));
+  function onContextLost(e) {
+    if (e.target !== canvas) return; // لوحة قديمة حُرِّر سياقها عمدًا
+    e.preventDefault();
+    contextLost = true;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    setViewerStatus(CONTEXT_LOST_MSG);
   }
 
-  var renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance'
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  function onContextRestored(e) {
+    if (e.target !== canvas) return;
+    contextLost = false;
+    setViewerStatus('');
+    if (active) {
+      resize();
+      requestRender();
+    }
+  }
+
+  function bindCanvas(c) {
+    // ضمان عدم إعاقة التمرير العمودي باللمس على الجوال
+    c.style.touchAction = 'pan-y';
+    c.addEventListener('pointerdown', onCanvasPointerDown);
+    c.addEventListener('webglcontextlost', onContextLost, false);
+    c.addEventListener('webglcontextrestored', onContextRestored, false);
+  }
+
+  function createRenderer() {
+    var r = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance'
+    });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.12;
+    return r;
+  }
+
+  function releaseRenderer() {
+    if (!renderer) return;
+    var oldCanvas = canvas;
+    var r = renderer;
+    var alreadyLost = contextLost;
+    renderer = null;
+    contextLost = false;
+    // لوحة جديدة تحل محل القديمة؛ فسياق القديمة لا يمكن إعادة إنشائه بعد فقده عمدًا
+    canvas = document.createElement('canvas');
+    bindCanvas(canvas);
+    oldCanvas.replaceWith(canvas);
+    oldCanvas.removeEventListener('pointerdown', onCanvasPointerDown);
+    try {
+      r.dispose();
+      if (!alreadyLost) r.forceContextLoss();
+    } catch (err) {}
+  }
+
+  function ensureRenderer() {
+    if (renderer) return true;
+    try {
+      renderer = createRenderer();
+      return true;
+    } catch (err) {
+      renderer = null;
+      setViewerStatus(CONTEXT_LOST_MSG);
+      return false;
+    }
+  }
 
   var scene = new THREE.Scene();
   scene.background = new THREE.Color(0xf4f1e8);
@@ -166,6 +249,11 @@ export function initDevice3DViewer(options) {
     requestRender: function () { requestRender(); }
   };
   var modelSpec = buildSceneModel(stage, createLeaderPair, modelOptions);
+
+  // التسميات المرئية فوق المسرح تكرار بصري؛ وقائمة الأجزاء النصية في اللوحة هي البديل لقارئ الشاشة
+  stage.querySelectorAll('.device-3d-pin, [data-label-id]').forEach(function (pin) {
+    pin.setAttribute('aria-hidden', 'true');
+  });
   var assembly = modelSpec.assembly;
 
   // pivot يدور حول مركز النموذج؛ centerer يزيح النموذج كي يقع مركز صندوقه في الأصل
@@ -183,6 +271,10 @@ export function initDevice3DViewer(options) {
   var BOTTOM_VIEW_YAW = typeof modelSpec.bottomViewYaw === 'number' ? modelSpec.bottomViewYaw : 0;
   var BOTTOM_VIEW_PITCH = typeof modelSpec.bottomViewPitch === 'number' ? modelSpec.bottomViewPitch : -Math.PI / 2;
   var FILL = typeof modelSpec.fill === 'number' ? modelSpec.fill : 0.8;
+  // إذا فُعّل «عرض سطح القياس» دون minPitch صريح، نوسّع حد الميل كي لا يقفز المنظور عند السحب بعده
+  if (surfaceBtn && typeof modelSpec.minPitch !== 'number') {
+    MIN_PITCH = Math.min(MIN_PITCH, BOTTOM_VIEW_PITCH);
+  }
 
   var MIN_ZOOM = 0.4;   // أقرب مسافة = 40% من مسافة الإطار المضبوط
   var MAX_ZOOM = 2.2;   // أبعد مسافة
@@ -292,9 +384,6 @@ export function initDevice3DViewer(options) {
   }
 
   // ===== التفاعل =====
-  // ضمان عدم إعاقة التمرير العمودي باللمس على الجوال
-  canvas.style.touchAction = 'pan-y';
-
   var isDragging = false;
   var activePointerId = null;
   var lastX = 0;
@@ -320,7 +409,7 @@ export function initDevice3DViewer(options) {
     return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
   }
 
-  canvas.addEventListener('pointerdown', function (e) {
+  function onCanvasPointerDown(e) {
     if (e.pointerType === 'touch') {
       touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (touchPoints.size === 2) {
@@ -341,7 +430,7 @@ export function initDevice3DViewer(options) {
     if (dragPointerType === 'mouse' && canvas.setPointerCapture) {
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     }
-  });
+  }
 
   window.addEventListener('pointermove', function (e) {
     if (touchPoints.has(e.pointerId)) {
@@ -537,7 +626,7 @@ export function initDevice3DViewer(options) {
   function resize() {
     stageW = stage.clientWidth || 320;
     stageH = stage.clientHeight || 300;
-    renderer.setSize(stageW, stageH, false);
+    if (renderer) renderer.setSize(stageW, stageH, false);
     camera.aspect = stageW / stageH;
     stage.classList.toggle('is-compact', stageW < 480);
     fitDistance = computeFitDistance();
@@ -690,7 +779,7 @@ export function initDevice3DViewer(options) {
   var rafId = 0;
 
   function requestRender() {
-    if (active && !rafId) rafId = window.requestAnimationFrame(tick);
+    if (active && renderer && !contextLost && !rafId) rafId = window.requestAnimationFrame(tick);
   }
 
   function approach(cur, target, k, eps) {
@@ -700,7 +789,7 @@ export function initDevice3DViewer(options) {
 
   function tick() {
     rafId = 0;
-    if (!active) return;
+    if (!active || !renderer || contextLost) return;
 
     var modelMoving = false;
     if (typeof modelSpec.onFrame === 'function') {
@@ -735,6 +824,9 @@ export function initDevice3DViewer(options) {
     });
   }
 
+  bindCanvas(canvas);
+  renderer = createRenderer();
+
   refit();
   updateZoomButtons();
   resize();
@@ -743,6 +835,8 @@ export function initDevice3DViewer(options) {
     setActive: function (nextActive) {
       active = Boolean(nextActive);
       if (active) {
+        if (!ensureRenderer()) return;
+        if (!contextLost) setViewerStatus('');
         resize();
         requestRender();
       } else {
@@ -751,6 +845,7 @@ export function initDevice3DViewer(options) {
           rafId = 0;
         }
         if (isPanelFullscreen()) toggleFullscreen();
+        releaseRenderer();
       }
     },
     resetView: resetView,

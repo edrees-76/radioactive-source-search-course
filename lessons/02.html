@@ -157,7 +157,7 @@
   <li><strong>التصنيف حسب الوظيفة</strong> يجيب عن سؤال: <em>ماذا يفعل الجهاز؟</em> هل ينبّه حامله، أم يحدد موقع المادة، أم يتعرّف على نظيرها؟</li>
   <li><strong>التصنيف حسب الحساسية</strong> يجيب عن سؤال: <em>كم هو حساس مقارنةً بإشعاع الخلفية؟</em> ومن ذلك يُعرف في أي مرحلة من البحث يُستخدم.</li>
 </ul>
-<p>والتصنيفان مستقلان. فالجهاز الواحد قد يقع في أكثر من فئة حساسية بحسب طريقة تجهيزه. <bdi>Radiagem 2000</bdi> مثلًا جهاز أولي مع مجس <bdi>SG-2R</bdi>، وثانوي وحده، وجهاز دعم مع مجسات التلوث. وRadEye PRD-ER كاشف شخصي في وظيفته، وجهاز ثانوي في حساسيته.</p></section><section id="devices" aria-labelledby="devices-h"><h2 id="devices-h">أجهزة الدورة بالصور</h2>
+<p>والتصنيفان مستقلان. فالجهاز الواحد قد يقع في أكثر من فئة حساسية بحسب طريقة تجهيزه. <bdi dir="ltr">Radiagem 2000</bdi> مثلًا جهاز أولي مع مجس <bdi dir="ltr">SG-2R</bdi>، وثانوي وحده، وجهاز دعم مع مجسات التلوث. و<bdi dir="ltr">RadEye PRD-ER</bdi> كاشف شخصي في وظيفته، وجهاز ثانوي في حساسيته.</p></section><section id="devices" aria-labelledby="devices-h"><h2 id="devices-h">أجهزة الدورة بالصور</h2>
 <p>هذه الأجهزة المذكورة في الدرس، بصورها من مواد الدورة. يفتح كل زر ملفًا تعريفيًا مختصرًا بالجهاز في تبويب جديد: صورته، واسمه، ووظيفته، ومصدر المعلومات.</p>
 <div class="lesson-media-card">
   <figure class="lesson-media-figure">
@@ -179,6 +179,7 @@
     </figure>
   </div>
 </div>
+<h3>أجهزة الكشف والقياس</h3>
 <div class="device-grid">
   <figure class="device-card" id="card-radeye-prd-er">
     <div class="device-img"><img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367" loading="lazy" decoding="async"></div>
@@ -556,18 +557,18 @@
       <span class="edu-badge">مثال تعليمي موحّد</span>
     </div>
     <div class="selector-groups" id="selector-groups" role="tablist" aria-label="اختيار الجهاز أو المجس">
-      <div>
-        <p class="selector-group-label">الأجهزة المستقلة:</p>
-        <div class="selector-list" id="standalone-list"></div>
+      <div role="none">
+        <p class="selector-group-label" id="sel-label-standalone" aria-hidden="true">الأجهزة المستقلة:</p>
+        <div class="selector-list" id="standalone-list" role="none"></div>
       </div>
-      <div>
-        <p class="selector-group-label">المجسات والملحقات المرتبطة بجهاز:</p>
-        <div class="selector-list" id="probe-list"></div>
+      <div role="none">
+        <p class="selector-group-label" id="sel-label-probe" aria-hidden="true">المجسات والملحقات المرتبطة بجهاز:</p>
+        <div class="selector-list" id="probe-list" role="none"></div>
       </div>
-      <div>
-        <p class="selector-group-label">هل تستخدم طرازًا آخر؟</p>
-        <div class="selector-list">
-          <button type="button" class="dev-btn is-generic" id="generic-btn" role="tab" aria-selected="false">جهازي غير موجود في القائمة</button>
+      <div role="none">
+        <p class="selector-group-label" id="sel-label-generic" aria-hidden="true">هل تستخدم طرازًا آخر؟</p>
+        <div class="selector-list" role="none">
+          <button type="button" class="dev-btn is-generic" id="generic-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="reader-stage" aria-describedby="sel-label-generic">جهازي غير موجود في القائمة</button>
         </div>
       </div>
     </div>
@@ -643,7 +644,7 @@
   <li><strong>طريقة المسح:</strong> يُحرَّك الجهاز ببطء في قوس، من جانب إلى جانب أو من أعلى إلى أسفل، وتُمسح كل المناطق التي يمكن الوصول إليها.</li>
   <li><strong>التسجيل:</strong> تُسجَّل الإنذارات وعلامات الإشعاع والأجسام المشبوهة على خريطة الموقع.</li>
 </ul>
-<div class="box box-team"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>للفرق المختصة فقط</span></div><p>إعدادات الأجهزة ومستويات الإنذار وحدود السلامة وإجراءات التشغيل تحددها إجراءات الجهة الرقابية ودليل الفريق، ولا تُنشر في هذا الموقع.</p></div></section>
+<div class="box box-team"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>للفرق المختصة فقط</span></div><p>إعدادات الأجهزة ومستويات الإنذار وحدود السلامة وإجراءات التشغيل تحددها إجراءات الجهة الرقابية ودليل الفريق، وتطبيقها مسؤولية الفرق المختصة، وهي خارج نطاق هذه الدورة.</p></div></section>
       <section class="summary-box" id="summary" aria-labelledby="summary-h">
         <h2 id="summary-h">خلاصة للمراجعة</h2>
         <ul><li>تصنّف الأجهزة حسب الوظيفة: كاشف شخصي للتنبيه، وجهاز مسح لتحديد الموقع، وجهاز لتحديد النظائر.</li><li>وتصنّف حسب الحساسية: أولية للبحث الواسع، وثانوية لتحديد المكان، ودعم لرصد التلوث والجرعات المرتفعة.</li><li>التصنيفان مستقلان، وقد يقع الجهاز الواحد في أكثر من فئة حساسية بحسب تجهيزه.</li><li>الكاشف الشخصي للتنبيه، وقراءته تقدير نسبي لا يحدد وحده المسافة الآمنة، وليس أداة البحث الأولي.</li><li>التحليل الطيفي يقترح نوع النظير، ويتأثر بالدروع والخلفية ومدة القياس.</li></ul>
