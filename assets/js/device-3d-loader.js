@@ -15,9 +15,27 @@
     var labelsToggleBtn = panel.querySelector('[data-device-3d-labels-toggle]');
     var closeBtn = panel.querySelector('[data-device-3d-close]');
 
+    var fallbackImg = fallbackEl ? fallbackEl.querySelector('.device-3d-fallback-img') : null;
+    var legendList = fallbackEl ? fallbackEl.querySelector('.device-3d-legend') : null;
+
     var viewerApi = null;
     var loadingPromise = null;
-    var loadFailed = false;
+    var loadFailed = false; // دائم فقط عند غياب دعم WebGL
+
+    var NO_WEBGL_MSG = 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.';
+    var RETRY_MSG = 'تعذّر تحميل النموذج ثلاثي الأبعاد الآن؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه. أغلق العارض وأعد فتحه للمحاولة مرة أخرى.';
+
+    // عند عمل العارض تبقى قائمة الأجزاء متاحة لقارئ الشاشة فقط (بديلًا نصيًا للتسميات المرئية)
+    function setLegendScreenReaderOnly(srOnly) {
+      if (!fallbackEl) return;
+      fallbackEl.hidden = false;
+      fallbackEl.classList.toggle('sr-only', srOnly);
+      if (fallbackImg) fallbackImg.hidden = srOnly;
+      if (legendList) {
+        if (srOnly) legendList.setAttribute('aria-label', 'أجزاء الجهاز الموضّحة في النموذج');
+        else legendList.removeAttribute('aria-label');
+      }
+    }
 
     function setStatus(text, isError) {
       if (!statusEl) return;
@@ -26,20 +44,30 @@
       statusEl.classList.toggle('is-error', Boolean(isError));
     }
 
-    function showFallback(reason) {
-      loadFailed = true;
+    function showFallback(reason, permanent) {
+      if (permanent) loadFailed = true;
       if (stage) stage.hidden = true;
-      if (resetBtn) resetBtn.hidden = true;
-      if (surfaceBtn) surfaceBtn.hidden = true;
-      if (labelsToggleBtn) labelsToggleBtn.hidden = true;
-      panel.querySelectorAll('.device-3d-tool').forEach(function (btn) {
-        btn.hidden = true;
-      });
-      panel.querySelectorAll('[data-tele-sttc-mode]').forEach(function (btn) {
-        btn.hidden = true;
-      });
-      if (fallbackEl) fallbackEl.hidden = false;
-      setStatus(reason || 'تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.', true);
+      setToolsHidden(true);
+      setLegendScreenReaderOnly(false);
+      setStatus(reason || NO_WEBGL_MSG, true);
+    }
+
+    // تُخفى أدوات العارض عند الفشل، وتُعاد بعد نجاح محاولة لاحقة
+    var toolsHiddenByFallback = [];
+    function setToolsHidden(hidden) {
+      if (!hidden) {
+        toolsHiddenByFallback.forEach(function (btn) { btn.hidden = false; });
+        toolsHiddenByFallback = [];
+        return;
+      }
+      [resetBtn, surfaceBtn, labelsToggleBtn]
+        .concat(Array.prototype.slice.call(panel.querySelectorAll('.device-3d-tool, [data-tele-sttc-mode]')))
+        .forEach(function (btn) {
+          if (btn && !btn.hidden) {
+            btn.hidden = true;
+            toolsHiddenByFallback.push(btn);
+          }
+        });
     }
 
     function isPanelOpen() {
@@ -69,12 +97,16 @@
           viewerApi = api;
           setStatus('', false);
           if (stage) stage.hidden = false;
-          if (fallbackEl) fallbackEl.hidden = true;
+          setToolsHidden(false);
+          setLegendScreenReaderOnly(true);
           api.setActive(isPanelOpen());
           return api;
         })
-        .catch(function () {
-          showFallback('تعذّر تشغيل النموذج ثلاثي الأبعاد في هذا المتصفح؛ تبقى الصورة والتسميات التوضيحية متاحة أدناه.');
+        .catch(function (err) {
+          var noWebGL = Boolean(err && err.message === 'WebGL not supported');
+          // أخطاء التحميل (مثل انقطاع الشبكة) مؤقتة: نسمح بإعادة المحاولة عند إعادة فتح اللوحة
+          if (!noWebGL) loadingPromise = null;
+          showFallback(noWebGL ? NO_WEBGL_MSG : RETRY_MSG, noWebGL);
           return null;
         });
 

@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v6';
+var CACHE_VERSION = 'v7';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -170,18 +170,46 @@ self.addEventListener('activate', function (event) {
 });
 
 /* الشبكة أولاً (HTML وCSS وJS وPDF)، ثم النسخة المحفوظة عند انقطاعها */
+/* مهلة الشبكة: إذا تأخر الرد (شبكة قاعة تدريب ضعيفة) وكانت هناك نسخة محفوظة
+   عُرضت فوراً، ويستمر طلب الشبكة في الخلفية ليحدّث النسخة المحفوظة عند وصوله. */
+var NETWORK_TIMEOUT_MS = 4000;
+
 function networkFirst(event, request, cacheName) {
   /* طلبات التنقل لا تقبل خيارات إضافية في fetch */
   var pending = request.mode === 'navigate' ? fetch(request) : fetch(request, { cache: 'no-cache' });
-  return pending.then(function (response) {
+  var cacheWrite = Promise.resolve();
+  var network = pending.then(function (response) {
     if (isCacheable(response)) {
-      event.waitUntil(putInCache(cacheName, request, response.clone()));
+      cacheWrite = putInCache(cacheName, request, response.clone());
     }
     return response;
-  }).catch(function () {
-    return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+  });
+  /* إبقاء عامل الخدمة حياً حتى يصل رد الشبكة ويُحفظ، ولو عُرضت النسخة المحفوظة قبله */
+  event.waitUntil(network.then(function () { return cacheWrite; }).catch(function () {}));
+
+  function fromCache() {
+    return caches.match(request, { ignoreSearch: true });
+  }
+
+  var timer;
+  var timedOut = new Promise(function (resolve) {
+    timer = setTimeout(function () {
+      fromCache().then(function (cached) {
+        /* دون نسخة محفوظة ننتظر الشبكة كالمعتاد */
+        if (cached) resolve(cached);
+      });
+    }, NETWORK_TIMEOUT_MS);
+  });
+
+  var networkOrCache = network.catch(function () {
+    return fromCache().then(function (cached) {
       return cached || Response.error();
     });
+  });
+
+  return Promise.race([networkOrCache, timedOut]).then(function (response) {
+    clearTimeout(timer);
+    return response;
   });
 }
 

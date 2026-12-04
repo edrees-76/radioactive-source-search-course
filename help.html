@@ -142,6 +142,20 @@
           <li><strong>تصحيح الاختيار:</strong> لتغيير الحالة في أي وقت، اضغط زر <strong>«إلغاء تحديد الاكتمال»</strong> في الموضع نفسه.</li>
           <li><strong>الحفظ وزر المتابعة:</strong> يُحفظ تقدّمك محليًا في المتصفح نفسه (<bdi dir="ltr">localStorage</bdi>)، بينما يفتح زر <strong>«تابع من حيث توقفت»</strong> آخر درس زرته، سواء حدّدته كمكتمل أم لا.</li>
         </ol>
+        <div class="progress-reset" id="progress-reset" data-progress-reset hidden>
+          <p>إذا كنت تستخدم جهازًا مشتركًا في قاعة التدريب، يمكنك مسح التقدّم المحفوظ (الدروس المكتملة وآخر درس زرته) قبل مغادرتك.</p>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-outline" data-progress-reset-start aria-expanded="false" aria-controls="progress-reset-confirm">مسح التقدّم المحفوظ على هذا الجهاز</button>
+          </div>
+          <div class="progress-reset-confirm" id="progress-reset-confirm" data-progress-reset-confirm hidden>
+            <p id="progress-reset-q"><strong>تأكيد:</strong> سيُحذف التقدّم المحفوظ لهذا الموقع في هذا المتصفح، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟</p>
+            <div class="sim-actions" role="group" aria-labelledby="progress-reset-q">
+              <button type="button" class="btn btn-primary" data-progress-reset-yes>نعم، امسح التقدّم</button>
+              <button type="button" class="btn btn-outline" data-progress-reset-no>تراجع</button>
+            </div>
+          </div>
+          <p class="progress-reset-msg" data-progress-reset-msg role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <section id="lessons" aria-labelledby="lessons-h">

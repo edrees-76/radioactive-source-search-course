@@ -501,7 +501,9 @@
       btn.type = "button";
       btn.className = "dev-btn";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(state.selectedId === dev.id));
+      btn.id = "dev-tab-" + dev.id;
+      btn.setAttribute("aria-controls", "reader-stage");
+      btn.setAttribute("aria-describedby", dev.category === "standalone" ? "sel-label-standalone" : "sel-label-probe");
       btn.dataset.devId = dev.id;
       btn.innerHTML = '<bdi dir="ltr">' + dev.name + "</bdi>" +
         (dev.tagLabel ? ' <span class="tag">' + dev.tagLabel + "</span>" : "");
@@ -518,11 +520,18 @@
     });
   }
 
+  // تبويبات بتركيز متنقّل: التبويب المحدد وحده في تسلسل Tab، والأسهم تنتقل بين التبويبات
+  function setTabState(btn, selected) {
+    btn.setAttribute("aria-selected", String(selected));
+    btn.setAttribute("tabindex", selected ? "0" : "-1");
+    if (selected) stage.setAttribute("aria-labelledby", btn.id);
+  }
+
   function renderSelectors() {
     Array.prototype.forEach.call(selectorGroups.querySelectorAll("[data-dev-id]"), function (btn) {
-      btn.setAttribute("aria-selected", String(state.selectedId === btn.dataset.devId));
+      setTabState(btn, state.selectedId === btn.dataset.devId);
     });
-    genericBtn.setAttribute("aria-selected", String(state.selectedId === "generic"));
+    setTabState(genericBtn, state.selectedId === "generic");
   }
 
   initSelectors();
@@ -793,9 +802,9 @@
         });
         quizHtml =
           '<div class="quiz-box" style="margin-top:1rem">' +
-            '<p class="quiz-question"><strong>سؤال فهم اختياري:</strong> ' + u.quiz.q + "</p>" +
-            '<div class="quiz-options" role="group">' + opts + "</div>" +
-            '<div class="quiz-feedback" id="generic-q-fb" role="status" aria-live="polite" hidden>' +
+            '<p class="quiz-question" id="generic-q-label"><strong>سؤال فهم اختياري:</strong> ' + u.quiz.q + "</p>" +
+            '<div class="quiz-options" role="group" aria-labelledby="generic-q-label">' + opts + "</div>" +
+            '<div class="quiz-feedback" id="generic-q-fb" role="status" aria-live="polite" tabindex="-1" hidden>' +
               '<p class="quiz-verdict" id="generic-q-verdict"></p>' +
               '<p class="quiz-explain">' + u.quiz.explain + "</p>" +
             "</div>" +
@@ -843,16 +852,21 @@
         var isOk = b.dataset.correct === "true";
         var fb = document.getElementById("generic-q-fb");
         var verdict = document.getElementById("generic-q-verdict");
+        // تُعطَّل الخيارات بعد الإجابة كما في أسئلة الفهم الأخرى (main.js)
         Array.prototype.forEach.call(stage.querySelectorAll("[data-qopt]"), function (btn) {
           btn.classList.remove("is-selected", "is-wrong", "is-correct");
           if (btn.dataset.correct === "true") btn.classList.add("is-correct");
+          btn.disabled = true;
         });
         b.classList.add("is-selected");
+        b.setAttribute("aria-pressed", "true");
         if (!isOk) b.classList.add("is-wrong");
         fb.classList.remove("ok", "no");
         fb.classList.add(isOk ? "ok" : "no");
         verdict.textContent = isOk ? "إجابة صحيحة" : "إجابة غير صحيحة";
         fb.hidden = false;
+        // الزر المضغوط صار معطّلًا؛ ننقل التركيز إلى الملاحظة حتى لا يضيع
+        fb.focus({ preventScroll: true });
       });
     });
   }

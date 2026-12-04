@@ -203,6 +203,7 @@
 .hero-media { margin: 0; }
 .hero-media img {
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   border: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
@@ -765,7 +766,6 @@
   background: var(--cream);
 }
 .ref-search-input:focus {
-  outline: none;
   border-color: var(--petrol);
   background: #fff;
 }

@@ -42,10 +42,12 @@
   function applyFilter() {
     var raw = input.value || '';
     var q = normalizeText(raw);
+    // بحث بالكلمات: يجب أن تظهر كل كلمة من الاستعلام في البطاقة (كما في بحث المراجع)
+    var tokens = q ? q.split(' ') : [];
     var visibleCount = 0;
 
     indexedCards.forEach(function (item) {
-      var match = !q || item.text.indexOf(q) !== -1;
+      var match = !tokens.length || tokens.every(function (tok) { return item.text.indexOf(tok) !== -1; });
       item.el.hidden = !match;
       if (match) visibleCount += 1;
     });
