@@ -26,15 +26,15 @@ test('lesson 2: every 3D viewer opens without error', async ({ page }) => {
     await test.step(attr, async () => {
       const btn = page.locator(`[${attr}]`).first();
       const panel = page.locator(`#${await btn.getAttribute('aria-controls')}`);
-      const status = panel.locator('[data-radiagem-3d-status]');
-      const canvas = panel.locator('[data-radiagem-3d-stage] canvas');
+      const status = panel.locator('[data-device-3d-status]');
+      const canvas = panel.locator('[data-device-3d-stage] canvas');
 
       await btn.scrollIntoViewIfNeeded();
       await btn.click();
       await expect(btn).toHaveAttribute('aria-expanded', 'true');
 
       // ننتظر انتهاء التحميل: إما ظهور اللوحة (canvas) أو رسالة خطأ
-      const errorStatus = panel.locator('[data-radiagem-3d-status].is-error');
+      const errorStatus = panel.locator('[data-device-3d-status].is-error');
       await expect(canvas.or(errorStatus).first()).toBeVisible({ timeout: 30_000 });
       await expect(errorStatus, `${attr}: error status shown: ${await status.textContent()}`).toBeHidden();
       await expect(canvas, `${attr}: 3D canvas visible`).toBeVisible();

@@ -7,13 +7,13 @@
     var panel = document.getElementById(config.panelId);
     if (!toggleBtn || !panel) return;
 
-    var stage = panel.querySelector('[data-radiagem-3d-stage]');
-    var statusEl = panel.querySelector('[data-radiagem-3d-status]');
-    var fallbackEl = panel.querySelector('[data-radiagem-3d-fallback]');
-    var resetBtn = panel.querySelector('[data-radiagem-3d-reset]');
-    var surfaceBtn = panel.querySelector('[data-radiagem-3d-surface]');
-    var labelsToggleBtn = panel.querySelector('[data-radiagem-3d-labels-toggle]');
-    var closeBtn = panel.querySelector('[data-radiagem-3d-close]');
+    var stage = panel.querySelector('[data-device-3d-stage]');
+    var statusEl = panel.querySelector('[data-device-3d-status]');
+    var fallbackEl = panel.querySelector('[data-device-3d-fallback]');
+    var resetBtn = panel.querySelector('[data-device-3d-reset]');
+    var surfaceBtn = panel.querySelector('[data-device-3d-surface]');
+    var labelsToggleBtn = panel.querySelector('[data-device-3d-labels-toggle]');
+    var closeBtn = panel.querySelector('[data-device-3d-close]');
 
     var viewerApi = null;
     var loadingPromise = null;
@@ -32,7 +32,7 @@
       if (resetBtn) resetBtn.hidden = true;
       if (surfaceBtn) surfaceBtn.hidden = true;
       if (labelsToggleBtn) labelsToggleBtn.hidden = true;
-      panel.querySelectorAll('.radiagem-3d-tool').forEach(function (btn) {
+      panel.querySelectorAll('.device-3d-tool').forEach(function (btn) {
         btn.hidden = true;
       });
       panel.querySelectorAll('[data-tele-sttc-mode]').forEach(function (btn) {
@@ -131,7 +131,7 @@
       panelId: panelId,
       loadViewer: function (opts) {
         return Promise.all([
-          import('./radiagem-3d-viewer.js'),
+          import('./device-3d-viewer.js'),
           import(modelPath)
         ]).then(function (mods) {
           var viewerMod = mods[0];
@@ -152,7 +152,7 @@
     });
   }
 
-  // كل جهاز = العارض المشترك + وحدة نموذج خاصة به (انظر وصف الواجهة أعلى radiagem-3d-viewer.js)
+  // كل جهاز = العارض المشترك + وحدة نموذج خاصة به (انظر وصف الواجهة أعلى device-3d-viewer.js)
   setupProbeViewer(
     '[data-radiagem-3d-toggle]',
     'radiagem-3d-panel',

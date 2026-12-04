@@ -1,0 +1,465 @@
+/* ==========================================================
+   المؤثرات البصرية الخمسة (معاينة)
+   ========================================================== */
+
+/* 1. صفحة الدخول — غلاف سينمائي متعدد الطبقات مع ظهور فوري للعنوان والزر */
+.splash-v2--cinematic {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.splash-v2--cinematic .splash-sub,
+.splash-v2--cinematic h1,
+.splash-v2--cinematic .btn-enter {
+  opacity: 1;
+}
+@keyframes cover-photo-settle {
+  from { transform: scale(1.08) translate3d(-1.4%, 0.6%, 0); }
+  to   { transform: none; }
+}
+@keyframes cover-light-settle {
+  from { opacity: .92; transform: translate3d(-3.5%, 0, 0) scale(1.06); }
+  to   { opacity: .55; transform: none; }
+}
+@keyframes cover-frame-settle {
+  from { opacity: .25; transform: scale(1.015); }
+  to   { opacity: .85; transform: none; }
+}
+@keyframes cover-orgs-settle {
+  from { transform: translateY(-8px); }
+  to   { transform: none; }
+}
+@keyframes cover-shield-settle {
+  from { transform: translateY(6px) scale(.93); }
+  to   { transform: none; }
+}
+@keyframes cover-fg-settle {
+  from { transform: translateY(5px); }
+  to   { transform: none; }
+}
+@keyframes cover-mobile-photo-settle {
+  from { transform: scale(1.07) translate3d(0, 1.5%, 0); }
+  to   { transform: none; }
+}
+.cover-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.cover-stage__photo {
+  position: absolute;
+  inset: 0;
+  transform-origin: 28% 48%;
+  will-change: transform;
+  animation: cover-photo-settle .95s cubic-bezier(.22, 1, .36, 1) both;
+}
+.cover-stage__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+.cover-stage__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to left,
+      rgba(10, 46, 59, .96) 0%,
+      rgba(10, 46, 59, .90) 34%,
+      rgba(10, 46, 59, .52) 58%,
+      rgba(10, 46, 59, .14) 100%
+    );
+}
+.cover-stage__light {
+  position: absolute;
+  inset: -8% -4%;
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 24% 38%,
+      rgba(95, 169, 173, .22) 0%,
+      rgba(244, 194, 27, .07) 42%,
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+  opacity: .55;
+  will-change: transform, opacity;
+  animation: cover-light-settle .95s cubic-bezier(.22, 1, .36, 1) both;
+}
+.cover-stage__frame {
+  position: absolute;
+  inset: 1.15rem;
+  border: 1px solid rgba(95, 169, 173, .14);
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: .85;
+  animation: cover-frame-settle .85s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.cover-stage__frame::before,
+.cover-stage__frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(244, 194, 27, .42);
+  border-style: solid;
+}
+.cover-stage__frame::before {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 14px;
+}
+.cover-stage__frame::after {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 14px;
+}
+.splash-v2--cinematic .orgs-bar {
+  position: relative;
+  z-index: 3;
+  animation: cover-orgs-settle .65s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.splash-v2--cinematic .splash-panel {
+  position: relative;
+  z-index: 3;
+}
+.splash-v2--cinematic .splash-shield {
+  animation: cover-shield-settle .65s cubic-bezier(.22, 1, .36, 1) .03s both;
+}
+.splash-v2--cinematic .splash-sub {
+  animation: cover-fg-settle .55s cubic-bezier(.22, 1, .36, 1) .05s both;
+}
+.splash-v2--cinematic h1 {
+  animation: cover-fg-settle .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+.splash-v2--cinematic .btn-enter {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+  box-shadow: 0 8px 22px rgba(10, 46, 59, .35);
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  animation: cover-fg-settle .55s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.splash-v2--cinematic .btn-enter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(10, 46, 59, .45);
+}
+.splash-v2--cinematic .btn-enter:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.splash-v2--cinematic .splash-photo-mobile {
+  position: relative;
+  z-index: 1;
+}
+.splash-v2--cinematic .splash-photo-mobile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 46, 59, .78) 0%, rgba(10, 46, 59, .12) 34%, rgba(10, 46, 59, .24) 100%),
+    radial-gradient(ellipse 65% 55% at 50% 35%, rgba(95, 169, 173, .16), transparent 72%);
+}
+.splash-v2--cinematic .splash-photo-mobile img {
+  transform-origin: center 50%;
+  will-change: transform;
+  animation: cover-mobile-photo-settle .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (min-width: 768px) {
+  .splash-v2--cinematic {
+    background-image: none;
+    background-color: var(--navy);
+  }
+  .splash-v2--cinematic .cover-stage {
+    display: block;
+  }
+  .splash-v2--cinematic .orgs-bar {
+    position: absolute;
+    z-index: 4;
+  }
+}
+
+/* 2. خريطة الدروس — استجابة المحطة وإكمال الدرس */
+.progress-fill {
+  transition: width .45s cubic-bezier(.22, 1, .36, 1);
+}
+.station-node {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.station-card {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.station-card h3 a {
+  -webkit-tap-highlight-color: rgba(15, 94, 102, .14);
+}
+.station-card h3 a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lesson-station:hover .station-node,
+  .lesson-station:focus-within .station-node {
+    transform: translateY(-2px) scale(1.06);
+    border-color: var(--petrol);
+    box-shadow: 0 4px 12px rgba(10, 46, 59, .16);
+  }
+  .lesson-station.is-completed:hover .station-node,
+  .lesson-station.is-completed:focus-within .station-node {
+    border-color: #135e34;
+  }
+  .lesson-station:hover .station-card,
+  .lesson-station:focus-within .station-card {
+    transform: translateY(-3px);
+    border-color: var(--petrol);
+    box-shadow: 0 6px 18px rgba(10, 46, 59, .12);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .lesson-station:active .station-card {
+    transform: scale(.985);
+    border-color: var(--petrol);
+    background: #f2f8f8;
+  }
+  .lesson-station:active .station-node {
+    transform: scale(.94);
+    border-color: var(--petrol);
+  }
+  .lesson-station:focus-within .station-card {
+    border-color: var(--petrol);
+    box-shadow: 0 4px 14px rgba(10, 46, 59, .12);
+  }
+}
+@keyframes lesson-check-pop {
+  0%   { transform: scale(.75); }
+  60%  { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+@keyframes lesson-check-draw {
+  from { stroke-dashoffset: 16; }
+  to   { stroke-dashoffset: 0; }
+}
+.lesson-station.is-just-completed .lesson-status.is-done .status-icon {
+  animation: lesson-check-pop .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+.lesson-station.is-just-completed .lesson-status.is-done .status-icon path {
+  stroke-dasharray: 16;
+  animation: lesson-check-draw .36s ease-out .06s both;
+}
+
+/* 3. رسوم الكاشف — ظهور منحنى الطيف والرسم الزمني */
+@keyframes insp-reveal-ltr {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+.insp-curve-reveal {
+  animation: insp-reveal-ltr .65s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 4. «نفس القراءة، ماذا تعرف؟» — كشف المعلومة الإضافية */
+@keyframes sr-story-reveal {
+  0% {
+    opacity: .75;
+    transform: translateY(6px);
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(244, 194, 27, .35);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0);
+  }
+}
+.sr-story-box.is-just-revealed {
+  animation: sr-story-reveal .85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 5. الاختبار الختامي — التصحيح والنتيجة */
+@keyframes fq-tag-pop {
+  from { opacity: .6; transform: scale(.86); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes fq-feedback-in {
+  from { opacity: .78; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fq-result-in {
+  from { opacity: .72; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.fq-card.is-just-submitted .fq-tag {
+  animation: fq-tag-pop .28s cubic-bezier(.22, 1, .36, 1) both;
+}
+.fq-card.is-just-submitted .fq-feedback {
+  animation: fq-feedback-in .3s ease-out both;
+}
+.fq-result-box.is-just-rendered {
+  animation: fq-result-in .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-v2--cinematic .cover-stage__photo,
+  .splash-v2--cinematic .cover-stage__light,
+  .splash-v2--cinematic .cover-stage__frame,
+  .splash-v2--cinematic .orgs-bar,
+  .splash-v2--cinematic .splash-shield,
+  .splash-v2--cinematic .splash-sub,
+  .splash-v2--cinematic h1,
+  .splash-v2--cinematic .btn-enter,
+  .splash-v2--cinematic .designer-credit,
+  .splash-v2--cinematic .splash-photo-mobile img,
+  .insp-curve-reveal,
+  .sr-story-box.is-just-revealed,
+  .fq-card.is-just-submitted .fq-tag,
+  .fq-card.is-just-submitted .fq-feedback,
+  .fq-result-box.is-just-rendered,
+  .lesson-station.is-just-completed .lesson-status.is-done .status-icon,
+  .lesson-station.is-just-completed .lesson-status.is-done .status-icon path {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .splash-v2--cinematic .cover-stage__light {
+    opacity: .55 !important;
+  }
+  .splash-v2--cinematic .cover-stage__frame {
+    opacity: .85 !important;
+  }
+  .insp-curve-reveal {
+    clip-path: none !important;
+  }
+  .lesson-station:hover .station-node,
+  .lesson-station:focus-within .station-node,
+  .lesson-station:hover .station-card,
+  .lesson-station:focus-within .station-card,
+  .lesson-station:active .station-card,
+  .lesson-station:active .station-node {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================
+   المؤثرات البصرية الثلاثة الإضافية (معاينة)
+   ========================================================== */
+
+/* 6. الدرس الأول — إبراز مسار «كيف يصبح المصدر يتيمًا؟» وإشارة نهايته */
+.orphan-connector {
+  position: relative;
+  overflow: visible;
+}
+.orphan-path-card.is-active .orphan-connector::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transform-origin: inline-start center;
+  animation: orphan-line-sweep .32s cubic-bezier(.22, 1, .36, 1) both;
+}
+.orphan-path-card.is-active.is-controlled .orphan-connector::before {
+  background: var(--petrol-light);
+  box-shadow: 0 0 0 2px rgba(15, 94, 102, .22);
+}
+.orphan-path-card.is-active.is-lost .orphan-connector::before {
+  background: repeating-linear-gradient(90deg, var(--red) 0 10px, transparent 10px 18px);
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, .18);
+}
+.orphan-path-card.is-active .orphan-connector::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -2px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: orphan-end-pulse .38s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+.orphan-path-card.is-active.is-controlled .orphan-connector::after {
+  background: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .25);
+}
+.orphan-path-card.is-active.is-lost .orphan-connector::after {
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, .24);
+}
+@keyframes orphan-line-sweep {
+  from { transform: scaleX(.18); opacity: .55; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+@keyframes orphan-end-pulse {
+  0%   { transform: translateY(-50%) scale(.5); opacity: 0; }
+  65%  { transform: translateY(-50%) scale(1.25); opacity: 1; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+/* 7. الدرس الخامس — إبراز الخطوة الجديدة في مؤشر الخطوات */
+@keyframes sim-step-highlight {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 194, 27, 0); }
+  45%  { transform: scale(1.16); box-shadow: 0 0 0 3px rgba(244, 194, 27, .48); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 194, 27, 0); }
+}
+.sim-progress span.current.is-just-entered {
+  animation: sim-step-highlight .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 8. القاموس المصوّر — إبراز إطار البطاقة المقصودة عند الوصول من تعريف سريع */
+@keyframes gl-target-highlight {
+  0% {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 0 rgba(244, 194, 27, 0), var(--shadow);
+  }
+  38% {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(244, 194, 27, .45), var(--shadow);
+  }
+  100% {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(15, 94, 102, .22), var(--shadow);
+  }
+}
+.gl-card.is-target-highlight {
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .22), var(--shadow);
+  animation: gl-target-highlight .75s cubic-bezier(.22, 1, .36, 1) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orphan-path-card.is-active .orphan-connector::before,
+  .orphan-path-card.is-active .orphan-connector::after,
+  .sim-progress span.current.is-just-entered,
+  .gl-card.is-target-highlight {
+    animation: none !important;
+  }
+  .orphan-path-card.is-active .orphan-connector::before {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .orphan-path-card.is-active .orphan-connector::after {
+    transform: translateY(-50%) !important;
+    opacity: 1 !important;
+  }
+  .sim-progress span.current {
+    box-shadow: 0 0 0 2px rgba(244, 194, 27, .55);
+  }
+  .gl-card:target,
+  .gl-card.is-target-highlight {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(15, 94, 102, .26), var(--shadow);
+  }
+}
+
