@@ -406,7 +406,7 @@ export function buildTeleSttcModel(stage, createLeaderPair, options) {
   applyExtend(0);
 
   // ربط أزرار التبديل بين «مطوي» و«ممدود» إن وُجدت في اللوحة
-  var panelEl = opts.panel || stage.closest('.radiagem-3d-panel');
+  var panelEl = opts.panel || stage.closest('.device-3d-panel');
   var modeButtons = panelEl ? Array.prototype.slice.call(panelEl.querySelectorAll('[data-tele-sttc-mode]')) : [];
 
   function setMode(mode) {

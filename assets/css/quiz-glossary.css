@@ -1,0 +1,1007 @@
+/* ==========================================================
+   صفحة المساعدة وروابط التذييل
+   ========================================================== */
+.help-pdf-banner {
+  background: var(--info-bg);
+  border: 1.5px solid var(--petrol);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+}
+.help-pdf-banner strong { display: block; color: var(--navy); font-size: 1.05rem; }
+.help-pdf-banner p { margin: .15rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+
+.help-jump {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .6rem;
+  margin: 1.25rem 0 1.5rem;
+}
+@media (min-width: 560px) {
+  .help-jump { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .help-jump { grid-template-columns: repeat(3, 1fr); }
+}
+.help-jump-card {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: .75rem .95rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.help-jump-card:hover { border-color: var(--petrol); color: var(--navy); }
+.help-jump-card strong { color: var(--petrol); font-size: 1rem; }
+.help-jump-card span { font-size: .88rem; color: var(--ink-soft); line-height: 1.45; }
+
+.help-steps { padding-inline-start: 1.35rem; margin: 0 0 1rem; }
+.help-steps li { margin-bottom: .65rem; }
+.help-list { padding-inline-start: 1.35rem; margin: 0 0 1rem; }
+.help-list li { margin-bottom: .55rem; }
+
+.help-faq { display: grid; gap: .65rem; margin-top: .75rem; }
+.help-faq details {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: .8rem 1rem;
+}
+.help-faq summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--navy);
+  list-style-position: inside;
+}
+.help-faq details p { margin: .6rem 0 0; font-size: .98rem; color: var(--ink); }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-bottom: .9rem;
+  padding-top: .25rem;
+}
+.footer-links a {
+  color: #e7f0ef;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-links a:hover,
+.footer-links a[aria-current="page"] { color: var(--yellow); }
+
+/* ==========================================================
+   الاختبار الختامي «اختبر فهمك» + دعوة الاختبار في الدرس 5
+   ========================================================== */
+.lesson-quiz-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.lesson-quiz-cta-text { flex: 1 1 18rem; }
+.lesson-quiz-cta-text h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+.lesson-quiz-cta-text p { margin: 0; font-size: 1rem; }
+
+.fq-intro {
+  color: var(--ink-soft);
+  margin-bottom: 1.35rem;
+}
+.fq-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.fq-head {
+  background: var(--navy);
+  color: #fff;
+  padding: .95rem 1.25rem;
+}
+.fq-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+.fq-counter { font-weight: 800; font-size: 1.05rem; }
+.fq-lesson-pill {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.fq-body { padding: 1.25rem; }
+.fq-scene { margin-bottom: 1rem; }
+
+.fq-chart-card {
+  margin: 0 0 1.25rem;
+  padding: .95rem 1rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.fq-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+.fq-chart-head strong { color: var(--navy); font-size: 1rem; }
+.fq-axis-html {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.fq-y-html {
+  margin-bottom: .35rem;
+  text-align: start;
+}
+.fq-x-html {
+  margin-top: .35rem;
+  text-align: center;
+}
+.fq-chart-svg-wrap { width: 100%; overflow: hidden; }
+.fq-chart-svg { width: 100%; height: auto; display: block; }
+.fq-chart-caption {
+  margin-top: .65rem;
+  font-size: .95rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.fq-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fq-question {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+  padding: 0;
+}
+.fq-options {
+  display: grid;
+  gap: .65rem;
+}
+.fq-option {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .85rem 1rem;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.fq-option:hover { border-color: var(--petrol); }
+.fq-option:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.fq-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.fq-letter {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: .95rem;
+}
+.fq-opt-text {
+  flex: 1 1 12rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.fq-option.is-selected {
+  border-color: var(--petrol);
+  background: var(--info-bg);
+}
+.fq-option.is-selected .fq-letter {
+  background: var(--petrol);
+  color: #fff;
+}
+.fq-option.is-correct {
+  border-color: #1B7A43;
+  background: #EAF6EE;
+}
+.fq-option.is-correct .fq-letter {
+  background: #1B7A43;
+  color: #fff;
+}
+.fq-option.is-wrong {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.fq-option.is-wrong .fq-letter {
+  background: var(--red);
+  color: #fff;
+}
+.fq-tag {
+  font-size: .82rem;
+  font-weight: 800;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+}
+.fq-tag.is-ok { background: #1B7A43; color: #fff; }
+.fq-tag.is-no { background: var(--red); color: #fff; }
+
+.fq-feedback { margin-top: 1.1rem; }
+.fq-correct-line,
+.fq-why-wrong,
+.fq-review-row { margin: .5rem 0 0; }
+.fq-review-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--petrol);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fq-review-link:hover { color: var(--navy); }
+.fq-review-link.is-highlight { color: var(--red); }
+
+.fq-summary-title {
+  margin: 1.5rem 0 .75rem;
+  font-size: 1.2rem;
+}
+.fq-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .75rem;
+}
+.fq-summary-item {
+  padding: .95rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+}
+.fq-summary-item.is-ok {
+  border-color: #8FC6A5;
+  background: #F4FBF6;
+}
+.fq-summary-item.is-wrong {
+  border-color: #E3A7A3;
+  background: #FFF6F5;
+}
+.fq-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .4rem;
+}
+.fq-summary-badge {
+  font-size: .82rem;
+  font-weight: 800;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+}
+.fq-summary-badge.is-ok { background: #1B7A43; color: #fff; }
+.fq-summary-badge.is-wrong { background: var(--red); color: #fff; }
+.fq-summary-q { margin: .25rem 0; font-weight: 700; color: var(--navy); }
+.fq-summary-ans { margin: .25rem 0; font-size: .96rem; }
+.fq-summary-review { margin: .4rem 0 0; }
+.fq-result-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 480px) {
+  .fq-body { padding: 1rem .85rem; }
+  .fq-head { padding: .85rem .9rem; }
+  .fq-option { padding: .75rem .8rem; gap: .6rem; }
+}
+
+
+/* ==========================================================
+   قاموس المصطلحات المصوّر
+   ========================================================== */
+.gl-lead {
+  margin: .65rem 0 0;
+  max-width: 44rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+.gl-section { padding-top: 1.75rem; }
+
+.gl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .85rem 1.25rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.75rem;
+}
+.gl-search-field { flex: 1 1 20rem; min-width: 0; }
+.gl-search-label {
+  display: block;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: .4rem;
+  font-size: 1rem;
+}
+.gl-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.gl-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.gl-search-input:focus {
+  border-color: var(--petrol);
+  background: #fff;
+}
+.gl-clear-inline {
+  flex: none;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--petrol);
+  background: var(--info-bg);
+  border: 1.5px solid var(--petrol-light);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.gl-clear-inline:hover { background: var(--petrol); color: #fff; }
+.gl-count {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.gl-empty {
+  background: #fff;
+  border: 1.5px dashed var(--petrol-light);
+  border-radius: var(--radius);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+.gl-empty-msg {
+  margin: 0 0 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.gl-pairs {
+  display: grid;
+  gap: 2rem;
+}
+.gl-pair-head {
+  margin-bottom: .9rem;
+}
+.gl-pair-head h2 {
+  margin: 0 0 .2rem;
+  font-size: clamp(1.18rem, 1.05rem + .6vw, 1.4rem);
+  color: var(--navy);
+}
+.gl-pair-sub {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.gl-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .gl-pair-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gl-card {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.25rem;
+  min-width: 0;
+}
+.gl-card-top {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.gl-card-num {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--yellow);
+  font-weight: 800;
+  font-size: .95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gl-card-top h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.gl-def {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.gl-example {
+  background: var(--info-bg);
+  border-inline-start: 4px solid var(--petrol);
+  border-radius: 8px;
+  padding: .75rem .9rem;
+  font-size: .94rem;
+}
+.gl-example strong {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--navy);
+}
+.gl-example p { margin: 0; }
+
+.gl-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.gl-svg-box {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .65rem;
+}
+.gl-svg-box svg {
+  width: 100%;
+  height: auto;
+}
+.gl-figcap {
+  font-size: .88rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.gl-rate-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  background: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 10px;
+  padding: .9rem .75rem;
+  text-align: center;
+}
+.gl-rate-eq-line {
+  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+  font-weight: 800;
+  color: var(--yellow);
+  white-space: nowrap;
+  unicode-bidi: isolate;
+  line-height: 1.3;
+}
+.gl-rate-sub-line {
+  font-size: .88rem;
+  color: #dbe8e7;
+  line-height: 1.5;
+}
+
+.gl-insp-wrap { margin-bottom: 0; }
+.gl-insp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  margin-bottom: .45rem;
+}
+.gl-insp-dev {
+  font-size: .84rem;
+  font-weight: 700;
+  color: #cfe3e2;
+}
+
+.gl-card-foot {
+  margin-top: auto;
+  padding-top: .35rem;
+}
+.gl-lesson-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--petrol);
+  color: var(--petrol);
+  font-weight: 700;
+  font-size: .94rem;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.gl-lesson-link:hover {
+  background: var(--petrol);
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .site-nav a {
+    padding: .42rem .48rem;
+    font-size: .83rem;
+  }
+}
+
+/* ==========================================================
+   تمرين «نفس القراءة، ماذا تعرف؟» (الدرس الثاني)
+   ========================================================== */
+.sr-widget {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-block: 1.25rem 2rem;
+  scroll-margin-top: 88px;
+}
+.sr-charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 720px) {
+  .sr-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sr-chart-card {
+  margin: 0;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: .9rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+}
+.sr-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.sr-chart-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.sr-plot-wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .55rem .65rem .45rem;
+}
+.sr-y-label {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: .25rem;
+}
+.sr-x-label {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-top: .15rem;
+}
+.sr-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sr-chart-desc {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.sr-stage-box {
+  border-top: 1px solid var(--line);
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+}
+.sr-stage-title {
+  margin: 0 0 .75rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.sr-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 .9rem;
+  min-width: 0;
+}
+.sr-question {
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--navy);
+  margin-bottom: .65rem;
+  padding: 0;
+}
+.sr-options {
+  display: grid;
+  gap: .55rem;
+}
+.sr-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .7rem .9rem;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.5;
+  transition: background-color .15s, border-color .15s;
+}
+.sr-option:hover {
+  background: var(--info-bg);
+  border-color: var(--petrol);
+}
+.sr-option:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.sr-option input[type="radio"] {
+  margin-top: .25rem;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--petrol);
+}
+.sr-option.is-selected {
+  border-color: var(--petrol);
+  background: var(--info-bg);
+}
+.sr-option.is-right {
+  background: #e6f4ea;
+  border-color: #1e7e34;
+  color: #135323;
+}
+.sr-option.is-wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+}
+.sr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: .85rem;
+}
+.sr-inline-warn {
+  margin: .65rem 0 0;
+  padding: .55rem .8rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1.5px solid var(--yellow);
+  color: var(--navy);
+  font-size: .92rem;
+  font-weight: 700;
+}
+.sr-story-box {
+  background: var(--info-bg);
+  border: 1.5px solid var(--petrol);
+  border-inline-start: 5px solid var(--petrol);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  margin-bottom: 1rem;
+}
+.sr-story-box:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.sr-story-box p {
+  margin: 0 0 .5rem;
+  font-size: .98rem;
+}
+.sr-story-box p:last-child {
+  margin-bottom: 0;
+}
+.sr-story-badge {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 800;
+  background: var(--petrol);
+  color: #fff;
+  padding: .15rem .65rem;
+  border-radius: 999px;
+  margin-bottom: .5rem;
+}
+.sr-story-note {
+  font-size: .88rem !important;
+  color: var(--ink-soft);
+}
+.sr-summary {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin-top: .9rem;
+}
+.sr-summary h4 {
+  margin: 0 0 .5rem;
+  color: var(--yellow);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.sr-summary ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.sr-summary li {
+  margin-bottom: .35rem;
+  font-size: .95rem;
+}
+.sr-summary li:last-child {
+  margin-bottom: 0;
+}
+.sr-summary strong {
+  color: #fff;
+}
+
+/* ==========================================================
+   بطاقات القاموس (معرّفات وتمرير) + التعريفات السريعة في الدروس
+   ========================================================== */
+.gl-card[id] {
+  scroll-margin-top: 96px;
+}
+.gl-card:target {
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(15, 94, 102, .18), var(--shadow);
+}
+
+.qd-group {
+  margin-bottom: 1rem;
+}
+.qd-group > p:last-of-type {
+  margin-bottom: .5rem;
+}
+
+.qd-trigger {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(15, 94, 102, .08);
+  border: 0;
+  border-bottom: 2px dashed var(--petrol);
+  border-radius: 5px;
+  padding: .05em .35em;
+  margin: 0;
+  cursor: pointer;
+  line-height: inherit;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.qd-trigger:hover {
+  background: rgba(15, 94, 102, .16);
+  color: var(--navy);
+}
+.qd-trigger[aria-expanded="true"] {
+  background: var(--petrol);
+  color: #fff;
+  border-bottom-color: var(--yellow);
+}
+.qd-trigger:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.qd-box {
+  background: #fff;
+  border: 1.5px solid var(--petrol);
+  border-inline-start: 4px solid var(--yellow);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin: .45rem 0 .85rem;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.qd-title {
+  margin: 0 0 .25rem;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--petrol);
+}
+.qd-text {
+  margin: 0 0 .65rem;
+  font-size: .98rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.qd-glossary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--petrol);
+  background: var(--info-bg);
+  color: var(--navy);
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.qd-glossary-link:hover {
+  background: var(--petrol);
+  color: #fff;
+}
+.qd-glossary-link:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   مراجعة الأسئلة الخاطئة في الاختبار الختامي
+   ========================================================== */
+.fq-score-label {
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--petrol);
+  margin-bottom: .15rem;
+}
+.fq-original-score-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-inline-start: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  margin-bottom: 1.1rem;
+}
+.fq-original-badge {
+  display: inline-block;
+  padding: .18rem .65rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.fq-original-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.fq-original-note {
+  font-size: .9rem;
+  color: var(--ink-soft);
+  flex: 1 1 220px;
+}
+
+/* ==========================================================
+   نشاط: الطيف أم الرسم الزمني؟
+   ========================================================== */
+.svt-chart-card {
+  margin: 0;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: .9rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+}
+.svt-plot-box {
+  background: #0A2E3B;
+  color: #fff;
+  border-radius: 8px;
+  padding: .65rem .75rem;
+}
+.svt-plot-box .insp-axis-html {
+  color: #e6f1f1;
+}
+.svt-readout-note {
+  margin-top: .55rem;
+  padding: .45rem .65rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(207, 227, 226, .28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  text-align: center;
+}
+.svt-cps-num {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+.svt-cps-src {
+  font-size: .82rem;
+  color: #cfe3e2;
+}
+

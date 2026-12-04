@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v5';
+var CACHE_VERSION = 'v6';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -38,7 +38,15 @@ var PRECACHE = [
   'references.html',
   'help.html',
 
-  'assets/css/style.css',
+  'assets/css/base.css',
+  'assets/css/layout.css',
+  'assets/css/components.css',
+  'assets/css/pages.css',
+  'assets/css/lesson-widgets.css',
+  'assets/css/quiz-glossary.css',
+  'assets/css/effects.css',
+  'assets/css/media.css',
+  'assets/css/viewer-3d.css',
 
   'assets/fonts/cairo-arabic-400-normal.woff2',
   'assets/fonts/cairo-arabic-700-normal.woff2',
@@ -48,6 +56,8 @@ var PRECACHE = [
   'assets/fonts/cairo-latin-800-normal.woff2',
 
   'assets/js/detector-reader.js',
+  'assets/js/device-3d-loader.js',
+  'assets/js/device-3d-viewer.js',
   'assets/js/glossary.js',
   'assets/js/inspector1000-3d-model.js',
   'assets/js/main.js',
@@ -57,9 +67,7 @@ var PRECACHE = [
   'assets/js/quiz-bank.js',
   'assets/js/radeye-3d-model.js',
   'assets/js/radiagem-2000-3d-model.js',
-  'assets/js/radiagem-3d-loader.js',
   'assets/js/radiagem-3d-model.js',
-  'assets/js/radiagem-3d-viewer.js',
   'assets/js/sab100-3d-model.js',
   'assets/js/sabg15-3d-model.js',
   'assets/js/same-reading.js',

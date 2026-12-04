@@ -2,7 +2,7 @@
 
    واجهة وحدة النموذج (كل ملف assets/js/<device>-3d-model.js):
      export function buildXxxModel(stage, createLeaderPair, options) → modelSpec
-       stage            : عنصر [data-radiagem-3d-stage] (فيه عناصر التسميات [data-label-id])
+       stage            : عنصر [data-device-3d-stage] (فيه عناصر التسميات [data-label-id])
        createLeaderPair : دالة تُنشئ خط الدليل ونقطته في SVG ← { line, dot }
        options          : { panel, requestRender() } — استدعِ requestRender() عند تغيير
                           النموذج من خارج العارض (مثل أزرار «مطوي/ممدود»)
@@ -73,7 +73,7 @@ function getFullscreenElement() {
 function makeToolButton(text, attr) {
   var btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'btn btn-outline radiagem-3d-tool';
+  btn.className = 'btn btn-outline device-3d-tool';
   btn.setAttribute(attr, '');
   btn.textContent = text;
   return btn;
@@ -85,7 +85,7 @@ export function initDevice3DViewer(options) {
   var surfaceBtn = options.surfaceBtn;
   var labelsToggleBtn = options.labelsToggleBtn;
   var buildSceneModel = options.buildModel;
-  var panel = options.panel || (stage ? stage.closest('.radiagem-3d-panel') : null);
+  var panel = options.panel || (stage ? stage.closest('.device-3d-panel') : null);
 
   if (!stage) {
     return Promise.reject(new Error('Missing stage element'));
@@ -145,15 +145,15 @@ export function initDevice3DViewer(options) {
   var shadow = createContactShadow();
   scene.add(shadow);
 
-  var leadersSvg = stage.querySelector('[data-radiagem-3d-leaders]');
+  var leadersSvg = stage.querySelector('[data-device-3d-leaders]');
   var svgNS = 'http://www.w3.org/2000/svg';
 
   function createLeaderPair() {
     if (!leadersSvg) return { line: null, dot: null };
     var line = document.createElementNS(svgNS, 'line');
-    line.setAttribute('class', 'radiagem-3d-line');
+    line.setAttribute('class', 'device-3d-line');
     var dot = document.createElementNS(svgNS, 'circle');
-    dot.setAttribute('class', 'radiagem-3d-dot');
+    dot.setAttribute('class', 'device-3d-dot');
     dot.setAttribute('r', '4');
     leadersSvg.appendChild(line);
     leadersSvg.appendChild(dot);
@@ -459,14 +459,14 @@ export function initDevice3DViewer(options) {
   var fsBtn = null;
 
   if (btnHost) {
-    zoomInBtn = makeToolButton('تكبير', 'data-radiagem-3d-zoom-in');
-    zoomOutBtn = makeToolButton('تصغير', 'data-radiagem-3d-zoom-out');
+    zoomInBtn = makeToolButton('تكبير', 'data-device-3d-zoom-in');
+    zoomOutBtn = makeToolButton('تصغير', 'data-device-3d-zoom-out');
     resetBtn.after(zoomInBtn, zoomOutBtn);
     zoomInBtn.addEventListener('click', zoomIn);
     zoomOutBtn.addEventListener('click', zoomOut);
 
     if (panel && fullscreenSupported(panel)) {
-      fsBtn = makeToolButton('ملء الشاشة', 'data-radiagem-3d-fullscreen');
+      fsBtn = makeToolButton('ملء الشاشة', 'data-device-3d-fullscreen');
       fsBtn.setAttribute('aria-pressed', 'false');
       btnHost.appendChild(fsBtn);
       fsBtn.addEventListener('click', toggleFullscreen);

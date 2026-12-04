@@ -1,0 +1,353 @@
+/* ---------- مستكشف الأجهزة ثلاثي الأبعاد (العارض المشترك لجميع الأجهزة) ---------- */
+.device-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.device-actions .btn-doc {
+  margin-top: 0;
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.btn-doc-3d {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-doc-3d:hover,
+.btn-doc-3d:focus-visible {
+  background: var(--petrol);
+  color: #fff;
+}
+
+.device-3d-panel {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1.5px solid var(--petrol-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.device-3d-panel[hidden] {
+  display: none;
+}
+.device-3d-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+}
+.device-3d-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.device-3d-title-wrap h4 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.device-3d-close {
+  min-height: 40px;
+  padding: .35rem .85rem;
+  font-size: .92rem;
+}
+.device-3d-status {
+  margin: 0;
+  padding: .55rem .8rem;
+  border-radius: 8px;
+  background: var(--info-bg);
+  color: var(--navy);
+  font-size: .94rem;
+  font-weight: 700;
+}
+.device-3d-status.is-error {
+  background: var(--warn-bg);
+  color: #5c3d00;
+}
+.device-3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .85rem;
+}
+.device-3d-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.device-3d-btns .btn {
+  min-height: 42px;
+  padding: .4rem .85rem;
+  font-size: .92rem;
+}
+.device-3d-btns .btn[data-tele-sttc-mode][aria-pressed="true"] {
+  background: var(--petrol);
+  color: #fff;
+  border-color: var(--petrol);
+}
+.device-3d-hint {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.device-3d-hint kbd {
+  display: inline-block;
+  padding: .05rem .35rem;
+  font-size: .82rem;
+  font-family: inherit;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.device-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 54vw, 410px);
+  background: #f4f1e8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.device-3d-stage:active {
+  cursor: grabbing;
+}
+.device-3d-stage:focus-visible {
+  outline: 3px solid var(--petrol-light);
+  outline-offset: 2px;
+}
+.device-3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.device-3d-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.device-3d-leaders[hidden] {
+  display: none;
+}
+.device-3d-line {
+  stroke: rgba(10, 46, 59, .78);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.device-3d-dot {
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.device-3d-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .05rem;
+  padding: .24rem .55rem;
+  border-radius: 999px;
+  background: rgba(10, 46, 59, .9);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  font-size: .82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  z-index: 2;
+}
+.device-3d-pin[hidden] {
+  display: none;
+}
+.device-3d-pin strong {
+  font-weight: 800;
+  color: #fff;
+}
+.device-3d-pin small {
+  font-size: .72rem;
+  color: #fff;
+  opacity: .92;
+}
+
+.device-3d-fallback {
+  display: grid;
+  gap: .85rem;
+}
+.device-3d-fallback[hidden] {
+  display: none;
+}
+.device-3d-fallback-img {
+  position: relative;
+  max-width: 420px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: .5rem;
+}
+.device-3d-fallback-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.device-3d-pin.is-static-screen { left: 37%; top: 31%; }
+.device-3d-pin.is-static-device { left: 42%; top: 20%; }
+.device-3d-pin.is-static-probe { left: 70%; top: 32%; }
+.device-3d-pin.is-static-radeye-screen { left: 50%; top: 28%; }
+.device-3d-pin.is-static-inspector-screen { left: 57%; top: 34%; }
+.device-3d-pin.is-static-spir-ace-screen { left: 58%; top: 56%; }
+.device-3d-pin.is-static-packeye-pack { left: 58%; top: 38%; }
+.device-3d-pin.is-static-packeye-indicator { left: 26%; top: 82%; }
+.device-3d-pin.is-static-radiagem-2000-screen { left: 48%; top: 30%; }
+.device-3d-pin.is-static-radiagem-2000-keypad { left: 60%; top: 64%; }
+
+.device-3d-legend {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.device-3d-note {
+  margin: 0;
+  padding: .6rem .8rem;
+  border-radius: 8px;
+  background: var(--ivory);
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.device-3d-note a {
+  color: var(--petrol);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .device-3d-panel {
+    padding: .8rem .75rem;
+  }
+  .device-3d-pin small {
+    display: none;
+  }
+  .device-3d-pin {
+    font-size: .76rem;
+    padding: .2rem .45rem;
+  }
+}
+
+/* ===== المرحلة 5: رموز الكميات التشغيلية في القاموس =====
+   يمنع انكسار الرمز (مثل H*(10) وHp(10)) على سطرين في الشاشات الضيقة. */
+.gl-symbol {
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   المرحلة 3: الاختبار الختامي — حكم الاجتياز
+   ========================================================== */
+.fq-pass-verdict {
+  display: inline-block;
+  margin: .35rem 0 .6rem;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+.fq-pass-verdict.is-pass { background: #E3F2E8; color: #145C33; border: 1.5px solid #1B7A43; }
+.fq-pass-verdict.is-fail { background: var(--red-bg); color: #8A1C15; border: 1.5px solid var(--red); }
+
+/* ==========================================================
+   العارض ثلاثي الأبعاد: تكبير/تصغير، ملء الشاشة، تسميات مدمجة، وتخطيط الجوال
+   ========================================================== */
+.device-3d-hint-short {
+  display: none;
+}
+.device-3d-btns .btn[aria-disabled="true"] {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.device-3d-btns .btn[data-device-3d-fullscreen][aria-pressed="true"] {
+  background: var(--petrol);
+  color: #fff;
+  border-color: var(--petrol);
+}
+
+/* تسميات أصغر في المسرح الضيق (يضيف العارض الصنف is-compact عندما يقل العرض عن 480px) */
+.device-3d-stage.is-compact .device-3d-pin {
+  font-size: .72rem;
+  padding: .16rem .42rem;
+  line-height: 1.2;
+}
+.device-3d-stage.is-compact .device-3d-pin small {
+  display: none;
+}
+
+/* ملء الشاشة: اللوحة تملأ الشاشة والمسرح يأخذ المساحة المتبقية */
+.device-3d-panel.is-fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  overflow: auto;
+  background: #fff;
+}
+.device-3d-panel.is-fullscreen .device-3d-stage {
+  flex: 1 0 auto;
+  height: auto;
+  min-height: min(70vh, calc(100vh - 9rem));
+}
+.device-3d-panel.is-fullscreen .device-3d-note {
+  flex: none;
+}
+
+@media (max-width: 480px) {
+  .device-3d-stage {
+    height: clamp(300px, 62vh, 560px);
+  }
+  .device-3d-controls {
+    gap: .4rem;
+  }
+  .device-3d-btns {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+  }
+  .device-3d-btns .btn {
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    min-height: 40px;
+    padding: .3rem .55rem;
+    font-size: .85rem;
+  }
+  .device-3d-hint {
+    font-size: .82rem;
+  }
+  .device-3d-hint-long {
+    display: none;
+  }
+  .device-3d-hint-short {
+    display: inline;
+  }
+}

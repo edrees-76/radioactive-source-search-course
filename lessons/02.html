@@ -8,7 +8,15 @@
 <meta name="theme-color" content="#0A2E3B">
 <link rel="icon" type="image/svg+xml" href="../assets/img/shield-mini.svg">
 <link rel="preload" href="../assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/lesson-widgets.css">
+<link rel="stylesheet" href="../assets/css/quiz-glossary.css">
+<link rel="stylesheet" href="../assets/css/effects.css">
+<link rel="stylesheet" href="../assets/css/media.css">
+<link rel="stylesheet" href="../assets/css/viewer-3d.css">
 </head>
 <body data-lesson="02">
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
@@ -176,203 +184,203 @@
     <div class="device-img"><img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>RadEye PRD-ER</bdi></strong><span class="device-role">كاشف إشعاع شخصي يُرتدى طوال البحث، وينبّه حامله عند ارتفاع مستويات الإشعاع.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-radeye-3d-toggle aria-expanded="false" aria-controls="radeye-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/radeye-prd-er.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن RadEye PRD-ER، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="radeye-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="radeye-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">RadEye PRD-ER</bdi> مع الغطاء الواقي</h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز RadEye PRD-ER مع الغطاء الواقي. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات</small></span>
-      <span class="radiagem-3d-pin" data-label-id="battery" hidden><strong>غطاء البطارية</strong><small>حجرة البطارية الخلفية</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز RadEye PRD-ER مع الغطاء الواقي. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات</small></span>
+      <span class="device-3d-pin" data-label-id="battery" hidden><strong>غطاء البطارية</strong><small>حجرة البطارية الخلفية</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة جهاز RadEye PRD-ER، كاشف شخصي أصفر صغير بشاشة وأزرار" width="489" height="367">
-        <span class="radiagem-3d-pin is-static-radeye-screen"><strong>الشاشة</strong></span>
+        <span class="device-3d-pin is-static-radeye-screen"><strong>الشاشة</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>الشاشة:</strong> شاشة <bdi dir="ltr">LCD</bdi> الأمامية لعرض القراءة والمؤشر النسبي وحالة البطارية.</li>
         <li><strong>غطاء البطارية:</strong> حجرة البطارية الخلفية الظاهرة من فتحة الغطاء الواقي في المنظور الخلفي.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية مثل انحناءات الغطاء الواقي وتفاصيل مشبك الظهر وملصق البيانات الخلفي تقريبية. تستند الواجهة والظهر وهيئة الغطاء الواقي الموحّدة إلى صورة الجهاز في البطاقة و<a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=20" target="_blank" rel="noopener">دليل Thermo Scientific RadEye PRD-ER، رقم <bdi dir="ltr">DB-066 E</bdi>، صفحة PDF رقم <bdi dir="ltr">20</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-4</bdi>)</a>، كما يستند موضع غطاء البطارية في أسفل الظهر إلى <a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=18" target="_blank" rel="noopener">صفحة PDF رقم <bdi dir="ltr">18</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-2</bdi>)</a> من الدليل نفسه.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية مثل انحناءات الغطاء الواقي وتفاصيل مشبك الظهر وملصق البيانات الخلفي تقريبية. تستند الواجهة والظهر وهيئة الغطاء الواقي الموحّدة إلى صورة الجهاز في البطاقة و<a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=20" target="_blank" rel="noopener">دليل Thermo Scientific RadEye PRD-ER، رقم <bdi dir="ltr">DB-066 E</bdi>، صفحة PDF رقم <bdi dir="ltr">20</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-4</bdi>)</a>، كما يستند موضع غطاء البطارية في أسفل الظهر إلى <a href="https://www.laurussystems.com/wp-content/uploads/db-066e_revf_radeyeprd-er.pdf#page=18" target="_blank" rel="noopener">صفحة PDF رقم <bdi dir="ltr">18</bdi> (الصفحة المطبوعة <bdi dir="ltr">2-2</bdi>)</a> من الدليل نفسه.</p>
   </div>
   <figure class="device-card" id="card-packeye">
     <div class="device-img"><img src="../assets/img/devices/packeye.jpg" alt="صورة حقيبة الظهر PackEye مع وحدة المؤشر المتصلة بها" width="446" height="334" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>PackEye</bdi></strong><span class="device-role">حقيبة ظهر للبحث الواسع عن مصادر غاما والنيوترونات.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-packeye-3d-toggle aria-expanded="false" aria-controls="packeye-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/packeye.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن PackEye، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="packeye-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="packeye-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">PackEye FHT 1377</bdi></h4>
         <span class="edu-badge">نموذج تعليمي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لحقيبة الظهر PackEye FHT 1377. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="pack-body"><strong>جسم الحقيبة</strong><small>يحتوي الكاشف والإلكترونيات</small></span>
-      <span class="radiagem-3d-pin" data-label-id="front-straps"><strong>الأحزمة والمشابك</strong><small>حزام الغطاء وأحزمة الشد الجانبية</small></span>
-      <span class="radiagem-3d-pin" data-label-id="cable"><strong>كابل التوصيل</strong><small>يربط الحقيبة بوحدة المؤشر</small></span>
-      <span class="radiagem-3d-pin" data-label-id="indicator-unit"><strong>وحدة المؤشر</strong><small>التشغيل وأشرطة γ و n ومؤشرات الإنذار</small></span>
-      <span class="radiagem-3d-pin" data-label-id="back-surface" hidden><strong>الظهر (شكل تقريبي)</strong><small>سطح مبسّط دون تفاصيل غير موثّقة</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لحقيبة الظهر PackEye FHT 1377. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="pack-body"><strong>جسم الحقيبة</strong><small>يحتوي الكاشف والإلكترونيات</small></span>
+      <span class="device-3d-pin" data-label-id="front-straps"><strong>الأحزمة والمشابك</strong><small>حزام الغطاء وأحزمة الشد الجانبية</small></span>
+      <span class="device-3d-pin" data-label-id="cable"><strong>كابل التوصيل</strong><small>يربط الحقيبة بوحدة المؤشر</small></span>
+      <span class="device-3d-pin" data-label-id="indicator-unit"><strong>وحدة المؤشر</strong><small>التشغيل وأشرطة γ و n ومؤشرات الإنذار</small></span>
+      <span class="device-3d-pin" data-label-id="back-surface" hidden><strong>الظهر (شكل تقريبي)</strong><small>سطح مبسّط دون تفاصيل غير موثّقة</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/packeye.jpg" alt="صورة حقيبة الظهر PackEye مع وحدة المؤشر المتصلة بها" width="446" height="334">
-        <span class="radiagem-3d-pin is-static-packeye-pack"><strong>جسم الحقيبة والأحزمة</strong></span>
-        <span class="radiagem-3d-pin is-static-packeye-indicator"><strong>وحدة المؤشر</strong></span>
+        <span class="device-3d-pin is-static-packeye-pack"><strong>جسم الحقيبة والأحزمة</strong></span>
+        <span class="device-3d-pin is-static-packeye-indicator"><strong>وحدة المؤشر</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>جسم الحقيبة:</strong> الغلاف الخارجي للحقيبة الذي يضم كاشف غاما والنيوترونات والإلكترونيات.</li>
         <li><strong>الأحزمة والمشابك:</strong> الحزام الرأسي الأوسط وأحزمة الشد الجانبية الظاهرة في واجهة الحقيبة.</li>
         <li><strong>كابل التوصيل:</strong> الكابل الخارج من أسفل يسار الحقيبة إلى وحدة المؤشر.</li>
         <li><strong>وحدة المؤشر:</strong> وحدة التحكم والمؤشرات الضوئية للتشغيل وأشرطة <bdi dir="ltr">γ</bdi> و <bdi dir="ltr">n</bdi> وحالة الإنذار والبطارية.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج تعليمي مبسّط.</strong> شكل الظهر وتفاصيله تقريبية لعدم توفر صورة خلفية واضحة للطراز المعروض.<br><strong>المصادر:</strong> <a href="../assets/docs/packeye.pdf#page=1" target="_blank" rel="noopener">ملخص الجهاز في الدورة (<bdi dir="ltr">packeye.pdf</bdi>، ص <bdi dir="ltr">1</bdi>)</a> · <a href="../assets/refs/03c-packeye-guide.pdf#page=4" target="_blank" rel="noopener">دليل حقيبة الظهر <bdi dir="ltr">PackEye</bdi> (<bdi dir="ltr">03c</bdi>، ص <bdi dir="ltr">4</bdi> و<bdi dir="ltr">6</bdi> و<bdi dir="ltr">10</bdi>)</a> · <a href="https://www.htds.fr/wp-content/uploads/2020/03/PackEyeDatasheet.pdf#page=1" target="_blank" rel="noopener">نشرة <bdi dir="ltr">Thermo Scientific FHT 1377 PackEye</bdi> (ص <bdi dir="ltr">1</bdi> و<bdi dir="ltr">3</bdi>)</a> · <a href="https://www.htds.fr/en/security/cbrn-detectors/packeye-fht-1377/" target="_blank" rel="noopener">صفحة <bdi dir="ltr">HTDS</bdi> التعريفية</a>.</p>
+    <p class="device-3d-note"><strong>نموذج تعليمي مبسّط.</strong> شكل الظهر وتفاصيله تقريبية لعدم توفر صورة خلفية واضحة للطراز المعروض.<br><strong>المصادر:</strong> <a href="../assets/docs/packeye.pdf#page=1" target="_blank" rel="noopener">ملخص الجهاز في الدورة (<bdi dir="ltr">packeye.pdf</bdi>، ص <bdi dir="ltr">1</bdi>)</a> · <a href="../assets/refs/03c-packeye-guide.pdf#page=4" target="_blank" rel="noopener">دليل حقيبة الظهر <bdi dir="ltr">PackEye</bdi> (<bdi dir="ltr">03c</bdi>، ص <bdi dir="ltr">4</bdi> و<bdi dir="ltr">6</bdi> و<bdi dir="ltr">10</bdi>)</a> · <a href="https://www.htds.fr/wp-content/uploads/2020/03/PackEyeDatasheet.pdf#page=1" target="_blank" rel="noopener">نشرة <bdi dir="ltr">Thermo Scientific FHT 1377 PackEye</bdi> (ص <bdi dir="ltr">1</bdi> و<bdi dir="ltr">3</bdi>)</a> · <a href="https://www.htds.fr/en/security/cbrn-detectors/packeye-fht-1377/" target="_blank" rel="noopener">صفحة <bdi dir="ltr">HTDS</bdi> التعريفية</a>.</p>
   </div>
   <figure class="device-card" id="card-radiagem-2000">
     <div class="device-img"><img src="../assets/img/devices/radiagem-2000.jpg" alt="صورة جهاز Radiagem 2000 بشاشته الخضراء وأزراره الحمراء" width="683" height="513" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>Radiagem 2000</bdi></strong><span class="device-role">جهاز محمول لقياس معدل الجرعة والمسح، ويعمل مع مجسات خارجية.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-radiagem-2000-3d-toggle aria-expanded="false" aria-controls="radiagem-2000-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/radiagem-2000.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن Radiagem 2000، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="radiagem-2000-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="radiagem-2000-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">Radiagem 2000</bdi></h4>
         <span class="edu-badge">نموذج تعليمي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لجهاز Radiagem 2000 المستقل. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="led"><strong>مركز أنبوب <bdi dir="ltr">GM</bdi></strong><small>علامة لتحديد المسافة بين الكاشف والمصدر</small></span>
-      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات ومعدل الجرعة</small></span>
-      <span class="radiagem-3d-pin" data-label-id="keypad"><strong>لوحة الأزرار</strong><small>التشغيل وLOG والإضاءة والصوت</small></span>
-      <span class="radiagem-3d-pin" data-label-id="battery" hidden><strong>حجرة البطارية</strong><small>مكوّن البطارية (شكل تقريبي)</small></span>
-      <span class="radiagem-3d-pin" data-label-id="probe-port" hidden><strong>موصل المجس</strong><small>منفذ التوصيل والنقطة الحمراء</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لجهاز Radiagem 2000 المستقل. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="led"><strong>مركز أنبوب <bdi dir="ltr">GM</bdi></strong><small>علامة لتحديد المسافة بين الكاشف والمصدر</small></span>
+      <span class="device-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات ومعدل الجرعة</small></span>
+      <span class="device-3d-pin" data-label-id="keypad"><strong>لوحة الأزرار</strong><small>التشغيل وLOG والإضاءة والصوت</small></span>
+      <span class="device-3d-pin" data-label-id="battery" hidden><strong>حجرة البطارية</strong><small>مكوّن البطارية (شكل تقريبي)</small></span>
+      <span class="device-3d-pin" data-label-id="probe-port" hidden><strong>موصل المجس</strong><small>منفذ التوصيل والنقطة الحمراء</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/radiagem-2000.jpg" alt="صورة جهاز Radiagem 2000 بشاشته الخضراء وأزراره الحمراء" width="683" height="513">
-        <span class="radiagem-3d-pin is-static-radiagem-2000-screen"><strong>الشاشة</strong></span>
-        <span class="radiagem-3d-pin is-static-radiagem-2000-keypad"><strong>الأزرار</strong></span>
+        <span class="device-3d-pin is-static-radiagem-2000-screen"><strong>الشاشة</strong></span>
+        <span class="device-3d-pin is-static-radiagem-2000-keypad"><strong>الأزرار</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>علامة مركز أنبوب <bdi dir="ltr">G.M</bdi>:</strong> العلامة الحمراء أعلى الواجهة، وتُستخدم لتحديد المسافة بين الكاشف والمصدر.</li>
         <li><strong>الشاشة:</strong> شاشة <bdi dir="ltr">LCD</bdi> الخضراء لعرض القراءة الرقمية (<bdi dir="ltr">µSv/h</bdi>) والمقياس التناظري.</li>
         <li><strong>لوحة الأزرار:</strong> أزرار التشغيل والسجل (<bdi dir="ltr">LOG</bdi>) والإضاءة والصوت مع فتحات السماعة.</li>
         <li><strong>حجرة البطارية وموصل المجس:</strong> مكوّن البطارية في الظهر ومنفذ توصيل المجسات الخارجية بالنقطة الحمراء في الطرف العلوي الخلفي.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج تعليمي مبسّط لجهاز <bdi dir="ltr">Radiagem 2000</bdi> المستقل.</strong> تستند الواجهة والشاشة والأزرار والانحناءات الجانبية إلى صورة الجهاز في البطاقة وإلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=6" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) <bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية</a> (مخطط المكونات ومؤشر مركز <bdi dir="ltr">G.M</bdi> وحجرة البطارية وموصل المجس: صفحة PDF رقم <bdi dir="ltr">6</bdi> / المطبوعة <bdi dir="ltr">4</bdi>؛ كاشف <bdi dir="ltr">GM</bdi> المتكامل: PDF <bdi dir="ltr">8</bdi> / المطبوعة <bdi dir="ltr">6</bdi>؛ شاشة القياس والأزرار: PDF <bdi dir="ltr">18–19</bdi> / المطبوعة <bdi dir="ltr">17–18</bdi>؛ محاذاة النقطة الحمراء لموصل المجس: PDF <bdi dir="ltr">20</bdi> / المطبوعة <bdi dir="ltr">21</bdi>). شكل مكوّن البطارية في الظهر وبروزات الحواف تقريبية لأن المراجع لا تعرض لقطة مقربة للظهر، ولم تُضَف أي ملصقات أو براغٍ أو منافذ غير موثّقة.</p>
+    <p class="device-3d-note"><strong>نموذج تعليمي مبسّط لجهاز <bdi dir="ltr">Radiagem 2000</bdi> المستقل.</strong> تستند الواجهة والشاشة والأزرار والانحناءات الجانبية إلى صورة الجهاز في البطاقة وإلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=6" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) <bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية</a> (مخطط المكونات ومؤشر مركز <bdi dir="ltr">G.M</bdi> وحجرة البطارية وموصل المجس: صفحة PDF رقم <bdi dir="ltr">6</bdi> / المطبوعة <bdi dir="ltr">4</bdi>؛ كاشف <bdi dir="ltr">GM</bdi> المتكامل: PDF <bdi dir="ltr">8</bdi> / المطبوعة <bdi dir="ltr">6</bdi>؛ شاشة القياس والأزرار: PDF <bdi dir="ltr">18–19</bdi> / المطبوعة <bdi dir="ltr">17–18</bdi>؛ محاذاة النقطة الحمراء لموصل المجس: PDF <bdi dir="ltr">20</bdi> / المطبوعة <bdi dir="ltr">21</bdi>). شكل مكوّن البطارية في الظهر وبروزات الحواف تقريبية لأن المراجع لا تعرض لقطة مقربة للظهر، ولم تُضَف أي ملصقات أو براغٍ أو منافذ غير موثّقة.</p>
   </div>
   <figure class="device-card" id="card-spir-ace">
     <div class="device-img"><img src="../assets/img/devices/spir-ace.jpg" alt="صورة جهاز SPIR-Ace لتحديد النظائر بشاشته الملونة" width="373" height="280" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>SPIR-Ace</bdi></strong><span class="device-role">جهاز تحديد النظائر المستخدم في الدورة، يحلل طيف غاما ليقترح نوع النظير.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-spir-ace-3d-toggle aria-expanded="false" aria-controls="spir-ace-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/spir-ace.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن SPIR-Ace، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="spir-ace-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="spir-ace-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">SPIR-Ace</bdi></h4>
         <span class="edu-badge">نموذج تعليمي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لجهاز SPIR-Ace. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="detector"><strong>رأس الكاشف</strong><small>أسطوانة الكاشف العلوية</small></span>
-      <span class="radiagem-3d-pin" data-label-id="buttons"><strong>زرّا التحكم</strong><small>التشغيل وبدء القياس</small></span>
-      <span class="radiagem-3d-pin" data-label-id="leds"><strong>مؤشرات الإنذار</strong><small>مؤشرات LED للغاما والنيوترون والحالة</small></span>
-      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة لمس ملونة 4.3 بوصة</small></span>
-      <span class="radiagem-3d-pin" data-label-id="back-surface" hidden><strong>الظهر (شكل تقريبي)</strong><small>سطح مبسّط دون تفاصيل غير موثّقة</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج تعليمي ثلاثي الأبعاد لجهاز SPIR-Ace. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="detector"><strong>رأس الكاشف</strong><small>أسطوانة الكاشف العلوية</small></span>
+      <span class="device-3d-pin" data-label-id="buttons"><strong>زرّا التحكم</strong><small>التشغيل وبدء القياس</small></span>
+      <span class="device-3d-pin" data-label-id="leds"><strong>مؤشرات الإنذار</strong><small>مؤشرات LED للغاما والنيوترون والحالة</small></span>
+      <span class="device-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة لمس ملونة 4.3 بوصة</small></span>
+      <span class="device-3d-pin" data-label-id="back-surface" hidden><strong>الظهر (شكل تقريبي)</strong><small>سطح مبسّط دون تفاصيل غير موثّقة</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/spir-ace.jpg" alt="صورة جهاز SPIR-Ace لتحديد النظائر بشاشته الملونة" width="373" height="280">
-        <span class="radiagem-3d-pin is-static-spir-ace-screen"><strong>الشاشة</strong></span>
+        <span class="device-3d-pin is-static-spir-ace-screen"><strong>الشاشة</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>رأس الكاشف:</strong> الأسطوانة العلوية البارزة أعلى يسار الجهاز.</li>
         <li><strong>زرّا التحكم:</strong> الزرّان الفيزيائيان أعلى الشاشة للتشغيل والقياس (مناسبان للاستخدام بالقفازات).</li>
         <li><strong>مؤشرات الإنذار:</strong> مؤشرات <bdi dir="ltr">LED</bdi> الضوئية بجانب الزرّين لحالة الغاما والنيوترون والتشغيل.</li>
         <li><strong>الشاشة:</strong> شاشة اللمس الملونة قياس <bdi dir="ltr">4.3</bdi> بوصة لعرض الجرعة والطيف وتحديد النظائر.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج تعليمي مبسّط لجهاز <bdi dir="ltr">SPIR‑Ace</bdi>.</strong> تستند الواجهة والأجزاء الظاهرة إلى المراجع المرفقة. شكل الظهر تقريبي لعدم توفر صورة خلفية واضحة للطراز المعروض.<br><strong>المصادر:</strong> <a href="../assets/docs/spir-ace.pdf#page=1" target="_blank" rel="noopener">ملف الجهاز في الدورة (<bdi dir="ltr">spir-ace.pdf</bdi>، ص <bdi dir="ltr">1</bdi>)</a> · <a href="https://www.mirion.com/products/technologies/defense-security-systems/security-search-systems/handheld-radioisotope-identification-devices/spir-ace-radionuclide-identification-device-riid-with-quantitative-assessment-capability" target="_blank" rel="noopener">صفحة <bdi dir="ltr">SPIR‑Ace</bdi> من <bdi dir="ltr">Mirion</bdi></a> · <a href="https://assets-mirion.mirion.com/prod-20220822/cms4_mirion/files/pdf/spec-sheets/85121275_spc-214_spir-ace_genie_spec_sheet.pdf#page=4" target="_blank" rel="noopener">نشرة <bdi dir="ltr">Mirion</bdi>، ص <bdi dir="ltr">4</bdi></a> · لقطات <bdi dir="ltr">Jan Helebrant</bdi>: <a href="https://www.flickr.com/photos/96541566@N06/53897605291/" target="_blank" rel="noopener">007 الواجهة المائلة</a> · <a href="https://www.flickr.com/photos/96541566@N06/53895187842/" target="_blank" rel="noopener">004 الجانب</a> · <a href="https://www.flickr.com/photos/96541566@N06/53897707128/" target="_blank" rel="noopener">005 الجزء العلوي</a>.</p>
+    <p class="device-3d-note"><strong>نموذج تعليمي مبسّط لجهاز <bdi dir="ltr">SPIR‑Ace</bdi>.</strong> تستند الواجهة والأجزاء الظاهرة إلى المراجع المرفقة. شكل الظهر تقريبي لعدم توفر صورة خلفية واضحة للطراز المعروض.<br><strong>المصادر:</strong> <a href="../assets/docs/spir-ace.pdf#page=1" target="_blank" rel="noopener">ملف الجهاز في الدورة (<bdi dir="ltr">spir-ace.pdf</bdi>، ص <bdi dir="ltr">1</bdi>)</a> · <a href="https://www.mirion.com/products/technologies/defense-security-systems/security-search-systems/handheld-radioisotope-identification-devices/spir-ace-radionuclide-identification-device-riid-with-quantitative-assessment-capability" target="_blank" rel="noopener">صفحة <bdi dir="ltr">SPIR‑Ace</bdi> من <bdi dir="ltr">Mirion</bdi></a> · <a href="https://assets-mirion.mirion.com/prod-20220822/cms4_mirion/files/pdf/spec-sheets/85121275_spc-214_spir-ace_genie_spec_sheet.pdf#page=4" target="_blank" rel="noopener">نشرة <bdi dir="ltr">Mirion</bdi>، ص <bdi dir="ltr">4</bdi></a> · لقطات <bdi dir="ltr">Jan Helebrant</bdi>: <a href="https://www.flickr.com/photos/96541566@N06/53897605291/" target="_blank" rel="noopener">007 الواجهة المائلة</a> · <a href="https://www.flickr.com/photos/96541566@N06/53895187842/" target="_blank" rel="noopener">004 الجانب</a> · <a href="https://www.flickr.com/photos/96541566@N06/53897707128/" target="_blank" rel="noopener">005 الجزء العلوي</a>.</p>
   </div>
   <figure class="device-card" id="card-inspector-1000">
     <div class="device-img"><img src="../assets/img/devices/inspector-1000.jpg" alt="صورة جهاز Inspector 1000 بشاشة تعرض طيفًا ومجس أحمر في أعلاه" width="695" height="521" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>Inspector 1000</bdi></strong><span class="device-role">محلل طيف محمول لتحديد النظائر، وهو مثال إضافي له دليل مستقل.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-inspector1000-3d-toggle aria-expanded="false" aria-controls="inspector1000-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/inspector-1000.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف الجهاز (PDF)<span class="sr-only"> عن Inspector 1000، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="inspector1000-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="inspector1000-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">Inspector 1000</bdi> مع المجس المثبّت</h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز Inspector 1000 مع المجس المثبّت. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة اللمس الملونة</small></span>
-      <span class="radiagem-3d-pin" data-label-id="back-cover" hidden><strong>الغطاء الخلفي</strong><small>يغطي حجرة البطارية</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز Inspector 1000 مع المجس المثبّت. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة اللمس الملونة</small></span>
+      <span class="device-3d-pin" data-label-id="back-cover" hidden><strong>الغطاء الخلفي</strong><small>يغطي حجرة البطارية</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/inspector-1000.jpg" alt="صورة جهاز Inspector 1000 بشاشة تعرض طيفًا ومجس أحمر في أعلاه" width="695" height="521">
-        <span class="radiagem-3d-pin is-static-inspector-screen"><strong>الشاشة</strong></span>
+        <span class="device-3d-pin is-static-inspector-screen"><strong>الشاشة</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>الشاشة:</strong> شاشة اللمس الملونة الأمامية لعرض الطيف ومعدل العدّ وحالة الجهاز.</li>
         <li><strong>الغطاء الخلفي:</strong> الغطاء الخلفي المغلق الذي يغطي حجرة البطارية في المنظور الخلفي.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ يُعرض الغطاء الخلفي مغلقًا، والتفاصيل التي لا يحسمها الرسم أو غير الظاهرة في المراجع (مثل الأبعاد الدقيقة وتفاصيل ملصق الظهر والكابل) تقريبية. تستند هيئة الواجهة والمجس المثبّت أعلى الجهاز إلى <a href="../assets/refs/inspector-1000-guide.pdf#page=2" target="_blank" rel="noopener">دليل الدورة «جهاز <bdi dir="ltr">Inspector 1000</bdi>»، صفحة PDF رقم <bdi dir="ltr">2</bdi></a> (مع مراجعة صفحتَي <bdi dir="ltr">6</bdi> و<bdi dir="ltr">12</bdi> لتفاصيل الأزرار والجانب) وصورة البطاقة، كما يستند الظهر وموضع الغطاء الخلفي وحجرة البطارية إلى الشكل <bdi dir="ltr">102</bdi> في <a href="https://kalite.erdogan.edu.tr/Files/ckFiles/kalite-idari-erdogan-edu-tr/Canberra-Inspector%201000%20Dedekt%C3%B6r_Kullan%C4%B1m_K%C4%B1lavuzu.pdf#page=168" target="_blank" rel="noopener">دليل <bdi dir="ltr">Canberra InSpector 1000 User’s Manual</bdi>، صفحة PDF رقم <bdi dir="ltr">168</bdi> (الصفحة المطبوعة <bdi dir="ltr">152</bdi>)</a>.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ يُعرض الغطاء الخلفي مغلقًا، والتفاصيل التي لا يحسمها الرسم أو غير الظاهرة في المراجع (مثل الأبعاد الدقيقة وتفاصيل ملصق الظهر والكابل) تقريبية. تستند هيئة الواجهة والمجس المثبّت أعلى الجهاز إلى <a href="../assets/refs/inspector-1000-guide.pdf#page=2" target="_blank" rel="noopener">دليل الدورة «جهاز <bdi dir="ltr">Inspector 1000</bdi>»، صفحة PDF رقم <bdi dir="ltr">2</bdi></a> (مع مراجعة صفحتَي <bdi dir="ltr">6</bdi> و<bdi dir="ltr">12</bdi> لتفاصيل الأزرار والجانب) وصورة البطاقة، كما يستند الظهر وموضع الغطاء الخلفي وحجرة البطارية إلى الشكل <bdi dir="ltr">102</bdi> في <a href="https://kalite.erdogan.edu.tr/Files/ckFiles/kalite-idari-erdogan-edu-tr/Canberra-Inspector%201000%20Dedekt%C3%B6r_Kullan%C4%B1m_K%C4%B1lavuzu.pdf#page=168" target="_blank" rel="noopener">دليل <bdi dir="ltr">Canberra InSpector 1000 User’s Manual</bdi>، صفحة PDF رقم <bdi dir="ltr">168</bdi> (الصفحة المطبوعة <bdi dir="ltr">152</bdi>)</a>.</p>
   </div>
 </div>
 <h3>مجسات <bdi>Radiagem 2000</bdi></h3>
@@ -382,161 +390,161 @@
     <div class="device-img"><img src="../assets/img/devices/sg-2r.jpg" alt="صورة جهاز Radiagem 2000 موصولًا بمجس غاما SG-2R الأبيض الطويل" width="362" height="272" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>SG-2R</bdi></strong><span class="device-role">مجس غاما عالي الحساسية بكاشف يوديد الصوديوم، يُستخدم مع Radiagem 2000.</span><span class="device-ref">تظهر صورة <bdi dir="ltr">Radiagem 2000</bdi> مع مجس <bdi dir="ltr">SG-2R</bdi> في <a href="../references.html#ref-amman-detectors">عرض نظرة عامة على أجهزة الكشف الإشعاعي، ص 14</a>.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-radiagem-3d-toggle aria-expanded="false" aria-controls="radiagem-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف الجهاز ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/sg-2r.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SG-2R، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="radiagem-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="radiagem-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4><bdi dir="ltr">Radiagem 2000</bdi> مع مجس <bdi dir="ltr">SG-2R</bdi></h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز Radiagem 2000 مع مجس SG-2R. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات</small></span>
-      <span class="radiagem-3d-pin" data-label-id="device"><strong>الجهاز</strong><small>Radiagem 2000</small></span>
-      <span class="radiagem-3d-pin" data-label-id="battery" hidden><strong>حجرة البطارية</strong><small>مكون البطارية (2× AA)</small></span>
-      <span class="radiagem-3d-pin" data-label-id="probe"><strong>المجس</strong><small>SG-2R (كاشف NaI)</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لجهاز Radiagem 2000 مع مجس SG-2R. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="screen"><strong>الشاشة</strong><small>شاشة LCD للقراءات</small></span>
+      <span class="device-3d-pin" data-label-id="device"><strong>الجهاز</strong><small>Radiagem 2000</small></span>
+      <span class="device-3d-pin" data-label-id="battery" hidden><strong>حجرة البطارية</strong><small>مكون البطارية (2× AA)</small></span>
+      <span class="device-3d-pin" data-label-id="probe"><strong>المجس</strong><small>SG-2R (كاشف NaI)</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/sg-2r.jpg" alt="صورة جهاز Radiagem 2000 موصولًا بمجس غاما SG-2R مع تسميات توضيحية" width="362" height="272">
-        <span class="radiagem-3d-pin is-static-screen"><strong>الشاشة</strong></span>
-        <span class="radiagem-3d-pin is-static-device"><strong>الجهاز</strong></span>
-        <span class="radiagem-3d-pin is-static-probe"><strong>المجس</strong></span>
+        <span class="device-3d-pin is-static-screen"><strong>الشاشة</strong></span>
+        <span class="device-3d-pin is-static-device"><strong>الجهاز</strong></span>
+        <span class="device-3d-pin is-static-probe"><strong>المجس</strong></span>
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>الشاشة:</strong> شاشة <bdi dir="ltr">LCD</bdi> الخضراء لعرض معدل العدّ أو الجرعة ووحدات القياس.</li>
         <li><strong>الجهاز:</strong> وحدة القاعدة <bdi dir="ltr">Radiagem 2000</bdi> بأزرار التشغيل والسجل والإضاءة والصوت.</li>
         <li><strong>المجس:</strong> مجس غاما <bdi dir="ltr">SG-2R</bdi> بكاشف يوديد الصوديوم (<bdi dir="ltr">NaI</bdi>) موصولًا بكابل التوصيل.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية تقريبية. الواجهة والمجس وجهة التوصيل مستندة إلى صورة الجهاز في الدرس، و<a href="../assets/refs/03d-radiagem-2000-guide-public.pdf" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) <bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية</a> (مكونات الجهاز وجهة التوصيل ص <bdi dir="ltr">6</bdi>، صور وتفاصيل مجس <bdi dir="ltr">SG-2R</bdi> ص <bdi dir="ltr">12</bdi>–<bdi dir="ltr">13</bdi>، التوصيل بالكابل ص <bdi dir="ltr">20</bdi>، زر تمييز الطاقة ص <bdi dir="ltr">22</bdi>)، و<a href="../references.html#ref-amman-detectors">عرض نظرة عامة على أجهزة الكشف الإشعاعي، ص <bdi dir="ltr">14</bdi></a>؛ أما الظهر فهو تمثيل توضيحي لحجرة البطارية المذكورة في وثيقة اعتماد الطراز رقم <bdi dir="ltr">59275-14</bdi> ودليل الدورة (<bdi dir="ltr">03d</bdi> ص <bdi dir="ltr">6</bdi>)، وشكل الغطاء والمثبتات تقريبي.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد وبعض التفاصيل الهندسية تقريبية. الواجهة والمجس وجهة التوصيل مستندة إلى صورة الجهاز في الدرس، و<a href="../assets/refs/03d-radiagem-2000-guide-public.pdf" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) <bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية</a> (مكونات الجهاز وجهة التوصيل ص <bdi dir="ltr">6</bdi>، صور وتفاصيل مجس <bdi dir="ltr">SG-2R</bdi> ص <bdi dir="ltr">12</bdi>–<bdi dir="ltr">13</bdi>، التوصيل بالكابل ص <bdi dir="ltr">20</bdi>، زر تمييز الطاقة ص <bdi dir="ltr">22</bdi>)، و<a href="../references.html#ref-amman-detectors">عرض نظرة عامة على أجهزة الكشف الإشعاعي، ص <bdi dir="ltr">14</bdi></a>؛ أما الظهر فهو تمثيل توضيحي لحجرة البطارية المذكورة في وثيقة اعتماد الطراز رقم <bdi dir="ltr">59275-14</bdi> ودليل الدورة (<bdi dir="ltr">03d</bdi> ص <bdi dir="ltr">6</bdi>)، وشكل الغطاء والمثبتات تقريبي.</p>
   </div>
   <figure class="device-card" id="card-sabg-15">
     <div class="device-img"><img src="../assets/img/devices/sabg-15.jpg" alt="صورة مجس SABG-15+ الدائري بمقبض أبيض" width="243" height="181" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>SABG-15+</bdi></strong><span class="device-role">مجس لرصد تلوث الأسطح بألفا وبيتا وغاما.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-sabg15-3d-toggle aria-expanded="false" aria-controls="sabg15-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/sabg-15-plus.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SABG-15+، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="sabg15-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="sabg15-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4>مجس <bdi dir="ltr">SABG-15+</bdi></h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-surface>عرض سطح القياس</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-surface>عرض سطح القياس</button>
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SABG-15+. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس الدائري (15.5 سم²)</small></span>
-      <span class="radiagem-3d-pin" data-label-id="head" hidden><strong>الرأس الدائري</strong><small>يضم كاشف GM، والوجه الحساس أسفله</small></span>
-      <span class="radiagem-3d-pin" data-label-id="handle" hidden><strong>المقبض</strong><small>للإمساك وتمرير المجس فوق السطح</small></span>
-      <span class="radiagem-3d-pin" data-label-id="connector" hidden><strong>الموصل</strong><small>يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi> بكابل</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SABG-15+. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس الدائري (15.5 سم²)</small></span>
+      <span class="device-3d-pin" data-label-id="head" hidden><strong>الرأس الدائري</strong><small>يضم كاشف GM، والوجه الحساس أسفله</small></span>
+      <span class="device-3d-pin" data-label-id="handle" hidden><strong>المقبض</strong><small>للإمساك وتمرير المجس فوق السطح</small></span>
+      <span class="device-3d-pin" data-label-id="connector" hidden><strong>الموصل</strong><small>يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi> بكابل</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/sabg-15.jpg" alt="صورة مجس SABG-15+ الدائري بمقبض أبيض" width="243" height="181">
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>سطح القياس:</strong> الوجه الحساس الدائري في أسفل الرأس الدائري بمساحة كشف <bdi dir="ltr">15.5</bdi> سم² وشبكة حماية معدنية.</li>
         <li><strong>الرأس الدائري:</strong> يضم كاشف <bdi dir="ltr">GM</bdi>، ويقع الوجه الحساس في أسفله.</li>
         <li><strong>المقبض والموصل:</strong> مقبض ينتهي بموصل معدني خلفي يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi>.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية، ويظهر المجس بدون الغطاء الأسود لإبراز الوجه الحساس الدائري في الأسفل. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=13" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">13</bdi> (الصفحة المطبوعة <bdi dir="ltr">12</bdi>)</a>.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية، ويظهر المجس بدون الغطاء الأسود لإبراز الوجه الحساس الدائري في الأسفل. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=13" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">13</bdi> (الصفحة المطبوعة <bdi dir="ltr">12</bdi>)</a>.</p>
   </div>
   <figure class="device-card" id="card-sab-100">
     <div class="device-img"><img src="../assets/img/devices/sab-100.jpg" alt="صورة مجس SAB-100 بقاعدته المسطحة العريضة" width="540" height="405" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>SAB-100</bdi></strong><span class="device-role">مجس ألفا وبيتا بمساحة سطح كبيرة لرصد التلوث.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-sab100-3d-toggle aria-expanded="false" aria-controls="sab100-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/sab-100.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن SAB-100، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="sab100-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="sab100-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4>مجس <bdi dir="ltr">SAB-100</bdi></h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
-        <button type="button" class="btn btn-outline" data-radiagem-3d-surface>عرض سطح القياس</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
+        <button type="button" class="btn btn-outline" data-device-3d-surface>عرض سطح القياس</button>
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SAB-100. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس المستطيل (100 سم²)</small></span>
-      <span class="radiagem-3d-pin" data-label-id="mode-button" hidden><strong>زر اختيار النمط</strong><small>ألفا أو بيتا أو ألفا + بيتا، مع مؤشر LED</small></span>
-      <span class="radiagem-3d-pin" data-label-id="handle" hidden><strong>المقبض</strong><small>للإمساك وتحريك المجس فوق السطح</small></span>
-      <span class="radiagem-3d-pin" data-label-id="connector" hidden><strong>الموصل</strong><small>يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi> بكابل</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس SAB-100. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="surface" hidden><strong>سطح القياس</strong><small>الوجه الحساس المستطيل (100 سم²)</small></span>
+      <span class="device-3d-pin" data-label-id="mode-button" hidden><strong>زر اختيار النمط</strong><small>ألفا أو بيتا أو ألفا + بيتا، مع مؤشر LED</small></span>
+      <span class="device-3d-pin" data-label-id="handle" hidden><strong>المقبض</strong><small>للإمساك وتحريك المجس فوق السطح</small></span>
+      <span class="device-3d-pin" data-label-id="connector" hidden><strong>الموصل</strong><small>يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi> بكابل</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/sab-100.jpg" alt="صورة مجس SAB-100 بقاعدته المسطحة العريضة" width="540" height="405">
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>سطح القياس:</strong> الوجه الحساس المستطيل في أسفل القاعدة العريضة بمساحة كشف <bdi dir="ltr">100</bdi> سم² وإطار وشبكة حماية معدنية.</li>
         <li><strong>زر اختيار النمط:</strong> زر ضغط على اللوحة الحمراء أعلى المقبض لاختيار عدّ ألفا أو بيتا أو ألفا + بيتا، ويبيّن مؤشر LED فوقه النمط المحدد.</li>
         <li><strong>المقبض والموصل:</strong> مقبض أسطواني ينتهي بموصل معدني خلفي يوصل المجس بجهاز <bdi dir="ltr">Radiagem 2000</bdi>.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=14" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">14</bdi> (الصفحة المطبوعة <bdi dir="ltr">13</bdi>)</a>.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد الدقيقة وتفاصيل الموصل الخلفي وشبكة الحماية تقريبية. يستند الشكل والوجه الحساس إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=14" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">14</bdi> (الصفحة المطبوعة <bdi dir="ltr">13</bdi>)</a>.</p>
   </div>
   <figure class="device-card" id="card-tele-sttc">
     <div class="device-img"><img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465" loading="lazy" decoding="async"></div>
     <figcaption><strong class="device-name"><bdi>Tele-STTC</bdi></strong><span class="device-role">مجس غاما على عمود تلسكوبي، يتيح القياس مع زيادة المسافة عن المصدر.</span><div class="device-actions"><button type="button" class="btn-doc btn-doc-3d" data-tele-sttc-3d-toggle aria-expanded="false" aria-controls="tele-sttc-3d-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>استكشف المجس ثلاثي الأبعاد</button><a class="btn-doc" href="../assets/docs/tele-sttc.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>فتح ملف المجس (PDF)<span class="sr-only"> عن Tele-STTC، يفتح في تبويب جديد</span></a></div></figcaption>
   </figure>
-  <div class="radiagem-3d-panel" id="tele-sttc-3d-panel" hidden>
-    <div class="radiagem-3d-head">
-      <div class="radiagem-3d-title-wrap">
+  <div class="device-3d-panel" id="tele-sttc-3d-panel" hidden>
+    <div class="device-3d-head">
+      <div class="device-3d-title-wrap">
         <h4>مجس <bdi dir="ltr">Tele-STTC</bdi></h4>
         <span class="edu-badge">نموذج توضيحي</span>
       </div>
-      <button type="button" class="btn btn-outline radiagem-3d-close" data-radiagem-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
+      <button type="button" class="btn btn-outline device-3d-close" data-device-3d-close aria-label="إغلاق العارض ثلاثي الأبعاد">إغلاق</button>
     </div>
-    <p class="radiagem-3d-status" data-radiagem-3d-status role="status" aria-live="polite" hidden></p>
-    <div class="radiagem-3d-controls">
-      <div class="radiagem-3d-btns">
+    <p class="device-3d-status" data-device-3d-status role="status" aria-live="polite" hidden></p>
+    <div class="device-3d-controls">
+      <div class="device-3d-btns">
         <button type="button" class="btn btn-outline" data-tele-sttc-mode="folded" aria-pressed="true">مطوي</button>
         <button type="button" class="btn btn-outline" data-tele-sttc-mode="extended" aria-pressed="false">ممدود</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-reset>إعادة المنظور</button>
-        <button type="button" class="btn btn-outline" data-radiagem-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
+        <button type="button" class="btn btn-outline" data-device-3d-reset>إعادة المنظور</button>
+        <button type="button" class="btn btn-outline" data-device-3d-labels-toggle aria-pressed="true">إخفاء التسميات</button>
       </div>
-      <p class="radiagem-3d-hint"><span class="radiagem-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="radiagem-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
+      <p class="device-3d-hint"><span class="device-3d-hint-long">اسحب للتدوير، وعجلة الفأرة أو زرّا التكبير للتقريب. مفاتيح الأسهم و<kbd>+</kbd> و<kbd>−</kbd> و<kbd>R</kbd> عند التركيز.</span><span class="device-3d-hint-short">اسحب للتدوير، واستخدم إصبعين أو زرّي التكبير للتقريب.</span></p>
     </div>
-    <div class="radiagem-3d-stage" data-radiagem-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس Tele-STTC. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
-      <svg class="radiagem-3d-leaders" data-radiagem-3d-leaders aria-hidden="true"></svg>
-      <span class="radiagem-3d-pin" data-label-id="probe-head" hidden><strong>رأس المجس</strong><small>كاشف GM موصول بالعمود</small></span>
-      <span class="radiagem-3d-pin" data-label-id="device-holder" hidden><strong>حامل الجهاز</strong><small>يثبّت Radiagem 2000 على العمود</small></span>
+    <div class="device-3d-stage" data-device-3d-stage tabindex="0" role="application" aria-label="نموذج توضيحي ثلاثي الأبعاد لمجس Tele-STTC. استخدم مفاتيح الأسهم للتدوير، و+ و− للتكبير والتصغير، ومفتاح R لإعادة المنظور.">
+      <svg class="device-3d-leaders" data-device-3d-leaders aria-hidden="true"></svg>
+      <span class="device-3d-pin" data-label-id="probe-head" hidden><strong>رأس المجس</strong><small>كاشف GM موصول بالعمود</small></span>
+      <span class="device-3d-pin" data-label-id="device-holder" hidden><strong>حامل الجهاز</strong><small>يثبّت Radiagem 2000 على العمود</small></span>
     </div>
-    <div class="radiagem-3d-fallback" data-radiagem-3d-fallback hidden>
-      <div class="radiagem-3d-fallback-img">
+    <div class="device-3d-fallback" data-device-3d-fallback hidden>
+      <div class="device-3d-fallback-img">
         <img src="../assets/img/devices/tele-sttc.jpg" alt="صورة مجس Tele-STTC على عمود تلسكوبي أسود موصول بجهاز Radiagem 2000" width="621" height="465">
       </div>
-      <ul class="radiagem-3d-legend">
+      <ul class="device-3d-legend">
         <li><strong>رأس المجس:</strong> كاشف غايغر–مولر المعدني في طرف العمود التلسكوبي.</li>
         <li><strong>حامل الجهاز:</strong> المشبك المعدني المثبّت على العمود لتثبيت وحدة <bdi dir="ltr">Radiagem 2000</bdi>.</li>
       </ul>
     </div>
-    <p class="radiagem-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد تقريبية. يستند الشكل إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=15" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">15</bdi> (الصفحة المطبوعة <bdi dir="ltr">14</bdi>)</a>، و<a href="../assets/amman-workshop-pdfs/AAEA%20Radiation%20detection%20instruments%20overview.pdf#page=21" target="_blank" rel="noopener">عرض ورشة عمّان «نظرة عامة على أجهزة الكشف الإشعاعي»، ص <bdi dir="ltr">21</bdi></a>.</p>
+    <p class="device-3d-note"><strong>نموذج توضيحي</strong> مبسّط لأغراض التدريب؛ الأبعاد تقريبية. يستند الشكل إلى <a href="../assets/refs/03d-radiagem-2000-guide-public.pdf#page=15" target="_blank" rel="noopener">دليل الدورة (<bdi dir="ltr">03d</bdi>) «<bdi dir="ltr">Radiagem 2000</bdi> والمجسات الخارجية»، صفحة PDF رقم <bdi dir="ltr">15</bdi> (الصفحة المطبوعة <bdi dir="ltr">14</bdi>)</a>، و<a href="../assets/amman-workshop-pdfs/AAEA%20Radiation%20detection%20instruments%20overview.pdf#page=21" target="_blank" rel="noopener">عرض ورشة عمّان «نظرة عامة على أجهزة الكشف الإشعاعي»، ص <bdi dir="ltr">21</bdi></a>.</p>
   </div>
 </div></section>
 <section id="detector-reader" aria-labelledby="detector-reader-h">
@@ -676,7 +684,7 @@
   </div>
 </footer>
 <script src="../assets/js/main.js"></script>
-<script src="../assets/js/radiagem-3d-loader.js" defer></script>
+<script src="../assets/js/device-3d-loader.js" defer></script>
 <script src="../assets/js/detector-reader.js"></script>
 <script src="../assets/js/which-detector.js"></script>
 <script src="../assets/js/spectrum-vs-time.js"></script>
