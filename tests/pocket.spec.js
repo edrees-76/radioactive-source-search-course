@@ -90,4 +90,19 @@ test.describe('تعليمات التثبيت بحسب الجهاز', () => {
     await expect(page.locator('#pk-howto-android')).toBeVisible();
     await expect(page.locator('#pk-howto-ios')).toBeVisible();
   });
+
+  test('مسح الحقل يحذف الرقم المحفوظ، والأرقام الهندية تُحوَّل إلى لاتينية', async ({ page }) => {
+    await page.goto('/pocket.html');
+    const input = page.locator('#pk-phone-input');
+    await input.fill('٠٩١ ٠٠٠ ٠٠٠٠');
+    await input.blur();
+    expect(await page.evaluate(() => localStorage.getItem('rss_pocket_phone'))).toBe('091 000 0000');
+    await expect(page.locator('#pk-call')).toHaveAttribute('href', 'tel:0910000000');
+    await input.fill('');
+    await input.blur();
+    await expect(page.locator('#pk-phone-msg')).toContainText('لم يُحفظ رقم');
+    expect(await page.evaluate(() => localStorage.getItem('rss_pocket_phone'))).toBeNull();
+    await page.reload();
+    await expect(input).toHaveValue('');
+  });
 });

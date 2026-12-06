@@ -71,7 +71,7 @@
     }
     window.print();
     // المتصفحات التي تحجب الصفحة أثناء المعاينة تعود إلى هنا بعد الإغلاق؛ والأخرى تنظّف عند afterprint
-    setTimeout(cleanup, 1500);
+    if (!('onafterprint' in window)) setTimeout(cleanup, 1500);
   }
   window.addEventListener('afterprint', cleanup);
 

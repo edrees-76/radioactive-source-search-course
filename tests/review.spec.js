@@ -20,7 +20,7 @@ test.describe('المراجعة الذكية', () => {
     await expect(page.locator('.rv-stats')).toContainText('جديدة');
     await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
     await expect(page.locator('#rv-start')).toBeVisible();
-    await expect(page.locator('#review-app')).toContainText('5 سؤالًا');
+    await expect(page.locator('#review-app')).toContainText('5 أسئلة');
   });
 
   test('الإجابة الصحيحة ترفع الصندوق ويتأخر الموعد إلى الغد', async ({ page }) => {
@@ -104,5 +104,23 @@ test.describe('المراجعة الذكية', () => {
     await page.getByRole('button', { name: 'مسح سجل المراجعة' }).click();
     await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
     expect(await page.evaluate(() => localStorage.getItem('rss_review'))).toBeNull();
+  });
+
+  test('سؤال الرسم (q2) يعرض الرسم داخل المراجعة الذكية', async ({ page }) => {
+    await page.addInitScript(() => {
+      const d = new Date();
+      const today = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+      localStorage.setItem('rss_review', JSON.stringify({ q2: { box: 1, due: today - 1, n: 1 } }));
+    });
+    await page.goto('/review.html?debug=1');
+    await page.locator('#rv-start').click();
+    await expect(page.locator('.fq-question')).toContainText('الرسم');
+    await expect(page.locator('.fq-chart-card')).toBeVisible();
+  });
+
+  test('سجل مراجعة تالف (مصفوفة أو صندوق خارج النطاق) لا يكسر الصفحة', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('rss_review', JSON.stringify({ q1: { box: 99, due: 1 }, q3: 'x' })));
+    await page.goto('/review.html?debug=1');
+    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
   });
 });

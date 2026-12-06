@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v15';
+var CACHE_VERSION = 'v16';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -84,8 +84,10 @@ var PRECACHE = [
   'assets/js/main.js',
   'assets/js/pocket.js',
   'assets/js/review.js',
+  'assets/js/quiz-chart.js',
   'assets/js/search.js',
   'assets/js/search-index.js',
+  'assets/js/glossary-tips-data.js',
   'assets/js/glossary-tips.js',
   'assets/js/scenarios.js',
   'assets/js/scenarios-data.js',
@@ -276,7 +278,13 @@ function networkFirst(event, request, cacheName) {
     }, NETWORK_TIMEOUT_MS);
   });
 
-  var networkOrCache = network.catch(function () {
+  var networkOrCache = network.then(function (response) {
+    /* خطأ خادم (5xx) لا يرفض fetch؛ نفضّل النسخة المحفوظة إن وُجدت */
+    if (response && response.status >= 500) {
+      return fromCache().then(function (cached) { return cached || response; });
+    }
+    return response;
+  }).catch(function () {
     return fromCache().then(function (cached) {
       return cached || Response.error();
     });

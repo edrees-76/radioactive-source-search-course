@@ -39,6 +39,11 @@
 .rv-reset-row { margin-top: 1.5rem; }
 .rv-next-due { font-weight: 700; color: var(--navy); }
 
+/* قرار «مقبول» في السيناريوهات: أصفر لا أحمر */
+.fq-option.is-warn{border-color:#b78103;background:var(--warn-bg,#FFF6D6)}
+.fq-option.is-warn .fq-letter{background:#b78103;color:#fff}
+.fq-tag.is-warn{background:#7a5200;color:#fff}
+
 /* ===== البحث في الموقع ===== */
 .sr-form{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}
 .sr-form label{flex-basis:100%;font-weight:700;color:var(--ink,#0A2E3B)}

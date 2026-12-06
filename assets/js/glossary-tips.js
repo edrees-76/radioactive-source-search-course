@@ -74,6 +74,7 @@
   pop.className = 'gl-pop';
   pop.id = 'gl-pop';
   pop.setAttribute('role', 'dialog');
+  pop.setAttribute('tabindex', '-1');
   pop.setAttribute('aria-label', 'تعريف مصطلح');
   pop.hidden = true;
   pop.innerHTML = '<strong class="gl-pop-term"></strong><p class="gl-pop-def"></p><a class="gl-pop-link" href="#">اقرأ المزيد في القاموس ←</a>';
@@ -109,7 +110,7 @@
     if (focusBack) b.focus();
   }
 
-  function open(btn) {
+  function open(btn, viaKeyboard) {
     var t = byId(btn.getAttribute('data-tip'));
     if (!t) return;
     if (current) close(false);
@@ -121,13 +122,20 @@
     pop.hidden = false;
     current = btn;
     place(btn);
+    // فتح بلوحة المفاتيح (Enter/Space) يصل تفاعل click بعدد 0: ننقل التركيز إلى النافذة ليكون Tab التالي على رابط القاموس
+    if (viaKeyboard) pop.focus();
   }
 
   document.addEventListener('click', function (ev) {
     var btn = ev.target.closest && ev.target.closest('.gl-tip');
-    if (btn) { if (btn === current) close(false); else open(btn); return; }
+    if (btn) { if (btn === current) close(false); else open(btn, ev.detail === 0); return; }
     if (current && !pop.contains(ev.target)) close(false);
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && current) close(true); });
+  // إذا غادر التركيز النافذة (إلى خارج الزر والنافذة أو خارج الصفحة) أُغلقت
+  pop.addEventListener('focusout', function (ev) {
+    var to = ev.relatedTarget;
+    if (current && to !== current && !(to && pop.contains(to))) close(false);
+  });
   window.addEventListener('resize', function () { if (current) place(current); });
 })();

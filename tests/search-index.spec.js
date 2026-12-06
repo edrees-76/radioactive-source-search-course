@@ -6,7 +6,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const win = {};
-new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/search-index.js'), 'utf8'))(win);
+for (const f of ['search-index.js', 'glossary-tips-data.js']) new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/' + f), 'utf8'))(win);
 
 test('الفهرس محدّث (node scripts/build-search-index.mjs --check)', () => {
   execFileSync('node', ['scripts/build-search-index.mjs', '--check'], { cwd: ROOT });

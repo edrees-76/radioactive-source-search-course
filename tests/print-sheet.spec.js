@@ -53,7 +53,8 @@ for (const n of LESSONS) {
       expect(snap.figureAlt.length, 'نص بديل للرسم').toBeGreaterThan(30);
     }
 
-    // بعد الطباعة تُزال الورقة ويعود كل شيء
+    // بعد الطباعة تُزال الورقة ويعود كل شيء (المتصفح الحقيقي يطلق afterprint؛ نحاكيه لأن print() مستبدلة)
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await expect(page.locator('#print-sheet')).toHaveCount(0, { timeout: 5000 });
     expect(await page.evaluate(() => document.documentElement.classList.contains('print-sheet'))).toBe(false);
     expect(errors, 'أخطاء في وحدة التحكم').toEqual([]);

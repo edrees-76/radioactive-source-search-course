@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'assets/js/search-index.js');
+const OUT_TIPS = path.join(ROOT, 'assets/js/glossary-tips-data.js');
 
 const PAGES = [
   { file: 'lessons/01.html', group: 'الدرس 1' },
@@ -111,21 +112,28 @@ export function build() {
   }
   const missing = Object.keys(TIP_TERMS).filter((id) => !tips.some((t) => t.id === id));
   if (missing.length) throw new Error('بطاقات قاموس ناقصة: ' + missing.join(', '));
-  return (
-    '/* ملف مولَّد تلقائيًا: لا تعدّله يدويًا. شغّل: node scripts/build-search-index.mjs */\n' +
-    'window.SEARCH_INDEX = ' + JSON.stringify(entries) + ';\n' +
-    'window.GL_TIPS = ' + JSON.stringify(tips) + ';\n'
-  );
+  const head = '/* ملف مولَّد تلقائيًا: لا تعدّله يدويًا. شغّل: node scripts/build-search-index.mjs */\n';
+  return {
+    index: head + 'window.SEARCH_INDEX = ' + JSON.stringify(entries) + ';\n',
+    tips: head + 'window.GL_TIPS = ' + JSON.stringify(tips) + ';\n'
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = build();
+  const pairs = [[OUT, out.index], [OUT_TIPS, out.tips]];
   if (process.argv.includes('--check')) {
-    const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-    if (cur !== out) { console.error('search-index.js قديم: شغّل node scripts/build-search-index.mjs'); process.exit(1); }
-    console.log('search-index.js محدّث');
+    let stale = false;
+    for (const [file, content] of pairs) {
+      const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      if (cur !== content) { console.error(path.basename(file) + ' قديم: شغّل node scripts/build-search-index.mjs'); stale = true; }
+    }
+    if (stale) process.exit(1);
+    console.log('ملفات الفهرس محدّثة');
   } else {
-    fs.writeFileSync(OUT, out);
-    console.log('كُتب ' + OUT + ' (' + Math.round(out.length / 1024) + ' KB)');
+    for (const [file, content] of pairs) {
+      fs.writeFileSync(file, content);
+      console.log('كُتب ' + path.basename(file) + ' (' + Math.round(Buffer.byteLength(content) / 1024) + ' KB)');
+    }
   }
 }
