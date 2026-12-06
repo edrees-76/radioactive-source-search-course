@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../assets/css/quiz-glossary.css">
 <link rel="stylesheet" href="../assets/css/effects.css">
 <link rel="stylesheet" href="../assets/css/media.css">
+<link rel="stylesheet" href="../assets/css/image-zoom.css">
 <link rel="stylesheet" href="../assets/css/viewer-3d.css">
 </head>
 <body data-lesson="02">
@@ -167,9 +168,9 @@
   </div>
   <div class="range-chart-card">
     <div class="chart-legend" role="note" aria-label="وسيلة شرح ألوان الأشرطة">
-      <span class="legend-item"><span class="legend-swatch range-bar--primary" aria-hidden="true"></span>فئة البحث الأولي في المخطط</span>
-      <span class="legend-item"><span class="legend-swatch range-bar--secondary" aria-hidden="true"></span>فئة ثانوية / موسّعة المدى في المخطط</span>
-      <span class="legend-item"><span class="legend-swatch range-bar--support" aria-hidden="true"></span>وحدات القاعدة ومعدلات الجرعة الأعلى في المخطط</span>
+      <span class="legend-item"><span class="legend-swatch range-bar--primary" aria-hidden="true"></span>فئة البحث الأولي في المخطط (وسم «أولي»)</span>
+      <span class="legend-item"><span class="legend-swatch range-bar--secondary" aria-hidden="true"></span>فئة ثانوية / موسّعة المدى في المخطط (وسم «ثانوي»)</span>
+      <span class="legend-item"><span class="legend-swatch range-bar--support" aria-hidden="true"></span>وحدات القاعدة ومعدلات الجرعة الأعلى في المخطط (وسم «دعم»)</span>
     </div>
     <div class="range-grid-wrap" role="region" aria-label="جدول بصري لنطاقات قياس معدل الجرعة لكواشف غاما">
       <div class="range-grid-header">
@@ -180,42 +181,42 @@
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">PACKEYE</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--primary" style="left:0%;width:37.9%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">~Background - 26 µSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">~Background - 26 µSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--primary">فئة: أولي</span></span></div>
       </div>
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">Radiagem 2000 + SG-2R / Inspector 1000</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--primary" style="left:0%;width:37.8%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.01 µSv/h - 25 µSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.01 µSv/h - 25 µSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--primary">فئة: أولي</span><a class="range-warn" href="#audit-radiagem-sg2r" aria-label="يختلف عن نشرة المصنّع: Radiagem 2000 + SG-2R / Inspector 1000 — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
       </div>
       <div class="range-grid-row">
-        <div class="range-dev-name" dir="ltr">RADEYE</div>
+        <div class="range-dev-name" dir="ltr">RadEye</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--secondary" style="left:0%;width:48.9%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.01 µSv/h - 250 µSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.01 µSv/h - 250 µSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--secondary">فئة: ثانوي</span><a class="range-warn" href="#audit-radeye" aria-label="يختلف عن نشرة المصنّع: RadEye — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
       </div>
       <div class="range-grid-row">
-        <div class="range-dev-name" dir="ltr">RADEYE -ER</div>
+        <div class="range-dev-name" dir="ltr">RadEye-ER</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--secondary" style="left:0%;width:77.8%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.01 uSv/h - 100 mSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.01 µSv/h - 100 mSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--secondary">فئة: ثانوي</span><a class="range-warn" href="#audit-radeye" aria-label="يختلف عن نشرة المصنّع: RadEye-ER — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
       </div>
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">Model 19A</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--secondary" style="left:7.8%;width:22.2%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.05 µSv/h - 5 µSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.05 µSv/h - 5 µSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--secondary">فئة: ثانوي</span></span></div>
       </div>
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">Radiagem 2000 Base Unit</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--support" style="left:11.1%;width:66.7%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.1 µSv/h - 100 mSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.1 µSv/h - 100 mSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--support">فئة: دعم</span><a class="range-warn" href="#audit-radiagem-base" aria-label="يختلف عن نشرة المصنّع: Radiagem 2000 Base Unit — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
       </div>
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">Model 9-4</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--support" style="left:25.6%;width:59.9%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">2 µSv/h - 500 mSv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">2 µSv/h - 500 mSv/h</bdi><span class="range-tags"><span class="range-cat range-cat--support">فئة: دعم</span></span></div>
       </div>
       <div class="range-grid-row">
         <div class="range-dev-name" dir="ltr">TELE-STTC</div>
         <div class="range-track" aria-hidden="true"><div class="range-track-grid"></div><div class="range-bar-fill range-bar--support" style="left:16.4%;width:83.6%"></div></div>
-        <div class="range-dev-val"><bdi dir="ltr">0.3 µSv/h - 10 Sv/h</bdi></div>
+        <div class="range-dev-val"><bdi dir="ltr">0.3 µSv/h - 10 Sv/h</bdi><span class="range-tags"><span class="range-cat range-cat--support">فئة: دعم</span><a class="range-warn" href="#audit-tele-sttc" aria-label="يختلف عن نشرة المصنّع: TELE-STTC — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
       </div>
       <div class="range-axis-row" aria-hidden="true">
         <div></div>
@@ -227,25 +228,25 @@
       </div>
     </div>
     <div class="range-mobile-list" aria-label="نطاقات القياس للأجهزة بصيغة بطاقات للهاتف">
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">PACKEYE</span><span class="range-mobile-val" dir="ltr">~Background - 26 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--primary" style="left:0%;width:38%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Radiagem 2000 + SG-2R/Inspector 1000</span><span class="range-mobile-val" dir="ltr">0.01 µSv/h - 25 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--primary" style="left:0%;width:38%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">RADEYE</span><span class="range-mobile-val" dir="ltr">0.01 µSv/h - 250 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:0%;width:49%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">RADEYE -ER</span><span class="range-mobile-val" dir="ltr">0.01 uSv/h - 100 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:0%;width:78%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Model 19A</span><span class="range-mobile-val" dir="ltr">0.05 µSv/h - 5 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:8%;width:22%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Radiagem 2000 Base Unit</span><span class="range-mobile-val" dir="ltr">0.1 µSv/h - 100 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:11%;width:67%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Model 9-4</span><span class="range-mobile-val" dir="ltr">2 µSv/h - 500 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:26%;width:60%"></div></div></div>
-      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">TELE-STTC</span><span class="range-mobile-val" dir="ltr">0.3 µSv/h - 10 Sv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:16%;width:84%"></div></div></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">PACKEYE</span><span class="range-mobile-val" dir="ltr">~Background - 26 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--primary" style="left:0%;width:38%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--primary">فئة: أولي</span></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Radiagem 2000 + SG-2R/Inspector 1000</span><span class="range-mobile-val" dir="ltr">0.01 µSv/h - 25 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--primary" style="left:0%;width:38%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--primary">فئة: أولي</span><a class="range-warn" href="#audit-radiagem-sg2r" aria-label="يختلف عن نشرة المصنّع: Radiagem 2000 + SG-2R / Inspector 1000 — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">RadEye</span><span class="range-mobile-val" dir="ltr">0.01 µSv/h - 250 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:0%;width:49%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--secondary">فئة: ثانوي</span><a class="range-warn" href="#audit-radeye" aria-label="يختلف عن نشرة المصنّع: RadEye — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">RadEye-ER</span><span class="range-mobile-val" dir="ltr">0.01 µSv/h - 100 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:0%;width:78%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--secondary">فئة: ثانوي</span><a class="range-warn" href="#audit-radeye" aria-label="يختلف عن نشرة المصنّع: RadEye-ER — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Model 19A</span><span class="range-mobile-val" dir="ltr">0.05 µSv/h - 5 µSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--secondary" style="left:8%;width:22%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--secondary">فئة: ثانوي</span></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Radiagem 2000 Base Unit</span><span class="range-mobile-val" dir="ltr">0.1 µSv/h - 100 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:11%;width:67%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--support">فئة: دعم</span><a class="range-warn" href="#audit-radiagem-base" aria-label="يختلف عن نشرة المصنّع: Radiagem 2000 Base Unit — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">Model 9-4</span><span class="range-mobile-val" dir="ltr">2 µSv/h - 500 mSv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:26%;width:60%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--support">فئة: دعم</span></span></div>
+      <div class="range-mobile-item"><div class="range-mobile-head"><span class="range-mobile-name" dir="ltr">TELE-STTC</span><span class="range-mobile-val" dir="ltr">0.3 µSv/h - 10 Sv/h</span></div><div class="range-mobile-bar-track"><div class="range-mobile-bar-fill range-bar--support" style="left:16%;width:84%"></div></div><span class="range-tags range-tags--mobile"><span class="range-cat range-cat--support">فئة: دعم</span><a class="range-warn" href="#audit-tele-sttc" aria-label="يختلف عن نشرة المصنّع: TELE-STTC — عرض التفاصيل"><span aria-hidden="true">⚠</span> يختلف عن نشرة المصنّع</a></span></div>
     </div>
   </div>
-  <details class="audit-details">
+  <details class="audit-details" id="range-audit">
     <summary>ملاحظات التدقيق ومقارنة أرقام المصدر بنشرات الشركات المصنّعة</summary>
     <ul>
       <li><strong><bdi dir="ltr">PACKEYE</bdi>:</strong> يعرض المخطط <bdi dir="ltr">~Background - 26 µSv/h</bdi>. تشير مواصفات <a href="https://www.thermofisher.com/order/catalog/product/PACKEYE" target="_blank" rel="noopener"><bdi dir="ltr">Thermo Fisher PackEye</bdi></a> إلى أنه جهاز بحث عالي الحساسية يعتمد على <bdi dir="ltr">NBR</bdi> (حساسية &gt;3000–5000 <bdi dir="ltr">cps/µSv/h</bdi>) وليس مقياس جرعة عالي المدى.</li>
-      <li><strong><bdi dir="ltr">Radiagem 2000 + SG-2R / Inspector 1000</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.01 µSv/h - 25 µSv/h</bdi>. وفق نشرات <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/smart-probes/sg-2r-gamma-smart-probe" target="_blank" rel="noopener"><bdi dir="ltr">Mirion SG-2R</bdi></a> و<a href="https://www.mirion.com/products/technologies/spectroscopy-systems/handheld-spectrometers-riids/inspector-1000-hand-held-multichannel-analyzer" target="_blank" rel="noopener"><bdi dir="ltr">InSpector 1000</bdi></a>، يصل مجس <bdi dir="ltr">SG-2R</bdi> إلى <bdi dir="ltr">200 µSv/h</bdi>، ويمتد <bdi dir="ltr">InSpector 1000</bdi> مع أنبوب <bdi dir="ltr">GM</bdi> الداخلي إلى <bdi dir="ltr">100 mSv/h</bdi>. أبقينا رقم المخطط المصدري كما هو مع توثيق هذا الفرق.</li>
-      <li><strong><bdi dir="ltr">RADEYE</bdi> و<bdi dir="ltr">RADEYE-ER</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.01 µSv/h - 250 µSv/h</bdi> و<bdi dir="ltr">0.01 uSv/h - 100 mSv/h</bdi> (مع كتابة <bdi dir="ltr">uSv/h</bdi> في الأصل، وظهور شريط <bdi dir="ltr">ER</bdi> المرسوم أقصر من <bdi dir="ltr">100 mSv/h</bdi> على المحور). في نشرات <a href="https://www.thermofisher.com/order/catalog/product/4250670" target="_blank" rel="noopener"><bdi dir="ltr">Thermo Fisher RadEye</bdi></a>، يبدأ <bdi dir="ltr">RadEye G/G-10</bdi> من <bdi dir="ltr">0.5 µSv/h</bdi> حتى <bdi dir="ltr">100 mSv/h</bdi>، بينما يمتد <bdi dir="ltr">PRD-ER / SPRD-ER</bdi> من الخلفية حتى <bdi dir="ltr">100 mSv/h</bdi> (أو <bdi dir="ltr">10 Sv/h</bdi> في بعض الطرازات).</li>
-      <li><strong><bdi dir="ltr">Radiagem 2000 Base Unit</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.1 µSv/h - 100 mSv/h</bdi>، بينما تذكر نشرة <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/radiation-survey-meters/radiagem-2000-personal-portable-dose-rate-and-survey-meter" target="_blank" rel="noopener"><bdi dir="ltr">Mirion Radiagem 2000</bdi></a> نطاق <bdi dir="ltr">0.01 µSv/h - 100 mSv/h</bdi> (ونطاق <bdi dir="ltr">IEC</bdi> المعتمد <bdi dir="ltr">0.3 µSv/h - 100 mSv/h</bdi>).</li>
+      <li id="audit-radiagem-sg2r"><strong><bdi dir="ltr">Radiagem 2000 + SG-2R / Inspector 1000</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.01 µSv/h - 25 µSv/h</bdi>. وفق نشرات <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/smart-probes/sg-2r-gamma-smart-probe" target="_blank" rel="noopener"><bdi dir="ltr">Mirion SG-2R</bdi></a> و<a href="https://www.mirion.com/products/technologies/spectroscopy-systems/handheld-spectrometers-riids/inspector-1000-hand-held-multichannel-analyzer" target="_blank" rel="noopener"><bdi dir="ltr">InSpector 1000</bdi></a>، يصل مجس <bdi dir="ltr">SG-2R</bdi> إلى <bdi dir="ltr">200 µSv/h</bdi>، ويمتد <bdi dir="ltr">InSpector 1000</bdi> مع أنبوب <bdi dir="ltr">GM</bdi> الداخلي إلى <bdi dir="ltr">100 mSv/h</bdi>. أبقينا رقم المخطط المصدري كما هو مع توثيق هذا الفرق.</li>
+      <li id="audit-radeye"><strong><bdi dir="ltr">RadEye</bdi> و<bdi dir="ltr">RadEye-ER</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.01 µSv/h - 250 µSv/h</bdi> و<bdi dir="ltr">0.01 µSv/h - 100 mSv/h</bdi> (كُتبت الوحدة في الأصل <bdi dir="ltr">uSv/h</bdi> بحرف u وصُحّحت هنا إلى <bdi dir="ltr">µSv/h</bdi>، وظهور شريط <bdi dir="ltr">ER</bdi> المرسوم أقصر من <bdi dir="ltr">100 mSv/h</bdi> على المحور). في نشرات <a href="https://www.thermofisher.com/order/catalog/product/4250670" target="_blank" rel="noopener"><bdi dir="ltr">Thermo Fisher RadEye</bdi></a>، يبدأ <bdi dir="ltr">RadEye G/G-10</bdi> من <bdi dir="ltr">0.5 µSv/h</bdi> حتى <bdi dir="ltr">100 mSv/h</bdi>، بينما يمتد <bdi dir="ltr">PRD-ER / SPRD-ER</bdi> من الخلفية حتى <bdi dir="ltr">100 mSv/h</bdi> (أو <bdi dir="ltr">10 Sv/h</bdi> في بعض الطرازات).</li>
+      <li id="audit-radiagem-base"><strong><bdi dir="ltr">Radiagem 2000 Base Unit</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.1 µSv/h - 100 mSv/h</bdi>، بينما تذكر نشرة <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/radiation-survey-meters/radiagem-2000-personal-portable-dose-rate-and-survey-meter" target="_blank" rel="noopener"><bdi dir="ltr">Mirion Radiagem 2000</bdi></a> نطاق <bdi dir="ltr">0.01 µSv/h - 100 mSv/h</bdi> (ونطاق <bdi dir="ltr">IEC</bdi> المعتمد <bdi dir="ltr">0.3 µSv/h - 100 mSv/h</bdi>).</li>
       <li><strong><bdi dir="ltr">Model 19A</bdi> و<bdi dir="ltr">Model 9-4</bdi>:</strong> يطابق الحد الأعلى في المخطط (<bdi dir="ltr">5 µSv/h</bdi> و<bdi dir="ltr">500 mSv/h</bdi>) أدلة <a href="https://ludlums.com/products/all-products/product/model-19a" target="_blank" rel="noopener"><bdi dir="ltr">Ludlum Model 19A</bdi></a> و<a href="https://ludlums.com/products/all-products/product/model-9-4" target="_blank" rel="noopener"><bdi dir="ltr">Model 9-4</bdi></a>.</li>
-      <li><strong><bdi dir="ltr">TELE-STTC</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.3 µSv/h - 10 Sv/h</bdi>، بينما تذكر نشرة <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/smart-probes/tele-sttc-2-wide-range-gamma-telescopic-probe" target="_blank" rel="noopener"><bdi dir="ltr">Mirion TELE-STTC</bdi></a> نطاق <bdi dir="ltr">0.1 µSv/h - 10 Sv/h</bdi>.</li>
+      <li id="audit-tele-sttc"><strong><bdi dir="ltr">TELE-STTC</bdi>:</strong> يعرض المخطط <bdi dir="ltr">0.3 µSv/h - 10 Sv/h</bdi>، بينما تذكر نشرة <a href="https://www.mirion.com/products/technologies/health-physics-radiation-safety-measurement/radiation-detection-measurement/smart-probes/tele-sttc-2-wide-range-gamma-telescopic-probe" target="_blank" rel="noopener"><bdi dir="ltr">Mirion TELE-STTC</bdi></a> نطاق <bdi dir="ltr">0.1 µSv/h - 10 Sv/h</bdi>.</li>
     </ul>
   </details>
   <p class="source">المصدر: <bdi dir="ltr">ACE Scanner_٢٠٢٦١٢٠٦.pdf</bdi> (ص1 وص5 — <bdi dir="ltr">US DOE / NNSA</bdi>)، مع مقارنة إرشادات <a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Collections/m_8bdce934-a34d-4ec0-98be-a92c11995ca4/m_8bdce934-a34d-4ec0-98be-a92c11995ca4__17_0.Html" target="_blank" rel="noopener">الوكالة الدولية للطاقة الذرية لاختيار أجهزة المسح ومعايرتها</a>.</p>
@@ -746,7 +747,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td data-label="#">1</td><td data-label="المتطلب"><span class="req-ar">الحساسية أقل من الخلفية المذكورة في المصدر</span><span class="req-en" dir="ltr">Sensitivity below BKGD (&lt;0,1 uSv/hr)</span></td><td data-label="الكشف (Find)"><span class="tm-check">✓</span></td><td data-label="تحديد الموقع (Localize)">—</td><td data-label="التعرّف (Identify)">—</td><td data-label="الإزالة (Remove)">—</td><td data-label="النقل (Transport)">—</td></tr>
+        <tr><td data-label="#">1</td><td data-label="المتطلب"><span class="req-ar">حساسية تكفي لكشف مستويات أدنى من الخلفية (&lt; <bdi dir="ltr">0.1 µSv/h</bdi>)</span><span class="req-en" dir="ltr">Sensitivity below BKGD (&lt;0,1 uSv/hr)</span></td><td data-label="الكشف (Find)"><span class="tm-check">✓</span></td><td data-label="تحديد الموقع (Localize)">—</td><td data-label="التعرّف (Identify)">—</td><td data-label="الإزالة (Remove)">—</td><td data-label="النقل (Transport)">—</td></tr>
         <tr><td data-label="#">2</td><td data-label="المتطلب"><span class="req-ar">الحساسية لأشعة <bdi dir="ltr">Gamma</bdi> و/أو <bdi dir="ltr">Neutron</bdi></span><span class="req-en" dir="ltr">Sensitive to Gamma (and/or Neutron) radiation</span></td><td data-label="الكشف (Find)"><span class="tm-check">✓</span></td><td data-label="تحديد الموقع (Localize)"><span class="tm-check">✓</span></td><td data-label="التعرّف (Identify)"><span class="tm-check">✓</span></td><td data-label="الإزالة (Remove)">—</td><td data-label="النقل (Transport)">—</td></tr>
         <tr><td data-label="#">3</td><td data-label="المتطلب"><span class="req-ar">عرض القراءة بوحدة <bdi dir="ltr">CPS</bdi> بدلًا من <bdi dir="ltr">µSv/hr</bdi></span><span class="req-en" dir="ltr">Display in CPS not in uSv/hr</span></td><td data-label="الكشف (Find)"><span class="tm-check">✓</span></td><td data-label="تحديد الموقع (Localize)"><span class="tm-check">✓</span></td><td data-label="التعرّف (Identify)">—</td><td data-label="الإزالة (Remove)">—</td><td data-label="النقل (Transport)">—</td></tr>
         <tr><td data-label="#">4</td><td data-label="المتطلب"><span class="req-ar">استخدام التنبيه الصوتي عند توفره</span><span class="req-en" dir="ltr">Use audio if available</span></td><td data-label="الكشف (Find)"><span class="tm-check">✓</span></td><td data-label="تحديد الموقع (Localize)"><span class="tm-check">✓</span></td><td data-label="التعرّف (Identify)">—</td><td data-label="الإزالة (Remove)">—</td><td data-label="النقل (Transport)">—</td></tr>
@@ -861,6 +862,7 @@
   </div>
 </footer>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/image-zoom.js" defer></script>
 <script src="../assets/js/device-3d-loader.js" defer></script>
 <script src="../assets/js/detector-reader.js"></script>
 <script src="../assets/js/which-detector.js"></script>
@@ -868,5 +870,24 @@
 <script src="../assets/js/spectrum-vs-time.js"></script>
 <script src="../assets/js/what-you-know.js"></script>
 <script src="../assets/js/same-reading.js"></script>
+<script>
+/* فتح «ملاحظات التدقيق» عند الضغط على علامة «يختلف عن نشرة المصنّع» أو عند فتح الصفحة برابط داخلها */
+(function () {
+  var d = document.getElementById('range-audit');
+  if (!d) return;
+  function openForHash() {
+    var id = '';
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+    var t = id && document.getElementById(id);
+    if (t && d.contains(t)) { d.open = true; t.scrollIntoView(); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.range-warn');
+    if (a) d.open = true;
+  });
+  window.addEventListener('hashchange', openForHash);
+  openForHash();
+})();
+</script>
 </body>
 </html>

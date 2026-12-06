@@ -1305,7 +1305,7 @@
   cursor: pointer;
   text-align: start;
 }
-.tm-scenario-btn[aria-selected="true"] {
+.tm-scenario-btn[aria-current="true"] {
   background: var(--navy);
   color: #fff;
   border-color: var(--navy);
@@ -1354,6 +1354,14 @@
 .tm-device-btn.is-missed {
   background: var(--warn-bg);
   border-color: #d97706;
+  color: #6b4700;
+}
+/* علامة نتيجة نصية مرئية (لا يعتمد المعنى على اللون وحده) */
+.tm-mark {
+  flex-shrink: 0;
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 .tm-device-btn.is-wrong {
   background: var(--red-bg);
@@ -1394,15 +1402,6 @@
   border: 1px solid #d97706;
   border-radius: 6px;
   padding: .1rem .4rem;
-}
-.tm-clipped {
-  display: inline-block;
-  font-size: .8rem;
-  font-weight: 700;
-  color: #7a5200;
-  background: var(--warn-bg);
-  border-radius: 6px;
-  padding: .05rem .35rem;
 }
 
 /* وسيلة شرح الألوان والرموز */
@@ -1481,6 +1480,50 @@
   line-height: 1.35;
   text-align: left;
   white-space: nowrap;
+}
+/* وسم الفئة وعلامة «يختلف عن نشرة المصنّع»: المعنى لا يعتمد على اللون وحده */
+.range-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .45rem;
+  margin-top: .3rem;
+  white-space: normal;
+  font-weight: 700;
+}
+.range-tags--mobile {
+  margin-top: .5rem;
+}
+.range-cat {
+  display: inline-block;
+  padding: .05rem .5rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #c9d6db;
+  border-inline-start-width: 5px;
+  color: var(--navy);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.range-cat--primary { border-inline-start-color: #b91c1c; }
+.range-cat--secondary { border-inline-start-color: #a16207; }
+.range-cat--support { border-inline-start-color: #0f5e66; }
+.range-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 24px;
+  color: #7c2d12;
+  font-size: .74rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.range-warn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
 }
 .range-track {
   position: relative;

@@ -113,7 +113,8 @@
   color: var(--yellow);
 }
 
-@media (max-width: 1023.98px) {
+/* القائمة المنسدلة حتى 1099px: سبعة روابط + «خروج» لا تتسع بين 1024 و1039px فتخرج عن حافة الشاشة */
+@media (max-width: 1099.98px) {
   .site-nav {
     display: none;
     border-top: 1px solid rgba(255, 255, 255, .12);
@@ -123,7 +124,7 @@
   .site-nav .nav-exit { margin-top: .45rem; }
   .site-nav .nav-exit a { text-align: center; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .nav-toggle { display: none; }
   .header-bar { flex-wrap: nowrap; }
   .site-nav { display: block !important; }

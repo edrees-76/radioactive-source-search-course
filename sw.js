@@ -15,11 +15,17 @@
    (سكربت scripts/build-offline-bundle.py ينبّه إذا نُسي ملف). وإن نُسي أو
    كان مفقوداً فلا يفشل التثبيت، بل يُحفظ الملف عند أول طلب له.
 
+   مفتاح موحّد للصفحات: Cloudflare Pages يحوّل lessons/01.html إلى lessons/01
+   (308)، وGitHub Pages لا يفعل. لذلك تُخزَّن كل صفحة تحت مفتاح واحد فقط هو
+   صيغة «.html» (lessons/01.html)، وتُبحث به دون اتصال أياً كان الشكل الذي كتبه
+   المستخدم: lessons/01 أو lessons/01.html أو lessons/01/ ؛ والجذر وindex
+   وindex.html مفتاح واحد. هكذا لا تتباعد نسختان للصفحة نفسها بعد النشر.
+
    كل المسارات نسبية إلى موقع هذا الملف، فيعمل الموقع من الجذر
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v8';
+var CACHE_VERSION = 'v9';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -45,6 +51,7 @@ var PRECACHE = [
   'assets/css/lesson-widgets.css',
   'assets/css/quiz-glossary.css',
   'assets/css/effects.css',
+  'assets/css/image-zoom.css',
   'assets/css/media.css',
   'assets/css/viewer-3d.css',
 
@@ -60,6 +67,7 @@ var PRECACHE = [
   'assets/js/device-3d-viewer.js',
   'assets/js/equipment-matching.js',
   'assets/js/glossary.js',
+  'assets/js/image-zoom.js',
   'assets/js/inspector1000-3d-model.js',
   'assets/js/main.js',
   'assets/js/orphan-diagram.js',
@@ -101,6 +109,7 @@ var PRECACHE = [
   'assets/img/devices/sg-2r.jpg',
   'assets/img/devices/spir-ace.jpg',
   'assets/img/devices/tele-sttc.jpg',
+  'assets/img/lessons/lesson-01-exposure-vs-contamination.webp',
   'assets/img/lessons/lesson-01-industrial-gauge.svg',
   'assets/img/lessons/lesson-01-radiation-warning-symbol.svg',
   'assets/img/lessons/lesson-01-radiotherapy-device.svg',
@@ -113,6 +122,30 @@ var PRECACHE = [
   'assets/img/lessons/lesson-05-real-scrapyard-team.webp',
   'assets/img/lessons/lesson-05-scrapyard-environment.svg'
 ];
+
+/* مسار نطاق عامل الخدمة: «/» في الجذر أو «/radioactive-source-search-course/» */
+var SCOPE_PATH = new URL(self.registration ? self.registration.scope : './', self.location.href).pathname;
+
+/* المفتاح الموحّد للصفحات (انظر رأس الملف). يعيد null لما ليس صفحة (ملفات
+   الأصول لها امتداد غير html فتُحفظ بطلبها الأصلي). المفتاح بلا query ولا hash. */
+function pageKey(url) {
+  var path = url.pathname;
+  if (path === SCOPE_PATH || path + '/' === SCOPE_PATH) return url.origin + SCOPE_PATH;
+  if (path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+  var last = path.slice(path.lastIndexOf('/') + 1);
+  if (last === 'index' || last === 'index.html') {
+    return url.origin + path.slice(0, path.length - last.length);
+  }
+  if (/\.html$/i.test(last)) return url.origin + path;
+  if (last.indexOf('.') === -1) return url.origin + path + '.html';
+  return null;
+}
+
+/* الطلب الذي يُستخدم مفتاحاً في الذاكرة */
+function cacheKeyFor(request) {
+  var key = pageKey(new URL(request.url));
+  return key ? new Request(key) : request;
+}
 
 /* هل الطلب لملف PDF؟ (assets/docs و assets/refs و assets/amman-workshop-pdfs) */
 function isPdf(url) {
@@ -141,7 +174,7 @@ function cleanResponse(response) {
 
 function putInCache(cacheName, request, response) {
   return caches.open(cacheName).then(function (cache) {
-    return cache.put(request, cleanResponse(response));
+    return cache.put(cacheKeyFor(request), cleanResponse(response));
   }).catch(function () {
     /* تجاهل أخطاء امتلاء التخزين وما شابه */
   });
@@ -156,7 +189,7 @@ self.addEventListener('install', function (event) {
         /* cache: 'reload' يتجاوز ذاكرة المتصفح العادية ليحفظ أحدث نسخة */
         var req = new Request(path, { cache: 'reload' });
         return fetch(req).then(function (res) {
-          if (isCacheable(res)) return cache.put(req, cleanResponse(res));
+          if (isCacheable(res)) return cache.put(cacheKeyFor(req), cleanResponse(res));
           return null;
         }).catch(function () {
           return null;
@@ -203,19 +236,8 @@ function networkFirst(event, request, cacheName) {
   event.waitUntil(network.then(function () { return cacheWrite; }).catch(function () {}));
 
   function fromCache() {
-    return caches.match(request, { ignoreSearch: true }).then(function (cached) {
-      if (cached || !isHtmlNavigation(request)) return cleanResponse(cached);
-      var reqUrl = new URL(request.url);
-      var altPath = null;
-      if (reqUrl.pathname.endsWith('/')) {
-        altPath = reqUrl.pathname + 'index.html';
-      } else if (reqUrl.pathname.endsWith('.html')) {
-        altPath = reqUrl.pathname.slice(0, -5) || '/';
-      } else {
-        altPath = reqUrl.pathname + '.html';
-      }
-      return caches.match(new Request(reqUrl.origin + altPath), { ignoreSearch: true }).then(cleanResponse);
-    });
+    /* ignoreVary: المفتاح طلب مصطنع بلا رؤوس، فلا نريد أن يمنع Vary المطابقة */
+    return caches.match(cacheKeyFor(request), { ignoreSearch: true, ignoreVary: true }).then(cleanResponse);
   }
 
   var timer;
@@ -268,6 +290,14 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   /* طلبات الأجزاء (Range) يتعامل معها المتصفح مباشرة */
   if (request.headers.has('range')) return;
+
+  /* صفحة بشرطة نهائية (lessons/01/): لو عُرضت كما هي لانكسرت المسارات النسبية
+     للأنماط والصور. نحوّلها إلى الرابط بلا شرطة، كما يفعل Cloudflare Pages. */
+  if (request.mode === 'navigate' && url.pathname !== SCOPE_PATH &&
+      url.pathname.charAt(url.pathname.length - 1) === '/') {
+    event.respondWith(Response.redirect(url.origin + url.pathname.slice(0, -1) + url.search, 308));
+    return;
+  }
 
   if (isPdf(url)) {
     event.respondWith(networkFirst(event, request, DOCS_CACHE));
