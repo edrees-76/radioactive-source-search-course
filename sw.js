@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v9';
+var CACHE_VERSION = 'v10';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -110,6 +110,9 @@ var PRECACHE = [
   'assets/img/devices/spir-ace.jpg',
   'assets/img/devices/tele-sttc.jpg',
   'assets/img/lessons/lesson-01-exposure-vs-contamination.webp',
+  'assets/img/lessons/lesson-02-two-classifications.webp',
+  'assets/img/lessons/lesson-03-roles-around-plan.webp',
+  'assets/img/lessons/lesson-04-after-search-flow.webp',
   'assets/img/lessons/lesson-01-industrial-gauge.svg',
   'assets/img/lessons/lesson-01-radiation-warning-symbol.svg',
   'assets/img/lessons/lesson-01-radiotherapy-device.svg',
