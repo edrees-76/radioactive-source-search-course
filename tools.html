@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المعمل: محاكي البحث وحاسبات الوقاية — البحث وتأمين المصادر المشعة</title>
-<meta name="description" content="تمرّن على مسح موقع بحثًا عن مصدر مخفي بمحاكي عدّاد صوتي، واحسب أثر المسافة والزمن والحجب وتضاؤل نشاط المصدر مع الزمن.">
+<meta name="description" content="تمرّن على مسح موقع بحثًا عن مصدر مخفي بمحاكي عدّاد صوتي، واحسب أثر المسافة والزمن والحجب واضمحلال نشاط المصدر مع الزمن.">
 <meta name="theme-color" content="#0A2E3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصادر مشعة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="assets/img/shield-mini.svg">
 <link rel="preload" href="assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
@@ -57,7 +63,7 @@
         <ol>
           <li><a href="#lab-sim">محاكي البحث بالعدّاد</a></li>
           <li><a href="#lab-dose">حاسبة المسافة والزمن والحجب</a></li>
-          <li><a href="#lab-decay">حاسبة تضاؤل النشاط</a></li>
+          <li><a href="#lab-decay">حساب اضمحلال النشاط الإشعاعي</a></li>
         </ol>
       </nav>
     </aside>
@@ -74,7 +80,7 @@
           <ol>
             <li><a href="#lab-sim">محاكي البحث بالعدّاد</a></li>
             <li><a href="#lab-dose">حاسبة المسافة والزمن والحجب</a></li>
-            <li><a href="#lab-decay">حاسبة تضاؤل النشاط</a></li>
+            <li><a href="#lab-decay">حساب اضمحلال النشاط الإشعاعي</a></li>
           </ol>
         </nav>
       </details>
@@ -137,9 +143,18 @@
         <p>ثلاث وسائل تقلّل الجرعة: <strong>زيادة المسافة</strong>، و<strong>تقليل زمن البقاء</strong>، و<strong>وضع حاجب</strong> بين الشخص والمصدر. أدخل قراءة مرجعية وشاهد أثر كل وسيلة.</p>
         <form class="lab-form" id="calc-dose" novalidate>
           <div class="lab-fields">
-            <div class="lab-field">
-              <label for="cd-r0">معدل الجرعة المرجعي (<bdi dir="ltr">µSv/h</bdi>)</label>
-              <input id="cd-r0" name="r0" type="number" inputmode="decimal" min="0" step="any" value="100" required>
+            <div class="lab-field lab-field-unit">
+              <label for="cd-r0">معدل الجرعة المرجعي</label>
+              <div class="lab-unit-row">
+                <input id="cd-r0" name="r0" type="number" inputmode="decimal" min="0" step="any" value="100" required>
+                <select id="cd-unit" name="unit" aria-label="وحدة معدل الجرعة المرجعي">
+                  <option value="nsv">nSv/h</option>
+                  <option value="usv" selected>µSv/h</option>
+                  <option value="msv">mSv/h</option>
+                  <option value="sv">Sv/h</option>
+                  <option value="mrem">mrem/h</option>
+                </select>
+              </div>
             </div>
             <div class="lab-field">
               <label for="cd-d0">المسافة التي قيست عندها (متر)</label>
@@ -176,12 +191,12 @@
           </div>
           <div class="lab-result" id="cd-out" role="status" aria-live="polite"></div>
         </form>
-        <p class="lab-note">الطريقة: قانون التربيع العكسي لمصدر نقطي، وتخفيف أسّي للحاجب بحسب «سُمك التخفيف إلى النصف». القيم تقريبية لحزمة ضيقة وبلا تراكم، ومصدر نقطي في الهواء. وهي للتعلّم ولا تُستعمل في تقدير جرعة حقيقية.</p>
+        <p class="lab-note">الوحدات: <bdi dir="ltr">1 mSv = 1000 µSv</bdi> و<bdi dir="ltr">1 Sv = 1000 mSv</bdi> و<bdi dir="ltr">1 mrem = 10 µSv</bdi>. تُعرض النتائج بوحدة مناسبة تلقائيًا (مثل mSv بدل 2500 µSv).<br>الطريقة: قانون التربيع العكسي لمصدر نقطي، وتخفيف أسّي للحاجب بحسب «سُمك التخفيف إلى النصف». القيم تقريبية لحزمة ضيقة وبلا تراكم، ومصدر نقطي في الهواء. وهي للتعلّم ولا تُستعمل في تقدير جرعة حقيقية.</p>
       </section>
 
-      <!-- ===== 3) حاسبة تضاؤل النشاط ===== -->
+      <!-- ===== 3) حساب اضمحلال النشاط الإشعاعي ===== -->
       <section id="lab-decay" aria-labelledby="lab-decay-h">
-        <h2 id="lab-decay-h">حاسبة تضاؤل النشاط</h2>
+        <h2 id="lab-decay-h">حساب اضمحلال النشاط الإشعاعي</h2>
         <p>يتناقص نشاط أي نظير مشعّ مع الزمن بنسبة ثابتة في كل «عمر نصف». هذه الحاسبة تبيّن كم يتبقى من النشاط بعد مدة، وكم يلزم ليهبط إلى عُشره. وهذا مفيد لتقدير حال مصدر قديم مفقود منذ سنوات.</p>
         <form class="lab-form" id="calc-decay" novalidate>
           <div class="lab-fields">
@@ -222,6 +237,7 @@
     <nav class="footer-links" aria-label="روابط مساعدة في التذييل">
       <a href="home.html">الرئيسية</a>
       <a href="references.html">المراجع</a>
+      <a href="pocket.html">بطاقة الجيب</a>
       <a href="help.html">المساعدة</a>
       <a href="assets/docs/user-guide.pdf" target="_blank" rel="noopener">دليل الاستخدام (PDF)</a>
     </nav>

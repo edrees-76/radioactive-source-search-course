@@ -130,6 +130,49 @@ test.describe('حاسبة المسافة والزمن والحجب', () => {
     await expect(page.locator('#cd-out')).toContainText('50% من الإشعاع');
   });
 
+  test('وحدة mSv/h: 10 mSv/h لمدة ساعة تعطي 10 mSv وتُعرض بوحدة مناسبة', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cd-unit', 'msv');
+    await page.fill('#cd-r0', '10');
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '1');
+    await page.fill('#cd-t', '60');
+    await expect(page.locator('#cd-out')).toContainText('10 mSv/h');
+    await expect(page.locator('#cd-out')).toContainText('10 mSv');
+  });
+
+  test('مدخل بوحدة Sv/h (2 mSv/h) عند ضعف المسافة يُعرض بوحدة µSv مناسبة', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cd-unit', 'sv');
+    await page.fill('#cd-r0', '0.002');          // 2 mSv/h
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '2');
+    await page.fill('#cd-t', '60');
+    await expect(page.locator('#cd-out')).toContainText('500 µSv/h');
+    await expect(page.locator('#cd-out')).toContainText('500 µSv');
+  });
+
+  test('وحدة nSv/h تُعرض كما هي حين تكون صغيرة', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cd-unit', 'nsv');
+    await page.fill('#cd-r0', '500');
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '1');
+    await expect(page.locator('#cd-out')).toContainText('500 nSv/h');
+  });
+
+  test('وحدة mrem/h: 100 mrem/h تعني 1 mSv/h ولا تُحوَّل إلى Sv', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cd-unit', 'mrem');
+    await page.fill('#cd-r0', '100');
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '1');
+    await page.fill('#cd-t', '60');
+    await expect(page.locator('#cd-out')).toContainText('100 mrem/h');
+    await expect(page.locator('#cd-out')).toContainText('100 mrem');
+    await expect(page.locator('#cd-out')).not.toContainText('Sv');
+  });
+
   test('إدخال غير صالح يظهر كرسالة خطأ لا كنتيجة', async ({ page }) => {
     await openLab(page, '/tools.html');
     await page.fill('#cd-d', '0');
@@ -140,7 +183,7 @@ test.describe('حاسبة المسافة والزمن والحجب', () => {
   });
 });
 
-test.describe('حاسبة تضاؤل النشاط', () => {
+test.describe('حساب اضمحلال النشاط الإشعاعي', () => {
   test('بعد عمر نصف واحد يبقى 50%', async ({ page }) => {
     await openLab(page, '/tools.html');
     await page.selectOption('#cc-nuc', 'ir192');
@@ -150,7 +193,7 @@ test.describe('حاسبة تضاؤل النشاط', () => {
     await expect(page.locator('#cc-out')).toContainText('50% من النشاط');
   });
 
-  test('يتضاءل السيزيوم-137 إلى النصف بعد نحو 30 سنة', async ({ page }) => {
+  test('يضمحل السيزيوم-137 إلى النصف بعد نحو 30 سنة', async ({ page }) => {
     await openLab(page, '/tools.html');
     await page.selectOption('#cc-nuc', 'cs137');
     await page.selectOption('#cc-u', 'y');

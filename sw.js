@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v12';
+var CACHE_VERSION = 'v13';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -44,6 +44,8 @@ var PRECACHE = [
   'references.html',
   'help.html',
   'tools.html',
+  'pocket.html',
+  'manifest.webmanifest',
 
   'assets/css/base.css',
   'assets/css/layout.css',
@@ -56,6 +58,7 @@ var PRECACHE = [
   'assets/css/media.css',
   'assets/css/viewer-3d.css',
   'assets/css/lab.css',
+  'assets/css/pocket.css',
 
   'assets/fonts/cairo-arabic-400-normal.woff2',
   'assets/fonts/cairo-arabic-700-normal.woff2',
@@ -75,6 +78,7 @@ var PRECACHE = [
   'assets/js/print-sheet.js',
   'assets/js/inspector1000-3d-model.js',
   'assets/js/main.js',
+  'assets/js/pocket.js',
   'assets/js/orphan-diagram.js',
   'assets/js/packeye-3d-model.js',
   'assets/js/quiz.js',
@@ -103,6 +107,10 @@ var PRECACHE = [
   'assets/img/shield-mini.svg',
   'assets/img/shield-reversed.svg',
   'assets/img/shield.svg',
+  'assets/img/icons/icon-180.png',
+  'assets/img/icons/icon-192.png',
+  'assets/img/icons/icon-512.png',
+  'assets/img/icons/icon-maskable-512.png',
   'assets/img/devices/inspector-1000.jpg',
   'assets/img/devices/ludlum-2224-1.jpg',
   'assets/img/devices/ludlum-43-10-1.jpg',

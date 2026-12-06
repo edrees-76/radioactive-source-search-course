@@ -97,6 +97,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         '.js': 'text/javascript; charset=utf-8',
         '.mjs': 'text/javascript; charset=utf-8',
         '.json': 'application/json',
+        '.webmanifest': 'application/manifest+json',
         '.svg': 'image/svg+xml',
         '.webp': 'image/webp',
         '.png': 'image/png',

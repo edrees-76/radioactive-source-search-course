@@ -1,0 +1,48 @@
+/* بطاقة الجيب: صفحة ميدانية بخط كبير تُقرأ في ثوانٍ وتُطبع على ورقة واحدة */
+.pocket-wrap { max-width: 44rem; padding-block: 1.5rem 3rem; display: grid; gap: 1rem; }
+.pocket-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  border-inline-start: 6px solid var(--petrol); padding: 1rem 1.25rem; box-shadow: var(--shadow);
+}
+.pocket-card h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+.pocket-card p:last-child, .pocket-card ul:last-child { margin-bottom: 0; }
+.pk-dont { border-inline-start-color: var(--red); background: var(--red-bg); }
+.pk-dont h2 { color: var(--red); }
+
+.pk-rules { counter-reset: pk; list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.pk-rules li {
+  counter-increment: pk; position: relative; padding-inline-start: 3.2rem; min-height: 2.6rem;
+  font-size: 1.2rem; line-height: 1.7; margin: 0;
+}
+.pk-rules li::before {
+  content: counter(pk); position: absolute; inset-inline-start: 0; top: .1rem;
+  width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--navy); color: #fff; font-weight: 800;
+}
+.pk-list { padding-inline-start: 1.3rem; margin: 0 0 .75rem; }
+.pk-list li { margin-bottom: .45rem; }
+.pk-tip { background: var(--warn-bg); border-radius: 10px; padding: .6rem .85rem; margin: .5rem 0 0; }
+
+.pk-phone label { display: block; font-weight: 700; color: var(--navy); margin-bottom: .25rem; }
+.pk-phone-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.pk-phone-row input {
+  flex: 1 1 12rem; min-height: 48px; padding: .4rem .8rem; font: inherit; font-size: 1.15rem;
+  border: 2px solid var(--petrol-light); border-radius: 10px; text-align: end;
+}
+.pk-phone-row input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--petrol); }
+.pk-phone-msg { min-height: 1.6em; margin: .4rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+
+.pocket-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.pk-install { background: var(--info-bg); }
+.pk-install h3 { font-size: 1.1rem; margin: 1rem 0 .3rem; }
+.pk-install ol { margin: 0 0 .5rem; }
+.pk-install-status { font-weight: 700; color: var(--navy); }
+
+@media print {
+  .pocket-wrap { max-width: none; padding: 0; gap: .5rem; }
+  .pocket-card { box-shadow: none; break-inside: avoid; padding: .5rem .8rem; border: 1px solid #999; border-inline-start-width: 5px; }
+  .pocket-card h2 { font-size: 13pt; margin-bottom: .3rem; }
+  .pk-rules li { font-size: 12pt; min-height: 0; }
+  .pk-phone, .pocket-actions, .pk-install { display: none !important; }
+  .pk-print-phone { display: block !important; font-size: 13pt; font-weight: 700; }
+}
