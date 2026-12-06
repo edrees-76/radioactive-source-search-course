@@ -1132,3 +1132,580 @@
 .sim-review-item p { margin: 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.6; }
 
 
+
+/* ==========================================================
+   مقارنة التعرّض والتلوّث الإشعاعي (الدرس الأول)
+   ========================================================== */
+.exposure-diagram-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+@media (min-width: 720px) {
+  .exposure-diagram-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.exposure-card {
+  margin: 0;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: .85rem;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.exposure-card--irradiation { border-top: 4px solid var(--petrol); }
+.exposure-card--contamination { border-top: 4px solid var(--red); }
+.exposure-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.exposure-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.exposure-card figcaption strong {
+  color: var(--navy);
+  font-size: 1rem;
+}
+.exposure-takeaway {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  margin-block: .75rem 1rem;
+  font-size: .98rem;
+}
+
+/* ==========================================================
+   نطاقات القياس للأجهزة ومصفوفات الدرس الثاني
+   ========================================================== */
+.range-chart-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+  margin-block: 1.25rem;
+}
+.range-chart-svg-wrap {
+  width: 100%;
+}
+.range-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.range-mobile-list {
+  display: grid;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+.range-mobile-item {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .7rem .85rem;
+}
+.range-mobile-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem .75rem;
+  margin-bottom: .35rem;
+}
+.range-mobile-name {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: .95rem;
+}
+.range-mobile-val {
+  font-weight: 700;
+  color: var(--petrol);
+  font-size: .9rem;
+}
+.range-mobile-bar-track {
+  position: relative;
+  height: 10px;
+  background: #e5ecef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.range-mobile-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+.range-bar--primary { background: #b91c1c; }
+.range-bar--secondary { background: #a16207; }
+.range-bar--support { background: #0f5e66; }
+
+@media (min-width: 720px) {
+  .range-mobile-list { display: none; }
+}
+@media (max-width: 719px) {
+  .range-chart-svg-wrap { display: none; }
+}
+
+.audit-details {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  margin-block: 1rem;
+}
+.audit-details summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--navy);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.audit-details ul {
+  margin-top: .5rem;
+  margin-bottom: .25rem;
+}
+
+/* نشاط مطابقة الأجهزة والمهام */
+.tm-widget {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+  margin-block: 1.25rem;
+}
+.tm-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.tm-scenario-btn {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+  color: var(--navy);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+}
+.tm-scenario-btn[aria-selected="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tm-prompt-box {
+  background: var(--info-bg);
+  border: 1px solid #b8d4df;
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin-bottom: 1rem;
+}
+.tm-prompt-box p { margin: 0; }
+.tm-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: .55rem;
+  margin-bottom: 1rem;
+}
+.tm-device-btn {
+  min-height: 48px;
+  padding: .55rem .8rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  text-align: start;
+}
+.tm-device-btn[aria-pressed="true"] {
+  background: var(--info-bg);
+  border-color: var(--petrol);
+  box-shadow: inset 0 0 0 1px var(--petrol);
+}
+.tm-device-btn.is-correct {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+.tm-device-btn.is-missed {
+  background: var(--warn-bg);
+  border-color: #d97706;
+}
+.tm-device-btn.is-wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+}
+.tm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: .9rem;
+}
+.tm-feedback {
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+}
+.tm-feedback.is-ok {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+.tm-feedback.is-warn {
+  background: var(--warn-bg);
+  border-color: #d97706;
+}
+.tm-check {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--petrol);
+}
+.tm-ambig {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 700;
+  background: var(--warn-bg);
+  color: #7a5200;
+  border: 1px solid #d97706;
+  border-radius: 6px;
+  padding: .1rem .4rem;
+}
+.tm-clipped {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #7a5200;
+  background: var(--warn-bg);
+  border-radius: 6px;
+  padding: .05rem .35rem;
+}
+
+/* وسيلة شرح الألوان والرموز */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  align-items: center;
+  font-size: .88rem;
+  color: var(--ink-soft);
+  margin-bottom: .75rem;
+  padding: .5rem .75rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   تحسين مخطط نطاقات القياس (شبكة مستقلة تمنع التداخل)
+   ========================================================== */
+.range-grid-wrap {
+  display: none;
+}
+@media (min-width: 720px) {
+  .range-grid-wrap {
+    display: block;
+  }
+}
+.range-grid-header,
+.range-grid-row {
+  display: grid;
+  grid-template-columns: minmax(195px, 235px) 1fr minmax(150px, 175px);
+  gap: .75rem;
+  align-items: center;
+  padding: .45rem .5rem;
+}
+.range-grid-header {
+  border-bottom: 2px solid var(--navy);
+  font-weight: 800;
+  font-size: .88rem;
+  color: var(--navy);
+  padding-bottom: .5rem;
+  margin-bottom: .25rem;
+}
+.range-grid-row {
+  border-bottom: 1px solid #e5ecef;
+}
+.range-grid-row:last-of-type {
+  border-bottom: none;
+}
+.range-dev-name {
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--navy);
+  line-height: 1.35;
+  text-align: left;
+}
+.range-dev-val {
+  font-weight: 700;
+  font-size: .86rem;
+  color: var(--petrol);
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+}
+.range-track {
+  position: relative;
+  height: 22px;
+  background: #f1f5f7;
+  border-radius: 6px;
+  border: 1px solid #dbe4e8;
+  overflow: hidden;
+  direction: ltr;
+}
+.range-track-grid {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(11.111% - 1px),
+    rgba(10, 46, 59, .12) calc(11.111% - 1px),
+    rgba(10, 46, 59, .12) 11.111%
+  );
+  pointer-events: none;
+}
+.range-bar-fill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 4px;
+}
+.range-axis-row {
+  display: grid;
+  grid-template-columns: minmax(195px, 235px) 1fr minmax(150px, 175px);
+  gap: .75rem;
+  padding: .4rem .5rem 0;
+  border-top: 1.5px solid var(--navy);
+  margin-top: .25rem;
+}
+.range-axis-ticks {
+  display: flex;
+  justify-content: space-between;
+  direction: ltr;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--navy);
+  gap: .15rem;
+}
+.range-axis-caption {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-soft);
+  margin: .35rem 0 0;
+}
+
+/* تحسين مصفوفة المتطلبات */
+.req-matrix-table th,
+.req-matrix-table td {
+  padding: .75rem .65rem;
+  vertical-align: middle;
+}
+.req-ar {
+  display: block;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.5;
+}
+.req-en {
+  display: block;
+  font-size: .85rem;
+  color: var(--ink-soft);
+  margin-top: .2rem;
+  line-height: 1.4;
+  text-align: start;
+}
+
+/* ==========================================================
+   بطاقة النقاش: كيف نقرأ تقديرات المخاطر؟ (الدرس الأول)
+   ========================================================== */
+.risk-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+  margin-block: 1.25rem;
+}
+.risk-questions {
+  display: grid;
+  gap: .6rem;
+  margin-block: .85rem 1rem;
+}
+.risk-q-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+  overflow: hidden;
+}
+.risk-q-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: .65rem .9rem;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.risk-q-btn:hover {
+  background: var(--info-bg);
+}
+.risk-q-btn[aria-expanded="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+.risk-q-panel {
+  padding: .75rem .95rem;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+.risk-q-panel p { margin: 0; }
+
+.risk-q-btn:focus-visible,
+.tm-scenario-btn:focus-visible,
+.tm-device-btn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-btn,
+  .tm-scenario-btn,
+  .tm-device-btn,
+  .risk-q-btn {
+    transition: none;
+  }
+}
+
+/* ضمان عدم تغطية العناوين بالشريط اللاصق عند الانتقال من الفهرس */
+#risk-estimates,
+#dose-ranges,
+#task-device-match,
+#requirements-matrix {
+  scroll-margin-top: 88px;
+}
+
+/* بطاقات مختصرة بعمودين لمصفوفة المتطلبات على الهاتف */
+@media (max-width: 719px) {
+  .req-matrix-table.stack-mobile,
+  .req-matrix-table.stack-mobile tbody {
+    display: block;
+    width: 100%;
+  }
+  .req-matrix-table.stack-mobile thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .req-matrix-table.stack-mobile tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .45rem;
+    padding: .75rem;
+    margin-bottom: .75rem;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .req-matrix-table.stack-mobile td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: .42rem .55rem;
+    background: #f8fafb;
+    width: auto;
+    box-sizing: border-box;
+    font-size: .88rem;
+  }
+  .req-matrix-table.stack-mobile td::before {
+    content: attr(data-label);
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.3;
+  }
+  .req-matrix-table.stack-mobile td:nth-child(1) {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    font-weight: 800;
+    padding: .3rem .65rem;
+  }
+  .req-matrix-table.stack-mobile td:nth-child(1)::before {
+    content: "المتطلب #";
+    color: var(--yellow);
+  }
+  .req-matrix-table.stack-mobile td:nth-child(2) {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--cream);
+    border-color: var(--line);
+    padding: .55rem .7rem;
+  }
+  .req-matrix-table.stack-mobile td:nth-child(2)::before {
+    display: none;
+  }
+}
