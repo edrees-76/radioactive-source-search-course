@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة الجيب: مصدر مشتبه به — البحث وتأمين المصادر المشعة</title>
+<meta name="description" content="بطاقة مختصرة تُقرأ في ثوانٍ عند الاشتباه بمصدر مشعّ: ماذا تفعل وماذا تقول عند الإبلاغ، وتعمل دون اتصال ويمكن طباعتها.">
+<meta name="theme-color" content="#0A2E3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصادر مشعة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="assets/img/shield-mini.svg">
+<link rel="preload" href="assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/lesson-widgets.css">
+<link rel="stylesheet" href="assets/css/quiz-glossary.css">
+<link rel="stylesheet" href="assets/css/effects.css">
+<link rel="stylesheet" href="assets/css/media.css">
+<link rel="stylesheet" href="assets/css/viewer-3d.css">
+<link rel="stylesheet" href="assets/css/pocket.css">
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-wrap">
+    <div class="header-bar">
+      <a class="brand" href="home.html">
+        <img src="assets/img/shield-reversed.svg" alt="" width="42" height="42">
+        <span class="brand-name"><span class="l1">البحث وتأمين</span> <span class="l2">المصادر المشعة</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="label">القائمة</span>
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
+      <ul>
+        <li><a href="home.html">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="tools.html">المعمل</a></li><li><a href="glossary.html">قاموس المصطلحات</a></li><li><a href="quiz.html">اختبر فهمك</a></li><li><a href="references.html">المراجع</a></li><li><a href="help.html">المساعدة</a></li><li class="nav-exit"><a href="index.html" data-exit-link>خروج</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="lesson-head">
+    <div class="container">
+      <p class="breadcrumb"><a href="home.html">الرئيسية</a> / بطاقة الجيب</p>
+      <span class="badge">للميدان</span>
+      <h1>بطاقة الجيب</h1>
+    </div>
+  </div>
+
+  <div class="container pocket-wrap">
+    <section class="pocket-card" aria-labelledby="pk-rules-h">
+      <h2 id="pk-rules-h">أربع قواعد لا تُنسى</h2>
+      <ol class="pk-rules">
+        <li><strong>تعرّف</strong> على العلامات من مكانك: ملصق تحذيري أو رمز الإشعاع، دون اقتراب.</li>
+        <li><strong>ابتعد</strong> وأبعد الآخرين.</li>
+        <li><strong>لا تلمس</strong> الجسم ولا تحرّكه، ولا تسمح لغيرك بذلك.</li>
+        <li><strong>أبلغ</strong> الجهة المختصة من مكان آمن، وحدّث البلاغ بأي معلومة جديدة.</li>
+      </ol>
+    </section>
+
+    <section class="pocket-card" aria-labelledby="pk-call-h">
+      <h2 id="pk-call-h">اتصل بالجهة المختصة</h2>
+      <p>اكتب رقم الجهة المختصة مرة واحدة ليبقى في هذه البطاقة على هذا الجهاز فقط.</p>
+      <div class="pk-phone">
+        <label for="pk-phone-input">رقم الجهة المختصة</label>
+        <div class="pk-phone-row">
+          <input id="pk-phone-input" type="tel" inputmode="tel" dir="ltr" autocomplete="off" placeholder="مثال: 0910000000">
+          <a class="btn btn-primary" id="pk-call" href="#" hidden>اتصل الآن</a>
+        </div>
+        <p class="pk-phone-msg" id="pk-phone-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="pocket-card" aria-labelledby="pk-say-h">
+      <h2 id="pk-say-h">ماذا تقول في البلاغ</h2>
+      <ul class="pk-list">
+        <li><strong>ماذا رأيت:</strong> وصف الجسم من مكانك (الحجم، اللون، العلامات الظاهرة).</li>
+        <li><strong>أين:</strong> المكان بدقة، وعلامة قريبة يسهل التعرف عليها.</li>
+        <li><strong>متى:</strong> متى لاحظته، ومنذ متى يبدو موجودًا.</li>
+        <li><strong>من اقترب أو لمس:</strong> عددهم وأسماؤهم، وهل ما زالوا في المكان.</li>
+      </ul>
+      <p class="pk-tip">ميّز بين <strong>ما شاهدته</strong> و<strong>ما سمعته</strong> و<strong>ما لا تعرفه</strong>. لا تجزم بما لم يثبت، ولا تخمّن نوع المادة.</p>
+    </section>
+
+    <section class="pocket-card pk-dont" aria-labelledby="pk-dont-h">
+      <h2 id="pk-dont-h">لا تفعل</h2>
+      <ul class="pk-list">
+        <li>لا تقترب لتقرأ الملصق أو لتلتقط صورة.</li>
+        <li>لا تضعه في سيارة ولا تنقله ولو «لتسليمه».</li>
+        <li>لا تترك الفضوليين يتجمعون حوله.</li>
+        <li>لا يذهب من لمسه إلى البيت قبل أن تفحصه الجهة المختصة؛ أخبرها عنه فورًا.</li>
+      </ul>
+    </section>
+
+    <section class="pocket-card" aria-labelledby="pk-after-h">
+      <h2 id="pk-after-h">بعد البلاغ</h2>
+      <p>ابقَ بعيدًا في مكان آمن، وامنع الاقتراب حتى تصل الجهة المختصة، وأخبرها بأي معلومة جديدة فور علمك بها. في أي موقف حقيقي اتبع تعليماتها.</p>
+    </section>
+
+    <div class="pocket-actions">
+      <button type="button" class="btn btn-primary" id="pk-print">طباعة البطاقة</button>
+    </div>
+
+    <section class="pocket-card pk-install" id="install" aria-labelledby="pk-install-h">
+      <h2 id="pk-install-h">ثبّت الموقع كتطبيق على هاتفك</h2>
+      <p>بعد التثبيت يظهر الموقع بأيقونته على الشاشة الرئيسية ويفتح كتطبيق، ويعمل دون إنترنت.</p>
+      <p class="pk-install-status" id="pk-install-status" role="status" aria-live="polite" hidden></p>
+      <button type="button" class="btn btn-primary" id="pk-install" hidden>تثبيت الموقع الآن</button>
+      <div class="pk-howto" id="pk-howto-android">
+        <h3>أندرويد (Chrome)</h3>
+        <ol>
+          <li>اضغط زر «تثبيت الموقع الآن» إن ظهر فوق، وإلا فافتح قائمة المتصفح (⋮).</li>
+          <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+          <li>أكّد بزر «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="pk-howto" id="pk-howto-ios">
+        <h3>آيفون وآيباد (Safari)</h3>
+        <ol>
+          <li>يفضّل فتح هذه الصفحة في <strong>Safari</strong>، فهو الأكثر ثباتًا لهذه الخطوة.</li>
+          <li>اضغط زر المشاركة <span aria-hidden="true">⬆︎</span> أسفل الشاشة.</li>
+          <li>مرّر القائمة واختر «إضافة إلى الشاشة الرئيسية».</li>
+          <li>اضغط «إضافة».</li>
+        </ol>
+      </div>
+      <p class="pk-tip">افتح الموقع مرة واحدة وأنت متصل بالإنترنت قبل الذهاب إلى الميدان، ليحفظ الدروس ويعمل بعدها دون اتصال.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-orgs">
+      <span class="label">بتنظيم</span>
+      <span class="footer-org"><img src="assets/img/logo-center.png" alt="" width="44" height="44">مركز القياسات الإشعاعية والتدريب</span>
+      <span class="footer-org"><img src="assets/img/logo-aee.png" alt="" width="44" height="44">مؤسسة الطاقة الذرية</span>
+    </div>
+    <nav class="footer-links" aria-label="روابط مساعدة في التذييل">
+      <a href="home.html">الرئيسية</a>
+      <a href="references.html">المراجع</a>
+      <a href="pocket.html">بطاقة الجيب</a>
+      <a href="help.html">المساعدة</a>
+      <a href="assets/docs/user-guide.pdf" target="_blank" rel="noopener">دليل الاستخدام (PDF)</a>
+    </nav>
+    <p class="footer-note">موقع تعليمي لمتدربي الدورة. في أي موقف حقيقي اتبع تعليمات الجهة المختصة.</p>
+    <p class="footer-designer"><span class="credit-label">تصميم وتنفيذ</span><a class="credit-name" href="https://edrees-elhery-cv.netlify.app/" target="_blank" rel="noopener">م. إدريس فتح الله الهرى</a></p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pocket.js"></script>
+</body>
+</html>

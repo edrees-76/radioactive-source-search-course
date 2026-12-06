@@ -1,4 +1,4 @@
-/* المعمل: حاسبتان تعليميتان — (1) المسافة والزمن والحجب، (2) تضاؤل نشاط النظير.
+/* المعمل: حاسبتان تعليميتان — (1) المسافة والزمن والحجب، (2) اضمحلال نشاط النظير.
    الصيغ: قانون التربيع العكسي لمصدر نقطي، وتخفيف أسّي بسُمك التخفيف إلى النصف، وقانون الاضمحلال الإشعاعي. */
 (function () {
   'use strict';
@@ -21,6 +21,26 @@
     out.classList.toggle('is-error', !!bad);
   }
 
+  /* ---------- الوحدات: القاعدة الداخلية µSv ---------- */
+  var TO_USV = { nsv: 0.001, usv: 1, msv: 1000, sv: 1e6, mrem: 10 };
+  function familyOf(unit) { return unit === 'mrem' ? 'rem' : 'sv'; }
+  // يختار وحدة مناسبة للقيمة (µSv) ويعيد نصًا مثل «2.5 mSv». perHour يضيف «/h»
+  function withUnit(usv, family, perHour) {
+    var abs = Math.abs(usv), v, u;
+    if (family === 'rem') {
+      var mrem = usv / 10;
+      if (abs === 0) { v = 0; u = 'mrem'; }
+      else if (Math.abs(mrem) >= 1000) { v = mrem / 1000; u = 'rem'; }
+      else if (Math.abs(mrem) >= 1) { v = mrem; u = 'mrem'; }
+      else { v = mrem * 1000; u = 'µrem'; }
+    } else if (abs === 0) { v = 0; u = 'µSv'; }
+    else if (abs >= 1e6) { v = usv / 1e6; u = 'Sv'; }
+    else if (abs >= 1000) { v = usv / 1000; u = 'mSv'; }
+    else if (abs >= 1) { v = usv; u = 'µSv'; }
+    else { v = usv * 1000; u = 'nSv'; }
+    return '<bdi dir="ltr">' + fmt(v) + ' ' + u + (perHour ? '/h' : '') + '</bdi>';
+  }
+
   /* ---------- 1) المسافة والزمن والحجب ---------- */
   // سُمك التخفيف إلى النصف (سم) تقريبي لحزمة ضيقة. للتعلّم فقط.
   var HVL = {
@@ -33,7 +53,9 @@
   var doseOut = document.getElementById('cd-out');
   if (dose && doseOut) {
     var calcDose = function () {
-      var r0 = num(dose, 'r0'), d0 = num(dose, 'd0'), d = num(dose, 'd'), t = num(dose, 't');
+      var unit = dose.elements.unit.value, fam = familyOf(unit);
+      var r0 = num(dose, 'r0') * TO_USV[unit];     // نحوّل المدخل إلى µSv/h داخليًا
+      var d0 = num(dose, 'd0'), d = num(dose, 'd'), t = num(dose, 't');
       var mat = dose.elements.mat.value, nuc = dose.elements.nuc.value;
       dose.elements.th.disabled = mat === 'none';
       var th = mat === 'none' ? 0 : num(dose, 'th');
@@ -49,20 +71,20 @@
       var noShield = atDist * t / 60;
       var baseline = r0 * t / 60;   // البقاء عند مسافة القياس نفسها بلا حاجب
 
-      var html = '<p><strong>معدل الجرعة عند المسافة الجديدة:</strong> <bdi dir="ltr">' + fmt(atDist) + ' µSv/h</bdi></p>';
+      var html = '<p><strong>معدل الجرعة عند المسافة الجديدة:</strong> ' + withUnit(atDist, fam, true) + '</p>';
       if (mat !== 'none') {
-        html += '<p><strong>بعد الحاجب (' + MAT_NAME[mat] + '، ' + fmt(th) + ' سم):</strong> <bdi dir="ltr">' +
-          fmt(rate) + ' µSv/h</bdi>، أي يمرّ ' + fmt(factor * 100) + '% من الإشعاع.</p>';
+        html += '<p><strong>بعد الحاجب (' + MAT_NAME[mat] + '، ' + fmt(th) + ' سم):</strong> ' +
+          withUnit(rate, fam, true) + '، أي يمرّ ' + fmt(factor * 100) + '% من الإشعاع.</p>';
       }
-      html += '<p><strong>الجرعة المتوقعة خلال ' + fmt(t) + ' دقيقة:</strong> <bdi dir="ltr">' + fmt(received) + ' µSv</bdi></p>';
+      html += '<p><strong>الجرعة المتوقعة خلال ' + fmt(t) + ' دقيقة:</strong> ' + withUnit(received, fam, false) + '</p>';
       if (baseline > 0 && received < baseline) {
         html += '<p class="lab-gain">أقل بنحو ' + fmt((1 - received / baseline) * 100) +
-          '% من البقاء المدة نفسها عند مسافة القياس بلا حاجب (<bdi dir="ltr">' + fmt(baseline) + ' µSv</bdi>).</p>';
+          '% من البقاء المدة نفسها عند مسافة القياس بلا حاجب (' + withUnit(baseline, fam, false) + ').</p>';
       } else if (baseline > 0 && received > baseline) {
         html += '<p class="lab-gain">أعلى من البقاء المدة نفسها عند مسافة القياس. ابتعد أكثر أو قلّل الزمن.</p>';
       }
       if (mat !== 'none' && noShield > 0) {
-        html += '<p class="lab-note-inline">دون الحاجب كانت الجرعة <bdi dir="ltr">' + fmt(noShield) + ' µSv</bdi>.</p>';
+        html += '<p class="lab-note-inline">دون الحاجب كانت الجرعة ' + withUnit(noShield, fam, false) + '.</p>';
       }
       show(doseOut, html, false);
     };
@@ -72,7 +94,7 @@
     calcDose();
   }
 
-  /* ---------- 2) تضاؤل النشاط ---------- */
+  /* ---------- 2) اضمحلال النشاط الإشعاعي ---------- */
   // أعمار النصف (ICRP 107) بالأيام. مقرّبة.
   var NUCLIDES = [
     { id: 'cs137', name: 'سيزيوم-137 (Cs-137)', days: 30.17 * 365.25 },
@@ -115,7 +137,7 @@
       if (n.days > 365.25 * 100) {
         html += '<p class="lab-gain">عمر نصفه طويل جدًا؛ يبقى المصدر خطرًا لقرون ولا يضعف ضعفًا يُعتدّ به في عمر الإنسان.</p>';
       } else if (frac < 0.5 && n.days > 365.25 * 5) {
-        html += '<p class="lab-gain">النشاط تضاءل، لكن المصدر القديم قد يبقى خطرًا؛ فالتضاؤل لا يجعله آمنًا.</p>';
+        html += '<p class="lab-gain">النشاط اضمحل، لكن المصدر القديم قد يبقى خطرًا؛ فالاضمحلال لا يجعله آمنًا.</p>';
       }
       show(decayOut, html, false);
     };

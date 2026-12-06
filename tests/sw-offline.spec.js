@@ -19,6 +19,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
   '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
   '.pdf': 'application/pdf',
 };
 const CACHE_CONTROL = 'public, max-age=0, must-revalidate';

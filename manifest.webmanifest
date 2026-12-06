@@ -1,0 +1,21 @@
+{
+  "name": "البحث وتأمين المصادر المشعة",
+  "short_name": "مصادر مشعة",
+  "description": "دورة تدريبية عربية للبحث عن المصادر المشعة وتأمينها، تعمل دون اتصال.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "home.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0A2E3B",
+  "icons": [
+    { "src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "بطاقة الجيب", "url": "pocket.html" },
+    { "name": "المعمل", "url": "tools.html" }
+  ]
+}
