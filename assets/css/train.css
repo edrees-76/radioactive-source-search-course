@@ -38,3 +38,31 @@
 .rv-done { font-weight: 700; color: var(--navy); }
 .rv-reset-row { margin-top: 1.5rem; }
 .rv-next-due { font-weight: 700; color: var(--navy); }
+
+/* ===== البحث في الموقع ===== */
+.sr-form{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}
+.sr-form label{flex-basis:100%;font-weight:700;color:var(--ink,#0A2E3B)}
+.sr-form input[type="search"]{flex:1 1 16rem;min-height:48px;padding:.6rem .9rem;font:inherit;border:2px solid #0F5E66;border-radius:10px;background:#fff}
+.sr-form input[type="search"]:focus-visible{outline:3px solid #F4C21B;outline-offset:2px}
+.sr-status{min-height:1.6em;color:#0F5E66;font-weight:700;margin:.25rem 0 .75rem}
+.sr-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.sr-item{background:#fff;border:1px solid #cfdcdc;border-radius:12px;padding:.8rem 1rem}
+.sr-group{display:inline-block;font-size:.8rem;font-weight:700;color:#0A2E3B;background:#E6F1F1;border-radius:999px;padding:.1rem .6rem;margin-bottom:.3rem}
+.sr-title{display:block;font-weight:700;font-size:1.05rem;color:#0F5E66;text-decoration:underline;text-underline-offset:3px}
+.sr-title:focus-visible{outline:3px solid #F4C21B;outline-offset:2px}
+.sr-snippet{margin:.3rem 0 0;color:#2b3a3f;line-height:1.7}
+.sr-snippet mark{background:#F4C21B;color:#0A2E3B;border-radius:3px;padding:0 .15em}
+.sr-empty{padding:1rem;background:#FFF6D6;border-radius:10px}
+.sr-quick{margin-top:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ===== تلميحات المصطلحات ===== */
+.gl-tip{font:inherit;color:inherit;background:none;border:0;padding:0 .05em;cursor:help;border-bottom:2px dotted #0F5E66;border-radius:2px}
+.gl-tip:hover,.gl-tip[aria-expanded="true"]{background:#E6F1F1}
+.gl-tip:focus-visible{outline:3px solid #F4C21B;outline-offset:2px}
+.gl-pop{position:absolute;z-index:60;background:#0A2E3B;color:#fff;border-radius:12px;padding:.8rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.28);line-height:1.7;font-size:.95rem}
+.gl-pop[hidden]{display:none}
+.gl-pop-term{display:block;color:#F4C21B;margin-bottom:.2rem}
+.gl-pop-def{margin:0 0 .5rem}
+.gl-pop-link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gl-pop-link:focus-visible{outline:3px solid #F4C21B;outline-offset:2px}
+@media print{.gl-pop{display:none}.gl-tip{border-bottom:0}}
