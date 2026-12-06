@@ -1,0 +1,40 @@
+/* التدريب: سيناريوهات القرار والمراجعة الذكية (تعتمد على أنماط .fq-* و.sim-* الموجودة) */
+
+.sim-feedback.warn { background: var(--warn-bg); border-color: #b58900; }
+.sim-feedback.warn .verdict { color: #6b5200; }
+
+/* ---------- قائمة السيناريوهات ---------- */
+.sc-menu { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.sc-item {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  border-inline-start: 6px solid var(--petrol); padding: 1rem 1.25rem; box-shadow: var(--shadow); margin: 0;
+}
+.sc-lesson { display: inline-block; font-size: .95rem; font-weight: 700; color: var(--petrol); }
+.sc-item-title { font-size: 1.3rem; margin: .1rem 0 .4rem; }
+.sc-item-meta { color: var(--ink-soft); font-size: 1rem; }
+.sc-menu-title { margin-top: 0; font-size: 1.35rem; }
+
+/* ---------- نهاية السيناريو ---------- */
+.sc-end-title { margin-top: 0; }
+.sc-score { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+.sc-recap { padding-inline-start: 1.3rem; display: grid; gap: .7rem; }
+.sc-recap li { margin: 0; }
+.sc-recap-q { display: block; color: var(--ink-soft); font-size: 1rem; }
+.sc-recap-a { display: block; font-weight: 700; }
+.sc-tone {
+  display: inline-block; margin-top: .15rem; padding: .05rem .6rem; border-radius: 999px;
+  font-size: .95rem; font-weight: 800; border: 2px solid currentColor;
+}
+.sc-tone-good { color: var(--petrol); background: var(--info-bg); }
+.sc-tone-warn { color: #6b5200; background: var(--warn-bg); }
+.sc-tone-bad { color: var(--red); background: var(--red-bg); }
+
+/* ---------- المراجعة الذكية ---------- */
+.rv-title { margin-top: 0; font-size: 1.35rem; }
+.rv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; margin: 0 0 1rem; }
+.rv-stats > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem; }
+.rv-stats dt { font-size: .95rem; color: var(--ink-soft); }
+.rv-stats dd { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--navy); }
+.rv-done { font-weight: 700; color: var(--navy); }
+.rv-reset-row { margin-top: 1.5rem; }
+.rv-next-due { font-weight: 700; color: var(--navy); }

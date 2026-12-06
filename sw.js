@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v13';
+var CACHE_VERSION = 'v14';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -45,6 +45,8 @@ var PRECACHE = [
   'help.html',
   'tools.html',
   'pocket.html',
+  'scenarios.html',
+  'review.html',
   'manifest.webmanifest',
 
   'assets/css/base.css',
@@ -59,6 +61,7 @@ var PRECACHE = [
   'assets/css/viewer-3d.css',
   'assets/css/lab.css',
   'assets/css/pocket.css',
+  'assets/css/train.css',
 
   'assets/fonts/cairo-arabic-400-normal.woff2',
   'assets/fonts/cairo-arabic-700-normal.woff2',
@@ -79,6 +82,9 @@ var PRECACHE = [
   'assets/js/inspector1000-3d-model.js',
   'assets/js/main.js',
   'assets/js/pocket.js',
+  'assets/js/review.js',
+  'assets/js/scenarios.js',
+  'assets/js/scenarios-data.js',
   'assets/js/orphan-diagram.js',
   'assets/js/packeye-3d-model.js',
   'assets/js/quiz.js',
