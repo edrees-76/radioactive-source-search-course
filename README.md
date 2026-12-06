@@ -118,6 +118,10 @@ python -m http.server 8765
 
 مع كل Pull Request يشغّل GitHub Actions فحوصات Playwright (انظر `tests/README.md`): صياغة JavaScript، والروابط، وأخطاء التشغيل، ومعايير الوصول WCAG 2 AA، والعرض على الجوال، والنماذج ثلاثية الأبعاد، والاختبار الختامي، وقائمة `PRECACHE`. محليًا: `npm install` ثم `npx playwright install chromium` ثم `npm test`.
 
+**ورقة المراجعة:** في قسم «خلاصة للمراجعة» بكل درس زران: «طباعة ورقة المراجعة» (صفحة واحدة: العنوان والهدف والرسم الرئيسي والخلاصة) و«طباعة الدرس كاملًا». الرسم الرئيسي هو العنصر الذي عليه الوسم `data-print-figure`، والمنطق في `assets/js/print-sheet.js` وأنماط الطباعة في `assets/css/components.css`.
+
+**أدلة التدقيق اليدوي:** `docs/range-audit-checklist.md` لمقارنة أرقام الدرس 2 بنشرات المصنّعين، و`docs/screen-reader-checklist.md` لتجربة قارئ الشاشة.
+
 **فحص الروابط الخارجية:** يعمل سير العمل `External link check` أسبوعيًا (ويدويًا من تبويب Actions) عبر `node scripts/check-external-links.mjs`. يفشل عند الروابط المعطوبة (404 أو تعذّر الاتصال)، ويكتفي بتحذير عند الحماية ضد الروبوتات (403/429). لا يتحقق من رقم الصفحة بعد `#page=` داخل ملفات PDF.
 - كل تعديل يدخل عبر Pull Request، ويُراجَع قبل الدمج في `main`.
 

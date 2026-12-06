@@ -91,7 +91,30 @@
 @media print {
   .site-header, .site-footer, .pager, .toc-mobile, .lesson-aside, .skip-link { display: none !important; }
   body { background: #fff; font-size: 12pt; }
+  /* العناصر التفاعلية لا معنى لها على الورق */
+  button, .btn, .print-actions, .lesson-complete-box, .iz-btn, .iz-overlay, noscript,
+  .wyk-widget, .tm-widget, .sim, .device-3d-panel, [id$="-app"], .quiz-feedback { display: none !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; word-break: break-all; }
+  figure, .lesson-media-card, .box, .summary-box, table { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  img { max-width: 100% !important; height: auto !important; }
+
+  /* ورقة المراجعة: صفحة واحدة تُبنى بالجافاسكربت (print-sheet.js) */
+  html.print-sheet body > *:not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block !important; max-width: 17cm; margin: 0 auto; padding: 0; color: #111; }
+  #print-sheet .ps-course { margin: 0 0 .2rem; font-size: 10pt; color: #444; }
+  #print-sheet .ps-badge { margin: 0; font-size: 10pt; color: #444; }
+  #print-sheet .ps-title { margin: .2rem 0 .8rem; font-size: 20pt; line-height: 1.4; }
+  #print-sheet .ps-figure { margin: .8rem 0; text-align: center; }
+  #print-sheet .ps-figure img { max-height: 9.5cm; width: auto; }
+  #print-sheet .ps-figure figcaption { font-size: 10pt; color: #444; margin-top: .3rem; }
+  #print-sheet .ps-summary-title { font-size: 15pt; margin: 1rem 0 .4rem; }
+  #print-sheet ul, #print-sheet ol { line-height: 1.9; }
+  #print-sheet .ps-foot { margin-top: 1.2rem; padding-top: .5rem; border-top: 1px solid #999; font-size: 9pt; color: #555; word-break: break-all; }
+  #print-sheet a::after { content: none; }
 }
+/* لا تظهر الورقة على الشاشة أبدًا */
+#print-sheet { display: none; }
 
 /* اسم الدورة في الرأس على الشاشات الضيقة: سطران مقصودان بدل التفاف عشوائي */
 @media (max-width: 559.98px) {
