@@ -8,7 +8,7 @@
 | الجهاز | رقم مخطط المصدر | ما يذكره مرجع الدورة | الرابط (من صفحات الموقع) | الصفحة | التحقق |
 |---|---|---|---|---|---|
 | PACKEYE | ~Background – 26 µSv/h | جهاز بحث عالي الحساسية (NBR: >3000–5000 cps/µSv/h)، وليس مقياس جرعة عالي المدى | htds.fr (نشرة PackEye ص1) / Thermo Fisher | | ☐ |
-| Radiagem 2000 + SG-2R | 0.01 – 25 µSv/h | دليل Radiagem 2000: SG-2R معدل الجرعة 0–50 mSv/h (ونطاق العد 0–90 kcps) — راجع الوحدة | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 12 | ☐ |
+| Radiagem 2000 + SG-2R | 0.01 – 25 µSv/h | دليل Radiagem 2000: SG-2R معدل الجرعة 0–50 mSv/h (ونطاق العد 0–90 kcps) — الوحدة mSv/h مؤكدة من المختص | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 12 | ✅ |
 | Inspector 1000 | (ضمن الصف نفسه) | أنبوب GM في القاعدة: 0.01 µSv/h – 10 mSv/h | `assets/refs/inspector-1000-guide.pdf` | 11 | ☐ |
 | RadEye | 0.01 – 250 µSv/h | RadEye G/G-10: من 0.5 µSv/h حتى 100 mSv/h | Thermo Fisher (RadEye) | | ☐ |
 | RadEye-ER | 0.01 µSv/h – 100 mSv/h | PRD-ER / SPRD-ER: من الخلفية حتى 100 mSv/h (أو 10 Sv/h في بعض الطرازات) | Laurus Systems (`db-066e_revf_radeyeprd-er.pdf`، ص18 وص20) | 18، 20 | ☐ |
