@@ -31,7 +31,7 @@ module.exports = defineConfig({
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet)\.spec\.js/,
+      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
     // الجوال: كل الصفحات + تكبير الصور
