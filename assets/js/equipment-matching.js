@@ -7,16 +7,16 @@
   if (!root) return;
 
   var DEVICES = [
-    { id: "packeye", name: "PackEye", clipped: false },
-    { id: "i1000-spir", name: "I-1000/SPIR-Ace", clipped: false },
-    { id: "rg2000-sg2r", name: "RG 2000 SG-2R", clipped: false },
-    { id: "radeye-er", name: "RadEye ER", clipped: false },
-    { id: "microsievert", name: "MicroSievert", clipped: false },
-    { id: "radiagem-2000", name: "Radiagem 2000", clipped: false },
-    { id: "sab-100", name: "SAB-100", clipped: false },
-    { id: "sabg-15", name: "SABG-15", clipped: false },
-    { id: "tele-sttc", name: "TELE-STTC", clipped: false },
-    { id: "ion-chamber", name: "Ion Chamber", clipped: false }
+    { id: "packeye", name: "PackEye" },
+    { id: "i1000-spir", name: "I-1000/SPIR-Ace" },
+    { id: "rg2000-sg2r", name: "RG 2000 SG-2R" },
+    { id: "radeye-er", name: "RadEye ER" },
+    { id: "microsievert", name: "MicroSievert" },
+    { id: "radiagem-2000", name: "Radiagem 2000" },
+    { id: "sab-100", name: "SAB-100" },
+    { id: "sabg-15", name: "SABG-15" },
+    { id: "tele-sttc", name: "TELE-STTC" },
+    { id: "ion-chamber", name: "Ion Chamber" }
   ];
 
   var SCENARIOS = [
@@ -71,33 +71,99 @@
   var currentIdx = 0;
   var selected = {};
   var checked = false;
+  var deviceButtons = {};
+  var liveTimer = null;
+
+  /* القرار (التركيز): أي إجراء يعيد بناء الواجهة يُعيد التركيز بعدها إلى العنصر نفسه
+     عبر data-key، فلا يقفز التركيز إلى بداية الصفحة. وبعد «تحقق» يبقى التركيز على الزر
+     نفسه (متوقَّع لمستخدم لوحة المفاتيح)، ويُعلَن الملخص عبر #tm-live الموجودة مسبقًا،
+     فلا قراءة مزدوجة ولا نقل للتركيز إلى كتلة النتيجة. */
 
   function clearEl(el) {
     while (el.firstChild) el.removeChild(el.firstChild);
   }
 
-  function render() {
+  function announce(text) {
+    if (!live) return;
+    /* تفريغ ثم كتابة بعد لحظة ليُعلَن النص حتى لو تكرر حرفيًا */
+    live.textContent = "";
+    if (liveTimer) clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { live.textContent = text; }, 40);
+  }
+
+  function nameOf(id) {
+    for (var i = 0; i < DEVICES.length; i++) if (DEVICES[i].id === id) return DEVICES[i].name;
+    return id;
+  }
+
+  /* نتيجة التحقق للمهمة الحالية */
+  function evaluate() {
+    var sc = SCENARIOS[currentIdx];
+    var chosen = DEVICES.map(function (d) { return d.id; }).filter(function (id) { return !!selected[id]; });
+    var correct = chosen.filter(function (id) { return sc.expected.indexOf(id) !== -1; });
+    var wrong = chosen.filter(function (id) { return sc.expected.indexOf(id) === -1; });
+    var missed = sc.expected.filter(function (id) { return !selected[id]; });
+    return {
+      chosen: chosen,
+      correct: correct,
+      wrong: wrong,
+      missed: missed,
+      allMatch: wrong.length === 0 && missed.length === 0
+    };
+  }
+
+  function names(ids) {
+    return ids.map(nameOf).join("، ");
+  }
+
+  function summaryText(r) {
+    var total = SCENARIOS[currentIdx].expected.length;
+    if (r.allMatch) return "إجابة مطابقة تمامًا للجدول المصدري.";
+    if (!r.chosen.length) return "لم تختر أي جهاز. المطلوب " + total + " من الأجهزة.";
+    var parts = ["أصبت " + r.correct.length + " من " + total];
+    if (r.wrong.length) parts.push("غير مطابق: " + names(r.wrong));
+    if (r.missed.length) parts.push("مطلوب لم تختره: " + names(r.missed));
+    return parts.join("؛ ") + ".";
+  }
+
+  function markFor(state) {
+    var span = document.createElement("span");
+    span.className = "tm-mark";
+    var glyph = document.createElement("span");
+    glyph.setAttribute("aria-hidden", "true");
+    var text = document.createElement("span");
+    if (state === "correct") { glyph.textContent = "✓ "; text.textContent = "مطابق"; }
+    else if (state === "wrong") { glyph.textContent = "✗ "; text.textContent = "غير مطابق"; }
+    else { glyph.textContent = "← "; text.textContent = "مطلوب لم تختره"; }
+    span.appendChild(glyph);
+    span.appendChild(text);
+    return span;
+  }
+
+  function render(focusKey) {
     var sc = SCENARIOS[currentIdx];
     clearEl(stage);
+    deviceButtons = {};
 
+    /* أزرار اختيار المهمة: أزرار عادية داخل مجموعة (لا أدوار tab، فلا لوحة تبويب مطلوبة) */
     var tabs = document.createElement("div");
     tabs.className = "tm-scenarios";
-    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("role", "group");
     tabs.setAttribute("aria-label", "اختر المهمة");
 
     SCENARIOS.forEach(function (item, idx) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tm-scenario-btn";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", idx === currentIdx ? "true" : "false");
+      btn.setAttribute("data-key", "sc:" + idx);
+      if (idx === currentIdx) btn.setAttribute("aria-current", "true");
       btn.textContent = item.title;
       btn.addEventListener("click", function () {
         currentIdx = idx;
         selected = {};
         checked = false;
-        render();
-        if (live) live.textContent = "تم اختيار " + item.title;
+        render("sc:" + idx);
+        announce("تم اختيار " + item.title + ". " + SCENARIOS[idx].prompt);
       });
       tabs.appendChild(btn);
     });
@@ -115,37 +181,45 @@
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "قائمة الأجهزة من الجدول المصدري");
 
+    var result = checked ? evaluate() : null;
+
     DEVICES.forEach(function (dev) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tm-device-btn";
-      var isSel = !!selected[dev.id];
-      var isExp = sc.expected.indexOf(dev.id) !== -1;
-      btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-
-      if (checked) {
-        if (isSel && isExp) btn.classList.add("is-correct");
-        else if (isSel && !isExp) btn.classList.add("is-wrong");
-        else if (!isSel && isExp) btn.classList.add("is-missed");
-      }
+      btn.setAttribute("data-key", "dev:" + dev.id);
+      btn.setAttribute("aria-pressed", selected[dev.id] ? "true" : "false");
 
       var labelSpan = document.createElement("span");
       labelSpan.setAttribute("dir", "ltr");
       labelSpan.textContent = dev.name;
       btn.appendChild(labelSpan);
 
-      if (dev.clipped) {
-        var tag = document.createElement("span");
-        tag.className = "tm-clipped";
-        tag.textContent = "صف مقصوص جزئيًا";
-        btn.appendChild(tag);
+      if (result) {
+        var isSel = !!selected[dev.id];
+        var isExp = sc.expected.indexOf(dev.id) !== -1;
+        var state = null;
+        if (isSel && isExp) state = "correct";
+        else if (isSel && !isExp) state = "wrong";
+        else if (!isSel && isExp) state = "missed";
+        if (state) {
+          btn.classList.add("is-" + state);
+          btn.appendChild(markFor(state));
+        }
       }
 
       btn.addEventListener("click", function () {
         selected[dev.id] = !selected[dev.id];
-        checked = false;
-        render();
+        if (checked) {
+          /* تغيير الاختيار بعد التحقق يمسح النتيجة السابقة */
+          checked = false;
+          render("dev:" + dev.id);
+        } else {
+          /* تحديث موضعي: لا إعادة بناء، فيبقى التركيز والإعلان الأصلي لحالة الزر */
+          btn.setAttribute("aria-pressed", selected[dev.id] ? "true" : "false");
+        }
       });
+      deviceButtons[dev.id] = btn;
       grid.appendChild(btn);
     });
     stage.appendChild(grid);
@@ -156,53 +230,63 @@
     var checkBtn = document.createElement("button");
     checkBtn.type = "button";
     checkBtn.className = "btn btn-primary";
+    checkBtn.setAttribute("data-key", "check");
     checkBtn.textContent = "تحقق من الاختيار";
     checkBtn.addEventListener("click", function () {
       checked = true;
-      render();
-      if (live) live.textContent = "تم التحقق من الإجابة.";
+      render("check");
+      announce(summaryText(evaluate()));
     });
 
     var resetBtn = document.createElement("button");
     resetBtn.type = "button";
     resetBtn.className = "btn btn-outline";
+    resetBtn.setAttribute("data-key", "reset");
     resetBtn.textContent = "إعادة تعيين";
     resetBtn.addEventListener("click", function () {
       selected = {};
       checked = false;
-      render();
-      if (live) live.textContent = "تم مسح الاختيارات.";
+      render("reset");
+      announce("تم مسح الاختيارات.");
     });
 
     actions.appendChild(checkBtn);
     actions.appendChild(resetBtn);
     stage.appendChild(actions);
 
-    if (checked) {
-      var chosenIds = Object.keys(selected).filter(function (k) { return selected[k]; });
-      var allMatch =
-        chosenIds.length === sc.expected.length &&
-        sc.expected.every(function (id) { return !!selected[id]; });
-
+    if (result) {
+      /* كتلة نتيجة عادية (بلا role=status): الإعلان يتم عبر #tm-live الموجودة مسبقًا */
       var fb = document.createElement("div");
-      fb.className = "tm-feedback " + (allMatch ? "is-ok" : "is-warn");
-      fb.setAttribute("role", "status");
+      fb.className = "tm-feedback " + (result.allMatch ? "is-ok" : "is-warn");
 
       var title = document.createElement("p");
-      title.innerHTML = allMatch
-        ? "<strong>إجابة مطابقة تمامًا للجدول المصدري.</strong>"
-        : "<strong>تحتاج المراجعة:</strong> القائمتان الخضراء والصفراء توضّحان الأجهزة المطابقة في الجدول، والحمراء غير المطابقة لهذه المهمة.";
+      var strong = document.createElement("strong");
+      strong.textContent = result.allMatch
+        ? "إجابة مطابقة تمامًا للجدول المصدري."
+        : "تحتاج المراجعة: " + summaryText(result);
+      title.appendChild(strong);
+      fb.appendChild(title);
+
+      if (!result.allMatch) {
+        var legend = document.createElement("p");
+        legend.textContent =
+          "الأجهزة المعلَّمة بـ ✓ مطابقة للجدول، والمعلَّمة بـ ✗ غير مطلوبة لهذه المهمة، والمعلَّمة بـ ← مطلوبة ولم تخترها.";
+        fb.appendChild(legend);
+      }
 
       var exp = document.createElement("p");
       exp.textContent = sc.explain;
+      fb.appendChild(exp);
 
       var note = document.createElement("p");
       note.textContent = "تنبيه: هذا الجدول مقارنة تعليمية مصدرية فقط، وليس بديلًا عن دليل الجهاز أو إجراءات الجهة المختصة؛ فاختيار الجهاز يعتمد على المهمة ونوع الإشعاع ومواصفات الجهاز ومعايرته.";
-
-      fb.appendChild(title);
-      fb.appendChild(exp);
       fb.appendChild(note);
       stage.appendChild(fb);
+    }
+
+    if (focusKey) {
+      var target = stage.querySelector('[data-key="' + focusKey + '"]');
+      if (target && target.focus) target.focus({ preventScroll: true });
     }
   }
 

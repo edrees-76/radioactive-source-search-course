@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../assets/css/quiz-glossary.css">
 <link rel="stylesheet" href="../assets/css/effects.css">
 <link rel="stylesheet" href="../assets/css/media.css">
+<link rel="stylesheet" href="../assets/css/image-zoom.css">
 <link rel="stylesheet" href="../assets/css/viewer-3d.css">
 </head>
 <body data-lesson="01">
@@ -235,12 +236,21 @@
       <a class="qd-glossary-link" href="../glossary.html#contamination">اعرض المصطلح في القاموس</a>
     </div>
   </div>
+  <div class="lesson-media-card">
+    <figure class="lesson-media-figure">
+      <img class="lesson-media-wide" src="../assets/img/lessons/lesson-01-exposure-vs-contamination.webp" alt="رسم تعليمي من لوحتين يفرّق بين التعرّض للإشعاع والتلوّث الإشعاعي، وبينهما علامة لا يساوي. في اللوحة الأولى تشبيه الشمس: رجل في الشمس ثم داخل غرفة في الظل فينتهي التعرّض، ومصدر إشعاع خارجي يرسل أشعة نحو شخص نظيف بلا أي مادة عليه، وتحتهما رموز الزمن والمسافة والتدريع. في اللوحة الثانية تشبيه الطين: حذاء موحل يترك آثارًا وينقل الطين معه، وشخص تنتشر على جلده وملابسه نقاط حمراء تمثل مادة مشعة مع تكبير لجزء من الرئة والمجرى التنفسي يظهر فيه استنشاق جسيمات، وتحتهما رموز الاحتواء وإزالة التلوّث والرصد." width="1264" height="932" loading="lazy" decoding="async">
+      <figcaption class="lesson-media-caption">تشبيهان يوضّحان الفرق: الشمس للتعرّض، والطين للتلوّث</figcaption>
+      <p class="lesson-media-summary"><strong>خلاصة المخطط:</strong> التعرّض يشبه الوقوف في الشمس، فينتهي بمجرد الابتعاد عن المصدر أو حجبه، ولا يصبح الشخص مشعًا. أما التلوّث فيشبه الطين الذي يلتصق بالحذاء وينتقل معك إلى كل مكان، لأن المادة المشعة نفسها صارت على الجسم أو داخله، فيلزم احتواؤها وإزالتها ورصد النتيجة.</p>
+      <p class="lesson-media-source">رسم توضيحي مولَّد بالذكاء الاصطناعي (<bdi dir="ltr">Gemini</bdi>) وأُضيفت إليه التسميات العربية لأغراض تدريبية.</p>
+    </figure>
+  </div>
   <div class="exposure-diagram-grid" role="group" aria-label="رسم توضيحي يفرّق بين التعرّض للإشعاع والتلوّث الإشعاعي">
     <figure class="exposure-card exposure-card--irradiation">
-      <svg class="exposure-svg" viewBox="0 0 360 210" role="img" aria-labelledby="svg-irr-title svg-irr-desc">
+      <svg class="exposure-svg" viewBox="0 0 360 236" role="img" aria-labelledby="svg-irr-title svg-irr-desc">
         <title id="svg-irr-title">التعرّض للإشعاع من مصدر خارج الجسم</title>
         <desc id="svg-irr-desc">مصدر إشعاع خارجي يطلق موجات نحو شخص، دون وجود مادة مشعة على جسمه أو داخله.</desc>
-        <rect x="8" y="8" width="344" height="194" rx="14" fill="#F4F9FB" stroke="#B8D4DF" stroke-width="1.5"/>
+        <rect x="8" y="8" width="344" height="220" rx="14" fill="#F4F9FB" stroke="#B8D4DF" stroke-width="1.5"/>
+        <g transform="translate(0 14)">
         <!-- External source container on right (RTL visual flow) -->
         <rect x="262" y="72" width="54" height="74" rx="8" fill="#0A2E3B" stroke="#0F5E66" stroke-width="2"/>
         <rect x="256" y="66" width="66" height="12" rx="4" fill="#17495A"/>
@@ -257,22 +267,24 @@
         <!-- Clean person silhouette (no radioactive particles) -->
         <circle cx="110" cy="62" r="16" fill="#DCECEF" stroke="#0F5E66" stroke-width="2.5"/>
         <path d="M84 102 c0-14 11-22 26-22 s26 8 26 22 v32 h-11 v44 h-10 v-44 h-10 v44 h-10 v-44 h-11 z" fill="#DCECEF" stroke="#0F5E66" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="289" y="166" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#0A2E3B">مصدر خارجي</text>
+        </g>
         <!-- Shield / distance badge -->
-        <rect x="16" y="24" width="152" height="26" rx="13" fill="#E6F4F1" stroke="#0F5E66" stroke-width="1"/>
-        <text x="92" y="41" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#0A2E3B">لا توجد مادة مشعة على الجسم</text>
-        <text x="289" y="166" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11.5" font-weight="700" fill="#0A2E3B">مصدر خارجي</text>
-        <text x="110" y="194" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11.5" font-weight="700" fill="#0F5E66">الوقاية: الزمن · المسافة · التدريع</text>
+        <rect x="16" y="18" width="184" height="28" rx="14" fill="#E6F4F1" stroke="#0F5E66" stroke-width="1"/>
+        <text x="108" y="37" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#0A2E3B">لا توجد مادة مشعة على الجسم</text>
+        <text x="180" y="218" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#0F5E66">الوقاية: الزمن · المسافة · التدريع</text>
       </svg>
       <figcaption>
         <strong>1. التعرّض للإشعاع (من مصدر خارج الجسم)</strong>
-        <span>يصل الإشعاع إلى الجسم من مصدر خارجي دون انتقال مادة مشعة إليه. لا يصبح الشخص مشعًا، ويتوقف التعرّض عند الابتعاد أو حجب المصدر أو إيقاف تشغيله.</span>
+        <span>يصل الإشعاع إلى الجسم من مصدر خارجي دون انتقال مادة مشعة إليه. لا يصبح الشخص مشعًا، ويتوقف التعرّض عند الابتعاد أو حجب المصدر، وإذا كان جهاز أشعة فبإيقاف تشغيله.</span>
       </figcaption>
     </figure>
     <figure class="exposure-card exposure-card--contamination">
-      <svg class="exposure-svg" viewBox="0 0 360 210" role="img" aria-labelledby="svg-cont-title svg-cont-desc">
+      <svg class="exposure-svg" viewBox="0 0 360 236" role="img" aria-labelledby="svg-cont-title svg-cont-desc">
         <title id="svg-cont-title">التلوّث الإشعاعي: وجود مادة مشعة على الجسم أو داخله</title>
         <desc id="svg-cont-desc">شخص توجد على سطحه أو داخل رئتيه ومجرى التنفس جسيمات لمادة مشعة.</desc>
-        <rect x="8" y="8" width="344" height="194" rx="14" fill="#FDF6F4" stroke="#E5B8B0" stroke-width="1.5"/>
+        <rect x="8" y="8" width="344" height="220" rx="14" fill="#FDF6F4" stroke="#E5B8B0" stroke-width="1.5"/>
+        <g transform="translate(0 14)">
         <!-- Person silhouette with external particles -->
         <circle cx="240" cy="62" r="16" fill="#F9E3DF" stroke="#9B2C2C" stroke-width="2.5"/>
         <path d="M214 102 c0-14 11-22 26-22 s26 8 26 22 v32 h-11 v44 h-10 v-44 h-10 v44 h-10 v-44 h-11 z" fill="#F9E3DF" stroke="#9B2C2C" stroke-width="2.5" stroke-linejoin="round"/>
@@ -293,8 +305,9 @@
         <circle cx="112" cy="114" r="2.4" fill="#B91C1C"/>
         <!-- Connector from person chest/head to inset -->
         <line x1="224" y1="68" x2="147" y2="86" stroke="#9B2C2C" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="96" y="160" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#9B2C2C">تلوّث داخلي (استنشاق/بلع)</text>
-        <text x="240" y="194" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11.5" font-weight="700" fill="#9B2C2C">الإجراء: الاحتواء · إزالة التلوّث · الرصد</text>
+        <text x="96" y="168" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#9B2C2C">تلوّث داخلي (استنشاق/بلع)</text>
+        </g>
+        <text x="180" y="218" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#9B2C2C">الإجراء: الاحتواء · إزالة التلوّث · الرصد</text>
       </svg>
       <figcaption>
         <strong>2. التلوّث الإشعاعي (على الجسم أو داخله)</strong>
@@ -369,7 +382,7 @@
           <span aria-hidden="true">▾</span>
         </button>
         <div class="risk-q-panel" id="rq-3" hidden>
-          <p>تختلف الأرقام باختلاف سنة الدراسة، ومعاملات النموذج المستخدم، وتعريف الفئات السكانية. على سبيل المثال، تذكر الشريحة التدريبية المطبوعة «<bdi dir="ltr">25% overweight</bdi>» و«<bdi dir="ltr">207</bdi> أيام» لحوادث المركبات، بينما يذكر دليل وزارة الطاقة الأمريكية (<bdi dir="ltr">DOE-HDBK-1131-2007</bdi>، ص58) «<bdi dir="ltr">15%</bdi> زيادة في الوزن» و«<bdi dir="ltr">205</bdi> أيام» لحوادث المركبات.</p>
+          <p>قد تختلف الأرقام باختلاف سنة الدراسة، ومعاملات النموذج المستخدم، وتعريف الفئات السكانية. على سبيل المثال، تذكر الشريحة التدريبية المطبوعة «<bdi dir="ltr">25% overweight</bdi>» و«<bdi dir="ltr">207</bdi> أيام» لحوادث المركبات، بينما يذكر دليل وزارة الطاقة الأمريكية (<bdi dir="ltr">DOE-HDBK-1131-2007</bdi>، ص58) «<bdi dir="ltr">15%</bdi> زيادة في الوزن» و«<bdi dir="ltr">205</bdi> أيام» لحوادث المركبات. أمّا سبب الفرق بين الشريحة المطبوعة والدليل تحديدًا فلم يُتحقق منه، وقد يكون اختلاف طبعة أو خطأ نقل.</p>
         </div>
       </div>
       <div class="risk-q-item">
@@ -425,6 +438,7 @@
   </div>
 </footer>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/image-zoom.js" defer></script>
 <script src="../assets/js/risk-discussion.js"></script>
 <script src="../assets/js/orphan-diagram.js"></script>
 </body>

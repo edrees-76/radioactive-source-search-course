@@ -60,6 +60,7 @@
 | `quiz-bank.js` | `quiz.html` | بنك أسئلة الاختبار الختامي (`window.FQ_BANK`) |
 | `quiz.js` | `quiz.html` | منطق الاختبار الختامي: السحب العشوائي، وخلط الخيارات، والنتيجة |
 | `glossary.js` | `glossary.html` | تصفية قاموس المصطلحات المصوّر |
+| `image-zoom.js` | الدروس 01–05 و`glossary.html` (`defer`) | تكبير الصور بملء الشاشة: يضيف زر «تكبير» فوق كل صورة أو رسم داخل `figure` (بتنسيق `assets/css/image-zoom.css`)، ويفتح عارضًا بزر إغلاق كبير وتكبير حتى 4× وزر الرجوع. يستثني الشعارات والصور الزخرفية (`alt` فارغ)، ولا يُنسخ من الرسوم المضمّنة إلا ما كان داخل `.exposure-card` أو `.gl-figure` أو `.lesson-media-figure` أو `[data-zoomable]`؛ ولاستبعاد صورة أضف `data-no-zoom` |
 | `device-3d-viewer.js` | `lessons/02.html` عبر `import()` من المحمّل | العارض المشترك لجميع النماذج: التدوير، والتكبير والتصغير، وملء الشاشة، والتأطير التلقائي، والإضاءة، والتسميات. واجهة وحدات النماذج موثّقة في أعلى الملف |
 | `radiagem-3d-model.js` | `lessons/02.html` عبر `import()` من المحمّل | نموذج Radiagem 2000 مع مجس SG-2R |
 | `radiagem-2000-3d-model.js` | `lessons/02.html` عبر `import()` من المحمّل | نموذج Radiagem 2000 المستقل |

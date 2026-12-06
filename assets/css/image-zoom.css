@@ -1,0 +1,206 @@
+/* ==========================================================
+   تكبير الصور بملء الشاشة (assets/js/image-zoom.js)
+   زر «تكبير» فوق كل صورة أو رسم تعليمي، وعارض بملء الشاشة بزر إغلاق كبير.
+   ========================================================== */
+
+/* ---------- زر التكبير فوق الصورة ---------- */
+.iz-host { position: relative; }
+
+.iz-btn {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: 0 .85rem;
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  border-radius: 999px;
+  background: rgba(10, 46, 59, .82);
+  color: #fff;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  -webkit-tap-highlight-color: transparent;
+}
+.iz-btn:not([data-ready]) { visibility: hidden; }
+.iz-btn svg { width: 20px; height: 20px; flex: none; }
+.iz-btn.iz-compact { padding: 0; width: 44px; }
+.iz-btn.iz-compact .iz-btn-text { display: none; }
+.iz-btn:focus-visible,
+.iz-overlay button:focus-visible,
+.iz-stage:focus-visible {
+  outline: 3px solid var(--yellow, #F4C21B);
+  outline-offset: 2px;
+}
+
+/* الحاسوب: يظهر الزر عند تمرير المؤشر أو التركيز؛ اللمس: ظاهر دائمًا */
+@media (hover: hover) and (pointer: fine) {
+  .iz-btn { opacity: 0; transition: opacity .15s ease; }
+  .iz-host:hover .iz-btn,
+  .iz-btn:focus-visible { opacity: 1; }
+}
+.iz-zoomable { cursor: zoom-in; }
+
+/* ---------- العارض ---------- */
+html.iz-lock,
+html.iz-lock body { overflow: hidden; }
+
+.iz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #04121a;
+  color: #fff;
+  overscroll-behavior: contain;
+  font-family: inherit;
+}
+.iz-overlay[hidden] { display: none; }
+
+.iz-top,
+.iz-tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem .85rem;
+  background: #0A2E3B;
+}
+.iz-top {
+  padding-top: max(.6rem, env(safe-area-inset-top));
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+.iz-tools {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-bottom: max(.6rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+.iz-close {
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0A2E3B;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.iz-close svg { width: 22px; height: 22px; }
+
+.iz-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #fff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.iz-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  /* التمرير بالإصبع داخل الصورة المكبّرة + قرص الإصبعين للتكبير الأصلي */
+  touch-action: pan-x pan-y pinch-zoom;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.iz-media {
+  flex: none;
+  display: block;
+  margin: auto;
+  background: #fff;
+  border-radius: 6px;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.iz-stage.is-panning { cursor: grabbing; }
+.iz-stage.is-zoomed { cursor: grab; }
+
+.iz-tool {
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .3rem .9rem;
+  border: 1.5px solid rgba(255, 255, 255, .7);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.iz-tool svg { width: 22px; height: 22px; }
+.iz-tool[hidden] { display: none; }
+.iz-tool:disabled { opacity: .4; cursor: default; }
+.iz-level {
+  min-width: 3.4rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: .95rem;
+  direction: ltr;
+}
+
+.iz-hint {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  max-width: 22rem;
+  padding: .6rem .9rem;
+  border-radius: 12px;
+  background: #F4C21B;
+  color: #0A2E3B;
+  font-weight: 800;
+  font-size: .92rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+  pointer-events: none;
+}
+.iz-hint[hidden] { display: none; }
+
+@media (max-height: 460px) {
+  /* هاتف أفقي: شريط واحد مدمج لإبقاء مساحة للصورة */
+  .iz-top, .iz-tools { padding-block: .3rem; }
+  .iz-title { -webkit-line-clamp: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iz-overlay:not([hidden]) { animation: iz-fade .16s ease-out; }
+  @keyframes iz-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iz-btn { transition: none; }
+}

@@ -31,13 +31,13 @@ module.exports = defineConfig({
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y)\.spec\.js/,
+      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
-    // الجوال: كل الصفحات فقط
+    // الجوال: كل الصفحات + تكبير الصور
     {
       name: 'mobile',
-      testMatch: /pages\.spec\.js/,
+      testMatch: /(pages|image-zoom)\.spec\.js/,
       use: { viewport: { width: 375, height: 740 } },
     },
   ],
