@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v10';
+var CACHE_VERSION = 'v11';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -68,6 +68,7 @@ var PRECACHE = [
   'assets/js/equipment-matching.js',
   'assets/js/glossary.js',
   'assets/js/image-zoom.js',
+  'assets/js/print-sheet.js',
   'assets/js/inspector1000-3d-model.js',
   'assets/js/main.js',
   'assets/js/orphan-diagram.js',
