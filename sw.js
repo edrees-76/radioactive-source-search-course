@@ -19,7 +19,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v7';
+var CACHE_VERSION = 'v8';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -130,9 +130,18 @@ function isCacheable(response) {
   return Boolean(response && response.status === 200 && response.type === 'basic');
 }
 
+function cleanResponse(response) {
+  if (!response || !response.redirected) return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers
+  });
+}
+
 function putInCache(cacheName, request, response) {
   return caches.open(cacheName).then(function (cache) {
-    return cache.put(request, response);
+    return cache.put(request, cleanResponse(response));
   }).catch(function () {
     /* تجاهل أخطاء امتلاء التخزين وما شابه */
   });
@@ -145,7 +154,11 @@ self.addEventListener('install', function (event) {
     caches.open(STATIC_CACHE).then(function (cache) {
       return Promise.all(PRECACHE.map(function (path) {
         /* cache: 'reload' يتجاوز ذاكرة المتصفح العادية ليحفظ أحدث نسخة */
-        return cache.add(new Request(path, { cache: 'reload' })).catch(function () {
+        var req = new Request(path, { cache: 'reload' });
+        return fetch(req).then(function (res) {
+          if (isCacheable(res)) return cache.put(req, cleanResponse(res));
+          return null;
+        }).catch(function () {
           return null;
         });
       }));
@@ -190,7 +203,19 @@ function networkFirst(event, request, cacheName) {
   event.waitUntil(network.then(function () { return cacheWrite; }).catch(function () {}));
 
   function fromCache() {
-    return caches.match(request, { ignoreSearch: true });
+    return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      if (cached || !isHtmlNavigation(request)) return cleanResponse(cached);
+      var reqUrl = new URL(request.url);
+      var altPath = null;
+      if (reqUrl.pathname.endsWith('/')) {
+        altPath = reqUrl.pathname + 'index.html';
+      } else if (reqUrl.pathname.endsWith('.html')) {
+        altPath = reqUrl.pathname.slice(0, -5) || '/';
+      } else {
+        altPath = reqUrl.pathname + '.html';
+      }
+      return caches.match(new Request(reqUrl.origin + altPath), { ignoreSearch: true }).then(cleanResponse);
+    });
   }
 
   var timer;
