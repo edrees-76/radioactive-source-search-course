@@ -27,11 +27,11 @@ module.exports = defineConfig({
 
   projects: [
     // فحوص لا تحتاج متصفحًا: صياغة JavaScript والروابط المكسورة
-    { name: 'static', testMatch: /(static|images|pwa)\.spec\.js/ },
+    { name: 'static', testMatch: /(static|images|pwa|scenarios-data)\.spec\.js/ },
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket)\.spec\.js/,
+      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
     // الجوال: كل الصفحات + تكبير الصور

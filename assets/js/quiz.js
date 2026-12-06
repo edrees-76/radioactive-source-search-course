@@ -29,6 +29,22 @@
   var state;
   var lastDrawKey = '';
 
+  // الأسئلة الخاطئة تدخل «المراجعة الذكية» (review.html) لتُعاد اليوم ثم تتباعد مواعيدها
+  function seedReview(ids) {
+    try {
+      var raw = window.localStorage.getItem('rss_review');
+      var saved = raw ? JSON.parse(raw) : {};
+      if (!saved || typeof saved !== 'object') saved = {};
+      var d = new Date();
+      var day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+      ids.forEach(function (id) {
+        var prev = saved[id] || {};
+        saved[id] = { box: 0, due: day, n: prev.n || 0 };
+      });
+      window.localStorage.setItem('rss_review', JSON.stringify(saved));
+    } catch (e) { /* التخزين معطّل: لا تتأثر نتيجة الاختبار */ }
+  }
+
   // خلط Fisher–Yates لنسخة من المصفوفة باستخدام Math.random
   function shuffle(arr) {
     var a = arr.slice();
@@ -454,6 +470,7 @@
       state.results.forEach(function (r) {
         if (r && !r.correct) state.originalWrongIndices.push(r.itemIndex);
       });
+      seedReview(state.originalWrongIndices.map(function (idx) { return BANK[state.items[idx].bankIndex].id; }));
     }
 
     var card = el('div', { class: 'fq-card' });
@@ -556,6 +573,15 @@
       announce('بدأ اختبار جديد بمجموعة أسئلة جديدة. السؤال 1 من ' + state.activeIndices.length + '.');
     });
     actions.push(retryBtn);
+
+    if (!isReview && wrongCount > 0) {
+      actions.push(el('a', {
+        class: 'btn btn-outline',
+        id: 'fq-smart-review-link',
+        href: 'review.html',
+        text: 'راجعها لاحقًا في المراجعة الذكية'
+      }));
+    }
 
     var backLink = el('a', {
       class: 'btn btn-outline',
