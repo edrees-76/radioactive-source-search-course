@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعمل: محاكي البحث وحاسبات الوقاية — البحث وتأمين المصادر المشعة</title>
+<meta name="description" content="تمرّن على مسح موقع بحثًا عن مصدر مخفي بمحاكي عدّاد صوتي، واحسب أثر المسافة والزمن والحجب وتضاؤل نشاط المصدر مع الزمن.">
+<meta name="theme-color" content="#0A2E3B">
+<link rel="icon" type="image/svg+xml" href="assets/img/shield-mini.svg">
+<link rel="preload" href="assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/lesson-widgets.css">
+<link rel="stylesheet" href="assets/css/quiz-glossary.css">
+<link rel="stylesheet" href="assets/css/effects.css">
+<link rel="stylesheet" href="assets/css/media.css">
+<link rel="stylesheet" href="assets/css/viewer-3d.css">
+<link rel="stylesheet" href="assets/css/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-wrap">
+    <div class="header-bar">
+      <a class="brand" href="home.html">
+        <img src="assets/img/shield-reversed.svg" alt="" width="42" height="42">
+        <span class="brand-name"><span class="l1">البحث وتأمين</span> <span class="l2">المصادر المشعة</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="label">القائمة</span>
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="أقسام الموقع">
+      <ul>
+        <li><a href="home.html">الرئيسية</a></li><li><a href="lessons/01.html"><span class="num">1.</span>المصادر اليتيمة</a></li><li><a href="lessons/02.html"><span class="num">2.</span>الكواشف</a></li><li><a href="lessons/03.html"><span class="num">3.</span>التخطيط</a></li><li><a href="lessons/04.html"><span class="num">4.</span>التأمين</a></li><li><a href="lessons/05.html"><span class="num">5.</span>التمرين العملي</a></li><li><a href="tools.html" aria-current="page">المعمل</a></li><li><a href="glossary.html">قاموس المصطلحات</a></li><li><a href="quiz.html">اختبر فهمك</a></li><li><a href="references.html">المراجع</a></li><li><a href="help.html">المساعدة</a></li><li class="nav-exit"><a href="index.html" data-exit-link>خروج</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="lesson-head">
+    <div class="container">
+      <p class="breadcrumb"><a href="home.html">الرئيسية</a> / المعمل</p>
+      <span class="badge">تدريب عملي</span>
+      <h1>المعمل: تمرّن بنفسك</h1>
+    </div>
+  </div>
+
+  <div class="container lesson-layout">
+    <aside class="lesson-aside" aria-label="أقسام الصفحة">
+      <nav class="toc">
+        <p class="toc-title">في هذه الصفحة</p>
+        <ol>
+          <li><a href="#lab-sim">محاكي البحث بالعدّاد</a></li>
+          <li><a href="#lab-dose">حاسبة المسافة والزمن والحجب</a></li>
+          <li><a href="#lab-decay">حاسبة تضاؤل النشاط</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="lesson-body">
+      <div class="box box-warn">
+        <p class="box-label">للتدريب فقط</p>
+        <p>هذه أدوات تعليمية مبسّطة لفهم الفكرة. القراءات والأرقام فيها تقريبية ولا تحل محل التدريب الميداني ولا تعليمات الجهة المختصة. وفي أي موقف حقيقي لا تقترب من جسم مشتبه به، بل ابتعد وأبلغ.</p>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>أقسام الصفحة <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <nav class="toc" aria-label="أقسام الصفحة">
+          <ol>
+            <li><a href="#lab-sim">محاكي البحث بالعدّاد</a></li>
+            <li><a href="#lab-dose">حاسبة المسافة والزمن والحجب</a></li>
+            <li><a href="#lab-decay">حاسبة تضاؤل النشاط</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <!-- ===== 1) محاكي البحث بالعدّاد ===== -->
+      <section id="lab-sim" aria-labelledby="lab-sim-h">
+        <h2 id="lab-sim-h">محاكي البحث بالعدّاد</h2>
+        <p>مصدر مشعّ مخفي في موقع من عشرة أمتار في عشرة. حرّك الكاشف الافتراضي في أرجاء الموقع، فكلما اقتربت من المصدر زادت القراءة وتسارعت نقرات العدّاد. حين تظن أنك وجدته، اضغط «أعلن: المصدر هنا».</p>
+        <noscript><p class="noscript-note">يحتاج المحاكي إلى تفعيل JavaScript.</p></noscript>
+
+        <div class="lab" id="lab-app" hidden>
+          <div class="lab-levels" role="group" aria-label="مستوى التمرين">
+            <button type="button" class="lab-level" data-level="1" aria-pressed="true">1 · مصدر مكشوف</button>
+            <button type="button" class="lab-level" data-level="2" aria-pressed="false">2 · مصدر خلف حاجب</button>
+            <button type="button" class="lab-level" data-level="3" aria-pressed="false">3 · مصدران</button>
+          </div>
+          <p class="lab-level-desc" id="lab-level-desc"></p>
+
+          <div class="lab-main">
+            <div class="lab-stage">
+              <div class="lab-grid" id="lab-grid" tabindex="0" role="application" aria-label="موقع البحث. استخدم الأسهم لتحريك الكاشف، وEnter للإعلان عن موقع المصدر." aria-describedby="lab-help">
+                <canvas id="lab-canvas" width="600" height="600" aria-hidden="true"></canvas>
+              </div>
+              <div class="lab-pad" role="group" aria-label="أزرار تحريك الكاشف">
+                <button type="button" class="lab-key lab-up" data-dir="up" aria-label="إلى الأعلى"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                <button type="button" class="lab-key lab-left" data-dir="left" aria-label="إلى اليسار"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button type="button" class="lab-key lab-right" data-dir="right" aria-label="إلى اليمين"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                <button type="button" class="lab-key lab-down" data-dir="down" aria-label="إلى الأسفل"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              </div>
+            </div>
+
+            <div class="lab-panel">
+              <div class="lab-meter" aria-hidden="true">
+                <div class="lab-meter-fill" id="lab-meter-fill"></div>
+              </div>
+              <p class="lab-reading"><span class="lab-reading-num" id="lab-reading">0</span> <span class="lab-reading-unit">نبضة/ثانية <bdi dir="ltr">cps</bdi></span></p>
+              <dl class="lab-stats">
+                <div><dt>الموقع</dt><dd id="lab-pos">—</dd></div>
+                <div><dt>الخطوات</dt><dd id="lab-steps">0</dd></div>
+                <div><dt>إعلانات خاطئة</dt><dd id="lab-misses">0</dd></div>
+                <div><dt>أفضل نتيجة</dt><dd id="lab-best">—</dd></div>
+              </dl>
+              <div class="lab-actions">
+                <button type="button" class="btn btn-primary" id="lab-declare">أعلن: المصدر هنا</button>
+                <button type="button" class="btn btn-outline" id="lab-sound" aria-pressed="false">تشغيل الصوت</button>
+                <button type="button" class="btn btn-outline" id="lab-restart">ابدأ من جديد</button>
+              </div>
+              <p class="lab-feedback" id="lab-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p class="lab-help" id="lab-help">الخلايا الملوّنة هي ما مررت به، ويدل لونها على أعلى قراءة سجّلتها هناك. قف لحظة في كل نقطة حتى تستقر القراءة، فالنقرات عشوائية بطبيعتها، ثم حرّك الكاشف في خطوط متوازية بدل التجوال العشوائي.</p>
+          <p class="lab-live sr-only" id="lab-live" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===== 2) حاسبة المسافة والزمن والحجب ===== -->
+      <section id="lab-dose" aria-labelledby="lab-dose-h">
+        <h2 id="lab-dose-h">حاسبة المسافة والزمن والحجب</h2>
+        <p>ثلاث وسائل تقلّل الجرعة: <strong>زيادة المسافة</strong>، و<strong>تقليل زمن البقاء</strong>، و<strong>وضع حاجب</strong> بين الشخص والمصدر. أدخل قراءة مرجعية وشاهد أثر كل وسيلة.</p>
+        <form class="lab-form" id="calc-dose" novalidate>
+          <div class="lab-fields">
+            <div class="lab-field">
+              <label for="cd-r0">معدل الجرعة المرجعي (<bdi dir="ltr">µSv/h</bdi>)</label>
+              <input id="cd-r0" name="r0" type="number" inputmode="decimal" min="0" step="any" value="100" required>
+            </div>
+            <div class="lab-field">
+              <label for="cd-d0">المسافة التي قيست عندها (متر)</label>
+              <input id="cd-d0" name="d0" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+            </div>
+            <div class="lab-field">
+              <label for="cd-d">المسافة الجديدة (متر)</label>
+              <input id="cd-d" name="d" type="number" inputmode="decimal" min="0" step="any" value="4" required>
+            </div>
+            <div class="lab-field">
+              <label for="cd-t">زمن البقاء (دقيقة)</label>
+              <input id="cd-t" name="t" type="number" inputmode="decimal" min="0" step="any" value="10" required>
+            </div>
+            <div class="lab-field">
+              <label for="cd-nuc">المصدر (لاختيار قيم الحجب)</label>
+              <select id="cd-nuc" name="nuc">
+                <option value="cs137">سيزيوم-137</option>
+                <option value="co60">كوبالت-60</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="cd-mat">مادة الحاجب</label>
+              <select id="cd-mat" name="mat">
+                <option value="none">بلا حاجب</option>
+                <option value="lead">رصاص</option>
+                <option value="steel">فولاذ</option>
+                <option value="concrete">خرسانة</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="cd-th">سُمك الحاجب (سم)</label>
+              <input id="cd-th" name="th" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+          <div class="lab-result" id="cd-out" role="status" aria-live="polite"></div>
+        </form>
+        <p class="lab-note">الطريقة: قانون التربيع العكسي لمصدر نقطي، وتخفيف أسّي للحاجب بحسب «سُمك التخفيف إلى النصف». القيم تقريبية لحزمة ضيقة وبلا تراكم، ومصدر نقطي في الهواء. وهي للتعلّم ولا تُستعمل في تقدير جرعة حقيقية.</p>
+      </section>
+
+      <!-- ===== 3) حاسبة تضاؤل النشاط ===== -->
+      <section id="lab-decay" aria-labelledby="lab-decay-h">
+        <h2 id="lab-decay-h">حاسبة تضاؤل النشاط</h2>
+        <p>يتناقص نشاط أي نظير مشعّ مع الزمن بنسبة ثابتة في كل «عمر نصف». هذه الحاسبة تبيّن كم يتبقى من النشاط بعد مدة، وكم يلزم ليهبط إلى عُشره. وهذا مفيد لتقدير حال مصدر قديم مفقود منذ سنوات.</p>
+        <form class="lab-form" id="calc-decay" novalidate>
+          <div class="lab-fields">
+            <div class="lab-field">
+              <label for="cc-nuc">النظير</label>
+              <select id="cc-nuc" name="nuc"></select>
+            </div>
+            <div class="lab-field">
+              <label for="cc-a0">النشاط الابتدائي (أي وحدة)</label>
+              <input id="cc-a0" name="a0" type="number" inputmode="decimal" min="0" step="any" value="100" required>
+            </div>
+            <div class="lab-field">
+              <label for="cc-t">المدة المنقضية</label>
+              <input id="cc-t" name="t" type="number" inputmode="decimal" min="0" step="any" value="20" required>
+            </div>
+            <div class="lab-field">
+              <label for="cc-u">وحدة المدة</label>
+              <select id="cc-u" name="u">
+                <option value="d">أيام</option>
+                <option value="y" selected>سنوات</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-result" id="cc-out" role="status" aria-live="polite"></div>
+        </form>
+        <p class="lab-note">أعمار النصف مأخوذة من منشور اللجنة الدولية للوقاية الإشعاعية <bdi dir="ltr">ICRP 107</bdi> وهي مقرّبة هنا. ويبقى النشاط الابتدائي للمصدر غير معلوم غالبًا في حالة المصدر اليتيم، فاستعمل الحاسبة لفهم النسبة المتبقية لا لتحديد نشاط مصدر بعينه.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-orgs">
+      <span class="label">بتنظيم</span>
+      <span class="footer-org"><img src="assets/img/logo-center.png" alt="" width="44" height="44">مركز القياسات الإشعاعية والتدريب</span>
+      <span class="footer-org"><img src="assets/img/logo-aee.png" alt="" width="44" height="44">مؤسسة الطاقة الذرية</span>
+    </div>
+    <nav class="footer-links" aria-label="روابط مساعدة في التذييل">
+      <a href="home.html">الرئيسية</a>
+      <a href="references.html">المراجع</a>
+      <a href="help.html">المساعدة</a>
+      <a href="assets/docs/user-guide.pdf" target="_blank" rel="noopener">دليل الاستخدام (PDF)</a>
+    </nav>
+    <p class="footer-note">موقع تعليمي لمتدربي الدورة. في أي موقف حقيقي اتبع تعليمات الجهة المختصة.</p>
+    <p class="footer-designer"><span class="credit-label">تصميم وتنفيذ</span><a class="credit-name" href="https://edrees-elhery-cv.netlify.app/" target="_blank" rel="noopener">م. إدريس فتح الله الهرى</a></p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/lab-sim.js"></script>
+<script src="assets/js/lab-calc.js"></script>
+</body>
+</html>
