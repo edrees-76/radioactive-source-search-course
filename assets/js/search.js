@@ -57,7 +57,7 @@
     for (var i = 0; i < tokens.length && at < 0; i++) at = p.x.s.indexOf(tokens[i]);
     var from = 0;
     if (at > -1) from = Math.max(0, p.x.map[at] - 50);
-    var piece = x.substr(from, 170);
+    var piece = x.slice(from, from + 170);
     if (from > 0) piece = '… ' + piece;
     if (from + 170 < x.length) piece += ' …';
     // تظليل الكلمات في المقتطف
@@ -113,7 +113,7 @@
       var href = e.p + (e.a ? '#' + e.a : '');
       li.innerHTML =
         '<span class="sr-group">' + esc(e.g) + '</span>' +
-        '<a class="sr-title" href="' + href + '">' + esc(e.t) + '</a>' +
+        '<a class="sr-title" href="' + esc(href) + '">' + esc(e.t) + '</a>' +
         '<p class="sr-snippet">' + snippet(h.p, tokens) + '</p>';
       list.appendChild(li);
     });

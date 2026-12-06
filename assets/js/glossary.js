@@ -96,7 +96,8 @@
 
     var hash = window.location.hash;
     if (!hash || hash.length < 2) return;
-    var id = decodeURIComponent(hash.slice(1));
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
     var target = document.getElementById(id);
     if (!target || !target.hasAttribute('data-gl-card') || target.hidden) return;
 

@@ -19,8 +19,13 @@
     } catch (e) { return false; }
   }
   // نبقي الأرقام و+ فقط (للاتصال)، ونسمح بالمسافات والشرطات أثناء الكتابة
-  function clean(v) { return v.replace(/[^\d+\s\-]/g, '').trim(); }
-  function dialable(v) { return v.replace(/[^\d+]/g, ''); }
+  function clean(v) {
+    // الأرقام الهندية (٠–٩ و۰–۹) تُحوَّل إلى لاتينية قبل التنقية
+    v = v.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+         .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+    return v.replace(/[^\d+\s\-]/g, '').trim();
+  }
+  function dialable(v) { return v.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, ''); }
 
   function refresh(showMsg) {
     var raw = clean(input.value);
@@ -36,7 +41,7 @@
       call.removeAttribute('href');
     }
     if (showMsg) {
-      if (!raw) msg.textContent = 'لم يُحفظ رقم.';
+      if (!raw) { save(''); msg.textContent = 'لم يُحفظ رقم.'; }
       else if (!ok) msg.textContent = 'الرقم قصير. اكتبه كاملًا.';
       else msg.textContent = save(raw) ? 'تم حفظ الرقم على هذا الجهاز فقط.' : 'تعذّر حفظ الرقم في هذا المتصفح، لكن زر الاتصال يعمل ما دامت الصفحة مفتوحة.';
     }
@@ -64,7 +69,7 @@
         wrap.insertBefore(line, wrap.firstChild);
         var cleanup = function () { if (line && line.parentNode) line.parentNode.removeChild(line); line = null; };
         window.addEventListener('afterprint', cleanup, { once: true });
-        setTimeout(cleanup, 1500);
+        if (!('onafterprint' in window)) setTimeout(cleanup, 1500);
       }
       window.print();
     });

@@ -60,7 +60,7 @@
       dose.elements.th.disabled = mat === 'none';
       var th = mat === 'none' ? 0 : num(dose, 'th');
       var bad = [r0, d0, d, t, th].some(function (v) { return !isFinite(v) || v < 0; });
-      if (bad) { show(doseOut, 'أدخل أرقامًا صحيحة غير سالبة في كل الحقول.', true); return; }
+      if (bad) { show(doseOut, 'أدخل أرقامًا صالحة غير سالبة في كل الحقول.', true); return; }
       if (d0 <= 0 || d <= 0) { show(doseOut, 'يجب أن تكون المسافتان أكبر من صفر.', true); return; }
 
       var atDist = r0 * Math.pow(d0 / d, 2);
@@ -125,7 +125,7 @@
       var u = decay.elements.u.value;
       var n = NUCLIDES.filter(function (x) { return x.id === sel.value; })[0];
       if (!isFinite(a0) || !isFinite(t) || a0 < 0 || t < 0) {
-        show(decayOut, 'أدخل أرقامًا صحيحة غير سالبة.', true);
+        show(decayOut, 'أدخل أرقامًا صالحة غير سالبة.', true);
         return;
       }
       var days = u === 'y' ? t * 365.25 : t;
@@ -136,7 +136,7 @@
         '<p><strong>الزمن حتى يهبط النشاط إلى عُشره:</strong> ' + humanDuration(tenth) + '.</p>';
       if (n.days > 365.25 * 100) {
         html += '<p class="lab-gain">عمر نصفه طويل جدًا؛ يبقى المصدر خطرًا لقرون ولا يضعف ضعفًا يُعتدّ به في عمر الإنسان.</p>';
-      } else if (frac < 0.5 && n.days > 365.25 * 5) {
+      } else if (frac < 0.5) {
         html += '<p class="lab-gain">النشاط اضمحل، لكن المصدر القديم قد يبقى خطرًا؛ فالاضمحلال لا يجعله آمنًا.</p>';
       }
       show(decayOut, html, false);

@@ -106,7 +106,7 @@
     node.choices.forEach(function (c, i) {
       var chosen = state.picked === i;
       var cls = 'fq-option' + (chosen ? ' is-selected' : '');
-      if (state.submitted) cls += c.tone === 'good' ? ' is-correct' : (chosen ? ' is-wrong' : '');
+      if (state.submitted) cls += c.tone === 'good' ? ' is-correct' : (chosen ? (c.tone === 'warn' ? ' is-warn' : ' is-wrong') : '');
       var id = 'sc-opt-' + i;
       var label = el('label', { class: cls, 'for': id });
       var radio = el('input', { type: 'radio', name: 'sc-choice', id: id, value: String(i), class: 'fq-radio' });
@@ -125,7 +125,7 @@
       label.appendChild(radio);
       label.appendChild(el('span', { class: 'fq-letter', 'aria-hidden': 'true', text: LETTERS[i] || String(i + 1) }));
       label.appendChild(el('span', { class: 'fq-opt-text', text: c.text }));
-      if (state.submitted && chosen) label.appendChild(el('span', { class: 'fq-tag ' + (c.tone === 'good' ? 'is-ok' : 'is-no'), text: 'اختيارك' }));
+      if (state.submitted && chosen) label.appendChild(el('span', { class: 'fq-tag ' + (c.tone === 'good' ? 'is-ok' : (c.tone === 'warn' ? 'is-warn' : 'is-no')), text: 'اختيارك' }));
       opts.appendChild(label);
     });
     fs.appendChild(opts);

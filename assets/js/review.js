@@ -26,7 +26,12 @@
   function load() {
     try {
       var o = JSON.parse(window.localStorage.getItem(KEY));
-      return o && typeof o === 'object' ? o : {};
+      if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+      Object.keys(o).forEach(function (k) {
+        var c = o[k];
+        if (!c || typeof c.box !== 'number' || typeof c.due !== 'number' || c.box < 0 || c.box > 5 || !isFinite(c.due)) delete o[k];
+      });
+      return o;
     } catch (e) { return {}; }
   }
   function save() {
@@ -93,7 +98,7 @@
     stage.appendChild(grid);
 
     if (queue.length) {
-      stage.appendChild(el('p', { text: 'في مراجعة اليوم ' + queue.length + ' سؤالًا' + (s.due ? ' (منها ' + Math.min(s.due, queue.length) + ' مستحقة)' : ' جديدة') + '. الأسئلة التي تخطئ فيها تعود إليك في الجلسة نفسها مرة واحدة، ثم تتباعد مواعيدها كلما أصبت.' }));
+      stage.appendChild(el('p', { text: 'في مراجعة اليوم ' + queue.length + (queue.length === 1 ? ' سؤال' : queue.length === 2 ? ' سؤالان' : queue.length <= 10 ? ' أسئلة' : ' سؤالًا') + (s.due ? ' (منها ' + Math.min(s.due, queue.length) + ' مستحقة)' : ' جديدة') + '. الأسئلة التي تخطئ فيها تعود إليك في الجلسة نفسها مرة واحدة، ثم تتباعد مواعيدها كلما أصبت.' }));
       var btn = el('button', { type: 'button', class: 'btn btn-primary', id: 'rv-start', text: 'ابدأ المراجعة' });
       btn.addEventListener('click', function () { startSession(queue); });
       stage.appendChild(el('div', { class: 'sim-actions' }, [btn]));
@@ -101,7 +106,7 @@
       var days = s.next === null ? null : s.next - today();
       stage.appendChild(el('p', { class: 'rv-done', text: s.next === null
         ? 'أتممت كل الأسئلة.'
-        : 'لا توجد أسئلة مستحقة الآن. ' + (days === 1 ? 'موعد المراجعة التالية غدًا.' : 'موعد المراجعة التالية بعد ' + days + ' أيام.') }));
+        : 'لا توجد أسئلة مستحقة الآن. ' + (days === 1 ? 'موعد المراجعة التالية غدًا.' : 'موعد المراجعة التالية بعد ' + days + (days === 2 ? ' يومين' : days <= 10 ? ' أيام' : ' يومًا') + '.') }));
     }
 
     var reset = el('button', { type: 'button', class: 'btn btn-outline rv-reset', text: 'مسح سجل المراجعة' });
@@ -134,6 +139,7 @@
     ])]));
     var body = el('div', { class: 'fq-body' });
     if (q.scenario) body.appendChild(el('div', { class: 'sim-scene fq-scene', id: 'rv-scenario' }, [el('p', { text: 'الموقف: ' + q.scenario, style: 'margin:0' })]));
+    if (q.hasChart && window.FQ_buildChartFigure) body.appendChild(window.FQ_buildChartFigure(q, el));
     var fs = el('fieldset', q.scenario ? { class: 'fq-fieldset', 'aria-describedby': 'rv-scenario' } : { class: 'fq-fieldset' });
     fs.appendChild(el('legend', { class: 'fq-question', text: q.question, 'data-focus': '1' }));
     var opts = el('div', { class: 'fq-options' });
@@ -194,7 +200,7 @@
         fb.appendChild(el('p', { class: 'fq-why-wrong' }, [el('strong', { text: 'لماذا لا يدعم نص السؤال اختيارك: ' }), document.createTextNode(q.wrongReasons[session.selected])]));
       }
       var c = store[q.id];
-      fb.appendChild(el('p', { class: 'rv-next-due', text: c.due <= today() ? 'ستعود إليك هذه المسألة اليوم.' : (c.due - today() === 1 ? 'تعود إليك غدًا.' : 'تعود إليك بعد ' + (c.due - today()) + ' أيام.') }));
+      fb.appendChild(el('p', { class: 'rv-next-due', text: c.due <= today() ? 'ستعود إليك هذه المسألة اليوم.' : (c.due - today() === 1 ? 'تعود إليك غدًا.' : 'تعود إليك بعد ' + (c.due - today()) + ((c.due - today()) === 2 ? ' يومين' : (c.due - today()) <= 10 ? ' أيام' : ' يومًا') + '.') }));
       fb.appendChild(el('p', { class: 'fq-review-row' }, [el('a', { class: 'fq-review-link', href: q.reviewHref, text: q.reviewLabel })]));
       body.appendChild(fb);
       var last = session.i === session.queue.length - 1;

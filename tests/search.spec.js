@@ -70,6 +70,26 @@ test.describe('تلميحات المصطلحات', () => {
     await expect(page.locator('#gl-pop')).toBeHidden();
   });
 
+  test('فتح التلميح بلوحة المفاتيح ينقل التركيز إلى النافذة، وTab التالي إلى رابط القاموس', async ({ page }) => {
+    await page.goto('/lessons/01.html');
+    const first = page.locator('.gl-tip').first();
+    await first.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#gl-pop')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.gl-pop-link')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#gl-pop')).toBeHidden();      // خرج التركيز فأُغلقت
+  });
+
+  test('الدروس لا تحمّل فهرس البحث الكامل', async ({ page }) => {
+    const loaded = [];
+    page.on('request', (r) => { if (/search-index\.js/.test(r.url())) loaded.push(r.url()); });
+    await page.goto('/lessons/01.html');
+    await expect(page.locator('.gl-tip').first()).toBeVisible();
+    expect(loaded).toHaveLength(0);
+  });
+
   test('لا تلميحات داخل العناوين والروابط', async ({ page }) => {
     for (const p of ['/lessons/01.html', '/lessons/02.html', '/lessons/04.html']) {
       await page.goto(p);

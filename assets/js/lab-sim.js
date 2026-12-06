@@ -131,7 +131,7 @@
   /* ---------- النقرات (عملية بواسون) ---------- */
   function scheduleClick() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (!st || document.hidden) return;
+    if (!st || st.done || document.hidden) return;
     var rate = rateAt(st.x, st.y);
     var wait = -Math.log(1 - Math.random()) / rate * 1000;
     timer = setTimeout(onClick, wait);
@@ -172,7 +172,7 @@
 
   /* ---------- القراءة المعروضة ---------- */
   function tickReading() {
-    if (!st) return;
+    if (!st || document.hidden) return;
     var now = Date.now();
     while (clicks.length && now - clicks[0] > WINDOW_MS) clicks.shift();
     var cps = clicks.length / (WINDOW_MS / 1000);
@@ -338,7 +338,7 @@
       ? 'أداء ممتاز. المسح المنتظم هو سر قلّة الخطوات.'
       : 'جرّب مسحًا منتظمًا في صفوف متوازية، فهو يغطي الموقع بخطوات أقل.';
     el.feedback.textContent = 'وجدت ' + (st.sources.length > 1 ? 'المصدرين' : 'المصدر') +
-      ' في ' + st.steps + ' خطوة وبـ ' + st.misses + ' إعلانات خاطئة. تقييمك ' + stars(n) + '. ' + tip;
+      ' في ' + st.steps + ' خطوة ' + (st.misses === 0 ? 'ودون إعلانات خاطئة' : 'وبـ ' + (st.misses === 1 ? 'إعلان خاطئ واحد' : st.misses === 2 ? 'إعلانين خاطئين' : st.misses + (st.misses <= 10 ? ' إعلانات خاطئة' : ' إعلانًا خاطئًا'))) + '. تقييمك ' + stars(n) + '. ' + tip;
     el.live.textContent = el.feedback.textContent;
     render();
   }
