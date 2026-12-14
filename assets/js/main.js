@@ -381,19 +381,63 @@
     var pairs = tocLinks.map(function (a) {
       return { a: a, sec: document.getElementById(a.getAttribute('href').slice(1)) };
     }).filter(function (p) { return p.sec; });
+    var mobileLinksByHref = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.toc-mobile .toc a'), function (a) {
+      mobileLinksByHref[a.getAttribute('href')] = a;
+    });
+
+    var pinned = null;
+    var pinnedUntil = 0;
+    function setPinned(pair) {
+      pinned = pair;
+      pinnedUntil = Date.now() + 1000;
+      update();
+    }
+    tocLinks.forEach(function (a, idx) {
+      a.addEventListener('click', function () {
+        var href = a.getAttribute('href');
+        var found = pairs.find(function (p) { return p.a === a || p.a.getAttribute('href') === href; });
+        if (found) setPinned(found);
+      });
+    });
+    if (tocMobile) {
+      tocMobile.addEventListener('click', function (e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        var found = pairs.find(function (p) { return p.a.getAttribute('href') === href; });
+        if (found) setPinned(found);
+      });
+    }
 
     var ticking = false;
     function update() {
       ticking = false;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       var current = pairs[0];
       for (var i = 0; i < pairs.length; i++) {
         if (pairs[i].sec.getBoundingClientRect().top <= 140) current = pairs[i];
       }
-      // في أسفل الصفحة يُحدَّد القسم الأخير
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      // في أسفل الصفحة يُحدَّد القسم الأخير ما لم يكن المستخدم قد نقر على قسم ظاهر قرب القاع
+      if (atBottom) {
         current = pairs[pairs.length - 1];
       }
-      pairs.forEach(function (p) { p.a.classList.toggle('is-active', p === current); });
+      if (pinned) {
+        var rect = pinned.sec.getBoundingClientRect();
+        var keepForAnim = Date.now() < pinnedUntil;
+        var keepAtBottom = atBottom && rect.top >= 0 && rect.top < window.innerHeight;
+        if (keepForAnim || keepAtBottom) {
+          current = pinned;
+        } else {
+          pinned = null;
+        }
+      }
+      pairs.forEach(function (p) {
+        var active = p === current;
+        p.a.classList.toggle('is-active', active);
+        var ma = mobileLinksByHref[p.a.getAttribute('href')];
+        if (ma) ma.classList.toggle('is-active', active);
+      });
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }

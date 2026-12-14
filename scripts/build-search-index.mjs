@@ -60,21 +60,59 @@ function body(html) {
   return m ? m[0] : html;
 }
 
-// يقسم المحتوى عند كل h2/h3 له معرّف (أو يقع داخل قسم له معرّف)
+// يقسم المحتوى عند كل h2/h3 له معرّف (أو يقع داخل حاوية لها معرّف)
 function sections(html) {
   const main = body(html);
-  const re = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g;
+  const clean = main
+    .replace(/<!--[\s\S]*?-->/g, (s) => ' '.repeat(s.length))
+    .replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, (s) => ' '.repeat(s.length));
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const tagRe = /<\/?([a-zA-Z0-9]+)([^>]*)>/g;
+  const stack = [];
   const heads = [];
   let m;
-  while ((m = re.exec(main))) {
-    const idm = m[2].match(/\sid="([^"]+)"/);
-    let id = idm ? idm[1] : null;
-    if (id && id.endsWith('-h') && new RegExp('\\sid="' + id.slice(0, -2) + '"').test(main)) id = id.slice(0, -2);
-    heads.push({ level: +m[1], id, title: text(m[3]), start: m.index, end: re.lastIndex });
+  while ((m = tagRe.exec(clean))) {
+    const full = m[0];
+    const tag = m[1].toLowerCase();
+    const attrs = m[2];
+    if (full.startsWith('</')) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      }
+      continue;
+    }
+    const idm = attrs.match(/\sid="([^"]+)"/);
+    const ownId = idm ? idm[1] : null;
+    if (tag === 'h2' || tag === 'h3') {
+      const endTag = clean.indexOf('</' + tag + '>', tagRe.lastIndex);
+      if (endTag !== -1) {
+        let id = ownId;
+        if (id && id.endsWith('-h') && new RegExp('\\sid="' + id.slice(0, -2) + '"').test(main)) id = id.slice(0, -2);
+        if (!id) {
+          for (let i = stack.length - 1; i >= 0; i--) {
+            if (stack[i].id && stack[i].tag !== 'main' && stack[i].tag !== 'body') {
+              id = stack[i].id;
+              break;
+            }
+          }
+        }
+        heads.push({
+          level: +tag[1],
+          id,
+          hasOwnId: Boolean(ownId),
+          title: text(main.slice(tagRe.lastIndex, endTag)),
+          start: m.index,
+          end: endTag + 5
+        });
+      }
+    }
+    if (!full.endsWith('/>') && !voidTags.has(tag)) {
+      stack.push({ tag, id: ownId });
+    }
   }
   return heads.map((h, i) => {
     const stop = i + 1 < heads.length ? heads[i + 1].start : main.length;
-    return { id: h.id, title: h.title, text: text(main.slice(h.end, stop)) };
+    return { id: h.id, hasOwnId: h.hasOwnId, title: h.title, text: text(main.slice(h.end, stop)) };
   });
 }
 
@@ -105,7 +143,7 @@ export function build() {
       }
       continue;
     }
-    const secs = sections(html).filter((s) => s.text.length > 25 || s.id);
+    const secs = sections(html).filter((s) => s.text.length > 25 || s.hasOwnId);
     const intro = text((body(html).match(/<h1[\s\S]*?(?=<h[23])/) || [''])[0]);
     entries.push({ p: pg.file, a: '', g: pg.group, t: title, x: intro.slice(0, 500) });
     for (const s of secs) entries.push({ p: pg.file, a: s.id || '', g: pg.group, t: s.title, x: s.text.slice(0, 1200) });
