@@ -1525,6 +1525,22 @@
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
+.range-unverified {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 24px;
+  color: var(--navy);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.range-unverified:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
 .range-track {
   position: relative;
   height: 22px;

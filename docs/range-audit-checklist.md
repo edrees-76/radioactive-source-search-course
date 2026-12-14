@@ -8,14 +8,14 @@
 | الجهاز | رقم مخطط المصدر | ما يذكره مرجع الدورة | الرابط (من صفحات الموقع) | الصفحة | التحقق |
 |---|---|---|---|---|---|
 | PACKEYE | ~Background – 26 µSv/h | جهاز بحث عالي الحساسية (NBR: >3000–5000 cps/µSv/h)، وليس مقياس جرعة عالي المدى | htds.fr (نشرة PackEye ص1) / Thermo Fisher | | ☐ |
-| Radiagem 2000 + SG-2R | 0.01 – 25 µSv/h | دليل Radiagem 2000: SG-2R معدل الجرعة 0–50 mSv/h (ونطاق العد 0–90 kcps) — الوحدة mSv/h مؤكدة من المختص | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 12 | ✅ |
+| Radiagem 2000 + SG-2R | 0.01 – 25 µSv/h (صف مجمّع في مخطط المصدر) | نشرة Mirion الرسمية (`sg-2r-data-sheet.pdf` ص2): `SG-2R` يقيس `0–50 µSv/h` (`0–5 mR/h`؛ `0–90 kc/s`). دليل Radiagem 2000 (`03d` ص12 من الملف / ص11 المطبوعة) يذكر `0–50 mSv/h`؛ توجد مخالفة بين قيمة الدليل ونشرة المصنّع؛ يلزم الرجوع إلى مؤلف الدليل أو تصحيح رسمي قبل اعتماد القيمة. (ملاحظة: لا يُخلط نطاق `SG-2R` مع `Radiagem 2000` أو `Inspector 1000`). | `assets/refs/03d-radiagem-2000-guide-public.pdf` ونشرة Mirion `sg-2r-data-sheet.pdf` | 12 (دليل)، 2 (Mirion) | ✅ |
 | Inspector 1000 | (ضمن الصف نفسه) | أنبوب GM في القاعدة: 0.01 µSv/h – 10 mSv/h | `assets/refs/inspector-1000-guide.pdf` | 11 | ☐ |
-| RadEye | 0.01 – 250 µSv/h | RadEye G/G-10: من 0.5 µSv/h حتى 100 mSv/h | Thermo Fisher (RadEye) | | ☐ |
-| RadEye-ER | 0.01 µSv/h – 100 mSv/h | PRD-ER / SPRD-ER: من الخلفية حتى 100 mSv/h (أو 10 Sv/h في بعض الطرازات) | Laurus Systems (`db-066e_revf_radeyeprd-er.pdf`، ص18 وص20) | 18، 20 | ☐ |
+| RadEye | 0.01 – 250 µSv/h | يطابق طراز `RadEye PRD` (`0.01 µSv/h – 250 µSv/h`)؛ وليس `RadEye G/G-10` (`0.5 µSv/h – 100 mSv/h`) | Thermo Scientific (`RadEye PRD`) | | ✅ |
+| RadEye-ER | 0.01 µSv/h – 100 mSv/h | يطابق طراز `RadEye PRD-ER`: `0.01 µSv/h – 100 mSv/h` (`1 µrem/h – 10 rem/h`) | Laurus Systems (`db-066e_revf_radeyeprd-er.pdf`، ص105 [11-1] وص13 [1-3]) | 105، 13 | ✅ |
 | Model 19A | 0.05 – 5 µSv/h | يطابق دليل Ludlum | ludlums.com (Model 19A) | | ☐ |
-| Radiagem 2000 (الوحدة الأساسية) | 0.1 µSv/h – 100 mSv/h | الحد الأعلى 100 mSv/h مؤكد؛ الحد الأدنى غير مذكور في الدليل | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 5 | ☐ |
+| Radiagem 2000 (الوحدة الأساسية) | 0.1 µSv/h – 100 mSv/h | الحد الأعلى `100 mSv/h` مؤكد في الدليل (`03d` ص5 من الملف / ص3 المطبوعة) الذي لا يذكر الحد الأدنى؛ لم تتوفر نشرة مصنع مباشرة (ملخصات المواصفات تذكر `0.01 µSv/h – 100 mSv/h` وIEC `0.3 µSv/h – 100 mSv/h` — غير محسوم). | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 5 | ☐ |
 | Model 9-4 | 2 µSv/h – 500 mSv/h | يطابق دليل Ludlum | ludlums.com (Model 9-4) | | ☐ |
-| TELE-STTC | 0.3 µSv/h – 10 Sv/h | يطابق الدليل: 0.3 µSv/h – 10 Sv/h | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 15 | ☐ |
+| TELE-STTC | 0.3 µSv/h – 10 Sv/h | نطاق دليل الدورة موثق: `0.3 µSv/h – 10 Sv/h` (`03d` ص15 من الملف / ص14 المطبوعة)؛ مطابقة نشرة المصنّع غير متحققة مباشرة لعدم توفر PDF مباشر من Mirion (ملخصات المواصفات تذكر `0.1 µSv/h` ذاتيًا و`0.3`/`0.7 µSv/h` IEC حتى `10 Sv/h`). | `assets/refs/03d-radiagem-2000-guide-public.pdf` | 15 | ☐ |
 
 ## روابط أخرى فيها `#page=` ولا يتحقق منها فحص الروابط الآلي
 - DOE-HDBK-1131-2007، `#page=58`: افتح الملف وتأكد أن الصفحة 58 في عارض PDF هي المقصودة بالاستشهاد.
