@@ -1,7 +1,7 @@
 // إعدادات Playwright للفحوص الآلية. التشغيل: npm test
 const { defineConfig } = require('@playwright/test');
 
-const PORT = 4173;
+const PORT = Number(process.env.PW_PORT || 4173);
 const isCI = !!process.env.CI;
 
 // WebGL بالمعالج (SwiftShader) حتى تعمل النماذج ثلاثية الأبعاد في الخوادم بلا كرت شاشة
@@ -31,7 +31,7 @@ module.exports = defineConfig({
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search)\.spec\.js/,
+      testMatch: /(pages|lesson1-quantities|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
     // الجوال: كل الصفحات + تكبير الصور
