@@ -837,14 +837,24 @@
 
     Array.prototype.forEach.call(stage.querySelectorAll("[data-unit-id]"), function (b) {
       b.addEventListener("click", function () {
+        var wasFocused = document.activeElement === b;
         state.unitId = b.dataset.unitId;
         renderGenericView();
+        if (wasFocused) {
+          var targetBtn = stage.querySelector('[data-unit-id="' + state.unitId + '"]');
+          if (targetBtn) targetBtn.focus();
+        }
       });
     });
     Array.prototype.forEach.call(stage.querySelectorAll("[data-ctoggle]"), function (b) {
       b.addEventListener("click", function () {
+        var wasFocused = document.activeElement === b;
         state.countToggle = b.dataset.ctoggle;
         renderGenericView();
+        if (wasFocused) {
+          var targetBtn = stage.querySelector('[data-ctoggle="' + state.countToggle + '"]');
+          if (targetBtn) targetBtn.focus();
+        }
       });
     });
     Array.prototype.forEach.call(stage.querySelectorAll("[data-qopt]"), function (b) {

@@ -110,7 +110,24 @@ ul, ol { padding-inline-start: 1.4em; margin: 0 0 1em; }
 li { margin-bottom: .35em; }
 strong { font-weight: 700; color: var(--navy); }
 
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+  border-radius: 4px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible,
+.summary-box :focus-visible,
+.splash-v2 :focus-visible,
+.gl-pop :focus-visible,
+.iz-overlay :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--navy);
+}
 
 [hidden] { display: none !important; }
 .sr-only {

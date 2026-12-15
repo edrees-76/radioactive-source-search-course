@@ -878,8 +878,9 @@
   border-bottom-color: var(--yellow);
 }
 .qd-trigger:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .qd-box {
@@ -925,8 +926,9 @@
   color: #fff;
 }
 .qd-glossary-link:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 /* ==========================================================

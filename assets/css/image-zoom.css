@@ -34,11 +34,16 @@
 .iz-btn svg { width: 20px; height: 20px; flex: none; }
 .iz-btn.iz-compact { padding: 0; width: 44px; }
 .iz-btn.iz-compact .iz-btn-text { display: none; }
-.iz-btn:focus-visible,
+.iz-btn:focus-visible {
+  outline: 3px solid var(--navy, #0A2E3B);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
 .iz-overlay button:focus-visible,
 .iz-stage:focus-visible {
   outline: 3px solid var(--yellow, #F4C21B);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--navy, #0A2E3B);
 }
 
 /* الحاسوب: يظهر الزر عند تمرير المؤشر أو التركيز؛ اللمس: ظاهر دائمًا */

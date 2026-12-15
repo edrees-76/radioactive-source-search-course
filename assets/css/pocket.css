@@ -27,9 +27,9 @@
 .pk-phone-row { display: flex; gap: .6rem; flex-wrap: wrap; }
 .pk-phone-row input {
   flex: 1 1 12rem; min-height: 48px; padding: .4rem .8rem; font: inherit; font-size: 1.15rem;
-  border: 2px solid var(--petrol-light); border-radius: 10px; text-align: end;
+  border: 2px solid var(--petrol); border-radius: 10px; text-align: end;
 }
-.pk-phone-row input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--petrol); }
+.pk-phone-row input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-color: var(--petrol); }
 .pk-phone-msg { min-height: 1.6em; margin: .4rem 0 0; color: var(--ink-soft); font-size: 1rem; }
 
 .pocket-actions { display: flex; flex-wrap: wrap; gap: .75rem; }

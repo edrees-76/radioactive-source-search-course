@@ -170,7 +170,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   transition: background-color .15s;
 }
 .btn-doc:hover, .btn-doc:focus-visible { background: var(--navy); color: #fff; }
-.btn-doc:focus-visible { outline: 3px solid var(--petrol-light); outline-offset: 2px; }
+.btn-doc:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 .device-note {
   margin: auto 0 0; padding: .5rem .75rem; font-size: .9rem; line-height: 1.6;
   background: var(--ivory); border-radius: 8px; color: var(--ink-soft);

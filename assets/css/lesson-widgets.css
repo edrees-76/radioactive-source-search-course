@@ -1522,8 +1522,9 @@
   text-underline-offset: 2px;
 }
 .range-warn:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 .range-unverified {
   display: inline-flex;
@@ -1538,8 +1539,9 @@
   text-underline-offset: 2px;
 }
 .range-unverified:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 .range-track {
   position: relative;
@@ -1671,8 +1673,9 @@
 .risk-q-btn:focus-visible,
 .tm-scenario-btn:focus-visible,
 .tm-device-btn:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
