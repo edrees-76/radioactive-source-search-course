@@ -85,9 +85,21 @@ test('lesson 2: open 3D panel and detector reader are accessible', async ({ page
   await btn.click();
   const panel = page.locator('#radeye-3d-panel');
   await expect(panel.locator('[data-device-3d-stage] canvas')).toBeVisible({ timeout: 30_000 });
-  // قائمة الأجزاء متاحة لقارئ الشاشة، والتسميات المرئية مخفية عنه
+  // الأزرار الثابتة متاحة بلوحة المفاتيح، والنقاط لها أسماء بلا تكرار في ترتيب Tab.
   await expect(panel.locator('[data-device-3d-fallback]')).toHaveClass(/sr-only/);
-  await expect(panel.locator('[data-device-3d-stage] .device-3d-pin').first()).toHaveAttribute('aria-hidden', 'true');
+  const pin = panel.locator('.insp-point:visible').first();
+  await expect(pin).toHaveAccessibleName('الشاشة');
+  await expect(pin).toHaveAttribute('tabindex', '-1');
+  const labels = panel.locator('[data-device-3d-labels-toggle]');
+  await labels.click();
+  await expect(panel.locator('.insp-point:visible, .device-3d-leaders line:visible, .device-3d-leaders circle:visible')).toHaveCount(0);
+  const rear = panel.locator('[data-part="battery"]');
+  await rear.press('Enter');
+  await expect(rear).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('.device-3d-leaders')).toBeHidden();
+  await labels.click();
+  await expect(pin).toHaveAccessibleName('غطاء البطارية');
+  await expect(panel.locator('.device-3d-leaders line:visible')).toHaveCount(1);
   await expectNoAxeViolations(page, 'open 3D panel');
 
   // اقرأ شاشة الكاشف: اختيار جهاز آخر
