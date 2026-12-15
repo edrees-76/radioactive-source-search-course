@@ -75,7 +75,7 @@
 | `lab-sim.js` | `tools.html` | محاكي «البحث بالعدّاد»: شبكة ومصدر مخفي وقراءة بواسون ونقرات صوتية |
 | `lab-calc.js` | `tools.html` | حاسبتا المسافة والزمن والحجب، واضمحلال النشاط الإشعاعي |
 | `two-accounts.js` | `lessons/05.html` | النشاط الاختياري «روايتان مختلفتان» |
-| `quiz-bank.js` | `quiz.html` | بنك أسئلة الاختبار الختامي (`window.FQ_BANK`) |
+| `quiz-bank.js` | `quiz.html` و`review.html` | بنك أسئلة الاختبار الختامي (`window.FQ_BANK`) |
 | `quiz.js` | `quiz.html` | منطق الاختبار الختامي: السحب العشوائي، وخلط الخيارات، والنتيجة |
 | `glossary.js` | `glossary.html` | تصفية قاموس المصطلحات المصوّر |
 | `image-zoom.js` | الدروس 01–05 و`glossary.html` (`defer`) | تكبير الصور بملء الشاشة: يضيف زر «تكبير» فوق كل صورة أو رسم داخل `figure` (بتنسيق `assets/css/image-zoom.css`)، ويفتح عارضًا بزر إغلاق كبير وتكبير حتى 4× وزر الرجوع. يستثني الشعارات والصور الزخرفية (`alt` فارغ)، ولا يُنسخ من الرسوم المضمّنة إلا ما كان داخل `.exposure-card` أو `.gl-figure` أو `.lesson-media-figure` أو `[data-zoomable]`؛ ولاستبعاد صورة أضف `data-no-zoom` |
@@ -90,7 +90,7 @@
 | `sab100-3d-model.js` | `lessons/02.html` عبر `import()` من المحمّل | نموذج مجس SAB-100 |
 | `tele-sttc-3d-model.js` | `lessons/02.html` عبر `import()` من المحمّل | نموذج مجس Tele-STTC |
 
-لا تحمّل صفحة `index.html` أي ملف JavaScript، ولا تحمّل `home.html` و`help.html` و`references.html` سوى `main.js`. ويسجّل `main.js` عامل الخدمة `sw.js`.
+لا تحمّل صفحة `index.html` أي ملف JavaScript خارجي، وتكتفي بسكربت مضمّن قصير لتسجيل عامل الخدمة `sw.js`؛ ولا تحمّل `home.html` و`help.html` و`references.html` سوى `main.js` الذي يسجّل `sw.js`.
 
 ### ملفات التنسيق
 
