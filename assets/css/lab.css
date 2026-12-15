@@ -109,3 +109,101 @@
 @media print {
   .lab-pad, .lab-actions, .lab-levels { display: none !important; }
 }
+
+/* المعمل ضمن قالب الدروس */
+.lab-dial { display:none }
+@media screen {
+  .lab-reader .lesson-head {
+    background:radial-gradient(ellipse 40% 150% at 23% 90%,#155c65,transparent),#092e3c;
+    padding-block:1.1rem 1.3rem;
+  }
+  .lab-reader .lesson-head::after {
+    inset:0; width:auto; height:auto;
+    background-image:linear-gradient(#d5f8f712 1px,transparent 1px),linear-gradient(90deg,#d5f8f712 1px,transparent 1px);
+    background-size:25px 25px; mask-image:linear-gradient(90deg,#000,transparent 73%);
+  }
+  .lab-reader .lab-dial {
+    display:block; position:absolute; left:max(4%,calc(50% - 32rem)); top:50%; transform:translateY(-50%);
+    width:38%; height:87%; pointer-events:none;
+  }
+  .lab-reader .breadcrumb {margin-bottom:.6rem}
+  .lab-reader .lesson-layout {padding-top:1.4rem}
+  .lab-reader .lesson-body {min-width:0; width:100%}
+  .lab-reader .box-warn {
+    margin:0; padding:.85rem 1.1rem; background:#fff6dd; border:1px solid #ead69e;
+    border-inline-start:5px solid #e5aa21; border-radius:12px; line-height:1.65;
+  }
+  .lab-reader .box-label {display:flex; align-items:center; gap:.5rem; margin:0 0 .2rem; color:#785000}
+  .lab-reader .box-warn p:last-child {margin:0}
+  .lab-more {margin:.55rem 0 1.4rem; padding:0; background:none; font-size:.94rem}
+  .lab-reader .lesson-body > section > p {line-height:1.75}
+  .lab-reader .lesson-body > section[id] > h2 {margin-bottom:.45rem}
+  .lab, .lab-form {
+    border:1px solid #c8dbd9; border-radius:16px; background:white;
+    box-shadow:0 5px 20px #0a2e3b0b; padding:clamp(.9rem,2vw,1.5rem);
+    container-type:inline-size;
+  }
+  .lab-levels {display:grid; grid-template-columns:repeat(3,1fr); gap:.35rem; background:#eaf3f2; border-radius:12px; padding:.3rem}
+  .lab-level {background:none; border:0; padding:.45rem .35rem; line-height:1.45; text-wrap:balance; border-radius:8px}
+  .lab-level:hover {background:#fff}
+  .lab-level[aria-pressed=true] {box-shadow:0 2px 6px #09383d22}
+  .lab-level-desc {font-size:.97rem}
+  .lab-main {grid-template-columns:1fr; align-items:start; gap:1rem}
+  .lab-grid {max-width:23rem}
+  .lab-stage,.lab-panel,.lab-field,.lab-unit-row {min-width:0}
+  .lab-display {display:flex; flex-direction:column-reverse; gap:.85rem; background:#092e3c; padding:1rem; border-radius:12px}
+  .lab-reading-num {color:#ffd151}
+  .lab-reading-unit {color:#e4f8f8}
+  .lab-meter {border:1px solid #89b9b9; background:#26515d; height:.9rem}
+  .lab-stats > div {background:#f0f7f6; border-color:#dceae9}
+  .lab-stats dd {font-size:1.12rem; font-variant-numeric:tabular-nums}
+  .lab-actions {display:grid; grid-template-columns:1fr 1fr}
+  .lab-actions .btn {padding:.55rem .3rem; font-size:1rem; min-height:46px}
+  #lab-declare {grid-column:1/-1; background:#ffcf38; color:var(--navy); border-color:transparent}
+  #lab-declare:hover {background:#efb41d}
+  #lab-sound[aria-pressed=true] {background:var(--petrol);color:white}
+  .lab-feedback {min-height:0; line-height:1.65; margin:0}
+  .lab-help {border-top:1px solid var(--line); padding-top:1rem; margin-bottom:0}
+  .lab-fields {grid-template-columns:minmax(0,1fr); gap:1rem; align-items:end}
+  .lab-field label {line-height:1.6; margin-bottom:.45rem}
+  .lab-field input {font-variant-numeric:tabular-nums; direction:ltr; text-align:right}
+  .lab-unit-row select {min-width:0}
+  .lab-result {margin-top:1.4rem; padding:1rem; line-height:1.75; overflow-wrap:anywhere}
+  .lab-result:not(.is-error) {background:#e5f3f1; border-color:var(--petrol)}
+  .lab-result strong {color:var(--navy)}
+  .lab-result bdi {display:inline-block; max-width:100%; overflow-wrap:anywhere; font-weight:700}
+  .lab-gain {padding-top:.65rem; border-top:1px solid #b7d5d1}
+  .lab-note {padding-inline-start:1rem; border-inline-start:3px solid #ccdddc}
+}
+@container (min-width: 35rem) {
+  .lab-main {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lab-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width: 42rem) {
+  #calc-dose .lab-fields {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #calc-dose .lab-field {grid-column:span 3}
+  #calc-dose .lab-field:nth-child(n+5) {grid-column:span 2}
+}
+@container (max-width: 28rem) {
+  .lab-levels {grid-template-columns:1fr}
+  .lab-level {text-align:start; padding-inline:.85rem}
+  .lab-key {width:2.85rem; height:2.85rem}
+  .lab-pad {grid-template-columns:repeat(3,2.85rem); gap:.25rem}
+  .lab-actions .btn {font-size:.92rem}
+}
+@media screen and (max-width:760px) {
+  .lab-reader .lab-dial {left:1%; width:40%}
+  .lab-reader .lesson-head h1 {width:62%; font-size:clamp(1.25rem,4.85vw,2rem)}
+  .lab-reader .lesson-layout {padding-top:1rem}
+  .lab-reader .box-warn {padding:.75rem .85rem}
+  .lab-reader .box-label svg {width:21px; height:21px}
+}
+@container (max-width:34.999rem) {
+  .lab-panel {display:contents}
+  .lab-display {order:-1; flex-direction:row-reverse; align-items:center; padding:.7rem .85rem; gap:.75rem}
+  .lab-reading {gap:.4rem}
+  .lab-reading-num {font-size:1.95rem}
+  .lab-reading-unit {font-size:.87rem}
+  .lab-meter {flex:1 0 20%}
+  .lab-main {gap:.75rem}
+}
