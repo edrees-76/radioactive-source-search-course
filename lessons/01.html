@@ -47,8 +47,10 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" class="lesson-reader">
+  <div class="reading-position" aria-hidden="true"></div>
   <div class="lesson-head">
+    <img class="lesson-banner-photo" width="1140" height="760" src="../assets/img/lessons/lesson-01-field.jpg" alt="" fetchpriority="high">
     <div class="container">
       <p class="breadcrumb"><a href="../home.html">الرئيسية</a> / الدروس</p>
       <span class="badge">الدرس 1 من 5</span>
@@ -60,7 +62,7 @@
       <nav class="toc"><p class="toc-title">في هذا الدرس</p><ol><li><a href="#orphan">ما المصدر اليتيم؟</a></li><li><a href="#radiation-types">أنواع الإشعاع والمصدر</a></li><li><a href="#units">ماذا تقيس هذه الوحدة؟</a></li><li><a href="#quantities-visual">مراحل وكميات في تقييم الإشعاع</a></li><li><a href="#how-orphan">كيف يصبح المصدر يتيمًا؟</a></li><li><a href="#where">أين قد توجد المصادر المهجورة؟</a></li><li><a href="#uses">أين تُستخدم المصادر المشعة، وما خطورتها؟</a></li><li><a href="#danger">لماذا يشكّل خطرًا؟</a></li><li><a href="#signs">كيف تتعرّف على العلامات؟</a></li><li><a href="#risk-estimates">كيف نقرأ تقديرات المخاطر؟</a></li><li><a href="#summary">خلاصة للمراجعة</a></li></ol></nav>
     </aside>
     <article class="lesson-body">
-      <div class="box box-goal"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>هدف الدرس</span></div><p>أن تعرف ما المصدر المشع اليتيم، وأين قد يوجد، ولماذا يجب إعادته إلى الرقابة، وكيف تتعرّف على علاماته.</p></div>
+      <div class="box box-goal"><div class="box-label"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4A13 13 0 1 0 28 13M18 10a7 7 0 1 0 4 4"/><circle cx="15" cy="17" r="1.5"/><path d="m15 17 9-9m-2 2V6l5-5v4h4l-5 5z"/></svg><span>هدف الدرس</span></div><p>أن تعرف ما المصدر المشع اليتيم، وأين قد يوجد، ولماذا يجب إعادته إلى الرقابة، وكيف تتعرّف على علاماته.</p></div>
       <details class="toc-mobile">
         <summary>فهرس الدرس <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <nav class="toc" aria-label="فهرس الدرس"><ol><li><a href="#orphan">ما المصدر اليتيم؟</a></li><li><a href="#radiation-types">أنواع الإشعاع والمصدر</a></li><li><a href="#units">ماذا تقيس هذه الوحدة؟</a></li><li><a href="#quantities-visual">مراحل وكميات في تقييم الإشعاع</a></li><li><a href="#how-orphan">كيف يصبح المصدر يتيمًا؟</a></li><li><a href="#where">أين قد توجد المصادر المهجورة؟</a></li><li><a href="#uses">أين تُستخدم المصادر المشعة، وما خطورتها؟</a></li><li><a href="#danger">لماذا يشكّل خطرًا؟</a></li><li><a href="#signs">كيف تتعرّف على العلامات؟</a></li><li><a href="#risk-estimates">كيف نقرأ تقديرات المخاطر؟</a></li><li><a href="#summary">خلاصة للمراجعة</a></li></ol></nav>
@@ -68,7 +70,26 @@
       <section id="orphan" aria-labelledby="orphan-h"><h2 id="orphan-h">ما المصدر اليتيم؟</h2>
 <p><strong>المصدر اليتيم</strong> مصدر مشع لا يخضع للرقابة التنظيمية، سواء لم يخضع لها أصلًا، أو هُجر أو فُقد أو وُضع في غير مكانه أو سُرق أو نُقل دون ترخيص صحيح (<a href="../references.html#ref-amman-overview">عرض «نظرة عامة على البحث عن المصادر اليتيمة»، ص 2</a>).</p>
 <p>يعمل برنامج البحث والتأمين مع الدول على تحديد مكان هذه المصادر ونوعها وتأمينها، ويساعدها على بناء قدرتها الخاصة على تقييم مشكلات المصادر اليتيمة والمهجورة والمعرّضة للخطر.</p>
-<p>وتسمّي مواد الدورة ما يُبحث عنه «المواد المشعة الخارجة عن نطاق السيطرة التنظيمية». والهدف من البحث عنها تحديد مكانها وإعادتها إلى الرقابة <strong>لمنع أحداث الأمن الإشعاعي</strong>.</p></section>
+<p>وتسمّي مواد الدورة ما يُبحث عنه «المواد المشعة الخارجة عن نطاق السيطرة التنظيمية». والهدف من البحث عنها تحديد مكانها وإعادتها إلى الرقابة <strong>لمنع أحداث الأمن الإشعاعي</strong>.</p>
+<div class="orphan-photos" id="source-photos" role="group" aria-labelledby="photo-question">
+  <h3 id="photo-question">هل تكفي الصورة للحكم على أن المصدر يتيم؟</h3>
+  <p>تختلف أشكال الحاويات والعلامات الظاهرة عليها. ولا تُظهر الصورة وحدها ما إذا كان المصدر يخضع للرقابة التنظيمية.</p>
+  <div class="orphan-strip">
+    <figure>
+      <img src="../assets/img/lessons/lesson-01-cases.jpg" width="598" height="334" loading="lazy" alt="مجموعة حاويات معدنية بأحجام وأشكال متباينة على أرضية خضراء">
+      <figcaption>تنوّع أشكال الحاويات</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/lessons/lesson-01-labels.jpg" width="447" height="389" loading="lazy" alt="ملصق يحمل رمز الإشعاع على سطح معدني أحمر متآكل الطلاء">
+      <figcaption>علامة تحذير باهتة</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/lessons/lesson-01-table.png" width="587" height="855" loading="lazy" alt="قطع معدنية على طاولة تحمل ملصقات تحذيرية مختلفة">
+      <figcaption>ملصقات مختلفة</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
 <section id="radiation-types" aria-labelledby="radiation-types-h">
   <h2 id="radiation-types-h">أنواع الإشعاع المؤيّن والفرق بين الإشعاع والمصدر</h2>
   <p>تنقسم الإشعاعات المؤيّنة الشائعة إلى مجموعتين رئيسيتين: <strong>جسيمات</strong> (لها كتلة، مثل ألفا وبيتا والنيوترونات) و<strong>فوتونات</strong> (موجات كهرومغناطيسية عالية الطاقة بلا كتلة، مثل أشعة غاما والأشعة السينية).</p>
