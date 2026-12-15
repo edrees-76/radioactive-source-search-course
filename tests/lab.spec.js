@@ -178,8 +178,41 @@ test.describe('حاسبة المسافة والزمن والحجب', () => {
     await page.fill('#cd-d', '0');
     await expect(page.locator('#cd-out')).toHaveClass(/is-error/);
     await expect(page.locator('#cd-out')).toContainText('أكبر من صفر');
+    await page.fill('#cd-d0', '0');
+    await expect(page.locator('#cd-out')).toHaveClass(/is-error/);
+    await expect(page.locator('#cd-out')).toContainText('أكبر من صفر');
     await page.fill('#cd-d', '-3');
+    await page.fill('#cd-d0', '1');
     await expect(page.locator('#cd-out')).toContainText('غير سالبة');
+  });
+
+  test('الحاجب من الحديد بسُمك HVL واحد يخفّض المعدل إلى النصف', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.fill('#cd-r0', '100');
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '1');
+    await page.selectOption('#cd-nuc', 'cs137');
+    await page.selectOption('#cd-mat', 'iron');
+    await page.fill('#cd-th', '1.6');
+    await expect(page.locator('#cd-out')).toContainText('الحديد');
+    await expect(page.locator('#cd-out')).toContainText('50% من الإشعاع');
+  });
+
+  test('المدخلات المتطرفة غير المنتهية في حاسبة الجرعة تُرفض برسالة عربية ولا تُبقي أثرًا لنتيجة سابقة', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.fill('#cd-r0', '100');
+    await page.fill('#cd-d0', '1');
+    await page.fill('#cd-d', '2');
+    await page.fill('#cd-t', '60');
+    await expect(page.locator('#cd-out')).toContainText('25 µSv/h');
+
+    await page.fill('#cd-r0', '1e300');
+    await page.fill('#cd-d0', '1e10');
+    await page.fill('#cd-d', '1e-10');
+    await expect(page.locator('#cd-out')).toHaveClass(/is-error/);
+    await expect(page.locator('#cd-out')).toContainText('غير منتهٍ');
+    await expect(page.locator('#cd-out')).not.toContainText('25 µSv/h');
+    await expect(page.locator('#cd-out')).not.toContainText('معدل الجرعة عند المسافة الجديدة');
   });
 });
 
@@ -199,6 +232,28 @@ test.describe('حساب اضمحلال النشاط الإشعاعي', () => {
     await page.selectOption('#cc-u', 'y');
     await page.fill('#cc-t', '30.17');
     await expect(page.locator('#cc-out')).toContainText('50% من النشاط');
+  });
+
+  test('يضمحل الأمريسيوم-241 إلى النصف بعد 432.2 سنة وفق ICRP 107', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cc-nuc', 'am241');
+    await page.selectOption('#cc-u', 'y');
+    await page.fill('#cc-t', '432.2');
+    await expect(page.locator('#cc-out')).toContainText('50% من النشاط');
+  });
+
+  test('المدخلات المتطرفة غير المنتهية في حاسبة الاضمحلال تُرفض ولا تُبقي أثرًا لنتيجة سابقة', async ({ page }) => {
+    await openLab(page, '/tools.html');
+    await page.selectOption('#cc-nuc', 'cs137');
+    await page.selectOption('#cc-u', 'y');
+    await page.fill('#cc-t', '30.17');
+    await expect(page.locator('#cc-out')).toContainText('50% من النشاط');
+
+    await page.fill('#cc-t', '1e308');
+    await expect(page.locator('#cc-out')).toHaveClass(/is-error/);
+    await expect(page.locator('#cc-out')).toContainText('غير منتهٍ');
+    await expect(page.locator('#cc-out')).not.toContainText('50% من النشاط');
+    await expect(page.locator('#cc-out')).not.toContainText('عمر النصف:');
   });
 
   test('الإدخال السالب مرفوض', async ({ page }) => {
