@@ -45,158 +45,133 @@
     </nav>
   </div>
 </header>
-<main id="main">
-  <section class="hero-split">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <p class="hero-kicker">دورة تدريبية</p>
-        <h1>البحث وتأمين المصادر المشعة</h1>
-        <p>لتعزيز المعرفة والمهارات العملية في مجال البحث عن المصادر المشعة وتأمينها، والتعامل الآمن معها عند العثور عليها.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="lessons/01.html">ابدأ التعلّم</a>
-          <a class="btn btn-resume" id="resume-link" href="lessons/01.html" hidden>
-            <span class="resume-label">تابع من حيث توقفت</span>
-            <span class="resume-lesson" id="resume-lesson-name"></span>
-          </a>
-        </div>
-      </div>
-      <figure class="hero-media">
-        <img src="assets/img/hero-field.webp" alt="أجهزة الكشف الإشعاعي وفريق البحث الميداني" width="1200" height="896">
-        <figcaption>صورة توضيحية لأجهزة الكشف الإشعاعي والعمل الميداني</figcaption>
-      </figure>
+<main id="main" class="course-home">
+  <section class="course-hero">
+    <img class="course-field" src="assets/img/lessons/lesson-05-real-scrapyard-team.webp" alt="فريق التدريب أثناء تمرين ميداني في ساحة خردة" fetchpriority="high">
+    <div class="container">
+      <p class="course-eyebrow">دورة تدريبية تفاعلية</p>
+      <h1>البحث وتأمين المصادر المشعة</h1>
+      <p class="course-intro">من التعرّف على المصادر المشعة إلى التمرين الميداني، تعلّم كيف يعمل فريق البحث وما دورك عند الاشتباه بمصدر مشع.</p>
+      <a class="course-cta" id="resume-link" href="lessons/01.html" hidden>
+        <span><strong>تابع من حيث توقفت</strong><small id="resume-lesson-name"></small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
+      </a>
+      <a class="course-cta course-start" href="lessons/01.html">ابدأ التعلّم
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
+      </a>
     </div>
   </section>
 
-  <section class="section" id="progress-path" aria-labelledby="lessons-title">
-    <div class="container">
-      <div class="progress-head">
-        <div class="progress-title-row">
-          <h2 class="section-title" id="lessons-title">مسار التقدّم</h2>
-          <p class="progress-summary" id="progress-summary">أكملت 0 من 5 دروس</p>
+  <section id="progress-path" aria-labelledby="lessons-title">
+    <div class="course-band">
+      <div class="container">
+        <div class="course-progress">
+          <div class="course-ring" role="progressbar" id="progress-bar" aria-label="التقدّم في الدورة" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 من 5 دروس مكتملة">
+            <bdi id="progress-percent" dir="ltr">0%</bdi><span id="progress-fill" hidden></span>
+          </div>
+          <div>
+            <strong>تقدّمك في الدورة</strong>
+            <p><span id="progress-summary">أكملت 0 من 5 دروس</span> · <span id="progress-left">المتبقي 5</span></p>
+            <small class="course-save">يُحفظ تقدّمك في هذا المتصفح.</small>
+            <small id="progress-storage-error" role="alert" hidden>تعذّر حفظ التقدّم. يمكنك مواصلة التعلّم.</small>
+          </div>
         </div>
-        <div class="progress-track" role="progressbar" id="progress-bar" aria-labelledby="lessons-title" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 من 5 دروس مكتملة">
-          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
-        </div>
-        <p class="progress-note">يُحفظ تقدّمك محليًا في هذا المتصفح.</p>
-        <p class="progress-storage-error" id="progress-storage-error" role="alert" hidden>تعذّر حفظ التقدّم في هذا المتصفح؛ يمكنك متابعة تصفّح الدروس بحرية.</p>
+        <nav class="course-shortcuts" aria-label="وصول سريع">
+          <a href="tools.html" id="lab-promo-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10m-8 0v10L5 26q-1 3 2 3h18q3 0 2-3l-8-13V3"/><path d="M9 20q3-2 7 0t7 0"/><circle cx="15" cy="24.5" r="1"/><path d="M19 8h-3m3 4h-2"/></svg>
+            المعمل التفاعلي
+          </a>
+          <a href="lessons/05.html#simulation" id="sim-promo-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="3"/><path d="M13 9v9l8-4.5Zm3 14v5m-6 0h12"/></svg>
+            جرّب المحاكاة
+          </a>
+          <a href="quiz.html">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 5H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><rect x="11" y="2" width="10" height="6" rx="2"/><path d="m11 17 4 4 7-8"/></svg>
+            اختبر فهمك
+          </a>
+          <a href="glossary.html">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q10 4 2 6v20q8-2 14 2 6-4 14-2V6Q22 4 16 8v20M6 12q3-1 6 1m8 0q3-2 6-1M6 17q3-1 6 1m8 0q3-2 6-1"/></svg>
+            قاموس المصطلحات
+          </a>
+        </nav>
       </div>
-      <ol class="lesson-map" id="progress-lessons">
-        <li class="lesson-row lesson-station" data-lesson-id="01">
-          <div class="station-node" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M6 8h12M6 16h12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 9.5v-1M9.8 13.2l-.9.5M14.2 13.2l.9.5"/></svg>
-          </div>
-          <div class="station-card">
-            <span class="row-num">الدرس 1</span>
+    </div>
+    <div class="container course-path">
+      <h2 id="lessons-title">دروس الدورة</h2>
+      <ol class="course-lessons" id="progress-lessons">
+        <li class="lesson-row course-card" data-lesson-id="01">
+          <div class="course-cover"><img src="assets/img/lessons/lesson-04-radiation-protection-sign.webp" alt=""><bdi dir="ltr">01</bdi></div>
+          <div class="course-copy">
             <h3><a href="lessons/01.html">المصادر المشعة اليتيمة</a></h3>
-            <p class="station-goal">معنى المصدر اليتيم وكيف تُفقد الرقابة عليه ويشكّل خطرًا.</p>
-            <div class="station-footer">
-              <span class="lesson-status is-pending" data-lesson-status="01">
-                <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
-                <span class="status-text">لم يُحدَّد كمكتمل</span>
-              </span>
+            <p class="course-goal">معنى المصدر اليتيم وكيف تُفقد الرقابة عليه ويشكّل خطرًا.</p>
+            <div class="course-foot">
+              <span class="lesson-status is-pending" data-lesson-status="01"><span class="status-text">لم يُحدَّد كمكتمل</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
             </div>
           </div>
         </li>
-        <li class="lesson-row lesson-station" data-lesson-id="02">
-          <div class="station-node" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><rect x="8.5" y="6" width="7" height="5.5" rx="1"/><path d="M10 9.5h4"/><circle cx="12" cy="15.5" r="1.2"/><path d="M9 18h6"/></svg>
-          </div>
-          <div class="station-card">
-            <span class="row-num">الدرس 2</span>
+        <li class="lesson-row course-card" data-lesson-id="02">
+          <div class="course-cover"><img src="assets/img/hero-field.webp" alt=""><bdi dir="ltr">02</bdi></div>
+          <div class="course-copy">
             <h3><a href="lessons/02.html">الكواشف وأجهزة القياس</a></h3>
-            <p class="station-goal">فئات الأجهزة وفهم القراءة وما يمكن استنتاجه منها.</p>
-            <div class="station-footer">
-              <span class="lesson-status is-pending" data-lesson-status="02">
-                <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
-                <span class="status-text">لم يُحدَّد كمكتمل</span>
-              </span>
+            <p class="course-goal">فئات الأجهزة وفهم القراءة وما يمكن استنتاجه منها.</p>
+            <div class="course-foot">
+              <span class="lesson-status is-pending" data-lesson-status="02"><span class="status-text">لم يُحدَّد كمكتمل</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
             </div>
           </div>
         </li>
-        <li class="lesson-row lesson-station" data-lesson-id="03">
-          <div class="station-node" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M8.5 10l1.5 1.5 2.5-2.5M14 10h2.5M8.5 15l1.5 1.5 2.5-2.5M14 15h2.5"/></svg>
-          </div>
-          <div class="station-card">
-            <span class="row-num">الدرس 3</span>
+        <li class="lesson-row course-card" data-lesson-id="03">
+          <div class="course-cover"><img src="assets/img/lessons/lesson-03-team-briefing.webp" alt=""><bdi dir="ltr">03</bdi></div>
+          <div class="course-copy">
             <h3><a href="lessons/03.html">الاستعداد والتخطيط</a></h3>
-            <p class="station-goal">أدوار فريق البحث والتنسيق مع الجهات قبل بدء المهمة.</p>
-            <div class="station-footer">
-              <span class="lesson-status is-pending" data-lesson-status="03">
-                <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
-                <span class="status-text">لم يُحدَّد كمكتمل</span>
-              </span>
+            <p class="course-goal">أدوار فريق البحث والتنسيق مع الجهات قبل بدء المهمة.</p>
+            <div class="course-foot">
+              <span class="lesson-status is-pending" data-lesson-status="03"><span class="status-text">لم يُحدَّد كمكتمل</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
             </div>
           </div>
         </li>
-        <li class="lesson-row lesson-station" data-lesson-id="04">
-          <div class="station-node" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
-          </div>
-          <div class="station-card">
-            <span class="row-num">الدرس 4</span>
+        <li class="lesson-row course-card" data-lesson-id="04">
+          <div class="course-cover"><img src="assets/img/lessons/lesson-02-real-detector-closeup.webp" alt=""><bdi dir="ltr">04</bdi></div>
+          <div class="course-copy">
             <h3><a href="lessons/04.html">التعامل مع المصدر وتأمينه</a></h3>
-            <p class="station-goal">دور الفريق المختص بعد الإبلاغ في التقييم والتوثيق والتأمين.</p>
-            <div class="station-footer">
-              <span class="lesson-status is-pending" data-lesson-status="04">
-                <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
-                <span class="status-text">لم يُحدَّد كمكتمل</span>
-              </span>
+            <p class="course-goal">دور الفريق المختص بعد الإبلاغ في التقييم والتوثيق والتأمين.</p>
+            <div class="course-foot">
+              <span class="lesson-status is-pending" data-lesson-status="04"><span class="status-text">لم يُحدَّد كمكتمل</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
             </div>
           </div>
         </li>
-        <li class="lesson-row lesson-station" data-lesson-id="05">
-          <div class="station-node" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <div class="station-card">
-            <span class="row-num">الدرس 5</span>
+        <li class="lesson-row course-card" data-lesson-id="05">
+          <div class="course-cover"><img src="assets/img/lessons/lesson-05-real-scrapyard-second-view.webp" alt=""><bdi dir="ltr">05</bdi></div>
+          <div class="course-copy">
             <h3><a href="lessons/05.html">التمرين العملي</a></h3>
-            <p class="station-goal">تطبيق دور الشاهد في محاكاة ميدانية لموقف جسم مشبوه.</p>
-            <div class="station-footer">
-              <span class="lesson-status is-pending" data-lesson-status="05">
-                <svg class="status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>
-                <span class="status-text">لم يُحدَّد كمكتمل</span>
-              </span>
+            <p class="course-goal">تطبيق دور الشاهد في محاكاة ميدانية لموقف جسم مشبوه.</p>
+            <div class="course-foot">
+              <span class="lesson-status is-pending" data-lesson-status="05"><span class="status-text">لم يُحدَّد كمكتمل</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
             </div>
           </div>
         </li>
       </ol>
     </div>
   </section>
-
-  <section class="section" style="padding-top:0" aria-labelledby="sim-promo-title">
-    <div class="container narrow-wrap">
-      <div class="sim-promo">
-        <h2 id="sim-promo-title">بلاغ من ساحة خردة</h2>
-        <p>أثناء عملك في ساحة خردة، تلاحظ جسمًا عليه ملصق تحذيري. كيف تتصرّف؟</p>
-        <a class="btn btn-primary" href="lessons/05.html#simulation">جرّب المحاكاة</a>
+  <section class="container course-extras" aria-label="تدريب ومراجعة">
+    <div class="course-support">
+      <div>
+        <h2 id="train-promo-title">تدرّب على اتخاذ القرار</h2>
+        <p>اختر تصرّفك في ثلاثة مواقف، ثم راجع الأسئلة التي أخطأت فيها.</p>
+        <a href="scenarios.html">سيناريوهات القرار</a>
+        <a href="review.html">المراجعة الذكية</a>
       </div>
-
-      <div class="sim-promo">
-        <h2 id="lab-promo-title">المعمل: تمرّن بنفسك</h2>
-        <p>محاكي عدّاد بنقرات صوتية للبحث عن مصدر مخفي، وحاسبات للمسافة والزمن والحجب واضمحلال النشاط الإشعاعي.</p>
-        <a class="btn btn-primary" href="tools.html">افتح المعمل</a>
+      <div>
+        <h2 id="pocket-promo-title">الدورة معك دون إنترنت</h2>
+        <p>اطبع بطاقة الجيب أو ثبّت الموقع على هاتفك لتعود إليه في أي وقت.</p>
+        <a href="pocket.html">افتح بطاقة الجيب</a>
+        <a href="pocket.html#install">كيف أثبّت التطبيق؟</a>
       </div>
-
-      <div class="sim-promo">
-        <h2 id="pocket-promo-title">بطاقة الجيب وتثبيت الموقع كتطبيق</h2>
-        <p>صفحة ميدانية مختصرة تُقرأ في ثوانٍ وتُطبع، وثبّت الموقع على هاتفك (أندرويد أو آيفون) ليعمل دون إنترنت.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="pocket.html">افتح بطاقة الجيب</a>
-          <a class="btn btn-outline" href="pocket.html#install">كيف أثبّت التطبيق؟</a>
-        </div>
-      </div>
-
-      <div class="sim-promo">
-        <h2 id="train-promo-title">تدرّب على القرار وراجع ما أخطأت فيه</h2>
-        <p>ثلاثة سيناريوهات متفرعة من الدرسين الثالث والرابع، ومراجعة ذكية تعيد عليك الأسئلة التي أخطأت فيها بفواصل متباعدة.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="scenarios.html">سيناريوهات القرار</a>
-          <a class="btn btn-outline" href="review.html">المراجعة الذكية</a>
-        </div>
-      </div>
-
+    </div>
       <div class="rules-strip" aria-label="أربع قواعد لا تُنسى">
         <h3>أربع قواعد لا تُنسى</h3>
         <ol>
@@ -214,8 +189,7 @@
         </div>
         <a class="btn btn-outline" href="references.html">تصفّح المراجع</a>
       </div>
-    </div>
-  </section>
+    </section>
 </main>
 <footer class="site-footer">
   <div class="container">

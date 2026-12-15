@@ -118,36 +118,112 @@
     return match ? match[1] : null;
   }
 
-  // ---------- قائمة الجوال ----------
+  // تجميع الروابط الأصلية بعد تحميل الصفحة مع إبقائها متاحة دون جافاسكربت.
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
+  if (toggle && nav) initNavigation();
 
-  function setOpen(open) {
-    if (!toggle || !nav) return;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.querySelector('.label').textContent = open ? 'إغلاق' : 'القائمة';
-    nav.classList.toggle('is-open', open);
-  }
+  function initNavigation() {
+    const root = nav.querySelector('ul');
+    const prefix = root.querySelector('a[href$="home.html"]').getAttribute('href').slice(0, -9);
+    const desktop = window.matchMedia('(min-width: 1100px)');
+    const lessons = Array.from(root.children).filter(li => li.querySelector('a[href*="lessons/"]'));
+    const training = ['tools', 'quiz', 'glossary'].map(name =>
+      root.querySelector('a[href$="' + name + '.html"]').parentElement);
+    let openGroup = null;
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
+    function entry(url, title) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = prefix + url;
+      a.textContent = title;
+      if (!url.includes('#') && a.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '')) {
+        a.setAttribute('aria-current', 'page');
+      }
+      li.append(a);
+      return li;
+    }
+
+    function show(group) {
+      if (openGroup) {
+        openGroup.button.setAttribute('aria-expanded', 'false');
+        openGroup.links.hidden = true;
+      }
+      openGroup = group;
+      if (group) {
+        group.links.hidden = false;
+        group.button.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function group(id, title, items) {
+      const li = document.createElement('li');
+      li.className = 'nav-group';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = title;
+      button.setAttribute('aria-controls', id);
+      button.setAttribute('aria-expanded', 'false');
+      const links = document.createElement('ul');
+      links.id = id;
+      links.hidden = true;
+      items[0].before(li);
+      links.append(...items);
+      if (links.querySelector('[aria-current="page"]')) li.classList.add('nav-current');
+      li.append(button, links);
+      const section = { button, links };
+      button.addEventListener('click', () => show(openGroup === section ? null : section));
+      button.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        show(section);
+        (event.key === 'ArrowDown' ? links.firstElementChild : links.lastElementChild).firstElementChild.focus();
+      });
+      return li;
+    }
+
+    group('nav-lessons', 'الدروس', lessons);
+    group('nav-training', 'التدريب التفاعلي', [
+      training[0], entry('lessons/05.html#simulation', 'المحاكاة الميدانية'),
+      entry('scenarios.html', 'سيناريوهات القرار'), training[1],
+      entry('review.html', 'مراجعة الأخطاء'), training[2], entry('pocket.html', 'بطاقة الجيب')
+    ]).after(entry('lessons/02.html#devices', 'الأجهزة ثلاثية الأبعاد'));
+
+    const search = nav.querySelector('a[href$="search.html"]');
+    search.parentElement.className = 'nav-search';
+    search.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>بحث</span>';
+    search.title = 'بحث';
+    nav.querySelector('[data-exit-link]').insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M10 4h10v16H10M15 12H3m5 5-5-5 5-5"/></svg>');
+    nav.classList.add('nav-ready');
+
+    function mobile(open) {
+      if (!open) show(null);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.label').textContent = open ? 'إغلاق' : 'القائمة';
+      nav.classList.toggle('is-open', open);
+    }
+    toggle.addEventListener('click', () => mobile(!nav.classList.contains('is-open')));
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (openGroup) {
+        const opener = openGroup.button;
+        show(null);
+        opener.focus();
+      } else if (nav.classList.contains('is-open')) {
+        mobile(false);
         toggle.focus();
       }
     });
-    document.addEventListener('click', function (e) {
-      if (toggle.getAttribute('aria-expanded') === 'true' &&
-          !nav.contains(e.target) && !toggle.contains(e.target)) {
-        setOpen(false);
-      }
+    function outside(event) {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) mobile(false);
+      else if (openGroup && !openGroup.button.parentElement.contains(event.target)) show(null);
+    }
+    document.addEventListener('focusin', outside);
+    document.addEventListener('click', outside);
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) mobile(false);
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1100) setOpen(false);
-    });
+    desktop.addEventListener('change', () => mobile(false));
   }
 
   // ---------- حفظ آخر درس وتنقل الخروج / المتابعة ----------
@@ -221,6 +297,13 @@
     }
 
     var targetWidth = Math.round((count / TOTAL_LESSONS) * 100) + '%';
+    var percent = document.getElementById('progress-percent');
+    var left = document.getElementById('progress-left');
+    if (percent && barEl) {
+      percent.textContent = targetWidth;
+      barEl.style.setProperty('--completed', targetWidth);
+    }
+    if (left) left.textContent = 'المتبقي ' + (TOTAL_LESSONS - count);
     var hasPrevForAnim = shouldAnimate && prevCount !== null && !isNaN(prevCount) && prevCount < count;
 
     function setFillImmediate(w) {
