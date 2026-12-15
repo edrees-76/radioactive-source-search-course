@@ -84,13 +84,13 @@
 .lab-field input, .lab-field select {
   width: 100%; min-height: 46px; padding: .4rem .7rem;
   font: inherit; font-size: 1.05rem; color: var(--ink);
-  background: #fff; border: 2px solid var(--petrol-light); border-radius: 10px;
+  background: #fff; border: 2px solid var(--petrol); border-radius: 10px;
 }
 .lab-unit-row { display: flex; gap: .5rem; }
 .lab-unit-row input { flex: 1 1 auto; min-width: 0; }
 .lab-unit-row select { flex: 0 0 auto; width: auto; min-width: 6.5rem; direction: ltr; }
-.lab-field input:focus-visible, .lab-field select:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-color: var(--petrol); }
-.lab-field input:disabled { background: var(--ivory); color: var(--ink-soft); }
+.lab-field input:focus-visible, .lab-field select:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-color: var(--navy); }
+.lab-field input:disabled, .lab-field select:disabled { background: var(--ivory); color: var(--ink-soft); border-color: var(--petrol-light); }
 
 .lab-result {
   margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 10px;
