@@ -47,8 +47,21 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="lesson-reader lab-reader">
   <div class="lesson-head">
+    <svg class="lab-dial" aria-hidden="true" viewBox="0 0 340 168" fill="none">
+      <g stroke="#8adfdb" stroke-width="1">
+        <path d="M26 147a144 144 0 0 1 288 0M70 147a100 100 0 0 1 200 0" opacity=".38"/>
+        <path d="M4 147h332M170 0v164" stroke-dasharray="3 5" opacity=".6"/>
+        <path d="M42 147a128 128 0 0 1 256 0" stroke="#6ecac7" stroke-width="5" stroke-dasharray="264 440"/>
+        <path d="M42 147a128 128 0 0 1 256 0" stroke="#ffcc45" stroke-width="5" stroke-dasharray="0 269 134"/>
+        <path d="M170 28v15" transform="rotate(-90 170 147)"/><path d="M170 28v7" transform="rotate(-85.5 170 147)"/><path d="M170 28v7" transform="rotate(-81 170 147)"/><path d="M170 28v7" transform="rotate(-76.5 170 147)"/><path d="M170 28v7" transform="rotate(-72 170 147)"/><path d="M170 28v15" transform="rotate(-67.5 170 147)"/><path d="M170 28v7" transform="rotate(-63 170 147)"/><path d="M170 28v7" transform="rotate(-58.5 170 147)"/><path d="M170 28v7" transform="rotate(-54 170 147)"/><path d="M170 28v7" transform="rotate(-49.5 170 147)"/><path d="M170 28v15" transform="rotate(-45 170 147)"/><path d="M170 28v7" transform="rotate(-40.5 170 147)"/><path d="M170 28v7" transform="rotate(-36 170 147)"/><path d="M170 28v7" transform="rotate(-31.5 170 147)"/><path d="M170 28v7" transform="rotate(-27 170 147)"/><path d="M170 28v15" transform="rotate(-22.5 170 147)"/><path d="M170 28v7" transform="rotate(-18 170 147)"/><path d="M170 28v7" transform="rotate(-13.5 170 147)"/><path d="M170 28v7" transform="rotate(-9 170 147)"/><path d="M170 28v7" transform="rotate(-4.5 170 147)"/><path d="M170 28v15" transform="rotate(0 170 147)"/><path d="M170 28v7" transform="rotate(4.5 170 147)"/><path d="M170 28v7" transform="rotate(9 170 147)"/><path d="M170 28v7" transform="rotate(13.5 170 147)"/><path d="M170 28v7" transform="rotate(18 170 147)"/><path d="M170 28v15" transform="rotate(22.5 170 147)"/><path d="M170 28v7" transform="rotate(27 170 147)"/><path d="M170 28v7" transform="rotate(31.5 170 147)"/><path d="M170 28v7" transform="rotate(36 170 147)"/><path d="M170 28v7" transform="rotate(40.5 170 147)"/><path d="M170 28v15" transform="rotate(45 170 147)"/><path d="M170 28v7" transform="rotate(49.5 170 147)"/><path d="M170 28v7" transform="rotate(54 170 147)"/><path d="M170 28v7" transform="rotate(58.5 170 147)"/><path d="M170 28v7" transform="rotate(63 170 147)"/><path d="M170 28v15" transform="rotate(67.5 170 147)"/><path d="M170 28v7" transform="rotate(72 170 147)"/><path d="M170 28v7" transform="rotate(76.5 170 147)"/><path d="M170 28v7" transform="rotate(81 170 147)"/><path d="M170 28v7" transform="rotate(85.5 170 147)"/><path d="M170 28v15" transform="rotate(90 170 147)"/>
+      </g>
+      <path d="M100 147a70 70 0 0 1 140 0" stroke="#7fbeba" stroke-dasharray="2 6"/>
+      <path fill="#ffcf38" d="M165 143 245 57l-70 94z"/>
+      <circle cx="170" cy="147" r="15" fill="#092e3c" stroke="#80c5c6" stroke-width="2"/>
+      <circle cx="170" cy="147" r="8" fill="#ffcf38"/>
+    </svg>
     <div class="container">
       <p class="breadcrumb"><a href="home.html">الرئيسية</a> / المعمل</p>
       <span class="badge">تدريب عملي</span>
@@ -70,7 +83,7 @@
 
     <article class="lesson-body">
       <div class="box box-warn">
-        <p class="box-label">للتدريب فقط</p>
+        <p class="box-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></svg>للتدريب فقط</p>
         <p>هذه أدوات تعليمية مبسّطة لفهم الفكرة. القراءات والأرقام فيها تقريبية ولا تحل محل التدريب الميداني ولا تعليمات الجهة المختصة. وفي أي موقف حقيقي لا تقترب من جسم مشتبه به، بل ابتعد وأبلغ.</p>
       </div>
 
@@ -115,10 +128,12 @@
             </div>
 
             <div class="lab-panel">
+              <div class="lab-display">
               <div class="lab-meter" aria-hidden="true">
                 <div class="lab-meter-fill" id="lab-meter-fill"></div>
               </div>
               <p class="lab-reading"><span class="lab-reading-num" id="lab-reading">0</span> <span class="lab-reading-unit">نبضة/ثانية <bdi dir="ltr">cps</bdi></span></p>
+              </div>
               <dl class="lab-stats">
                 <div><dt>الموقع</dt><dd id="lab-pos">—</dd></div>
                 <div><dt>الخطوات</dt><dd id="lab-steps">0</dd></div>
