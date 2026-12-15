@@ -126,8 +126,9 @@
   cursor: grabbing;
 }
 .device-3d-stage:focus-visible {
-  outline: 3px solid var(--petrol-light);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 .device-3d-stage canvas {
   display: block;

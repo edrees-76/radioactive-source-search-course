@@ -29,7 +29,7 @@
   background: var(--cream); overflow: hidden; touch-action: manipulation;
   box-shadow: var(--shadow);
 }
-.lab-grid:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.lab-grid:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 2px #fff; }
 .lab-grid canvas { width: 100%; height: 100%; display: block; }
 
 .lab-pad {
@@ -89,7 +89,7 @@
 .lab-unit-row { display: flex; gap: .5rem; }
 .lab-unit-row input { flex: 1 1 auto; min-width: 0; }
 .lab-unit-row select { flex: 0 0 auto; width: auto; min-width: 6.5rem; direction: ltr; }
-.lab-field input:focus-visible, .lab-field select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--petrol); }
+.lab-field input:focus-visible, .lab-field select:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-color: var(--petrol); }
 .lab-field input:disabled { background: var(--ivory); color: var(--ink-soft); }
 
 .lab-result {
