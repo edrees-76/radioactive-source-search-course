@@ -469,6 +469,14 @@
       mobileLinksByHref[a.getAttribute('href')] = a;
     });
 
+    // مؤشر بصري لموضع القراءة فقط، لا يغيّر حالة إكمال الدرس.
+    var readLine = document.querySelector('.lesson-reader .reading-position');
+    var article = readLine && document.querySelector('.lesson-reader .lesson-body');
+    var readerAside = article && document.querySelector('.lesson-reader .lesson-aside');
+    if (article) {
+      window.addEventListener('resize', update);
+      if ('ResizeObserver' in window) new ResizeObserver(update).observe(article);
+    }
     var pinned = null;
     var pinnedUntil = 0;
     function setPinned(pair) {
@@ -496,6 +504,12 @@
     var ticking = false;
     function update() {
       ticking = false;
+      if (article) {
+        var bounds = article.getBoundingClientRect();
+        var span = Math.max(1, bounds.height - window.innerHeight + 64);
+        var fraction = Math.max(0, Math.min(1, (64 - bounds.top) / span));
+        readLine.style.transform = 'scaleX(' + fraction + ')';
+      }
       var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       var current = pairs[0];
       for (var i = 0; i < pairs.length; i++) {
@@ -517,9 +531,26 @@
       }
       pairs.forEach(function (p) {
         var active = p === current;
+        // حرّك الفهرس وحده عند تغيّر القسم، دون مقاطعة استعراضه بالماوس أو لوحة المفاتيح.
+        if (active && readerAside && !p.a.classList.contains('is-active') &&
+            readerAside.clientHeight && readerAside.scrollHeight > readerAside.clientHeight &&
+            !readerAside.matches(':hover, :focus-within')) {
+          var frame = readerAside.getBoundingClientRect();
+          var linkRect = p.a.getBoundingClientRect();
+          if (linkRect.top < frame.top || linkRect.bottom > frame.bottom) {
+            readerAside.scrollTop += linkRect.top - frame.top - (frame.height - linkRect.height) / 2;
+          }
+        }
         p.a.classList.toggle('is-active', active);
         var ma = mobileLinksByHref[p.a.getAttribute('href')];
         if (ma) ma.classList.toggle('is-active', active);
+        if (article) {
+          [p.a, ma].forEach(function (link) {
+            if (!link) return;
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
       });
     }
     window.addEventListener('scroll', function () {
