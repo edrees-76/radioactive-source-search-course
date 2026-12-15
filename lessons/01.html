@@ -167,6 +167,7 @@
     <div class="qty-no-direct-alert" role="note">
       <strong>تنبيه مهم:</strong> الأسهم توضّح <strong>العلاقة التعليمية بين المفاهيم</strong> ولا تعني تحويلًا حسابيًا مباشرًا. فالنشاط بوحدة <bdi dir="ltr">Bq</bdi> <strong>لا يتحوّل وحده إلى جرعة</strong>؛ إذ يعتمد التقدير على عوامل مثل نوع المصدر، والمسافة، والمدة، والتدريع، وظروف التعرّض.
     </div>
+    <noscript><p class="noscript-note">تحتاج أزرار استعراض تفاصيل البطاقات التفاعلية في هذا القسم إلى تفعيل JavaScript في المتصفح.</p></noscript>
 
     <div class="qty-grid">
       <article class="qty-card is-bq" id="qty-bq">
@@ -203,6 +204,7 @@
             <div class="qty-more-body">
               <p>يُعرَّف النشاط الإشعاعي في معايير الوكالة (<a href="../references.html#ref-iaea-gsr-part-3"><bdi dir="ltr">IAEA GSR Part 3</bdi></a>، ص402 المطبوعة [ص432 في ملف <bdi dir="ltr">PDF</bdi>]) بأنه معدّل التحوّلات النووية العفوية في الزمن:</p>
               <span class="qty-formula" dir="ltr">A(t) = dN / dt  (s⁻¹ = Bq)</span>
+              <p>حيث <bdi dir="ltr">dN</bdi> هو العدد المتوقع للتحوّلات النووية العفوية خلال الفاصل الزمني <bdi dir="ltr">dt</bdi>.</p>
             </div>
           </details>
         </div>
@@ -279,9 +281,9 @@
           <details class="qty-more">
             <summary>اعرف المزيد</summary>
             <div class="qty-more-body">
-              <p>تُعرَّف الجرعة المكافئة <bdi dir="ltr">H_T</bdi> في <a href="../references.html#ref-iaea-gsr-part-3"><bdi dir="ltr">IAEA GSR Part 3</bdi></a> (ص373 المطبوعة [ص403 في ملف <bdi dir="ltr">PDF</bdi>]) بجمع مساهمات أنواع الإشعاع <bdi dir="ltr">R</bdi>:</p>
-              <span class="qty-formula" dir="ltr">H_T = Σ_R (w_R × D_{T,R})  (Sv)</span>
-              <p>وهي مقياس وقاية للأنسجة والأعضاء، ولا تُستخدم لاتخاذ قرارات العلاج الطبي المتعلق بالآثار القطعية.</p>
+              <p>تُعرَّف الجرعة المكافئة <bdi dir="ltr">H<sub>T</sub></bdi> في <a href="../references.html#ref-iaea-gsr-part-3"><bdi dir="ltr">IAEA GSR Part 3</bdi></a> (ص373 المطبوعة [ص403 في ملف <bdi dir="ltr">PDF</bdi>]) بجمع مساهمات أنواع الإشعاع <bdi dir="ltr">R</bdi>:</p>
+              <span class="qty-formula" dir="ltr">H<sub>T</sub> = Σ<sub>R</sub> (w<sub>R</sub> × D<sub>T,R</sub>)  (Sv)</span>
+              <p>وهي مقياس وقاية للأنسجة والأعضاء، ولا تُستخدم لاتخاذ قرارات العلاج الطبي المتعلق بالآثار الحتمية (وتُعرف أيضًا بالقطعية).</p>
             </div>
           </details>
         </div>
@@ -314,7 +316,7 @@
         </button>
         <div class="qty-panel" id="qty-panel-eff" hidden>
           <p><strong>ماذا تقيس هذه الكمية؟</strong> تجمع الجرعات المكافئة (<bdi dir="ltr">H<sub>T</sub></bdi>) للأنسجة والأعضاء المختلفة بعد وزنها بمعاملات حساسية الأنسجة، لإنتاج مقياس وقاية كلي موحّد.</p>
-          <p><strong>حدود الاستخدام (كمية وقائية للشخص المرجعي):</strong> تُحسب الجرعة الفعّالة <bdi dir="ltr">E</bdi> لنموذج <strong>الشخص المرجعي</strong> (<bdi dir="ltr">Reference Person</bdi>) لأغراض التخطيط والامتثال في الوقاية الإشعاعية، ولا تُعدّ تقييمًا مباشرًا لخطر فرد بعينه ولا تُستخدم لاتخاذ قرارات العلاج الطبي للآثار القطعية (<a href="../references.html#ref-icrp-103"><bdi dir="ltr">ICRP Publication 103</bdi></a>).</p>
+          <p><strong>حدود الاستخدام (كمية وقائية للشخص المرجعي):</strong> تُحسب الجرعة الفعّالة <bdi dir="ltr">E</bdi> لنموذج <strong>الشخص المرجعي</strong> (<bdi dir="ltr">Reference Person</bdi>) لأغراض التخطيط والامتثال في الوقاية الإشعاعية، ولا تُعدّ تقييمًا مباشرًا لخطر فرد بعينه ولا تُستخدم لاتخاذ قرارات العلاج الطبي للآثار الحتمية (<a href="../references.html#ref-icrp-103"><bdi dir="ltr">ICRP Publication 103</bdi></a>).</p>
           <div class="qty-example-chip">
             <strong>مثال تمهيدي:</strong> عند تقييم تعرّض يشمل عدة أعضاء (مثل الرئتين والغدة الدرقية ونخاع العظم)، تُضرب الجرعة المكافئة لكل نسيج في معامل ترجيح النسيج (<bdi dir="ltr">w<sub>T</sub></bdi>) الخاص به ثم تُجمع النواتج في قيمة وقاية كلية واحدة بوحدة <bdi dir="ltr">Sv</bdi> للمقارنة مع الحدود والمستويات المرجعية الوقائية.
           </div>
@@ -323,8 +325,8 @@
             <summary>اعرف المزيد</summary>
             <div class="qty-more-body">
               <p>تُعرَّف الجرعة الفعّالة <bdi dir="ltr">E</bdi> في <a href="../references.html#ref-iaea-gsr-part-3"><bdi dir="ltr">IAEA GSR Part 3</bdi></a> (ص372 المطبوعة [ص402 في ملف <bdi dir="ltr">PDF</bdi>]) و<a href="../references.html#ref-icrp-103"><bdi dir="ltr">ICRP Publication 103</bdi></a> (الملخص التنفيذي ص14–15 فقرة <bdi dir="ltr">(i)</bdi>، والمسرد ص32، والفقرات 145–153) بالمعادلة:</p>
-              <span class="qty-formula" dir="ltr">E = Σ_T (w_T × H_T)  (Sv)</span>
-              <p>حيث <bdi dir="ltr">w_T</bdi> هو معامل ترجيح النسيج أو العضو <bdi dir="ltr">T</bdi>.</p>
+              <span class="qty-formula" dir="ltr">E = Σ<sub>T</sub> (w<sub>T</sub> × H<sub>T</sub>)  (Sv)</span>
+              <p>حيث <bdi dir="ltr">w<sub>T</sub></bdi> هو معامل ترجيح النسيج أو العضو <bdi dir="ltr">T</bdi>.</p>
             </div>
           </details>
         </div>
@@ -349,6 +351,7 @@
     </figure>
   </div>
   <div class="orphan-widget" id="orphan-diagram">
+    <noscript><p class="noscript-note">يحتاج الرسم التفاعلي وسؤال الفهم في هذا القسم إلى تفعيل JavaScript في المتصفح.</p></noscript>
     <div id="orphan-live" class="sr-only" role="status" aria-live="polite"></div>
     <div class="orphan-start" aria-label="نقطة البداية المشتركة">
       <div class="orphan-node">جهاز قيد الاستخدام المرخّص</div>
@@ -582,10 +585,11 @@
   <p>تُستخدم في بعض مواد التوعية القديمة جداول مقارنة بين المخاطر اليومية والتعرّض الإشعاعي منخفض الجرعة (مثل جدول بعنوان <bdi dir="ltr">Biological Effects</bdi> يقدّر متوسط الأيام المفقودة من العمر المتوقع، ويذكر <bdi dir="ltr">10</bdi> أيام عند التعرّض لـ <bdi dir="ltr">1.0 mSv/year</bdi> لمدة <bdi dir="ltr">70</bdi> سنة). الهدف من هذه البطاقة هو التدرّب على القراءة النقدية لمثل هذه الأرقام وحدودها، لا التعامل معها كحقيقة طبية محسومة.</p>
   <div class="box box-warn">
     <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.01"/></svg><span>تنبيه حول تفسير رقم «10 أيام»</span></div>
-    <p>رقم <strong><bdi dir="ltr">10</bdi> أيام</strong> هو <strong>تقدير نموذجي افتراضي لمتوسط مجموعة وفق افتراضات النموذج، وليس مدة مؤكدة يخسرها كل شخص</strong>. كما أن تقدير المخاطر عند الجرعات المنخفضة ينطوي على <strong>عدم يقين</strong>، ولا يجوز استخدامه للتطمين المطلق أو لإثارة الخوف، ولا يُستنتج منه أثر صحي مؤكد على فرد بعينه. ووفق إرشادات الوكالة الدولية للطاقة الذرية، يُميَّز بين <strong>التأثيرات الحتمية</strong> (تحدث فوق عتبة جرعة محددة) و<strong>التأثيرات الاحتمالية</strong> (تتعلق باحتمال إحصائي عبر الزمن)، ولا يُناسب إسناد إصابة فردية بعينها إلى جرعة منخفضة.</p>
+    <p>رقم <strong><bdi dir="ltr">10</bdi> أيام</strong> هو <strong>تقدير نموذجي افتراضي لمتوسط مجموعة وفق افتراضات النموذج، وليس مدة مؤكدة يخسرها كل شخص</strong>. كما أن تقدير المخاطر عند الجرعات المنخفضة ينطوي على <strong>عدم يقين</strong>، ولا يجوز استخدامه للتطمين المطلق أو لإثارة الخوف، ولا يُستنتج منه أثر صحي مؤكد على فرد بعينه. ووفق إرشادات الوكالة الدولية للطاقة الذرية، يُميَّز بين <strong>الآثار الحتمية</strong> (تحدث فوق عتبة جرعة محددة) و<strong>الآثار الاحتمالية</strong> (تتعلق باحتمال إحصائي عبر الزمن)، ولا يُناسب إسناد إصابة فردية بعينها إلى جرعة منخفضة.</p>
   </div>
   <div class="risk-card" id="risk-discussion-app">
     <p><strong>نشاط نقاش قصير:</strong> اضغط على كل سؤال لاستعراض نقاط التفكير النقدي حول جدول <bdi dir="ltr">Biological Effects</bdi>:</p>
+    <noscript><p class="noscript-note">يحتاج هذا النشاط إلى تفعيل JavaScript في المتصفح.</p></noscript>
     <div class="risk-questions">
       <div class="risk-q-item">
         <button type="button" class="risk-q-btn" aria-expanded="false" aria-controls="rq-1">

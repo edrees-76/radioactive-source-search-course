@@ -64,7 +64,11 @@
         line = document.createElement('p');
         line.className = 'pk-print-phone';
         line.style.display = 'none';
-        line.textContent = 'الجهة المختصة: ' + n;
+        line.appendChild(document.createTextNode('الجهة المختصة: '));
+        var phoneBdi = document.createElement('bdi');
+        phoneBdi.dir = 'ltr';
+        phoneBdi.textContent = n;
+        line.appendChild(phoneBdi);
         var wrap = document.querySelector('.pocket-wrap');
         wrap.insertBefore(line, wrap.firstChild);
         var cleanup = function () { if (line && line.parentNode) line.parentNode.removeChild(line); line = null; };

@@ -524,7 +524,7 @@
     var resetYes = resetBox.querySelector('[data-progress-reset-yes]');
     var resetNo = resetBox.querySelector('[data-progress-reset-no]');
     var resetMsg = resetBox.querySelector('[data-progress-reset-msg]');
-    var SITE_KEYS = [STORAGE_KEY, COMPLETED_KEY, JUST_COMPLETED_KEY, PREV_COUNT_KEY];
+    var SITE_KEYS = [STORAGE_KEY, COMPLETED_KEY, JUST_COMPLETED_KEY, PREV_COUNT_KEY, 'rss_iz_rotate_hint', 'iz-rotate-hint'];
 
     // يحذف مفاتيح الموقع المعروفة وأي مفتاح يبدأ بالبادئة rss_ من المخزن المحدد
     function clearSiteKeys(storageName) {

@@ -36,7 +36,9 @@ test.describe('سيناريوهات القرار', () => {
     await expect(page.locator('#sc-scene')).toContainText('لا توجد خرائط');   // فرع الاسترداد
     await decide(page, 1);                                  // ندخل بلا تصريح (سيئ)
     await next(page);
-    await expect(page.locator('.sc-end-title')).toHaveText('توقفت المهمة');
+    await expect(page.locator('.sc-end-title')).toContainText('انتهى السيناريو');
+    await expect(page.locator('.sc-end-title')).toContainText('يحتاج إلى إعادة');
+    await expect(page.locator('.fq-body')).toContainText('الدخول بلا تصريح أوقف المهمة');
     await expect(page.locator('.sc-score')).toContainText('0%');
     await expect(page.locator('.sc-score')).toContainText('يحتاج إلى إعادة');
   });
@@ -49,7 +51,7 @@ test.describe('سيناريوهات القرار', () => {
     await decide(page, 1); await next(page);     // ممثل المنشأة
     await decide(page, 1); await next(page);     // مسؤول السلامة
     await decide(page, 0); await next(page);     // التواصل
-    await expect(page.locator('.sc-end-title')).toHaveText('اكتمل التخطيط');
+    await expect(page.locator('.sc-end-title')).toHaveText('اكتمل التخطيط — مع قرارات تحتاج إلى مراجعة');
     await expect(page.locator('.sc-score')).toContainText('80%');       // 4 من 5
     await expect(page.locator('.sc-tone-bad')).toHaveCount(1);
   });
@@ -68,7 +70,8 @@ test.describe('سيناريوهات القرار', () => {
     await decide(page, 2);
     await expect(page.locator('.sc-feedback a.fq-review-link')).toHaveAttribute('href', 'lessons/04.html#secure');
     await next(page);
-    await expect(page.locator('.sc-end-title')).toHaveText('نُقل المصدر قبل التأمين');
+    await expect(page.locator('.sc-end-title')).toContainText('انتهى السيناريو');
+    await expect(page.locator('.fq-body')).toContainText('نقل الجسم يخالف مبدأ التأمين');
   });
 
   test('«أعد السيناريو» و«سيناريو آخر»', async ({ page }) => {

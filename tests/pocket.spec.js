@@ -35,12 +35,22 @@ test.describe('بطاقة الجيب', () => {
     expect(await page.evaluate(() => localStorage.getItem('rss_pocket_phone'))).toBeNull();
   });
 
-  test('الطباعة تضيف سطر الرقم ثم تزيله', async ({ page }) => {
-    await page.addInitScript(() => { window.__printed = []; window.print = () => { window.__printed.push(document.querySelector('.pk-print-phone')?.textContent || ''); }; });
+  test('الطباعة تضيف سطر الرقم ثم تزيله وتعزل الرقم البادئ بـ + بوسم bdi LTR', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__printed = [];
+      window.__printedBdi = [];
+      window.print = () => {
+        const el = document.querySelector('.pk-print-phone');
+        window.__printed.push(el?.textContent || '');
+        const bdi = el?.querySelector('bdi');
+        window.__printedBdi.push(bdi ? { dir: bdi.getAttribute('dir'), text: bdi.textContent } : null);
+      };
+    });
     await page.goto('/pocket.html');
-    await page.locator('#pk-phone-input').fill('0910000000');
+    await page.locator('#pk-phone-input').fill('+218910000000');
     await page.locator('#pk-print').click();
-    expect(await page.evaluate(() => window.__printed)).toEqual(['الجهة المختصة: 0910000000']);
+    expect(await page.evaluate(() => window.__printed)).toEqual(['الجهة المختصة: +218910000000']);
+    expect(await page.evaluate(() => window.__printedBdi)).toEqual([{ dir: 'ltr', text: '+218910000000' }]);
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await expect(page.locator('.pk-print-phone')).toHaveCount(0);
   });

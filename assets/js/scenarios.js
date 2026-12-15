@@ -177,6 +177,24 @@
     var sum = state.path.reduce(function (a, p) { return a + TONE_SCORE[p.tone]; }, 0);
     var pct = Math.round(sum / total * 100);
     var verdict = pct >= 85 ? 'ممتاز' : (pct >= 60 ? 'جيد' : 'يحتاج إلى إعادة');
+    var endTitle = end.title;
+    var endText = end.text;
+    if (pct < 60) {
+      endTitle = pct === 0
+        ? 'انتهى السيناريو — لم تتحقق القرارات السليمة (يحتاج إلى إعادة)'
+        : 'انتهى السيناريو — القرارات تحتاج إلى مراجعة وإعادة';
+      endText = pct === 0
+        ? 'انتهى السيناريو عند 0%، وتحتاج القرارات إلى مراجعة وإعادة؛ ولا يعني انتهاء السيناريو أن الإجراءات أُنجزت بنجاح.'
+        : 'انتهى السيناريو بنتيجة تستوجب الإعادة، وتحتاج القرارات إلى مراجعة قبل الاعتماد عليها؛ ولا يعني انتهاء السيناريو أن الإجراءات أُنجزت بنجاح.';
+      if (endId !== 'e_done') {
+        endText += ' ' + end.text;
+      }
+    } else if (pct < 85) {
+      if (endId === 'e_done') {
+        endTitle = end.title + ' — مع قرارات تحتاج إلى مراجعة';
+      }
+      endText = end.text + ' راجع القرارات المعلَّمة أدناه لتحسين سلامة الإجراءات.';
+    }
     var best = readBest();
     if (typeof best[s.id] !== 'number' || pct > best[s.id]) { best[s.id] = pct; writeBest(best); }
 
@@ -187,8 +205,8 @@
       el('span', { class: 'fq-lesson-pill', text: s.title })
     ])]));
     var body = el('div', { class: 'fq-body' });
-    body.appendChild(el('h2', { class: 'sc-end-title', 'data-focus': '1', text: end.title }));
-    body.appendChild(el('p', { text: end.text }));
+    body.appendChild(el('h2', { class: 'sc-end-title', 'data-focus': '1', text: endTitle }));
+    body.appendChild(el('p', { text: endText }));
     body.appendChild(el('p', { class: 'sc-score', text: 'سلامة قراراتك: ' + pct + '% · ' + verdict }));
 
     body.appendChild(el('h3', { text: 'قراراتك' }));
