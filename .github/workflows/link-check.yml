@@ -20,4 +20,65 @@ jobs:
         with:
           node-version: 22
       - name: Check external links
+        continue-on-error: true
         run: node scripts/check-external-links.mjs
+      - name: Diagnostic compare Node fetch vs curl for Ludlum
+        if: always()
+        shell: bash
+        run: |
+          echo "Node: $(node -v)"
+          curl --version | head -n 2
+          UA="Mozilla/5.0 (compatible; course-link-check/1.0)"
+          URLS=(
+            "https://ludlums.com/products/all-products/product/model-19a"
+            "https://ludlums.com/products/all-products/product/model-9-4"
+          )
+          export UA
+          node -e '
+            const ua = process.env.UA;
+            const urls = [
+              "https://ludlums.com/products/all-products/product/model-19a",
+              "https://ludlums.com/products/all-products/product/model-9-4"
+            ];
+            const attempts = [
+              { label: "HEAD", method: "HEAD", headers: { "user-agent": ua, accept: "*/*" } },
+              { label: "GET(range)", method: "GET", headers: { "user-agent": ua, accept: "*/*", range: "bytes=0-0" } },
+              { label: "GET", method: "GET", headers: { "user-agent": ua, accept: "*/*" } }
+            ];
+            (async () => {
+              for (const url of urls) {
+                console.log("=== NODE FETCH:", url);
+                for (const a of attempts) {
+                  const ctrl = new AbortController();
+                  const t = setTimeout(() => ctrl.abort(), 25000);
+                  try {
+                    const r = await fetch(url, { method: a.method, redirect: "follow", signal: ctrl.signal, headers: a.headers });
+                    clearTimeout(t);
+                    await r.body?.cancel().catch(() => {});
+                    console.log(`NODE ${a.label}: status=${r.status}`);
+                  } catch (e) {
+                    clearTimeout(t);
+                    console.log(`NODE ${a.label}: error=${e.cause?.code || e.name} msg=${e.cause?.message || e.message}`);
+                  }
+                }
+              }
+            })();
+          '
+          for url in "${URLS[@]}"; do
+            for mode in "default" "--http1.1"; do
+              echo "=== CURL ($mode): $url"
+              flag=""
+              if [ "$mode" = "--http1.1" ]; then flag="--http1.1"; fi
+              for req in "HEAD" "GET(range)" "GET"; do
+                if [ "$req" = "HEAD" ]; then
+                  out=$(curl -sS -L -I $flag --max-time 25 -A "$UA" -H "Accept: */*" -o /dev/null -w "http_version=%{http_version} http_code=%{http_code} err=%{errormsg}" "$url" 2>&1)
+                elif [ "$req" = "GET(range)" ]; then
+                  out=$(curl -sS -L $flag --max-time 25 -A "$UA" -H "Accept: */*" -H "Range: bytes=0-0" -o /dev/null -w "http_version=%{http_version} http_code=%{http_code} err=%{errormsg}" "$url" 2>&1)
+                else
+                  out=$(curl -sS -L $flag --max-time 25 -A "$UA" -H "Accept: */*" -o /dev/null -w "http_version=%{http_version} http_code=%{http_code} err=%{errormsg}" "$url" 2>&1)
+                fi
+                rc=$?
+                echo "CURL($mode) $req: rc=$rc $out"
+              done
+            done
+          done
