@@ -158,7 +158,7 @@ export function initDevice3DViewer(options) {
     var r = new THREE.WebGLRenderer({
       canvas: canvas,
       antialias: true,
-      alpha: false,
+      alpha: true,
       powerPreference: 'high-performance'
     });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -270,7 +270,7 @@ export function initDevice3DViewer(options) {
   var MAX_PITCH = typeof modelSpec.maxPitch === 'number' ? modelSpec.maxPitch : 0.95;
   var BOTTOM_VIEW_YAW = typeof modelSpec.bottomViewYaw === 'number' ? modelSpec.bottomViewYaw : 0;
   var BOTTOM_VIEW_PITCH = typeof modelSpec.bottomViewPitch === 'number' ? modelSpec.bottomViewPitch : -Math.PI / 2;
-  var FILL = typeof modelSpec.fill === 'number' ? modelSpec.fill : 0.8;
+  var FILL = typeof modelSpec.fill === 'number' ? modelSpec.fill : 0.94;
   // إذا فُعّل «عرض سطح القياس» دون minPitch صريح، نوسّع حد الميل كي لا يقفز المنظور عند السحب بعده
   if (surfaceBtn && typeof modelSpec.minPitch !== 'number') {
     MIN_PITCH = Math.min(MIN_PITCH, BOTTOM_VIEW_PITCH);
@@ -524,7 +524,24 @@ export function initDevice3DViewer(options) {
     return a > Math.PI ? a - twoPi : a;
   }
 
+  function focusPart(yaw, pitch) {
+    targetYaw = currentYaw + normalizeAngle(yaw - currentYaw);
+    targetPitch = pitch;
+    setZoom(1);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      currentYaw = targetYaw;
+      currentPitch = targetPitch;
+      currentZoom = targetZoom;
+    }
+    requestRender();
+  }
+
   function resetView() {
+    if (resetStudio) {
+      resetStudio();
+      focusPart(DEFAULT_YAW, DEFAULT_PITCH);
+      return;
+    }
     currentYaw = normalizeAngle(currentYaw);
     targetYaw = DEFAULT_YAW;
     targetPitch = DEFAULT_PITCH;
@@ -532,10 +549,9 @@ export function initDevice3DViewer(options) {
   }
 
   function viewSurface() {
-    currentYaw = normalizeAngle(currentYaw);
-    targetYaw = BOTTOM_VIEW_YAW;
-    targetPitch = BOTTOM_VIEW_PITCH;
-    requestRender();
+    const surface = panel.querySelector('[data-part="surface"]');
+    if (surface) surface.click();
+    else focusPart(BOTTOM_VIEW_YAW, BOTTOM_VIEW_PITCH);
   }
 
   function zoomIn() { setZoom(targetZoom / ZOOM_STEP); }
@@ -612,7 +628,7 @@ export function initDevice3DViewer(options) {
       labelsVisible = !labelsVisible;
       labelsToggleBtn.setAttribute('aria-pressed', labelsVisible ? 'true' : 'false');
       labelsToggleBtn.textContent = labelsVisible ? 'إخفاء التسميات' : 'إظهار التسميات';
-      if (leadersSvg) leadersSvg.hidden = !labelsVisible;
+      if (leadersSvg) leadersSvg.toggleAttribute('hidden', !labelsVisible);
       labelDefs.forEach(function (item) {
         if (item.el && !labelsVisible) item.el.hidden = true;
       });
@@ -707,8 +723,10 @@ export function initDevice3DViewer(options) {
 
       // إزاحة أولية قصيرة نحو الخارج لتبقى القراءات والأزرار مكشوفة
       var sideSign = Math.abs(ax - w * 0.5) > 16 ? (ax < w * 0.5 ? -1 : 1) : (item.preferSide || 1);
-      var offsetX = (compact ? 30 : 56) * sideSign;
+      var offsetX = (item.preferSide || sideSign) * Math.min(110, w * 0.22);
       var offsetY = (item.offsetY || 0) * (compact ? 0.7 : 1);
+      if (item.id === 'surface') offsetY = Math.max(78, offsetY);
+      if (item.id === 'device-holder') offsetY = 76;
       var hw = (item.el.offsetWidth || 92) * 0.5;
       var hh = (item.el.offsetHeight || 30) * 0.5;
 
@@ -764,6 +782,8 @@ export function initDevice3DViewer(options) {
       cur.item.el.style.top = cur.ly.toFixed(1) + 'px';
 
       if (cur.item.leader && cur.item.leader.line && cur.item.leader.dot) {
+        // لا نحجب العلامة الحمراء الصغيرة على واجهة Radiagem.
+        if (cur.item.id === 'led') cur.item.leader.dot.style.fill = '#d4212b';
         cur.item.leader.dot.setAttribute('cx', cur.ax.toFixed(1));
         cur.item.leader.dot.setAttribute('cy', cur.ay.toFixed(1));
         cur.item.leader.line.setAttribute('x1', cur.ax.toFixed(1));
@@ -827,6 +847,98 @@ export function initDevice3DViewer(options) {
   bindCanvas(canvas);
   renderer = createRenderer();
 
+  // منظور لكل تسمية: دوران أفقي وميل بالراديان.
+  const partAngles = {
+    screen: [-0.08, 0.08], battery: [-3.02, 0.12], keypad: [0.22, 0.18],
+    led: [0.08, 0.36], 'probe-port': [-2.78, 0.78],
+    device: [0.14, 0.18], probe: [-0.43, 0.12],
+    'pack-body': [-0.2, 0.18], 'front-straps': [-0.56, 0.08],
+    cable: [0.14, 0.28], 'indicator-unit': [0.32, 0.36], 'back-surface': [3.04, 0.1],
+    detector: [0.26, 0.48], buttons: [0.22, 0.13], leds: [-0.25, 0.16],
+    surface: [BOTTOM_VIEW_YAW, BOTTOM_VIEW_PITCH], head: [-0.34, 0.8],
+    'mode-button': [-0.36, 0.72], handle: [-0.21, 0.24], connector: [-0.69, 0.24],
+    'probe-head': [0.28, 0.26], 'device-holder': [-0.22, 0.3]
+  };
+
+  function setupStudio(view) {
+    // نعتمد أسماء الأجزاء الموجودة في الدرس وإحداثيات كل نموذج.
+    const descriptions = new Map();
+    panel.querySelectorAll('.device-3d-legend li').forEach(function (row) {
+      const name = row.querySelector('strong');
+      if (!name) return;
+      const key = name.textContent.trim().replace(/[:：]$/, '');
+      descriptions.set(key, row.textContent.slice(name.textContent.length).trim());
+    });
+    const parts = labelDefs.map(function (item) {
+      if (item.part) return item.part;
+      const title = item.el.querySelector('strong').textContent.trim();
+      const text = descriptions.get(title) || item.el.querySelector('small').textContent.trim();
+      const angles = partAngles[item.id] || [DEFAULT_YAW, DEFAULT_PITCH];
+      return { id: item.id, title, text, yaw: angles[0], pitch: angles[1] };
+    });
+    const studio = document.createElement('div');
+    studio.className = 'insp-studio';
+    stage.before(studio);
+    studio.appendChild(stage);
+    stage.querySelectorAll('[data-label-id]').forEach(el => el.remove());
+    const list = document.createElement('div');
+    list.className = 'insp-parts';
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'أجزاء الجهاز');
+    list.innerHTML = '<strong>استكشف أجزاء الجهاز</strong><div class="insp-keys"></div><p role="status" aria-atomic="true"></p>';
+    studio.appendChild(list);
+    const info = list.querySelector('p');
+    const buttons = parts.map(function (part, i) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.part = part.id;
+      const number = document.createElement('span');
+      number.textContent = String(i + 1);
+      button.append(number, part.title);
+      list.querySelector('.insp-keys').appendChild(button);
+      const el = document.createElement('button');
+      el.className = 'insp-point';
+      el.type = 'button';
+      el.tabIndex = -1; // أزرار القائمة الثابتة هي مسار لوحة المفاتيح
+      el.textContent = String(i + 1);
+      el.setAttribute('aria-label', part.title);
+      el.title = part.title;
+      el.hidden = true;
+      const pin = labelDefs[i].el = el;
+      stage.appendChild(pin);
+      function select() {
+        highlight(i);
+        view(part.yaw, part.pitch ?? 0.08);
+      }
+      pin.addEventListener('click', select);
+      button.addEventListener('click', select);
+      return button;
+    });
+
+    function highlight(index) {
+      buttons.forEach(function (b, i) {
+        b.setAttribute('aria-pressed', String(index === i));
+        labelDefs[i].el.setAttribute('aria-pressed', String(index === i));
+        labelDefs[i].leader.line.classList.toggle('insp-active', index === i);
+      });
+      info.textContent = parts[index].text;
+    }
+    const initial = parts[0].id === 'surface' ? 1 : 0;
+    highlight(initial);
+    return () => highlight(initial);
+  }
+
+  var resetStudio;
+  if (labelDefs.length) {
+    scene.background = null;
+    hemiLight.intensity = 1.02;
+    keyLight.position.set(-3.8, 5.2, 4.3);
+    keyLight.intensity = 2.55;
+    fillLight.position.set(5, 1, 2);
+    fillLight.intensity = 0.52;
+    rimLight.intensity = 2.6;
+    resetStudio = setupStudio(focusPart);
+  }
   refit();
   updateZoomButtons();
   resize();

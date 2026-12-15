@@ -225,17 +225,51 @@ function extrude(shape, zFront, depth, bevel, segs) {
   return geo;
 }
 
+// إضاءة تماس ساكنة على سطح الهيكل، من دون خرائط خارجية أو تمريرات رسم إضافية.
+function shellFinish() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(130, 10, 340, 500);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(1, '#ddd9d1');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.shadowColor = '#433424a8';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#b6b0a7';
+  ctx.beginPath();
+  ctx.roundRect(192, 94, 192, 150, 14);
+  ctx.fill();
+  ctx.fillRect(0, 0, 162, 512);
+  // حبيبات دقيقة ثابتة لتوضيح ملمس البلاستيك المطفي عند التكبير
+  const pixels = ctx.getImageData(0, 0, 512, 512);
+  let seed = 27;
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    const grain = (seed / 4294967296 - 0.5) * 10;
+    for (let j = i; j < i + 3; j++) pixels.data[j] += grain;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  // هندسة البثق تستخدم موضعي X وY مباشرةً على الوجه الأمامي
+  const tex = canvasTexture(c);
+  tex.repeat.set(0.4, 0.4);
+  tex.offset.set(0.5, 0.5);
+  return tex;
+}
+
 function createInspectorUnit() {
   var unit = new THREE.Group();
 
-  var beigeMat = new THREE.MeshStandardMaterial({ color: 0xd9d5cc, roughness: 0.5, metalness: 0.04 });
+  var beigeMat = new THREE.MeshStandardMaterial({ color: 0xf3ead9, roughness: 0.42, metalness: 0.04 });
   var gripDarkMat = new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: 0.72, metalness: 0.05 });
   var gripGreyMat = new THREE.MeshStandardMaterial({ color: 0x606366, roughness: 0.75, metalness: 0.05 });
   var keypadMat = new THREE.MeshStandardMaterial({ color: 0x8b9295, roughness: 0.55, metalness: 0.06 });
   var frameMat = new THREE.MeshStandardMaterial({ color: 0xb9bbb8, roughness: 0.45, metalness: 0.08 });
   var blackMat = new THREE.MeshStandardMaterial({ color: 0x141517, roughness: 0.6, metalness: 0.1 });
-  var aluMat = new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 0.28, metalness: 0.8 });
-  var redCapMat = new THREE.MeshStandardMaterial({ color: 0xc4232a, roughness: 0.62, metalness: 0.02 });
+  var aluMat = new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 0.37, metalness: 0.38 });
+  var redCapMat = new THREE.MeshStandardMaterial({ color: 0xbb151a, roughness: 0.37, metalness: 0.02 });
   var strapMat = new THREE.MeshStandardMaterial({ color: 0x161719, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
 
   // 1. الوجه البيج بحافته اليمنى المنتفخة وانحناءته السفلية
@@ -247,7 +281,16 @@ function createInspectorUnit() {
   face.bezierCurveTo(0.86, -0.55, 0.64, -0.92, 0.30, -1.09);
   face.lineTo(-0.52, -1.09);
   face.closePath();
-  unit.add(new THREE.Mesh(extrude(face, FRONT_Z, 0.50, 0.045), beigeMat));
+  const shell = beigeMat.clone();
+  shell.map = shellFinish();
+  const body = extrude(face, FRONT_Z, 0.50, 0.045);
+  // تعيين إحداثيات موحّدة للظهر كي لا يتكرر ظل الشاشة عليه
+  const uv = body.getAttribute('uv');
+  const pos = body.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getZ(i) < 0) uv.setXY(i, 0, 0);
+  }
+  unit.add(new THREE.Mesh(body, [shell, beigeMat]));
 
   // 2. المقبض الداكن (علوي أسود وسفلي رمادي) أعرض من الجسم ليشكّل مقبضًا خلفيًا
   var split = function (s, rev) {
@@ -459,40 +502,36 @@ export function buildInspector1000Model(stage, createLeaderPair) {
   var inspector = createInspectorUnit();
   assembly.add(inspector);
 
-  var labelDefs = [
-    {
-      id: 'screen',
-      el: stage.querySelector('[data-label-id="screen"]'),
-      anchor: new THREE.Object3D(),
-      parent: inspector,
-      localNormal: new THREE.Vector3(0, 0, 1),
-      minFacing: 0.22,
-      offsetY: 96,
-      preferSide: 1,
-      leader: createLeaderPair()
-    },
-    {
-      id: 'back-cover',
-      el: stage.querySelector('[data-label-id="back-cover"]'),
-      anchor: new THREE.Object3D(),
-      parent: inspector,
-      localNormal: new THREE.Vector3(0, 0, -1),
-      minFacing: 0.22,
-      offsetY: 64,
-      preferSide: 1,
-      leader: createLeaderPair()
-    }
+  // إحداثيات محلية ثابتة مع النموذج، وأوضاع مشاهدة مناسبة لكل جزء.
+  const parts = [
+    { id: 'screen', title: 'الشاشة', xyz: [0.49, 0.40, 0.26], yaw: -0.08,
+      text: 'تعرض شاشة اللمس الطيف ومعدل العدّ. الرسم والقراءة هنا للتوضيح فقط.' },
+    { id: 'keypad', title: 'لوحة الأزرار', xyz: [-0.62, 0.22, 0.34], yaw: 0.38,
+      text: 'تقع أزرار الاتجاهات على المقبض، إلى يسار الشاشة عند النظر من الأمام.' },
+    { id: 'probe', title: 'المجسّ', xyz: [0.74, 1.32, 0.12], yaw: -1.04,
+      text: 'المجسّ هو الجزء الذي يرصد الإشعاع. يمتدّ خلف الجسم ويظهر غطاؤه الأحمر في الأعلى.' },
+    { id: 'back-cover', title: 'الغطاء الخلفي', xyz: [0.02, 0.15, -0.29], yaw: -2.98,
+      text: 'يغطي حجرة البطارية على ظهر الجهاز، ويظهر مغلقًا في هذا النموذج.' }
   ];
-
-  labelDefs[0].anchor.position.set(0.46, 0.22, FRONT_Z + 0.01);
-  inspector.add(labelDefs[0].anchor);
-  labelDefs[1].anchor.position.set(0.02, 0.15, FRONT_Z - 0.56);
-  inspector.add(labelDefs[1].anchor);
+  const labelDefs = parts.map(function (part, i) {
+    const anchor = new THREE.Object3D();
+    anchor.position.set(...part.xyz);
+    inspector.add(anchor);
+    const rear = part.id === 'back-cover';
+    return {
+      id: part.id, part, anchor, parent: inspector,
+      localNormal: new THREE.Vector3(0, 0, rear ? -1 : 1),
+      minFacing: part.id === 'probe' ? 0.08 : 0.32,
+      preferSide: i === 1 ? -1 : 1,
+      offsetY: [18, 22, -16, 22][i],
+      leader: createLeaderPair()
+    };
+  });
 
   return {
-    assembly: assembly,
-    labelDefs: labelDefs,
-    defaultYaw: 0.14,
-    defaultPitch: 0.06
+    assembly, labelDefs,
+    fill: 0.98,
+    defaultYaw: -0.35,
+    defaultPitch: 0.14
   };
 }
