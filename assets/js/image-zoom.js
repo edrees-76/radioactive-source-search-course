@@ -16,7 +16,8 @@
   var MAX_ZOOM = 4;
   var ZOOM_STEP = 1.5;
   var DOUBLE_TAP_ZOOM = 2.5;
-  var HINT_KEY = 'iz-rotate-hint';
+  var HINT_KEY = 'rss_iz_rotate_hint';
+  var LEGACY_HINT_KEY = 'iz-rotate-hint';
 
   var ICON_ZOOM =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
@@ -404,7 +405,7 @@
   function maybeHint() {
     if (hintShown || !current) return;
     var seen = false;
-    try { seen = sessionStorage.getItem(HINT_KEY) === '1'; } catch (e) { /* تجاهل */ }
+    try { seen = sessionStorage.getItem(HINT_KEY) === '1' || sessionStorage.getItem(LEGACY_HINT_KEY) === '1'; } catch (e) { /* تجاهل */ }
     if (seen) { hintShown = true; return; }
     var portrait = window.innerHeight > window.innerWidth;
     if (!(portrait && window.innerWidth <= 768 && current.ratio >= 1.4)) return;
