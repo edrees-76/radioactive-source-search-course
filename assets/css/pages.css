@@ -909,3 +909,105 @@
 @media(min-width:510px) and (max-width:900px){
   .course-home .rules-strip ol {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* فهرس المراجع ومعلومات الوثائق */
+@media screen {
+  main.references-reader .lesson-head h1 { width: auto; }
+  main.references-reader .lesson-head .container { padding-inline-end: 0; }
+  main.references-reader .lesson-body { width: 100%; max-width: 54rem; }
+
+  main.references-reader .toc a::before,
+  main.references-reader .lesson-body > section[id] > h2::before { content: none; }
+  main.references-reader .toc a { min-height: 44px; padding-inline: .7rem; }
+  main.references-reader .toc-mobile { margin-block: 1rem; }
+  main.references-reader .lesson-body > .box-info:first-child {
+    margin-block-start: 0;
+    background: #e8f3f1;
+    border-inline-start-color: var(--petrol);
+  }
+
+  main.references-reader .ref-search {
+    padding: clamp(.85rem, 2vw, 1.3rem);
+    margin-block: 1rem 1.5rem;
+    border: 1px solid #bfd4d2;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px #082f3708;
+  }
+  main.references-reader .ref-search-label { font-size: 1.05rem; }
+  main.references-reader .ref-search-input {
+    min-height: 52px;
+    border-color: var(--petrol);
+    background: #fafcfb;
+    text-overflow: ellipsis;
+  }
+  main.references-reader .ref-search-input::placeholder { color: #556b73; opacity: 1; }
+  main.references-reader .ref-search-input:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+    background: #fff;
+  }
+  main.references-reader .ref-search-status:not(:empty) {
+    padding: .25rem .65rem;
+    border-inline-start: 3px solid var(--yellow);
+    background: #e8f3f1;
+  }
+
+  main.references-reader .lesson-body > .ref-group-heading,
+  main.references-reader .lesson-body > section[id] > .ref-group-heading {
+    display: block;
+    margin-block: 1.5rem .95rem;
+    padding: .65rem .85rem;
+    border: 0;
+    border-inline-start: 4px solid var(--yellow);
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-size: clamp(1.16rem, 2.5vw, 1.45rem);
+    line-height: 1.55;
+  }
+  main.references-reader .lesson-body > section[id] > h2:not(.ref-group-heading) {
+    display: block;
+    padding-inline-start: .75rem;
+    border-inline-start: 4px solid var(--petrol);
+    color: var(--navy);
+  }
+  main.references-reader .lesson-body > section > h3 {
+    padding-block-end: .45rem;
+    border-block-end: 1px solid #cbd9d6;
+    font-size: 1.05rem;
+  }
+
+  main.references-reader .ref-list { gap: .7rem; }
+  main.references-reader .ref-item {
+    min-width: 0;
+    padding: clamp(.85rem, 2vw, 1.2rem);
+    border: 1px solid #cadad8;
+    border-inline-start: 3px solid #8bb8b4;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #082f3708;
+    overflow-wrap: anywhere;
+  }
+  main.references-reader .ref-item:target { border-color: var(--petrol); }
+  main.references-reader .ref-head { justify-content: start; align-items: flex-start; gap: .38rem .7rem; }
+  main.references-reader .ref-title { flex: 1 1 20rem; min-width: 0; line-height: 1.55; font-size: clamp(1.05rem, 1.5vw, 1.18rem); }
+  main.references-reader .ref-pages { border-radius: 6px; font-size: .86rem; }
+  main.references-reader .ref-meta { font-size: .97rem; line-height: 1.75; }
+  main.references-reader .ref-facts { gap: .35rem .75rem; font-size: .9rem; }
+  main.references-reader .ref-facts li { min-width: 0; }
+  main.references-reader .ref-actions {
+    margin-block-start: .45rem;
+    padding-block-start: .65rem;
+    border-block-start: 1px solid #dce8e6;
+  }
+  main.references-reader .ref-actions .btn-doc { min-height: 44px; border-radius: 7px; }
+  main.references-reader .ref-btn-note { border-radius: 6px; }
+}
+
+@media screen and (max-width: 480px) {
+  main.references-reader .ref-search-clear,
+  main.references-reader .ref-empty-clear { width: 100%; white-space: normal; }
+  main.references-reader .ref-title { flex-basis: 100%; }
+  main.references-reader .ref-actions .btn-doc { flex: 1 1 8rem; max-width: 100%; }
+  main.references-reader .ref-actions .ref-btn-note { flex-basis: 100%; }
+}
