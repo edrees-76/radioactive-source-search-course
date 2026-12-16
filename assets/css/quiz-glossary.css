@@ -1190,3 +1190,90 @@
     mask-image:linear-gradient(to right,transparent 1rem,#000 2.2rem);
   }
 }
+
+/* المساعدة واستخدام الموقع */
+@media screen {
+  .help-reader .lesson-head .container { padding-inline-end: 0; }
+  .help-reader .help-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1rem; }
+  .help-reader .help-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .35rem .8rem;
+    border: 1px solid #acccd3;
+    border-radius: 7px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .help-reader .help-shortcuts a:first-child {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--navy);
+  }
+  .help-reader .help-shortcuts a:hover,
+  .help-reader .help-shortcuts a:focus-visible { background: #fff; color: var(--navy); }
+  .help-reader .help-shortcuts a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .help-reader .lesson-body { max-width: 54rem; }
+  .help-reader .toc a::before,
+  .help-reader .lesson-body > section[id] > h2::before { content: none; }
+  .help-reader .toc a { min-height: 44px; padding-inline: .7rem; }
+  .help-reader .lesson-aside .toc { max-height: calc(100vh - 8rem); overflow-y: auto; }
+  .help-reader .help-pdf-banner {
+    padding: clamp(.9rem, 2vw, 1.25rem);
+    border: 1px solid #bfd4d2;
+    border-inline-start: 4px solid var(--petrol);
+    border-radius: 10px;
+    background: #e8f3f1;
+  }
+  .help-reader .help-pdf-banner strong { display: inline; }
+  .help-reader .help-pdf-banner > div > strong { display: block; }
+  .help-reader .help-pdf-banner .btn { min-height: 44px; max-width: 100%; white-space: normal; }
+  .help-reader .lesson-body > section[id] > h2 {
+    display: block;
+    padding-inline-start: .7rem;
+    border-inline-start: 4px solid var(--petrol);
+  }
+  .help-reader #quick-start {
+    padding: clamp(.9rem, 2.5vw, 1.4rem);
+    border: 1px solid #bfd4d2;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .help-reader #quick-start h2 { margin-block-start: 0; }
+  .help-reader #quick-start .help-steps { margin-block-end: 0; }
+  .help-reader .help-jump { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .help-reader .help-jump-card {
+    min-width: 0;
+    border: 1px solid #cbdad8;
+    border-inline-start: 3px solid #93bdb9;
+    border-radius: 8px;
+  }
+  .help-reader .help-jump-card:hover,
+  .help-reader .help-jump-card:focus-visible {
+    border-color: var(--petrol);
+    background: #eef6f5;
+  }
+  .help-reader .help-faq details { padding: 0 .85rem; border-color: #cbdad8; border-radius: 8px; }
+  .help-reader .help-faq details[open] { border-inline-start: 3px solid var(--petrol); }
+  .help-reader .help-faq summary { padding-block: .65rem; min-height: 44px; }
+  .help-reader .help-faq details p {
+    margin-block: 0;
+    padding-block: .35rem .8rem;
+    border-block-start: 1px solid #e0ecea;
+    line-height: 1.8;
+  }
+}
+
+@media screen and (min-width: 560px) {
+  .help-reader .help-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (min-width: 900px) {
+  .help-reader .help-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media print {
+  .help-reader .help-shortcuts { display: none; }
+}
