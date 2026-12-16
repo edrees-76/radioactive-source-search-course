@@ -103,3 +103,65 @@
   .lookup-reader .sr-form input[type="search"] {flex-basis:100%; width:100%}
   .lookup-reader .sr-form .btn {width:100%; min-height:46px}
 }
+
+/* سيناريوهات القرار */
+@media screen {
+  .scenario-reader .lesson-head .container { padding-inline-end: 0; }
+  .scenario-reader .narrow-wrap { max-width: 66rem; }
+  .scenario-reader .fq-intro,
+  .scenario-reader .fq-card { max-width: 48rem; margin-inline: auto; }
+  .scenario-reader .sc-menu-title {
+    margin-block: 0 .85rem;
+    color: var(--navy);
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+  }
+  .scenario-reader .sc-menu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
+  }
+  .scenario-reader .sc-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(.9rem, 2.5vw, 1.35rem);
+    border: 1px solid #cbdada;
+    border-block-start: 4px solid var(--petrol);
+    box-shadow: 0 6px 24px #12373b0d;
+  }
+  .scenario-reader .sc-item:focus-within { border-color: var(--petrol); }
+  .scenario-reader .sc-lesson {
+    padding: .12rem .65rem;
+    border-radius: 6px;
+    background: #e3f1ef;
+  }
+  .scenario-reader .sc-item-title { margin-block: .55rem .4rem; line-height: 1.55; }
+  .scenario-reader .sc-item-meta { margin-block: auto .8rem; padding-block-start: .4rem; }
+  .scenario-reader .sc-item .btn { min-height: 48px; border-radius: 10px; }
+  .scenario-reader .fq-counter, .scenario-reader .fq-lesson-pill { overflow-wrap: anywhere; }
+  .scenario-reader .fq-option.is-warn { border-color: #9d6800; background: var(--warn-bg); }
+  .scenario-reader .fq-option.is-warn .fq-letter { color: #694900; background: #ffe6a1; }
+  .scenario-reader .sc-feedback .fq-review-row { margin-block-end: 0; }
+  .scenario-reader .sc-score {
+    border-inline-start: 4px solid #e7b31b;
+    border-radius: 8px;
+    background: #edf6f5;
+    padding: .8rem 1rem;
+  }
+  .scenario-reader .sc-recap { gap: 0; }
+  .scenario-reader .sc-recap li {
+    padding: .85rem .65rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .scenario-reader .sc-tone { border-radius: 6px; border-width: 1px; }
+}
+@media screen and (min-width: 760px) {
+  .scenario-reader .sc-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 759px) {
+  .scenario-reader .sc-menu,
+  .scenario-reader .sc-menu-title { max-width: 38rem; margin-inline: auto; }
+}
+@media screen and (max-width: 610px) {
+  .scenario-reader .sc-item .btn { width: 100%; }
+}
