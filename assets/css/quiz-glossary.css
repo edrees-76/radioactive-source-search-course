@@ -1105,3 +1105,88 @@
   .practice-reader .rv-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
   .practice-reader .fq-summary-item {padding:.75rem}
 }
+
+/* القاموس المصوّر والبحث ضمن قالب الدورة */
+@media screen {
+  .lookup-reader .lesson-head .container {padding-left:min(35%,30rem)}
+  .lookup-reader .practice-art {max-width:32.5rem}
+  .lookup-reader .lesson-head h1 {font-size:clamp(1.8rem,3.25vw,2.8rem); text-wrap:balance}
+  .lookup-reader .gl-lead {color:#deefee; margin-top:.4rem; line-height:1.7; text-wrap:pretty}
+  .lookup-reader .gl-toolbar, .lookup-reader .sr-form {
+    background:#fff; padding:clamp(.88rem,2.2vw,1.4rem);
+    border:1px solid #cddcdc; border-radius:16px; box-shadow:0 5px 18px #12373b0c;
+    gap:.55rem 1rem; margin:0 0 1.35rem; align-items:end;
+  }
+  .lookup-reader .gl-search-label, .lookup-reader .sr-form label {
+    color:var(--navy); font-size:1.12rem; font-weight:800;
+  }
+  .lookup-reader input[type="search"] {
+    background:#fbfdfd; min-height:52px; min-width:0; border:2px solid var(--petrol);
+    border-radius:9px; padding:.6rem .85rem; color:var(--navy); font-size:1rem;
+  }
+  .lookup-reader input[type="search"]::placeholder {color:#556b73; opacity:1; text-overflow:ellipsis}
+  .lookup-reader input[type="search"]:focus {outline:3px solid var(--navy); outline-offset:2px; background:#fff}
+  .lookup-reader .gl-count {padding:.4rem .85rem; background:#e5f3f1; border-radius:7px; margin-block:.38rem; color:#0a5058}
+  .lookup-reader .gl-clear-inline {min-height:52px; border-color:var(--petrol)}
+  .lookup-reader .gl-pair-head {padding-inline-start:.9rem; border-inline-start:4px solid #e7b31b; margin-bottom:1rem}
+  .lookup-reader .gl-pair-head h2 {font-size:clamp(1.2rem,2.1vw,1.56rem); line-height:1.6}
+  .lookup-reader .gl-pair-sub {font-size:1rem}
+  .lookup-reader .gl-pairs {gap:2.25rem; grid-template-columns:minmax(0,1fr)}
+  .lookup-reader .gl-pair-grid {gap:1.25rem}
+  .lookup-reader .gl-card {
+    --inset:clamp(.95rem,2vw,1.4rem);
+    padding:0 var(--inset) 1rem; border:1px solid #ccd9d9; border-radius:15px;
+    gap:1rem; box-shadow:0 5px 18px #12373b0d;
+  }
+  .lookup-reader .gl-card:target, .lookup-reader .gl-card.is-target-highlight {outline:3px solid var(--petrol); outline-offset:3px}
+  .lookup-reader .gl-card-top {
+    background:var(--navy); border-radius:14px 14px 0 0; margin-inline:calc(-1 * var(--inset));
+    padding:.85rem var(--inset); gap:.8rem;
+  }
+  .lookup-reader .gl-card-top h3 {color:white; font-size:clamp(1.08rem,1.8vw,1.26rem); line-height:1.55; text-wrap:balance}
+  .lookup-reader .gl-card-top .gl-symbol {color:#d1efed; white-space:nowrap}
+  .lookup-reader .gl-card-num {background:#ffcf38; color:var(--navy); border-radius:8px; font-size:1.04rem}
+  .lookup-reader .gl-example {background:#edf6f5; font-size:1rem; line-height:1.75}
+  .lookup-reader .gl-example strong {color:var(--petrol)}
+  .lookup-reader .gl-def {font-size:1.04rem; line-height:1.8}
+  .lookup-reader .gl-figcap {font-size:.94rem}
+  .lookup-reader .gl-card-foot {border-top:1px solid #dae6e5; padding-top:.8rem}
+  .lookup-reader .gl-empty {border:1px solid #ccdddc; padding:1.7rem 1rem; background:#fff}
+  .lookup-reader .gl-empty-msg {overflow-wrap:anywhere}
+}
+@media screen and (min-width:900px) {
+  .lookup-reader .gl-pair-grid:has(> .gl-card[hidden]) {grid-template-columns:minmax(0,40rem)}
+}
+@media screen and (max-width:760px) {
+  .lookup-reader .lesson-head .container {padding-left:0}
+  .lookup-reader .lesson-head .badge, .lookup-reader .lesson-head h1, .lookup-reader .breadcrumb {max-width:69%}
+  .lookup-reader .lesson-head h1 {font-size:clamp(1.36rem,5.8vw,2rem)}
+  .lookup-reader .lesson-head .badge {font-size:.86rem; line-height:1.55}
+  .lookup-reader .lesson-head .badge::before {width:1rem; flex:none}
+  .lookup-reader .practice-art {left:0; width:34%}
+  .lookup-reader .lesson-head:has(.gl-lead) .practice-art {top:36%; height:55%}
+  .lookup-reader .gl-lead {font-size:.94rem; margin-top:.9rem}
+  .lookup-reader .gl-count {margin:0; font-size:.9rem}
+  .lookup-reader .gl-toolbar {gap:.7rem}
+  .lookup-reader .gl-search-field {flex-basis:100%}
+  .lookup-reader .gl-lesson-link {width:100%; justify-content:center}
+}
+/* يقطع Chromium النص الإرشادي عند التركيز في الحقل الفارغ. */
+@media screen and (max-width:610px) {
+  .lookup-reader input[type="search"]:placeholder-shown {text-overflow:ellipsis}
+}
+@media screen and (max-width:458px) {
+  .lookup-reader .sr-form input[type="search"]:focus:placeholder-shown,
+  .lookup-reader .gl-search-input:focus:placeholder-shown {
+    --hint-dot:radial-gradient(circle,#556b73 1px,transparent 1.5px);
+    text-overflow:clip;
+    background-image:var(--hint-dot),var(--hint-dot),var(--hint-dot);
+    background-size:4px 4px;
+    background-position:14px 58%,18px 58%,22px 58%;
+    background-repeat:no-repeat;
+  }
+  .lookup-reader input[type="search"]:focus::placeholder {
+    text-overflow:clip;
+    mask-image:linear-gradient(to right,transparent 1rem,#000 2.2rem);
+  }
+}
