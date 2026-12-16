@@ -1017,3 +1017,91 @@
   color: #cfe3e2;
 }
 
+
+/* الاختبار والمراجعة ضمن قالب الدروس */
+.practice-art {display:none}
+@media screen {
+  .practice-reader .lesson-head {
+    background:radial-gradient(ellipse 40% 150% at 23% 90%,#155c65,transparent),#092e3c;
+    padding-block:1rem 1.15rem;
+  }
+  .practice-reader .lesson-head::after {
+    inset:0; width:auto; height:auto; mask-image:linear-gradient(90deg,#000,transparent 73%);
+    background-image:linear-gradient(#d5f8f712 1px,transparent 1px),linear-gradient(90deg,#d5f8f712 1px,transparent 1px);
+    background-size:25px 25px;
+  }
+  .practice-reader .practice-art {
+    display:block; position:absolute; left:max(3%,calc(50% - 32rem)); top:50%; transform:translateY(-50%);
+    height:94%; width:38%; pointer-events:none;
+  }
+  .practice-reader .breadcrumb {margin-bottom:.5rem}
+  .practice-reader .section {padding-block:1.4rem 3rem}
+  .practice-reader .fq-intro {
+    margin:0 0 1.25rem; padding-inline-start:1rem; border-inline-start:4px solid #e7b31b;
+    color:#344e54; font-size:1rem; line-height:1.8;
+  }
+  .practice-reader .fq-card, .practice-reader #rv-stage:has(> .rv-title) {
+    border:1px solid #ccd9d9; border-radius:16px; background:white; box-shadow:0 6px 24px #12373b0d;
+  }
+  .practice-reader .fq-body, .practice-reader #rv-stage:has(> .rv-title) {padding:clamp(.88rem,3vw,1.55rem)}
+  .practice-reader .fq-head {padding:1rem clamp(.88rem,3vw,1.55rem); background:#0a3340}
+  .practice-reader .fq-head-top:last-child {margin-bottom:0}
+  .practice-reader .fq-lesson-pill {background:#184852; color:#fff; border-radius:7px}
+  .practice-reader .fq-counter {font-size:1.1rem; color:#ffda66}
+  .practice-reader .sim-progress span {flex:1; height:6px; background:#476671}
+  .practice-reader .sim-progress .done {background:#70cbc3}
+  .practice-reader .sim-progress .current {background:#ffcf38}
+  .practice-reader .fq-scene {background:#edf6f5; border-inline-start:4px solid var(--petrol); color:var(--navy)}
+  .practice-reader .fq-question {font-size:clamp(1.15rem,2.2vw,1.36rem); line-height:1.65; text-wrap:pretty}
+  .practice-reader .fq-options {gap:.75rem}
+  .practice-reader .fq-option {padding:.68rem .9rem; min-height:56px; gap:.65rem}
+  .practice-reader .fq-opt-text {min-width:0; flex-basis:min(12rem,70%); overflow-wrap:anywhere}
+  .practice-reader .fq-option:not(.is-correct,.is-wrong,.is-selected) {border-color:#c9d7d8; background:#fbfcfb}
+  .practice-reader .fq-option:not(.is-correct,.is-wrong,.is-selected) .fq-letter {background:#e4f0ef; color:var(--petrol)}
+  .practice-reader .fq-option:not(.is-correct,.is-wrong):hover {border-color:var(--petrol); background:#eef8f7}
+  .practice-reader .fq-option:focus-within {outline:3px solid var(--navy); outline-offset:2px}
+  .practice-reader .fq-option:has(input:disabled) {cursor:default}
+  .practice-reader .fq-tag {border-radius:6px}
+  .practice-reader .sim-actions {gap:.75rem; margin-top:1.15rem}
+  .practice-reader .sim-actions .btn {min-height:48px; border-radius:10px}
+  .practice-reader .sim-feedback {line-height:1.8; padding:1rem; border-radius:10px}
+  .practice-reader .rv-next-due {padding-top:.6rem; border-top:1px solid #093b4726}
+  .practice-reader .fq-result-box {border-radius:12px; background:#edf6f5; padding:1.3rem 1rem; margin-bottom:1rem}
+  .practice-reader .fq-result-box:has(.is-fail) {background:#fff5ed}
+  .practice-reader .fq-result-box .score {font-size:clamp(2.1rem,5vw,3.2rem); margin-bottom:.6rem; font-variant-numeric:tabular-nums}
+  .practice-reader .fq-result-box p:last-child {margin-bottom:0}
+  .practice-reader .fq-pass-verdict {border-radius:9px}
+  .practice-reader .fq-pass-verdict, .practice-reader .fq-summary-title {text-wrap:balance}
+  .practice-reader .fq-original-score-box {border-inline-start-color:#efbe2d; background:#fff9ea}
+  .practice-reader .fq-summary-title,.practice-reader .rv-title {display:flex; align-items:center; gap:.6rem; color:var(--navy)}
+  .practice-reader .fq-summary-title::before,.practice-reader .rv-title::before {
+    content:""; width:5px; height:1.1em; flex:none; border-radius:3px; background:#efbe2d
+  }
+  .practice-reader .fq-summary-item {border:1px solid #d4dfdf; border-inline-start:4px solid #28754d; background:white}
+  .practice-reader .fq-summary-item.is-wrong {border-inline-start-color:var(--red); background:#fff7f5}
+  .practice-reader .fq-summary-q {font-weight:800; line-height:1.65}
+  .practice-reader .fq-summary-review {font-size:.95rem}
+  .practice-reader .rv-stats {grid-template-columns:repeat(4,minmax(0,1fr)); margin:1rem 0 1.25rem}
+  .practice-reader .rv-stats > div {background:#e9f3f2; border:0; text-align:center; padding:.75rem .3rem}
+  .practice-reader .rv-stats dt {color:var(--petrol); font-weight:700}
+  .practice-reader .rv-stats dd {font-size:2rem; line-height:1.4}
+  .practice-reader .rv-stats > div:first-child {background:var(--navy)}
+  .practice-reader .rv-stats > div:first-child dt {color:#fff}
+  .practice-reader .rv-stats > div:first-child dd {color:#ffda66}
+  .practice-reader .rv-reset-row {padding-top:1rem; border-top:1px solid var(--line)}
+  .practice-reader .rv-done {background:#edf6f5; padding:1rem; border-radius:9px}
+}
+@media screen and (max-width:620px) {
+  .practice-reader .lesson-head .container {padding-left:32%}
+  .practice-reader .practice-art {left:0; width:36%}
+  .practice-reader .lesson-head h1 {font-size:clamp(1.38rem,6vw,2rem)}
+  .practice-reader .lesson-head .badge {font-size:.92rem}
+  .practice-reader .lesson-head .badge::before {width:1rem}
+  .practice-reader .section {padding-top:1rem}
+  .practice-reader .fq-intro {font-size:.95rem; line-height:1.72; padding-inline-start:.7rem}
+  .practice-reader .fq-option {padding:.65rem; gap:.5rem}
+  .practice-reader .fq-tag {margin-inline-start:auto}
+  .practice-reader .sim-actions .btn {width:100%}
+  .practice-reader .rv-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .practice-reader .fq-summary-item {padding:.75rem}
+}
