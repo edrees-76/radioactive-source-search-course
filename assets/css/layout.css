@@ -127,12 +127,13 @@
 @media (min-width: 1100px) {
   .nav-toggle { display: none; }
   .header-bar { flex-wrap: nowrap; }
-  .site-nav { display: block !important; }
-  .site-nav ul { display: flex; align-items: center; gap: .15rem; }
-  .site-nav a { padding: .45rem .65rem; font-size: .88rem; white-space: nowrap; }
+  .site-nav { display: block !important; flex: 1 1 auto; min-width: 0; }
+  .site-nav ul { display: flex; align-items: center; justify-content: flex-end; gap: clamp(.05rem, .18vw, .15rem); flex-wrap: nowrap; min-width: 0; }
+  .site-nav a { min-height: 44px; padding: .45rem clamp(.25rem, .38vw, .65rem); font-size: clamp(.74rem, .75vw, .88rem); white-space: nowrap; }
   .site-nav .nav-exit { margin-inline-start: .35rem; }
   .site-nav .num { display: none; }
-  .header-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .header-wrap { display: flex; align-items: center; justify-content: space-between; gap: clamp(.45rem, 1vw, 1rem); min-width: 0; }
+  .header-wrap .brand { flex: 0 1 auto; max-width: 245px; }
 }
 
 /* ==========================================================

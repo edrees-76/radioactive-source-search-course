@@ -34,6 +34,7 @@ var PRECACHE = [
   './',
   'index.html',
   'home.html',
+  'mind-map.html',
   'lessons/01.html',
   'lessons/02.html',
   'lessons/03.html',
@@ -63,6 +64,7 @@ var PRECACHE = [
   'assets/css/lab.css',
   'assets/css/pocket.css',
   'assets/css/train.css',
+  'assets/css/mind-map.css',
 
   'assets/fonts/cairo-arabic-400-normal.woff2',
   'assets/fonts/cairo-arabic-700-normal.woff2',
@@ -104,6 +106,7 @@ var PRECACHE = [
   'assets/js/sabg15-3d-model.js',
   'assets/js/same-reading.js',
   'assets/js/simulation.js',
+  'assets/js/mind-map.js',
   'assets/js/source-categories.js',
   'assets/js/spectrum-vs-time.js',
   'assets/js/spir-ace-3d-model.js',
