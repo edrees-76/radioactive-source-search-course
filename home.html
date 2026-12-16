@@ -221,20 +221,45 @@
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
-<script data-goatcounter="https://radiation-course.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   (function () {
-    var tries = 0;
-    var timer = setInterval(function () {
-      if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-        clearInterval(timer);
-        window.goatcounter.visit_count({ path: 'TOTAL', append: '#visitor-counter', no_branding: true });
-      } else if (++tries > 40) {
-        clearInterval(timer);
-        var el = document.getElementById('visitor-counter');
-        if (el) el.textContent = 'عدد زيارات الموقع: غير متاح مؤقتًا';
+    var el = document.getElementById('visitor-counter');
+    var loaded = false;
+
+    function showFallback(text) {
+      if (el) el.textContent = text;
+    }
+
+    function loadCounter() {
+      if (loaded || !navigator.onLine) {
+        if (!navigator.onLine) showFallback('عدد زيارات الموقع: غير متاح دون اتصال');
+        return;
       }
-    }, 100);
+      loaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://gc.zgo.at/count.js';
+      script.setAttribute('data-goatcounter', 'https://radiation-course.goatcounter.com/count');
+      script.onload = function () {
+        var tries = 0;
+        var timer = setInterval(function () {
+          if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+            clearInterval(timer);
+            window.goatcounter.visit_count({ path: 'TOTAL', append: '#visitor-counter', no_branding: true });
+          } else if (++tries > 40) {
+            clearInterval(timer);
+            showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
+          }
+        }, 100);
+      };
+      script.onerror = function () {
+        showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
+      };
+      document.head.appendChild(script);
+    }
+
+    loadCounter();
+    window.addEventListener('online', loadCounter, { once: true });
   }());
 </script>
 </body>
