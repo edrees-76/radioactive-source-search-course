@@ -217,8 +217,50 @@
       <p class="footer-designer"><span class="credit-label">تصميم وتنفيذ</span><a class="credit-name" href="https://edrees-elhery-cv.netlify.app/" target="_blank" rel="noopener">م. إدريس فتح الله الهرى</a></p>
       <p class="footer-designer"><span class="credit-label">الدعم الفني والعلمي</span><span class="credit-name">م. محمد فتحي المختار</span></p>
     </div>
+    <p id="visitor-counter" class="visitor-counter" aria-live="polite">عدد زيارات الموقع: جارٍ التحميل…</p>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById('visitor-counter');
+    var loaded = false;
+
+    function showFallback(text) {
+      if (el) el.textContent = text;
+    }
+
+    function loadCounter() {
+      if (loaded || !navigator.onLine) {
+        if (!navigator.onLine) showFallback('عدد زيارات الموقع: غير متاح دون اتصال');
+        return;
+      }
+      loaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://gc.zgo.at/count.js';
+      script.setAttribute('data-goatcounter', 'https://radiation-course.goatcounter.com/count');
+      script.onload = function () {
+        var tries = 0;
+        var timer = setInterval(function () {
+          if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+            clearInterval(timer);
+            window.goatcounter.visit_count({ path: 'TOTAL', append: '#visitor-counter', no_branding: true });
+          } else if (++tries > 40) {
+            clearInterval(timer);
+            showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
+          }
+        }, 100);
+      };
+      script.onerror = function () {
+        showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
+      };
+      document.head.appendChild(script);
+    }
+
+    loadCounter();
+    window.addEventListener('online', loadCounter, { once: true });
+  }());
+</script>
 </body>
 </html>
