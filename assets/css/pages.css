@@ -620,6 +620,8 @@
   gap: .85rem 2rem;
   margin-block-start: 1rem;
 }
+.visitor-counter { margin: .9rem auto 0; color: var(--ivory); font-size: .85rem; text-align: center; opacity: .9; }
+.visitor-counter a { color: inherit; }
 .footer-credits .footer-designer { margin: 0; }
 .footer-credits .credit-label { display: block; }
 .footer-credits .credit-label::after { content: none; }
