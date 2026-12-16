@@ -46,3 +46,82 @@
   .pk-phone, .pocket-actions, .pk-install { display: none !important; }
   .pk-print-phone { display: block !important; font-size: 13pt; font-weight: 700; }
 }
+
+/* عرض البطاقة على الشاشة */
+@media screen {
+  .pocket-reader .lesson-head .container { padding-inline-end: 0; }
+  .pocket-reader .pocket-wrap {
+    max-width: 62rem;
+    gap: 1rem;
+  }
+  .pocket-reader .pocket-card {
+    min-width: 0;
+    padding: clamp(.9rem, 2.8vw, 1.4rem);
+    border-inline-start-width: 4px;
+    box-shadow: 0 6px 24px #12373b0d;
+  }
+  .pocket-reader .pocket-card h2 { font-size: clamp(1.22rem, 2.7vw, 1.5rem); line-height: 1.55; }
+  .pocket-reader .pocket-card[aria-labelledby="pk-rules-h"] { background: #edf6f5; }
+  .pocket-reader .pk-rules {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+    margin-block-start: .85rem;
+  }
+  .pocket-reader .pk-rules li {
+    background: #fff;
+    border: 1px solid #cbdada;
+    border-radius: 10px;
+    padding: .7rem;
+    padding-inline-start: 3rem;
+    font-size: 1.05rem;
+  }
+  .pocket-reader .pk-rules li::before {
+    inset-inline-start: .65rem;
+    top: .75rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 6px;
+  }
+  .pocket-reader .pk-rules strong { color: var(--navy); }
+  .pocket-reader .pk-phone-row input { min-width: 0; width: 100%; }
+  .pocket-reader .pk-phone-msg:empty { min-height: 0; margin: 0; }
+  .pocket-reader .pk-phone-row .btn,
+  .pocket-reader .pocket-actions .btn,
+  .pocket-reader #pk-install { min-height: 48px; border-radius: 10px; }
+  .pocket-reader .pk-list li { line-height: 1.8; }
+  .pocket-reader .pk-list li::marker { color: var(--petrol); }
+  .pocket-reader .pk-dont .pk-list li::marker { color: var(--red); }
+  .pocket-reader .pocket-actions {
+    padding-block: .8rem;
+    border-block: 1px solid var(--line);
+  }
+  .pocket-reader .pk-install { scroll-margin-top: 6rem; }
+  .pocket-reader .pk-howto {
+    margin-block: .65rem;
+    padding: .7rem .85rem;
+    background: white;
+    border: 1px solid #cbdada;
+    border-radius: 10px;
+  }
+  .pocket-reader .pk-howto h3 { margin-block: 0 .35rem; }
+  .pocket-reader .pk-howto ol { margin-block: 0; padding-inline-start: 1.2rem; }
+}
+@media screen and (min-width: 530px) {
+  .pocket-reader .pk-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 920px) {
+  .pocket-reader .pk-rules { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 760px) {
+  .pocket-reader .pocket-wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .pocket-reader .pocket-card[aria-labelledby="pk-rules-h"],
+  .pocket-reader .pocket-actions, .pocket-reader .pk-install { grid-column: 1 / -1; }
+  .pocket-reader .pk-install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .85rem; }
+  .pocket-reader .pk-install > :not(.pk-howto) { grid-column: 1 / -1; }
+  .pocket-reader #pk-install { justify-self: start; }
+}
+@media screen and (max-width: 610px) {
+  .pocket-reader .pk-phone-row .btn,
+  .pocket-reader .pocket-actions .btn,
+  .pocket-reader #pk-install { width: 100%; }
+}
