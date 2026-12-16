@@ -104,6 +104,7 @@ var PRECACHE = [
   'assets/js/sabg15-3d-model.js',
   'assets/js/same-reading.js',
   'assets/js/simulation.js',
+  'assets/js/source-categories.js',
   'assets/js/spectrum-vs-time.js',
   'assets/js/spir-ace-3d-model.js',
   'assets/js/tele-sttc-3d-model.js',
