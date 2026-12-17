@@ -172,7 +172,7 @@
 
   /* ---------- القراءة المعروضة ---------- */
   function tickReading() {
-    if (!st || document.hidden) return;
+    if (!st || st.done || document.hidden) return;
     var now = Date.now();
     while (clicks.length && now - clicks[0] > WINDOW_MS) clicks.shift();
     var cps = clicks.length / (WINDOW_MS / 1000);
