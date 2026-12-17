@@ -2,6 +2,7 @@
    الدرس الأول: بطاقات مراحل وكميات تقييم الإشعاع
    ========================================================== */
 (function () {
+  'use strict';
   var root = document.getElementById('quantities-visual');
   if (!root) return;
 
