@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v20';
+var CACHE_VERSION = 'v21';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -112,6 +112,7 @@ var PRECACHE = [
   'assets/js/simulation.js',
   'assets/js/mind-map.js',
   'assets/js/source-categories.js',
+  'assets/js/distance-dose.js',
   'assets/js/spectrum-vs-time.js',
   'assets/js/spir-ace-3d-model.js',
   'assets/js/tele-sttc-3d-model.js',
@@ -165,7 +166,6 @@ var PRECACHE = [
   'assets/img/lessons/lesson-01-industrial-gauge.svg',
   'assets/img/lessons/lesson-01-radiation-warning-symbol.svg',
   'assets/img/lessons/lesson-01-radiotherapy-device.svg',
-  'assets/img/lessons/lesson-01-source-lifecycle.svg',
   'assets/img/lessons/lesson-02-real-detector-closeup.webp',
   'assets/img/lessons/lesson-02-real-detector-in-field.webp',
   'assets/img/lessons/lesson-03-team-briefing.webp',

@@ -6,7 +6,8 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const { watchErrors } = require('./helpers/site');
 
 const LESSON = '/lessons/01.html';
-const LIFECYCLE = 'figure:has(img[src*="source-lifecycle"])';
+// صورة SVG مؤهلة للتكبير في الدرس الأول (كانت دورة حياة المصدر قبل تحويلها إلى مخطط HTML)
+const LIFECYCLE = 'figure:has(img[src*="industrial-gauge"])';
 
 test.describe('هاتف 375×740', () => {
   test.use({ viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true });

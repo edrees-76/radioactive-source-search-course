@@ -6,6 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="ما المصدر اليتيم، وأين يُستخدم عادةً، ولماذا يشكّل خطرًا إذا خرج عن الرقابة.">
+<!-- og:start (مولَّد: node scripts/build-og-images.mjs) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="البحث وتأمين المصادر المشعة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة">
+<meta property="og:description" content="ما المصدر اليتيم، وأين يُستخدم عادةً، ولماذا يشكّل خطرًا إذا خرج عن الرقابة.">
+<meta property="og:url" content="https://radioactive-source-search-course.pages.dev/lessons/01">
+<meta property="og:image" content="https://radioactive-source-search-course.pages.dev/assets/og/lesson-01.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og:end -->
 <meta name="theme-color" content="#0A2E3B">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/img/icons/icon-180.png">
@@ -357,7 +370,24 @@
   <p>توقّف جهاز يحتوي على مصدر مشع عن العمل. هل أصبح مصدره يتيمًا؟ اختر مسارًا لترى كيف تتغير الإجابة.</p>
   <div class="lesson-media-card">
     <figure class="lesson-media-figure">
-      <img class="lesson-media-wide" src="../assets/img/lessons/lesson-01-source-lifecycle.svg" alt="رسم تعليمي مبسّط لدورة حياة المصدر المشع المغلق يوضح تسلسل المراحل تحت الرقابة من الإنتاج والتصنيع والتوزيع والتركيب والاستخدام والتخزين والصيانة وصولًا إلى توقف الاستخدام والتكييف والتخلص، مع تفرّع تعليمي يبيّن أن المصدر يصبح يتيمًا فقط عند فقدان الرقابة التنظيمية." width="760" height="560" loading="lazy" decoding="async">
+      <div class="lc-diagram" data-no-zoom>
+        <p class="lc-title">دورة حياة المصدر المشع المغلق</p>
+        <ol class="lc-stages">
+          <li class="lc-row"><div class="lc-stage lc-s1"><strong>الإنتاج وتصنيع الجهاز</strong></div></li>
+          <li class="lc-row"><div class="lc-stage lc-s2"><strong>التوزيع والتركيب والتشغيل</strong></div></li>
+          <li class="lc-row"><div class="lc-stage lc-s3"><strong>الاستخدام • التخزين • الصيانة</strong></div>
+            <ul class="lc-side lc-loops" aria-label="مسارات تعود إلى مراحل سابقة">
+              <li><strong>نقل أو إعادة استخدام</strong><span>يعود إلى التوزيع والتركيب</span></li>
+              <li><strong>إعادة التدوير</strong><span>يعود إلى الإنتاج والتصنيع</span></li>
+            </ul>
+          </li>
+          <li class="lc-row"><div class="lc-stage lc-s4"><strong>توقف الاستخدام</strong><span>مرحلة طبيعية تحت الرقابة التنظيمية</span></div>
+            <div class="lc-side lc-loss"><strong>فقدان الرقابة</strong><span>إضافة تعليمية للدرس</span><em>يصبح المصدر يتيمًا</em></div>
+          </li>
+          <li class="lc-row"><div class="lc-stage lc-s5"><strong>التكييف للتخزين والتخلص</strong><span>التخزين الآمن ← التخلص النهائي</span></div></li>
+        </ol>
+        <p class="lc-legend"><span class="lc-key lc-key-ok">مسار خاضع للرقابة: توقف الاستخدام لا يعني أن المصدر يتيم</span><span class="lc-key lc-key-loss">فقدان الرقابة: يتحوّل المصدر إلى يتيم</span></p>
+      </div>
       <figcaption class="lesson-media-caption">رسم تعليمي مبسّط استنادًا إلى عرض دورة حياة المصادر المشعة المغلقة، ص 16</figcaption>
       <p class="lesson-media-summary"><strong>خلاصة المخطط:</strong> يمر المصدر المشع المغلق تحت الرقابة التنظيمية بمراحل متتابعة: الإنتاج والتصنيع ← التوزيع والتركيب ← الاستخدام والتخزين والصيانة ← <strong>توقف الاستخدام</strong> (وهو مرحلة طبيعية تبقى تحت الرقابة) ← التكييف والتخزين الآمن ثم التخلص النهائي، مع إمكانية النقل أو إعادة الاستخدام أو إعادة التدوير. أمّا <strong>فرع «فقدان الرقابة ← يصبح المصدر يتيمًا»</strong> فهو إضافة تعليمية تشرح سيناريو هذا الدرس عندما يخرج المصدر عن الرقابة التنظيمية.</p>
       <p class="lesson-media-source">المصدر: <a href="../references#ref-amman-lifecycle">عرض «دورة حياة المصادر المشعة المغلقة» (<bdi dir="ltr">Life cycle of sealed radioactive sources</bdi>)، أبريل 2024، ص 16</a>.</p>
@@ -644,6 +674,31 @@
   </div>
   <p class="source">المصدر: <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/EPR-Medical_T_2011/PDF/FrequentlyAskedQuestionsFAQs.pdf" rel="noopener" target="_blank">الأسئلة الشائعة للاستجابة الطبية للطوارئ الإشعاعية (<bdi dir="ltr">IAEA EPR-Medical</bdi>)</a>، و<a href="https://www-pub.iaea.org/MTCD/Publications/PDF/IAEA-NSS-GLOweb.pdf" rel="noopener" target="_blank">مسرد الوكالة للأمان والأمن النوويين</a>، و<a href="../references#ref-iaea-gsr-part-3">معايير الأمان الأساسية <bdi dir="ltr">IAEA GSR Part 3</bdi></a> (النسخة العربية الكاملة: تعريف «تعرّض» ص368–369 المطبوعة [ص398–399 في ملف <bdi dir="ltr">PDF</bdi>]، وتعريف «تلوّث» ص370 المطبوعة [ص400 في ملف <bdi dir="ltr">PDF</bdi>])، و<a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_3761d926-c16f-4477-a63b-741a9db1c16c/c_6f5c19ad-2808-4a05-b97d-cae2476685f1__6_0.Html" rel="noopener" target="_blank">تعريفات <bdi dir="ltr">GSR Part 3</bdi> على موقع الوكالة</a>.</p>
 </div>
+<div class="box box-info tds-box" id="time-distance-shielding">
+  <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span>الزمن والمسافة والتدريع</span></div>
+  <p>ثلاث وسائل تقلّل التعرّض من مصدر <strong>خارج الجسم</strong>، ويُطبَّق معها مبدأ إبقاء التعرّض أقل ما يمكن عمليًا (<bdi dir="ltr">ALARA</bdi>) أثناء البحث. أما المادة المشعة إذا دخلت الجسم فلا تنفع معها هذه الوسائل، ولذلك يكون منع التلوث هو الأهم.</p>
+  <ul class="tds-cards">
+    <li><strong>الزمن</strong><span>نصف الوقت قرب المصدر يعني نصف الجرعة. تحرّك بكفاءة، ولا تتوقف في مناطق ارتفاع معدل الجرعة.</span></li>
+    <li><strong>المسافة</strong><span>ضعف المسافة عن المصدر يعني ربع معدل الجرعة. ابتعد لمناقشة الخطوة التالية، واستخدم أدوات وأجهزة طويلة المقبض.</span></li>
+    <li><strong>التدريع</strong><span>يحجب جزءًا من الإشعاع عند التعامل مع مصدر عُثر عليه. وانتبه: المصدر المدرَّع أصعب كشفًا أثناء البحث.</span></li>
+  </ul>
+  <div class="dist-widget" data-dist-widget>
+    <p class="dist-title" id="dist-title">مثال الدورة: مصدر نقطي يعطي <bdi dir="ltr">1 mSv/h</bdi> على بعد متر واحد. كيف يتغيّر معدل الجرعة إذا ابتعدت؟</p>
+    <div class="dist-control" hidden>
+      <label for="dist-range">المسافة عن المصدر</label>
+      <input type="range" id="dist-range" min="1" max="4" step="1" value="1" aria-describedby="dist-readout">
+      <output id="dist-readout" for="dist-range" aria-live="polite"></output>
+    </div>
+    <ol class="dist-rows" aria-labelledby="dist-title">
+      <li class="dist-row" data-d="1"><span class="dist-m"><bdi dir="ltr">1 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:100%"></span></span><span class="dist-val"><bdi dir="ltr">1 mSv/h</bdi> <small>(المرجع)</small></span></li>
+      <li class="dist-row" data-d="2"><span class="dist-m"><bdi dir="ltr">2 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:25%"></span></span><span class="dist-val"><bdi dir="ltr">0.25 mSv/h</bdi> <small>(الربع)</small></span></li>
+      <li class="dist-row" data-d="3"><span class="dist-m"><bdi dir="ltr">3 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:11%"></span></span><span class="dist-val"><bdi dir="ltr">0.11 mSv/h</bdi> <small>(التسع تقريبًا)</small></span></li>
+      <li class="dist-row" data-d="4"><span class="dist-m"><bdi dir="ltr">4 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:6.25%"></span></span><span class="dist-val"><bdi dir="ltr">0.06 mSv/h</bdi> <small>(جزء من 16)</small></span></li>
+    </ol>
+    <p class="dist-note">قيم توضيحية تتبع قاعدة التربيع العكسي لمصدر نقطي (المعدل ∝ <bdi dir="ltr">1/d²</bdi>)، وليست قراءات ميدانية. لحساب حالات أخرى بالزمن والحجب: <a href="../tools#lab-dose">حاسبة المسافة والزمن والحجب في المعمل</a>.</p>
+  </div>
+  <p class="source">المصدر: ورشة عمّان، <a href="../assets/amman-workshop-pdfs/aaea-basic-radiation-protection.pdf" target="_blank" rel="noopener">أساسيات الوقاية من الإشعاع (<bdi dir="ltr">Basic Radiation Protection</bdi>)</a>.</p>
+</div>
 </section><section id="signs" aria-labelledby="signs-h"><h2 id="signs-h">كيف تتعرّف على العلامات؟</h2>
 <ul>
   <li><strong>علامات الإشعاع:</strong> رمز الإشعاع وعلامات التحذير.</li>
@@ -776,5 +831,6 @@
 <script src="../assets/js/orphan-diagram.js"></script>
 <script src="../assets/js/quantities-visual.js"></script>
 <script src="../assets/js/source-categories.js"></script>
+<script src="../assets/js/distance-dose.js"></script>
 </body>
 </html>
