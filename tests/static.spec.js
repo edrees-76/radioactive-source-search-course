@@ -61,7 +61,9 @@ test.describe('Broken local links', () => {
           decoded = clean;
         }
         const target = path.normalize(path.join(ROOT, path.dirname(page), decoded));
-        if (!fs.existsSync(target)) broken.push(ref);
+        // الروابط الداخلية بلا امتداد: lessons/02 تعني lessons/02.html
+        const exists = fs.existsSync(target) || (!path.extname(target) && fs.existsSync(target + '.html'));
+        if (!exists) broken.push(ref);
       }
       expect(broken, `Broken links in ${page}`).toEqual([]);
     });
@@ -82,7 +84,8 @@ test('sw.js PRECACHE matches site files', () => {
   });
   const assetDirs = ['assets/css', 'assets/js', 'assets/img', 'assets/fonts', 'assets/vendor'];
   const expected = [
-    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
+    // 404.html يعرضه الخادم للروابط الخاطئة فقط، فلا معنى لحفظه دون اتصال
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html'),
     ...fs.readdirSync(path.join(ROOT, 'lessons')).filter((f) => f.endsWith('.html')).map((f) => `lessons/${f}`),
     ...assetDirs.flatMap((d) => walk(d)).filter((f) => !/\.(txt|md)$/i.test(f)),
   ];
@@ -90,4 +93,28 @@ test('sw.js PRECACHE matches site files', () => {
   const stale = listed.filter((f) => !fs.existsSync(path.join(ROOT, f)));
   expect(missing, 'files missing from PRECACHE in sw.js').toEqual([]);
   expect(stale, 'PRECACHE lists files that do not exist').toEqual([]);
+});
+
+// كل ملف PDF في مجلدات المراجع له بطاقة في صفحة المراجع (القائمة نفسها التي يحفظها زر «حفظ كل المراجع»)
+test('كل ملفات PDF مربوطة من صفحة المراجع', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'references.html'), 'utf8');
+  const manifest = fs.readFileSync(path.join(ROOT, 'assets/js/pdf-manifest.js'), 'utf8');
+  const files = [...manifest.matchAll(/"u":"([^"]+)"/g)].map((m) => m[1]);
+  expect(files.length).toBeGreaterThan(0);
+  expect(files.filter((f) => !html.includes(`href="${f}`))).toEqual([]);
+});
+
+// الروابط الداخلية بلا امتداد: Cloudflare Pages يحوّل «X.html» إلى «X» (308)، فيكلّف كل
+// انتقال رحلة إضافية إلى الخادم. GitHub Pages وخادم الحزمة (serve.py) يخدمان الصيغتين.
+test('الروابط الداخلية في الصفحات مكتوبة بلا .html', () => {
+  const bad = [];
+  for (const page of listPages()) {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    for (const m of html.matchAll(/\s(?:href|action)="([^"]+)"/g)) {
+      const ref = m[1];
+      if (/^(https?:|\/\/|mailto:|#|data:)/i.test(ref)) continue;
+      if (/\.html(?:[?#]|$)/.test(ref)) bad.push(`${page}: ${ref}`);
+    }
+  }
+  expect(bad).toEqual([]);
 });

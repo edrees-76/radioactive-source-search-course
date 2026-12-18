@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const { pageFile } = require('./helpers/site');
 const win = {};
 new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/scenarios-data.js'), 'utf8'))(win);
 const DATA = win.SC_DATA;
@@ -45,7 +46,8 @@ for (const s of DATA) {
         expect(c.feedback.length, `${nid}: تعليل`).toBeGreaterThan(15);
         expect(s.nodes[c.next] || s.ends[c.next], `${nid} → ${c.next}`).toBeTruthy();
         if (c.href) {
-          const [file, anchor] = c.href.split('#');
+          const anchor = c.href.split('#')[1];
+          const file = pageFile(c.href);
           expect(fs.existsSync(path.join(ROOT, file)), c.href).toBe(true);
           if (anchor) expect(ids(file).has(anchor), `${c.href} (القسم غير موجود)`).toBe(true);
         }

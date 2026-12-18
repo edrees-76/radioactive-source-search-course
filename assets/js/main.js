@@ -39,11 +39,11 @@
     }
   }
   var LESSONS = {
-    '01': { num: 1, href: 'lessons/01.html', title: 'المصادر المشعة اليتيمة' },
-    '02': { num: 2, href: 'lessons/02.html', title: 'الكواشف وأجهزة القياس' },
-    '03': { num: 3, href: 'lessons/03.html', title: 'الاستعداد والتخطيط' },
-    '04': { num: 4, href: 'lessons/04.html', title: 'التعامل مع المصدر وتأمينه' },
-    '05': { num: 5, href: 'lessons/05.html', title: 'التمرين العملي' }
+    '01': { num: 1, href: 'lessons/01', title: 'المصادر المشعة اليتيمة' },
+    '02': { num: 2, href: 'lessons/02', title: 'الكواشف وأجهزة القياس' },
+    '03': { num: 3, href: 'lessons/03', title: 'الاستعداد والتخطيط' },
+    '04': { num: 4, href: 'lessons/04', title: 'التعامل مع المصدر وتأمينه' },
+    '05': { num: 5, href: 'lessons/05', title: 'التمرين العملي' }
   };
 
   function isStorageAvailable() {
@@ -114,7 +114,8 @@
   function detectLessonId() {
     var attr = document.body && document.body.getAttribute('data-lesson');
     if (attr && LESSONS[attr]) return attr;
-    var match = window.location.pathname.match(/lessons\/(0[1-5])\.html$/i);
+    // يقبل الصيغتين: lessons/02.html و lessons/02 (Cloudflare Pages)
+    var match = window.location.pathname.match(/lessons\/(0[1-5])(?:\.html)?$/i);
     return match ? match[1] : null;
   }
 
@@ -125,11 +126,11 @@
 
   function initNavigation() {
     const root = nav.querySelector('ul');
-    const prefix = root.querySelector('a[href$="home.html"]').getAttribute('href').slice(0, -9);
+    const prefix = root.querySelector('a[href$="home"]').getAttribute('href').slice(0, -4);
     const desktop = window.matchMedia('(min-width: 1100px)');
     const lessons = Array.from(root.children).filter(li => li.querySelector('a[href*="lessons/"]'));
     const training = ['tools', 'quiz', 'glossary'].map(name =>
-      root.querySelector('a[href$="' + name + '.html"]').parentElement);
+      root.querySelector('a[href$="' + name + '"]').parentElement);
     let openGroup = null;
 
     function entry(url, title) {
@@ -184,12 +185,12 @@
 
     group('nav-lessons', 'الدروس', lessons);
     group('nav-training', 'التدريب التفاعلي', [
-      training[0], entry('lessons/05.html#simulation', 'المحاكاة الميدانية'),
-      entry('scenarios.html', 'سيناريوهات القرار'), training[1],
-      entry('review.html', 'مراجعة الأخطاء'), training[2], entry('pocket.html', 'بطاقة الجيب')
-    ]).after(entry('lessons/02.html#devices', 'الأجهزة ثلاثية الأبعاد'));
+      training[0], entry('lessons/05#simulation', 'المحاكاة الميدانية'),
+      entry('scenarios', 'سيناريوهات القرار'), training[1],
+      entry('review', 'مراجعة الأخطاء'), training[2], entry('pocket', 'بطاقة الجيب')
+    ]).after(entry('lessons/02#devices', 'الأجهزة ثلاثية الأبعاد'));
 
-    const search = nav.querySelector('a[href$="search.html"]');
+    const search = nav.querySelector('a[href$="search"]');
     search.parentElement.className = 'nav-search';
     search.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>بحث</span>';
     search.title = 'بحث';

@@ -103,7 +103,8 @@ test('offline: كل الصفحات تفتح بالأشكال الثلاثة ثم
     await waitForServiceWorker(page);
     await ctx.setOffline(true);
 
-    for (const p of listPages()) {
+    // 404.html لا تُحفظ دون اتصال (يعرضها الخادم للروابط الخاطئة فقط)
+    for (const p of listPages().filter((f) => f !== '404.html')) {
       const clean = cleanOf(p);
       const forms = [`/${p}`, clean];
       if (p.startsWith('lessons/')) forms.push(`${clean}/`);
@@ -191,7 +192,8 @@ test('offline: النشر تحت بادئة فرعية (GitHub Pages) يعمل �
     expect(scope).toBe(`${prefix}/`);
     await ctx.setOffline(true);
 
-    for (const p of listPages()) {
+    // 404.html لا تُحفظ دون اتصال (يعرضها الخادم للروابط الخاطئة فقط)
+    for (const p of listPages().filter((f) => f !== '404.html')) {
       const clean = cleanOf(p);
       const forms = [`/${p}`, clean];
       if (p.startsWith('lessons/')) forms.push(`${clean}/`);

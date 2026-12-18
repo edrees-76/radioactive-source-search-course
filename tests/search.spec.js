@@ -9,7 +9,7 @@ test.describe('البحث في الموقع', () => {
     await expect(page.locator('#sr-status')).toContainText('نتيج');
     await expect(page.locator('.sr-snippet mark').first()).toBeVisible();
     const hrefs = await page.locator('.sr-title').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-    expect(hrefs.some((h) => /^lessons\/03\.html#/.test(h))).toBe(true);
+    expect(hrefs.some((h) => /^lessons\/03#/.test(h))).toBe(true);
   });
 
   test('البحث يتجاهل التشكيل والهمزات: «التلوث الاشعاعي» تجد بطاقة القاموس أولًا', async ({ page }) => {
@@ -17,7 +17,7 @@ test.describe('البحث في الموقع', () => {
     await page.locator('#site-search').fill('التلوث الاشعاعي');
     const first = page.locator('.sr-item').first();
     await expect(first.locator('.sr-group')).toHaveText('القاموس');
-    await expect(first.locator('a')).toHaveAttribute('href', 'glossary.html#contamination');
+    await expect(first.locator('a')).toHaveAttribute('href', 'glossary#contamination');
   });
 
   test('كلمتان: كل الكلمات مطلوبة', async ({ page }) => {
@@ -32,13 +32,13 @@ test.describe('البحث في الموقع', () => {
     await expect(page.locator('#site-search')).toHaveValue('معدل العد');
     const link = page.locator('.sr-title').first();
     await expect(link).toBeVisible();
-    await Promise.all([page.waitForURL(/#|\.html/), link.click()]);
+    await Promise.all([page.waitForURL(/#/), link.click()]);
   });
 
   test('رابط «بحث» في القائمة والتذييل على الصفحات', async ({ page }) => {
     for (const p of ['/home.html', '/lessons/01.html', '/glossary.html']) {
       await page.goto(p);
-      expect(await page.locator('a[href$="search.html"]').count(), p).toBeGreaterThanOrEqual(2);
+      expect(await page.locator('a[href$="search"]').count(), p).toBeGreaterThanOrEqual(2);
     }
   });
 });
@@ -54,7 +54,7 @@ test.describe('تلميحات المصطلحات', () => {
     await first.click();
     await expect(first).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#gl-pop')).toBeVisible();
-    await expect(page.locator('.gl-pop-link')).toHaveAttribute('href', /\.\.\/glossary\.html#/);
+    await expect(page.locator('.gl-pop-link')).toHaveAttribute('href', /^\.\.\/glossary#/);
     await page.keyboard.press('Escape');
     await expect(page.locator('#gl-pop')).toBeHidden();
     await expect(first).toBeFocused();
@@ -101,7 +101,8 @@ test.describe('تلميحات المصطلحات', () => {
 test('المساعدة تشرح الميزات الجديدة وروابطها تعمل', async ({ page }) => {
   await page.goto('/help.html');
   for (const id of ['lab', 'pocket', 'search']) await expect(page.locator('#' + id)).toBeVisible();
-  for (const href of ['tools.html', 'scenarios.html', 'review.html', 'pocket.html', 'search.html']) {
+  // الروابط بلا امتداد كما في الصفحات (الخادم يخدمها كما يفعل Cloudflare)
+  for (const href of ['tools', 'scenarios', 'review', 'pocket', 'search']) {
     const r = await page.request.get('/' + href);
     expect(r.ok(), href).toBe(true);
   }

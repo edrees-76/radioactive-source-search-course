@@ -43,11 +43,11 @@
     node.focus({ preventScroll: false });
   }
 
-  /* روابط البنك نسبية إلى جذر الموقع (lessons/0N.html#x)؛ نحن داخل lessons/ */
+  /* روابط البنك نسبية إلى جذر الموقع (lessons/0N#x)؛ نحن داخل lessons/ */
   function localHref(href) {
-    var m = /^lessons\/(0\d)\.html(#.*)?$/.exec(href);
+    var m = /^lessons\/(0\d)(?:\.html)?(#.*)?$/.exec(href);
     if (m && Number(m[1]) === LESSON) return m[2] || '#';
-    if (m) return m[1] + '.html' + (m[2] || '');
+    if (m) return m[1] + (m[2] || '');
     return '../' + href;
   }
 
@@ -184,7 +184,7 @@
     var again = el('button', { type: 'button', class: 'btn btn-primary lc-again', text: 'أسئلة أخرى' });
     again.addEventListener('click', function () { startRound(false); focusEl(stage.querySelector('.fq-question')); });
     var links = [again];
-    if (round.right < total) links.push(el('a', { class: 'btn btn-outline', href: '../review.html', text: 'المراجعة الذكية' }));
+    if (round.right < total) links.push(el('a', { class: 'btn btn-outline', href: '../review', text: 'المراجعة الذكية' }));
     body.appendChild(el('div', { class: 'sim-actions' }, links));
     card.appendChild(body);
     stage.appendChild(card);

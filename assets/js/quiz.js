@@ -525,14 +525,14 @@
       actions.push(el('a', {
         class: 'btn btn-outline',
         id: 'fq-smart-review-link',
-        href: 'review.html',
+        href: 'review',
         text: 'راجعها لاحقًا في المراجعة الذكية'
       }));
     }
 
     var backLink = el('a', {
       class: 'btn btn-outline',
-      href: 'lessons/05.html',
+      href: 'lessons/05',
       text: 'العودة إلى الدرس الخامس'
     });
     actions.push(backLink);

@@ -3,15 +3,15 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { ROOT, watchErrors } = require('./helpers/site');
+const { ROOT, watchErrors, pageFile } = require('./helpers/site');
 
 const LESSON1_HTML = fs.readFileSync(path.join(ROOT, 'lessons', '01.html'), 'utf8');
 const TOOLS_HTML = fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8');
 const REFS_HTML = fs.readFileSync(path.join(ROOT, 'references.html'), 'utf8');
 
-test('رابط الحاسبة في الدرس الأول يشير إلى ../tools.html#lab-dose والمراسي صالحة', () => {
-  expect(LESSON1_HTML).not.toContain('02.html#dose-estimate-calc');
-  expect(LESSON1_HTML).toContain('href="../tools.html#lab-dose"');
+test('رابط الحاسبة في الدرس الأول يشير إلى ../tools#lab-dose والمراسي صالحة', () => {
+  expect(LESSON1_HTML).not.toContain('02#dose-estimate-calc');
+  expect(LESSON1_HTML).toContain('href="../tools#lab-dose"');
   expect(TOOLS_HTML).toContain('id="lab-dose"');
 
   // التحقق من وجود كل مرساة محلية مشار إليها في الدرس الأول
@@ -22,7 +22,7 @@ test('رابط الحاسبة في الدرس الأول يشير إلى ../tool
     if (/^https?:/i.test(ref)) continue;
     const [filePart, hash] = ref.split('#');
     const targetFile = filePart
-      ? path.normalize(path.join(ROOT, 'lessons', filePart))
+      ? path.normalize(path.join(ROOT, 'lessons', pageFile(filePart)))
       : path.join(ROOT, 'lessons', '01.html');
     const targetHtml = fs.readFileSync(targetFile, 'utf8');
     expect(targetHtml.includes(`id="${hash}"`), `Missing anchor #${hash} in ${ref}`).toBe(true);
@@ -71,10 +71,10 @@ test('نتائج البحث لبطاقات الكميات والمراجع تق�
   await page.goto('/search.html', { waitUntil: 'load' });
 
   const queries = [
-    { q: 'الجرعة الفعّالة', expectedHref: 'lessons/01.html#qty-eff' },
-    { q: 'النشاط الإشعاعي', expectedHref: 'lessons/01.html#qty-bq' },
-    { q: 'ICRP Publication 103', expectedHref: 'references.html#ref-icrp-103' },
-    { q: 'IAEA GSR Part 3', expectedHref: 'references.html#ref-iaea-gsr-part-3' },
+    { q: 'الجرعة الفعّالة', expectedHref: 'lessons/01#qty-eff' },
+    { q: 'النشاط الإشعاعي', expectedHref: 'lessons/01#qty-bq' },
+    { q: 'ICRP Publication 103', expectedHref: 'references#ref-icrp-103' },
+    { q: 'IAEA GSR Part 3', expectedHref: 'references#ref-iaea-gsr-part-3' },
   ];
 
   for (const { q, expectedHref } of queries) {

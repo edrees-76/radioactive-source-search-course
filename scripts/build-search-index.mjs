@@ -10,6 +10,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'assets/js/search-index.js');
 const OUT_TIPS = path.join(ROOT, 'assets/js/glossary-tips-data.js');
 const OUT_PDF = path.join(ROOT, 'assets/js/pdf-manifest.js');
+const OUT_SITEMAP = path.join(ROOT, 'sitemap.xml');
+// robots.txt وsitemap.xml لا يُقرآن إلا من جذر النطاق، وهذا متحقق على Cloudflare Pages وحده
+const SITE_ORIGIN = 'https://radioactive-source-search-course.pages.dev';
+// صفحات لا تُفهرس: 404 تُعرض للروابط الخاطئة، وoffline لانقطاع الاتصال
+const SITEMAP_SKIP = new Set(['404.html', 'offline.html']);
+
+// خريطة الموقع بالصيغة التي يخدمها Cloudflare مباشرة (بلا .html)
+function sitemap() {
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !SITEMAP_SKIP.has(f)).sort()
+    .concat(fs.readdirSync(path.join(ROOT, 'lessons')).filter((f) => f.endsWith('.html')).sort().map((f) => 'lessons/' + f));
+  const urls = pages.map((p) => SITE_ORIGIN + '/' + (p === 'index.html' ? '' : p.replace(/\.html$/, '')));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<!-- ملف مولَّد تلقائيًا: شغّل node scripts/build-search-index.mjs -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => '  <url><loc>' + u + '</loc></url>\n').join('') + '</urlset>\n';
+}
 const PDF_DIRS = ['assets/refs', 'assets/docs', 'assets/amman-workshop-pdfs'];
 
 // كل ملفات PDF في مجلدات المراجع مع أحجامها بالبايت، مرتبة ثابتًا
@@ -153,15 +167,15 @@ export function build() {
     const title = pageTitle(html);
     if (pg.glossary) {
       for (const c of glossaryCards(html)) {
-        entries.push({ p: pg.file, a: c.id, g: pg.group, t: c.term, x: (c.def + ' ' + c.ex).slice(0, 700), k: 1 });
+        entries.push({ p: pg.file.replace(/\.html$/, ''), a: c.id, g: pg.group, t: c.term, x: (c.def + ' ' + c.ex).slice(0, 700), k: 1 });
         if (TIP_TERMS[c.id]) tips.push({ id: c.id, term: c.term, def: c.def, forms: TIP_TERMS[c.id] });
       }
       continue;
     }
     const secs = sections(html).filter((s) => s.text.length > 25 || s.hasOwnId);
     const intro = text((body(html).match(/<h1[\s\S]*?(?=<h[23])/) || [''])[0]);
-    entries.push({ p: pg.file, a: '', g: pg.group, t: title, x: intro.slice(0, 500) });
-    for (const s of secs) entries.push({ p: pg.file, a: s.id || '', g: pg.group, t: s.title, x: s.text.slice(0, 1200) });
+    entries.push({ p: pg.file.replace(/\.html$/, ''), a: '', g: pg.group, t: title, x: intro.slice(0, 500) });
+    for (const s of secs) entries.push({ p: pg.file.replace(/\.html$/, ''), a: s.id || '', g: pg.group, t: s.title, x: s.text.slice(0, 1200) });
   }
   const missing = Object.keys(TIP_TERMS).filter((id) => !tips.some((t) => t.id === id));
   if (missing.length) throw new Error('بطاقات قاموس ناقصة: ' + missing.join(', '));
@@ -169,13 +183,14 @@ export function build() {
   return {
     index: head + 'window.SEARCH_INDEX = ' + JSON.stringify(entries) + ';\n',
     tips: head + 'window.GL_TIPS = ' + JSON.stringify(tips) + ';\n',
-    pdfs: head + 'window.PDF_MANIFEST = ' + JSON.stringify(pdfManifest()) + ';\n'
+    pdfs: head + 'window.PDF_MANIFEST = ' + JSON.stringify(pdfManifest()) + ';\n',
+    sitemap: sitemap()
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = build();
-  const pairs = [[OUT, out.index], [OUT_TIPS, out.tips], [OUT_PDF, out.pdfs]];
+  const pairs = [[OUT, out.index], [OUT_TIPS, out.tips], [OUT_PDF, out.pdfs], [OUT_SITEMAP, out.sitemap]];
   if (process.argv.includes('--check')) {
     let stale = false;
     for (const [file, content] of pairs) {

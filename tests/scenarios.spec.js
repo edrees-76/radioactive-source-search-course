@@ -68,7 +68,7 @@ test.describe('سيناريوهات القرار', () => {
     await page.goto('/scenarios.html');
     await page.locator('[data-start="found"]').click();
     await decide(page, 2);
-    await expect(page.locator('.sc-feedback a.fq-review-link')).toHaveAttribute('href', 'lessons/04.html#secure');
+    await expect(page.locator('.sc-feedback a.fq-review-link')).toHaveAttribute('href', 'lessons/04#secure');
     await next(page);
     await expect(page.locator('.sc-end-title')).toContainText('انتهى السيناريو');
     await expect(page.locator('.fq-body')).toContainText('نقل الجسم يخالف مبدأ التأمين');

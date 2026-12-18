@@ -114,6 +114,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.extensions_map[ext]
         return super().guess_type(path)
 
+    def translate_path(self, path):
+        # روابط الموقع بلا امتداد (lessons/02) كما على Cloudflare Pages: نخدم lessons/02.html
+        full = super().translate_path(path)
+        if not os.path.exists(full) and not os.path.splitext(full)[1] and os.path.isfile(full + '.html'):
+            return full + '.html'
+        return full
+
     def log_message(self, fmt, *args):
         pass  # إخفاء سجل الطلبات لإبقاء النافذة نظيفة
 
@@ -213,7 +220,8 @@ def check_precache(files):
     for path in files:
         in_dirs = any(path.startswith(d + '/') for d in PRECACHE_DIRS)
         # الصفحات: ملفات HTML في الجذر وفي lessons/ فقط
-        is_page = path.endswith('.html') and (path.count('/') == 0 or path.startswith('lessons/'))
+        # (404.html يعرضه الخادم للروابط الخاطئة فقط، فلا يُحفظ دون اتصال)
+        is_page = path.endswith('.html') and path != '404.html' and (path.count('/') == 0 or path.startswith('lessons/'))
         if (in_dirs or is_page) and os.path.splitext(path)[1].lower() not in PRECACHE_SKIP_EXT:
             if path not in listed:
                 errors.append('ملف غير موجود في PRECACHE داخل sw.js: ' + path)
