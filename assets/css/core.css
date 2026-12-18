@@ -4351,6 +4351,23 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .iaea-grid { align-items: start; }
 .iaea-grid .iaea-fig-wide img { max-width: 360px; }
 .iaea-fig .lesson-media-source bdi { white-space: nowrap; }
+/* Lesson 4: IAEA additions (team tools, storage, transport) */
+.iaea-grid .iaea-fig-pano img { max-width: 100%; }
+#transport-delay li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.size-table caption { caption-side: top; text-align: start; font-weight: 800; color: var(--navy); padding: 0 0 .45rem; }
+.transport-flow { list-style: none; margin: .8rem 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 1.4rem; }
+.transport-flow li { position: relative; display: flex; gap: .75rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--petrol-fill); border-radius: 10px; padding: .7rem .85rem; line-height: 1.65; font-size: .94rem; }
+.transport-flow li + li::before { content: ""; position: absolute; inset-inline-start: 1.55rem; top: -1.35rem; height: 1.25rem; border-inline-start: 2px dashed var(--ink-soft); }
+.transport-flow li.tf-end { border-inline-start-color: var(--navy-fill); }
+.transport-flow .tf-n { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--petrol-fill); color: var(--on-fill, #fff); display: grid; place-items: center; font-weight: 800; }
+.transport-flow .tf-end .tf-n { background: var(--navy-fill); }
+.transport-flow div { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.transport-flow strong { color: var(--navy); }
+.transport-flow span b { color: var(--ink); }
+@media print { .transport-flow li { break-inside: avoid; } }
+.iaea-grid .iaea-fig-tall img { width: auto; max-width: 100%; max-height: 300px; margin-inline: auto; }
+.iaea-src { text-align: start; margin-bottom: .9rem; }
+.iaea-src bdi { white-space: nowrap; }
 
 /* ===== quiz-glossary.css ===== */
 /* ==========================================================

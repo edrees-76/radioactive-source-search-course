@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v22';
+var CACHE_VERSION = 'v23';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -164,10 +164,19 @@ var PRECACHE = [
   'assets/img/iaea/iaea-beta-alpha-shapes.webp',
   'assets/img/iaea/iaea-check-sources-labels.webp',
   'assets/img/iaea/iaea-cs-gauge-sources.webp',
+  'assets/img/iaea/iaea-cut-teletherapy-head.webp',
   'assets/img/iaea/iaea-gamma-capsule.webp',
+  'assets/img/iaea/iaea-lead-shield.webp',
+  'assets/img/iaea/iaea-long-tongs.webp',
+  'assets/img/iaea/iaea-original-holders.webp',
   'assets/img/iaea/iaea-radiography-cameras.webp',
   'assets/img/iaea/iaea-radiography-capsules.webp',
   'assets/img/iaea/iaea-radium-ampoules.webp',
+  'assets/img/iaea/iaea-short-tools.webp',
+  'assets/img/iaea/iaea-type-a-package.webp',
+  'assets/img/iaea/iaea-type-b-package.webp',
+  'assets/img/iaea/iaea-unsafe-storage.webp',
+  'assets/img/iaea/iaea-vehicle-placards.webp',
   'assets/img/lessons/lesson-01-field.webp',
   'assets/img/lessons/lesson-01-labels.jpg',
   'assets/img/lessons/lesson-01-table.webp',
