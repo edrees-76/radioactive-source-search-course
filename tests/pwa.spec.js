@@ -48,7 +48,7 @@ for (const pagePath of listPages()) {
 
 test('عامل الخدمة يحفظ ملفات التثبيت مسبقًا', () => {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  for (const f of ['manifest.webmanifest', 'pocket.html', 'assets/js/pocket.js', 'assets/css/pocket.css',
+  for (const f of ['manifest.webmanifest', 'pocket.html', 'assets/js/pocket.js', 'assets/css/extra-pocket.css',
     'assets/img/icons/icon-180.png', 'assets/img/icons/icon-192.png', 'assets/img/icons/icon-512.png',
     'assets/img/icons/icon-maskable-512.png']) {
     expect(sw, f).toContain(`'${f}'`);
