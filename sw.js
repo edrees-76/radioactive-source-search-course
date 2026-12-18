@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v25';
+var CACHE_VERSION = 'v26';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -177,6 +177,7 @@ var PRECACHE = [
   'assets/img/iaea/iaea-radiography-capsules.webp',
   'assets/img/iaea/iaea-radium-ampoules.webp',
   'assets/img/iaea/iaea-short-tools.webp',
+  'assets/img/iaea/iaea-swipe-tests.webp',
   'assets/img/iaea/iaea-type-a-package.webp',
   'assets/img/iaea/iaea-type-b-package.webp',
   'assets/img/iaea/iaea-unsafe-storage.webp',
