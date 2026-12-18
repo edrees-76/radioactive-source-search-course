@@ -91,7 +91,7 @@ test.describe('المراجعة الذكية', () => {
     expect(Object.values(store).every((c) => c.box === 0)).toBe(true);
 
     await page.locator('#fq-smart-review-link').click();
-    await expect(page).toHaveURL(/review\.html/);
+    await expect(page).toHaveURL(/\/review(\.html)?$/);
     await expect(page.locator('.rv-stats div').nth(0).locator('dd')).toHaveText('10');   // مستحقة اليوم
   });
 

@@ -116,7 +116,7 @@
     if (current) close(false);
     popTerm.textContent = t.term;
     popDef.textContent = t.def;
-    popLink.setAttribute('href', prefix + 'glossary.html#' + t.id);
+    popLink.setAttribute('href', prefix + 'glossary#' + t.id);
     btn.setAttribute('aria-expanded', 'true');
     btn.setAttribute('aria-controls', 'gl-pop');
     pop.hidden = false;

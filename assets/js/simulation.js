@@ -571,12 +571,12 @@
     panel.appendChild(el('p', { class: 'sim-followup-source' }, [
       document.createTextNode('مقتبس بتصرّف من '),
       el('a', {
-        href: '../references.html#ref-amman-case-study',
+        href: '../references#ref-amman-case-study',
         text: 'دراسة الحالة (AAEA Case_Study_Orphan_Source.pdf، ص 2–5 و16–18)'
       }),
       document.createTextNode(' وملف '),
       el('a', {
-        href: '../references.html#ref-amman-admin-search',
+        href: '../references#ref-amman-admin-search',
         text: 'البحث الإداري (AAEA Administrative Searches for Orphan Sources.pdf، ص 25 للمقابلات)'
       }),
       document.createTextNode('.')
@@ -655,7 +655,7 @@
     panel.appendChild(qBox);
 
     var lesson3Link = el('p', { class: 'sim-followup-link' }, [
-      el('a', { href: '03.html#roles', text: 'راجع الأدوار الأساسية وتوثيق الملاحظات في الدرس الثالث' }),
+      el('a', { href: '03#roles', text: 'راجع الأدوار الأساسية وتوثيق الملاحظات في الدرس الثالث' }),
       document.createTextNode('.')
     ]);
     panel.appendChild(lesson3Link);
@@ -671,7 +671,7 @@
 
     var again = el('button', { type: 'button', class: 'btn btn-outline', text: 'أعد المحاكاة' });
     again.addEventListener('click', function () { reset(); render('heading'); });
-    var quizLink = el('a', { href: '../quiz.html', class: 'btn btn-primary', text: 'اختبر فهمك' });
+    var quizLink = el('a', { href: '../quiz', class: 'btn btn-primary', text: 'اختبر فهمك' });
     body.appendChild(el('div', { class: 'sim-actions' }, [quizLink, again]));
   }
 

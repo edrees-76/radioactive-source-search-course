@@ -42,8 +42,19 @@ http
       return;
     }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    // روابط بلا امتداد (lessons/02) كما يخدمها Cloudflare Pages وGitHub Pages
+    else if (!fs.existsSync(file) && !path.extname(file) && fs.existsSync(file + '.html')) file += '.html';
     fs.readFile(file, (err, data) => {
       if (err) {
+        // صفحة غير موجودة: 404.html كما في Cloudflare Pages وGitHub Pages (الملفات الأخرى: نص عادي)
+        const ext = path.extname(file).toLowerCase();
+        if (ext === '' || ext === '.html') {
+          fs.readFile(path.join(ROOT, '404.html'), (e2, page) => {
+            if (e2) res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+            else res.writeHead(404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' }).end(page);
+          });
+          return;
+        }
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
         return;
       }

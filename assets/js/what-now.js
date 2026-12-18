@@ -77,7 +77,7 @@
       question: "ما الخطوة التالية؟",
       reviewLinks: [
         { href: "#who", label: "راجع: لمن هذه المهام؟" },
-        { href: "05.html#simulation", label: "التمرين العملي (الدرس 5)" }
+        { href: "05#simulation", label: "التمرين العملي (الدرس 5)" }
       ],
       options: [
         {

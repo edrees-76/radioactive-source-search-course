@@ -48,4 +48,10 @@ async function watchErrors(page) {
   return errors;
 }
 
-module.exports = { ROOT, listPages, isLocal, watchErrors };
+// رابط داخلي بلا امتداد (lessons/01) ← ملفه (lessons/01.html)؛ والملفات الأخرى كما هي
+function pageFile(href) {
+  const p = href.split('#')[0].split('?')[0];
+  return /\.[a-z0-9]+$/i.test(p) ? p : p + '.html';
+}
+
+module.exports = { ROOT, listPages, isLocal, watchErrors, pageFile };

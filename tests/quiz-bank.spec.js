@@ -5,6 +5,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
+const { pageFile } = require('./helpers/site');
 
 function loadBank() {
   const sandbox = { window: {} };
@@ -40,7 +41,8 @@ test('البنية: معرّفات فريدة، وعدد متساوٍ لكل د�
 test('روابط المراجعة تشير إلى أقسام موجودة', () => {
   const missing = [];
   for (const q of loadBank()) {
-    const [file, anchor] = q.reviewHref.split('#');
+    const [href, anchor] = q.reviewHref.split('#');
+    const file = pageFile(href);
     const full = path.join(ROOT, file);
     if (!fs.existsSync(full)) { missing.push(`${q.id}: ${file}`); continue; }
     if (anchor && !fs.readFileSync(full, 'utf8').includes(`id="${anchor}"`)) missing.push(`${q.id}: ${q.reviewHref}`);

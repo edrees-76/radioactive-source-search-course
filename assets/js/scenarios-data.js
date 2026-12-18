@@ -18,13 +18,13 @@
           choices: [
             { text: 'ننطلق ونبدأ المسح فور الوصول، ونرتّب التفاصيل في الموقع.', tone: 'bad', next: 'n2',
               feedback: 'التخطيط يسبق البحث. البدء دون تنسيق مسبق يترك الفريق بلا خرائط ولا تصاريح ولا أدوار واضحة.',
-              href: 'lessons/03.html#why', hrefLabel: 'لماذا نخطط أولًا؟' },
+              href: 'lessons/03#why', hrefLabel: 'لماذا نخطط أولًا؟' },
             { text: 'أنسّق كتابيًا ومسبقًا مع المنشأة والجهة الرقابية، ثم أجمع الفريق.', tone: 'good', next: 'n3',
               feedback: 'التنسيق مع المنشأة والجهة الرقابية يكون مكتوبًا ومسبقًا، وهو أساس خطة البحث.',
-              href: 'lessons/03.html#coord', hrefLabel: 'التنسيق قبل المهمة' },
+              href: 'lessons/03#coord', hrefLabel: 'التنسيق قبل المهمة' },
             { text: 'أجمع الفريق وأوزّع الأدوار أولًا، ثم أنسّق مع الجهات لاحقًا.', tone: 'warn', next: 'n3',
               feedback: 'توزيع الأدوار خطوة صحيحة، لكن الأفضل أن يبدأ التنسيق المكتوب مع المنشأة والجهة الرقابية مبكرًا فلا ينتظر اكتمال الفريق.',
-              href: 'lessons/03.html#coord', hrefLabel: 'التنسيق قبل المهمة' }
+              href: 'lessons/03#coord', hrefLabel: 'التنسيق قبل المهمة' }
           ]
         },
         n2: {
@@ -32,10 +32,10 @@
           choices: [
             { text: 'نوقف المسح ونتصل بممثل المنشأة لتوفير الخرائط والتصاريح.', tone: 'good', next: 'n3',
               feedback: 'ممثل المنشأة هو من يوفّر الخرائط وتصاريح الدخول ويعرف تفاصيل المكان.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' },
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' },
             { text: 'ندخل بلا تصريح لنربح الوقت.', tone: 'bad', next: 'e_stop',
               feedback: 'الدخول بلا تصريح يخلّ بالتنسيق المسبق ويعرّض الفريق والمهمة للتوقف.',
-              href: 'lessons/03.html#coord', hrefLabel: 'التنسيق قبل المهمة' }
+              href: 'lessons/03#coord', hrefLabel: 'التنسيق قبل المهمة' }
           ]
         },
         n3: {
@@ -43,13 +43,13 @@
           choices: [
             { text: 'أخصائي الأجهزة.', tone: 'bad', next: 'n4',
               feedback: 'أخصائي الأجهزة يتأكد من توفر الأجهزة المناسبة وصلاحيتها. الخرائط والتصاريح من مهام ممثل المنشأة.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' },
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' },
             { text: 'ممثل المنشأة.', tone: 'good', next: 'n4',
               feedback: 'صحيح. ممثل المنشأة يوفّر الخرائط وتصاريح الدخول ويعرف تفاصيل المكان.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' },
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' },
             { text: 'مسؤول الإعلام والتواصل.', tone: 'bad', next: 'n4',
               feedback: 'مسؤول الإعلام والتواصل يتولى التواصل مع الجمهور عند الحاجة، ولا يوفّر الخرائط والتصاريح.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' }
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' }
           ]
         },
         n4: {
@@ -57,13 +57,13 @@
           choices: [
             { text: 'ممثل الجهة الرقابية.', tone: 'bad', next: 'n5',
               feedback: 'ممثل الجهة الرقابية يحدد أولوية الموقع ويتابع النتائج ويتسلّم التقرير النهائي.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' },
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' },
             { text: 'مسؤول السلامة.', tone: 'good', next: 'n5',
               feedback: 'صحيح. مسؤول السلامة يتابع السلامة الإشعاعية والجسدية للفريق طوال المهمة.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' },
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' },
             { text: 'أخصائي الأجهزة.', tone: 'bad', next: 'n5',
               feedback: 'أخصائي الأجهزة يتأكد من توفر الأجهزة وصلاحيتها، ولا يتولى متابعة سلامة الفريق.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' }
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' }
           ]
         },
         n5: {
@@ -71,13 +71,13 @@
           choices: [
             { text: 'كيف يتواصلون مع بعضهم ومتى يتوقفون.', tone: 'good', next: 'e_done',
               feedback: 'صحيح. الجميع يعرف كيف يتواصل ومتى يتوقف.',
-              href: 'lessons/03.html#summary', hrefLabel: 'خلاصة الدرس' },
+              href: 'lessons/03#summary', hrefLabel: 'خلاصة الدرس' },
             { text: 'أن القرارات كلها تُترك للموقع.', tone: 'bad', next: 'e_done',
               feedback: 'التخطيط يسبق البحث، ومتى يتوقف الفريق يُعرف قبل الانطلاق لا أثناء المسح.',
-              href: 'lessons/03.html#summary', hrefLabel: 'خلاصة الدرس' },
+              href: 'lessons/03#summary', hrefLabel: 'خلاصة الدرس' },
             { text: 'مهمة كل عضو فقط، دون معرفة مهام الآخرين.', tone: 'warn', next: 'e_done',
               feedback: 'معرفة الدور مهمة، لكن لا يكفي وحدها: التنسيق بين الأعضاء يتطلب معرفة طريقة التواصل ومتى يتوقف الفريق.',
-              href: 'lessons/03.html#roles', hrefLabel: 'الأدوار الأساسية' }
+              href: 'lessons/03#roles', hrefLabel: 'الأدوار الأساسية' }
           ]
         }
       },
@@ -99,13 +99,13 @@
           choices: [
             { text: 'نكتب تقرير بحث ونرفعه إلى الجهة الرقابية لتقييمه.', tone: 'good', next: 'n2',
               feedback: 'صحيح. إذا لم يُعثر على مصادر ضمن نطاق المسح يُرفع تقرير إلى الجهة الرقابية لتقييمه.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' },
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' },
             { text: 'نعلن أن المنطقة آمنة نهائيًا وننصرف دون تقرير.', tone: 'bad', next: 'n1b',
               feedback: 'عدم العثور على مصدر لا يُعلَن بغير تقرير، والتقييم بعد ذلك للجهة الرقابية.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' },
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' },
             { text: 'نبلغ الجهة الرقابية هاتفيًا فقط.', tone: 'warn', next: 'n2',
               feedback: 'الإبلاغ مفيد، لكن النتيجة تُوثَّق في تقرير بحث يُرفع إلى الجهة الرقابية.',
-              href: 'lessons/04.html#document', hrefLabel: 'الوصف والتوثيق' }
+              href: 'lessons/04#document', hrefLabel: 'الوصف والتوثيق' }
           ]
         },
         n1b: {
@@ -113,10 +113,10 @@
           choices: [
             { text: 'نكتب تقرير البحث الآن ونرفعه إليها.', tone: 'good', next: 'n2',
               feedback: 'تصحيح في محله: التقرير هو ما يتيح للجهة الرقابية التقييم.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' },
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' },
             { text: 'نكتفي بتكرار أن المنطقة آمنة شفهيًا.', tone: 'bad', next: 'e_open',
               feedback: 'الاكتفاء بقول شفهي يترك التقييم دون سند مكتوب.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' }
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' }
           ]
         },
         n2: {
@@ -124,10 +124,10 @@
           choices: [
             { text: 'لم يُعثر على مصدر ضمن نطاق المسح.', tone: 'good', next: 'n3',
               feedback: 'صياغة دقيقة: تحدد ما فُحص ولا تتجاوزه إلى ما لم يُفحص.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' },
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' },
             { text: 'لا توجد أي مصادر مشعة في المنشأة كلها.', tone: 'bad', next: 'n3',
               feedback: 'هذا جزم بما لم يثبت: المسح غطّى نطاقًا محددًا فقط.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' }
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' }
           ]
         },
         n3: {
@@ -135,10 +135,10 @@
           choices: [
             { text: 'الجهة الرقابية.', tone: 'good', next: 'e_done',
               feedback: 'صحيح. تقييم نتيجة البحث من مهام الجهة الرقابية.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' },
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' },
             { text: 'فريق المسح وحده، ويقرر إغلاق الملف.', tone: 'bad', next: 'e_done',
               feedback: 'فريق المسح يرفع التقرير، والتقييم للجهة الرقابية.',
-              href: 'lessons/04.html#results', hrefLabel: 'نتيجة البحث' }
+              href: 'lessons/04#results', hrefLabel: 'نتيجة البحث' }
           ]
         }
       },
@@ -160,13 +160,13 @@
           choices: [
             { text: 'نبدأ تقييم المخاطر فورًا ونضع العلامات لاحقًا.', tone: 'bad', next: 'n2',
               feedback: 'تُوضع علامات التحذير قبل التقييم.',
-              href: 'lessons/04.html#risk', hrefLabel: 'تقييم المخاطر' },
+              href: 'lessons/04#risk', hrefLabel: 'تقييم المخاطر' },
             { text: 'نضع علامات التحذير أولًا ثم نبدأ تقييم المخاطر.', tone: 'good', next: 'n2',
               feedback: 'صحيح. العلامات أولًا ثم التقييم.',
-              href: 'lessons/04.html#risk', hrefLabel: 'تقييم المخاطر' },
+              href: 'lessons/04#risk', hrefLabel: 'تقييم المخاطر' },
             { text: 'ننقل الجسم إلى مكان آمن أولًا.', tone: 'bad', next: 'e_moved',
               feedback: 'التأمين يكون في المكان. نقل الجسم قد ينقل الخطر ويصعّب عمل الجهة المختصة.',
-              href: 'lessons/04.html#secure', hrefLabel: 'تأمين المصدر' }
+              href: 'lessons/04#secure', hrefLabel: 'تأمين المصدر' }
           ]
         },
         n2: {
@@ -174,13 +174,13 @@
           choices: [
             { text: 'نقيّم كل مصدر على حدة.', tone: 'good', next: 'n3',
               feedback: 'صحيح. يُقيَّم كل مصدر على حدة.',
-              href: 'lessons/04.html#risk', hrefLabel: 'تقييم المخاطر' },
+              href: 'lessons/04#risk', hrefLabel: 'تقييم المخاطر' },
             { text: 'نقيّم أحدهما ونعمّم الحكم على الآخر.', tone: 'bad', next: 'n3',
               feedback: 'لكل مصدر تقييمه، فلا يُبنى حكم أحدهما على الآخر.',
-              href: 'lessons/04.html#risk', hrefLabel: 'تقييم المخاطر' },
+              href: 'lessons/04#risk', hrefLabel: 'تقييم المخاطر' },
             { text: 'نتعامل معهما كمصدر واحد.', tone: 'bad', next: 'n3',
               feedback: 'دمج المصدرين يخفي الفروق بينهما؛ يُقيَّم كل مصدر على حدة.',
-              href: 'lessons/04.html#risk', hrefLabel: 'تقييم المخاطر' }
+              href: 'lessons/04#risk', hrefLabel: 'تقييم المخاطر' }
           ]
         },
         n3: {
@@ -188,10 +188,10 @@
           choices: [
             { text: 'معلومات المصدر الفريدة ومعلوماته الإشعاعية، بالاستعانة بالملصقات والمراجع الدولية.', tone: 'good', next: 'n4',
               feedback: 'صحيح. الوصف يجمع المعلومات الفريدة والإشعاعية، ويُستعان بالملصقات والمراجع الدولية.',
-              href: 'lessons/04.html#document', hrefLabel: 'الوصف والتوثيق' },
+              href: 'lessons/04#document', hrefLabel: 'الوصف والتوثيق' },
             { text: 'ما نخمّنه من شكل الجسم وحده.', tone: 'bad', next: 'n4',
               feedback: 'الشكل وحده لا يكفي ولا يُجزم بنوع المصدر بالتخمين.',
-              href: 'lessons/04.html#document', hrefLabel: 'الوصف والتوثيق' }
+              href: 'lessons/04#document', hrefLabel: 'الوصف والتوثيق' }
           ]
         },
         n4: {
@@ -199,10 +199,10 @@
           choices: [
             { text: 'في المكان: علامات تحذير ومراقبة للوصول بالتنسيق مع الجهة الرقابية، ثم توثيق في تقرير البحث.', tone: 'good', next: 'e_done',
               feedback: 'صحيح. هذه عناصر التأمين في المكان.',
-              href: 'lessons/04.html#secure', hrefLabel: 'تأمين المصدر' },
+              href: 'lessons/04#secure', hrefLabel: 'تأمين المصدر' },
             { text: 'نضع العلامات ثم نتركه دون مراقبة للوصول.', tone: 'bad', next: 'e_done',
               feedback: 'العلامات وحدها لا تكفي؛ يلزم مراقبة الوصول بالتنسيق مع الجهة الرقابية والتوثيق.',
-              href: 'lessons/04.html#secure', hrefLabel: 'تأمين المصدر' }
+              href: 'lessons/04#secure', hrefLabel: 'تأمين المصدر' }
           ]
         }
       },

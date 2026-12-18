@@ -3,6 +3,10 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('base64');
+const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
 const { ROOT, listPages } = require('./helpers/site');
 
 for (const page of listPages()) {
@@ -21,15 +25,18 @@ for (const page of listPages()) {
     expect(scriptSrc).not.toContain('unsafe-inline');
     expect(scriptSrc).not.toContain('unsafe-eval');
 
-    expect(html.match(/<script(?![^>]*\ssrc=)[^>]*>/g) || [], 'سكربت مضمَّن').toEqual([]);
+    // السكربت المضمَّن مسموح فقط إن كانت بصمته في سياسة الصفحة نفسها (404.html وحدها)
+    const unhashed = [...html.matchAll(INLINE_SCRIPT)].filter((m2) => !scriptSrc.includes("'sha256-" + sha256(m2[1]) + "'"));
+    expect(unhashed.map((m2) => m2[0].slice(0, 80)), 'سكربت مضمَّن بلا بصمة في CSP').toEqual([]);
     expect(html.match(/\son[a-z]+\s*=\s*["']/gi) || [], 'معالج أحداث مضمَّن').toEqual([]);
   });
 }
 
 test('السياسة نفسها في كل الصفحات', () => {
+  // صفحة 404 تزيد بصمة سكربتها المضمَّن الوحيد فقط
   const policies = new Set(listPages().map((p) => {
     const m = fs.readFileSync(path.join(ROOT, p), 'utf8').match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
-    return m && m[1];
+    return m && m[1].replace(/ 'sha256-[A-Za-z0-9+/=]+'/g, '');
   }));
   expect(policies.size).toBe(1);
 });
