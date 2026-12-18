@@ -2,7 +2,7 @@
    يُحمَّل متزامنًا في <head> قبل ملفات الأنماط، فيضبط data-theme على <html> قبل أول رسم،
    فلا تظهر ومضة بيضاء في الوضع الداكن. يحفظ اختيار المستخدم في rss_theme:
    'light' أو 'dark'؛ وغيابه يعني «تلقائي» يتبع إعداد الجهاز ويتغيّر معه.
-   الزر .theme-toggle في رأس الصفحة يدور: تلقائي ← داكن ← فاتح ← تلقائي. */
+   الزر .theme-toggle في رأس الصفحة يبدّل بضغطة واحدة بين الفاتح والداكن (عكس المعروض الآن). */
 (function () {
   'use strict';
   var KEY = 'rss_theme';
@@ -15,7 +15,6 @@
   } catch (e) { /* التخزين معطّل: يبقى تلقائيًا */ }
 
   var LABELS = { auto: 'تلقائي', dark: 'داكن', light: 'فاتح' };
-  var NEXT = { auto: 'dark', dark: 'light', light: 'auto' };
 
   function resolved() {
     if (pref !== 'auto') return pref;
@@ -26,11 +25,14 @@
     var btns = document.querySelectorAll('.theme-toggle');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
-      b.setAttribute('data-pref', pref);
-      b.setAttribute('aria-label', 'المظهر: ' + LABELS[pref] + '. اضغط للتبديل إلى ' + LABELS[NEXT[pref]]);
-      b.setAttribute('title', 'المظهر: ' + LABELS[pref]);
+      var cur = resolved();
+      var other = cur === 'dark' ? 'light' : 'dark';
+      b.setAttribute('data-pref', cur);
+      b.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+      b.setAttribute('aria-label', 'الوضع الداكن');
+      b.setAttribute('title', 'التبديل إلى الوضع ' + LABELS[other]);
       var t = b.querySelector('.theme-toggle-text');
-      if (t) t.textContent = LABELS[pref];
+      if (t) t.textContent = 'داكن';
     }
   }
 
@@ -66,7 +68,7 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.theme-toggle');
-    if (b) setPref(NEXT[pref]);
+    if (b) setPref(resolved() === 'dark' ? 'light' : 'dark');
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncButtons);

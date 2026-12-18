@@ -1695,6 +1695,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .course-intro {width:min(48%,33rem);color:#f1f6f7;font-size:1.15rem;line-height:1.75;margin:.7rem 0 1.35rem}
 .course-cta {display:inline-flex;align-items:center;justify-content:center;gap:1.75rem;min-height:52px;background: #ffcc35; background: #ffcc35;color: var(--on-yellow);font-weight:800;padding:.6rem 1.5rem;border-radius:9px;text-decoration:none;line-height:1.55}
 .course-cta small {display:block;font-weight:700}
+.course-cta strong, .course-cta small {color:inherit}
 .course-cta:hover {background: #ffdf7a; background: #ffdf7a}
 #resume-link:not([hidden]) + .course-start {display:none}
 .course-home svg:not(.status-icon) {width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}

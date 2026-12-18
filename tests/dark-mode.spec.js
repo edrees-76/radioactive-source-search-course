@@ -7,20 +7,35 @@ const PAGES = ['home.html', 'lessons/01.html', 'lessons/02.html', 'lessons/03.ht
   'help.html', 'references.html', 'mind-map.html', 'offline.html'];
 const theme = (page) => page.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.themePref]);
 
-test('الزر يدور تلقائي ← داكن ← فاتح ← تلقائي ويُحفظ بين الصفحات', async ({ page }) => {
+test('ضغطة واحدة تبدّل بين الفاتح والداكن، والاختيار يُحفظ بين الصفحات', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/home.html');
-  const btn = page.locator('.theme-toggle');
   expect(await theme(page)).toEqual(['light', 'auto']);
-  await btn.click();
+  await expect(page.locator('.theme-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('.theme-toggle').click();
   expect(await theme(page)).toEqual(['dark', 'dark']);
   await page.goto('/lessons/01.html');
   expect(await theme(page)).toEqual(['dark', 'dark']);
-  await expect(page.locator('.theme-toggle')).toHaveAttribute('data-pref', 'dark');
+  await expect(page.locator('.theme-toggle')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.theme-toggle').click();
   expect(await theme(page)).toEqual(['light', 'light']);
   await page.locator('.theme-toggle').click();
-  expect(await theme(page)).toEqual(['light', 'auto']);
+  expect(await theme(page)).toEqual(['dark', 'dark']);
+});
+
+test('الجهاز على الداكن: ضغطة واحدة تعيد الفاتح', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/home.html');
+  expect(await theme(page)).toEqual(['dark', 'auto']);
+  await page.locator('.theme-toggle').click();
+  expect(await theme(page)).toEqual(['light', 'light']);
+});
+
+test('«تابع من حيث توقفت» مقروء على الأصفر في الوضع الداكن', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('rss_theme', 'dark'); localStorage.setItem('rss_last_lesson', '05'); });
+  await page.goto('/home.html');
+  await expect(page.locator('#resume-link')).toBeVisible();
+  expect(await page.locator('#resume-link strong').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(10, 46, 59)');
 });
 
 test('التلقائي يتبع إعداد الجهاز', async ({ page }) => {
