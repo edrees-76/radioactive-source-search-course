@@ -118,3 +118,25 @@ test('الروابط الداخلية في الصفحات مكتوبة بلا .h
   }
   expect(bad).toEqual([]);
 });
+
+// حزم الأنماط: الصفحات تربط ملفين على الأكثر (core.css + extra-…) بدل 9–11 ملفًا.
+test('حزم CSS محدّثة (node scripts/build-css.mjs --check)', () => {
+  const r = spawnSync('node', ['scripts/build-css.mjs', '--check'], { cwd: ROOT, encoding: 'utf8' });
+  expect(r.status, r.stderr).toBe(0);
+});
+
+test('كل صفحة تربط حزم CSS المولَّدة فقط، وcore.css أولًا', () => {
+  const bundles = new Set(fs.readdirSync(path.join(ROOT, 'assets', 'css')));
+  for (const page of listPages()) {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    const css = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+    expect(css.length, page).toBeGreaterThan(0);
+    expect(css.length, page).toBeLessThanOrEqual(2);
+    for (const href of css) {
+      expect(href, page).toMatch(/^(\.\.\/)?assets\/css\/[\w-]+\.css$/);
+      expect(bundles.has(path.basename(href)), `${page}: ${href}`).toBe(true);
+    }
+    if (css.length === 2) expect(path.basename(css[0]), page).toBe('core.css');
+    expect(html.includes('css-src'), `${page} يربط مصدرًا بدل الحزمة`).toBe(false);
+  }
+});

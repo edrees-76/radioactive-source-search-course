@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v19';
+var CACHE_VERSION = 'v20';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -52,20 +52,15 @@ var PRECACHE = [
   'offline.html',
   'manifest.webmanifest',
 
-  'assets/css/base.css',
-  'assets/css/layout.css',
-  'assets/css/components.css',
-  'assets/css/pages.css',
-  'assets/css/lesson-widgets.css',
-  'assets/css/quiz-glossary.css',
-  'assets/css/effects.css',
-  'assets/css/image-zoom.css',
-  'assets/css/media.css',
-  'assets/css/viewer-3d.css',
-  'assets/css/lab.css',
-  'assets/css/pocket.css',
-  'assets/css/train.css',
-  'assets/css/mind-map.css',
+  // حزم الأنماط المولَّدة (node scripts/build-css.mjs)؛ المصادر في assets/css-src لا تُحفظ
+  'assets/css/core.css',
+  'assets/css/extra.css',
+  'assets/css/extra-train.css',
+  'assets/css/extra-zoom.css',
+  'assets/css/extra-lesson.css',
+  'assets/css/extra-pocket.css',
+  'assets/css/extra-lab.css',
+  'assets/css/mind-map-all.css',
 
   'assets/fonts/cairo-arabic-400-normal.woff2',
   'assets/fonts/cairo-arabic-700-normal.woff2',

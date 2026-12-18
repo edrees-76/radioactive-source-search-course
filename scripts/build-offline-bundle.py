@@ -24,7 +24,8 @@ ZIP_PATH = os.path.join(DIST, 'course-offline.zip')
 TOP = 'course-offline'
 PORT = 8765
 
-EXCLUDE_DIRS = {'.git', 'node_modules', 'tests', 'dist', 'scripts',
+# css-src: مصادر الأنماط؛ الصفحات تربط الحزم المولَّدة في assets/css فقط
+EXCLUDE_DIRS = {'.git', 'node_modules', 'tests', 'dist', 'scripts', 'css-src',
                 'testsprite_tests', '__pycache__', '.github', '.vscode', '.idea',
                 'playwright-report', 'test-results', 'blob-report'}
 # ملفات التطوير في الجذر لا تدخل حزمة التدريب

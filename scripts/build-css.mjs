@@ -1,0 +1,66 @@
+// يجمع ملفات الأنماط المصدرية (assets/css-src/) في ملفات قليلة تربطها الصفحات (assets/css/).
+// السبب: كانت كل صفحة تحمّل 9–11 ملف CSS، والمتصفح لا يرسم شيئًا قبل وصولها كلها.
+// الآن: core.css مشترك بين الصفحات (يُخزَّن مرة)، وملف صغير لما يأتي بعده في كل صفحة.
+// الترتيب داخل كل حزمة هو ترتيب الربط القديم نفسه، فلا يتغيّر تتابع الأنماط (cascade).
+// المجلدان في العمق نفسه، فمسارات url("../fonts/…") و'../img/…' تبقى صحيحة.
+//
+// الاستعمال: node scripts/build-css.mjs          (يكتب الحزم)
+//           node scripts/build-css.mjs --check  (يفشل إذا كانت حزمة قديمة أو ناقصة أو زائدة)
+// عدّل الأنماط في assets/css-src/ فقط، ثم شغّل الأمر.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = path.join(ROOT, 'assets/css-src');
+const OUT = path.join(ROOT, 'assets/css');
+
+const CORE = ['base', 'layout', 'components', 'pages', 'lesson-widgets', 'quiz-glossary', 'effects', 'media'];
+
+// اسم الحزمة ← ملفاتها المصدرية بالترتيب. الصفحة تربط core.css ثم حزمة واحدة من «extra-…»،
+// أو mind-map-all.css وحده (خريطة الدورة لا تحمّل lesson-widgets).
+export const BUNDLES = {
+  'core.css': CORE,
+  'extra.css': ['viewer-3d'],
+  'extra-train.css': ['viewer-3d', 'train'],
+  'extra-zoom.css': ['image-zoom', 'viewer-3d'],
+  'extra-lesson.css': ['image-zoom', 'viewer-3d', 'train'],
+  'extra-pocket.css': ['viewer-3d', 'pocket'],
+  'extra-lab.css': ['viewer-3d', 'lab'],
+  'mind-map-all.css': ['base', 'layout', 'components', 'pages', 'quiz-glossary', 'effects', 'media', 'mind-map'],
+};
+
+function build(files) {
+  const parts = files.map((name) => {
+    const text = fs.readFileSync(path.join(SRC, name + '.css'), 'utf8').replace(/\r\n/g, '\n').replace(/\s+$/, '');
+    return `/* ===== ${name}.css ===== */\n${text}\n`;
+  });
+  return `/* مولَّد بـ node scripts/build-css.mjs — لا تعدّله؛ عدّل assets/css-src/ ثم أعد التوليد. */\n\n${parts.join('\n')}`;
+}
+
+const check = process.argv.includes('--check');
+const stale = [];
+const wanted = new Set(Object.keys(BUNDLES));
+for (const [name, files] of Object.entries(BUNDLES)) {
+  const out = path.join(OUT, name);
+  const text = build(files);
+  if (check) {
+    if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n') !== text) stale.push(name);
+  } else {
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(out, text);
+  }
+}
+const extra = fs.existsSync(OUT) ? fs.readdirSync(OUT).filter((f) => !wanted.has(f)) : [];
+if (check) {
+  if (stale.length || extra.length) {
+    if (stale.length) console.error('حزم CSS قديمة أو ناقصة: ' + stale.join('، '));
+    if (extra.length) console.error('ملفات في assets/css ليست حزمًا معرَّفة (ضع المصادر في assets/css-src): ' + extra.join('، '));
+    console.error('شغّل: node scripts/build-css.mjs');
+    process.exit(1);
+  }
+  console.log('حزم CSS محدّثة');
+} else {
+  for (const f of extra) console.warn('تنبيه: ملف زائد في assets/css: ' + f);
+  console.log('كُتبت ' + wanted.size + ' حزم في assets/css');
+}
