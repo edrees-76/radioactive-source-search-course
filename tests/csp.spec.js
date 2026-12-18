@@ -41,3 +41,15 @@ test('سكربت عدّاد الزيارات الخارجي محمي ببصمة 
   expect(js).toContain('script.integrity = COUNTER_SRI');
   expect(js).toContain("script.crossOrigin = 'anonymous'");
 });
+
+test('_headers (Cloudflare Pages): يمنع العرض في إطار خارجي ولا يكرر سياسة الصفحات', () => {
+  const text = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
+  const lines = text.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#'));
+  expect(lines[0]).toBe('/*');
+  const csp = lines.find((l) => l.trim().startsWith('Content-Security-Policy:'));
+  // السياستان تُطبَّقان معًا، فرأس CSP هنا لا يحمل إلا frame-ancestors
+  expect(csp.trim()).toBe("Content-Security-Policy: frame-ancestors 'self'");
+  expect(text).toContain('X-Frame-Options: SAMEORIGIN');
+  // العارض ثلاثي الأبعاد يستخدم ملء الشاشة
+  expect(text).toMatch(/Permissions-Policy: .*fullscreen=\(self\)/);
+});

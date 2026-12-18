@@ -28,7 +28,7 @@ EXCLUDE_DIRS = {'.git', 'node_modules', 'tests', 'dist', 'scripts',
                 'testsprite_tests', '__pycache__', '.github', '.vscode', '.idea',
                 'playwright-report', 'test-results', 'blob-report'}
 # ملفات التطوير في الجذر لا تدخل حزمة التدريب
-EXCLUDE_ROOT_FILES = {'package.json', 'package-lock.json', 'playwright.config.js'}
+EXCLUDE_ROOT_FILES = {'package.json', 'package-lock.json', 'playwright.config.js', '_headers'}
 EXCLUDE_EXT = {'.pyc', '.zip'}
 # امتدادات مضغوطة أصلاً: تُخزَّن دون ضغط لتسريع البناء والفك
 STORED_EXT = {'.pdf', '.webp', '.jpg', '.jpeg', '.png', '.woff2', '.zip'}

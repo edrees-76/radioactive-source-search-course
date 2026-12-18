@@ -95,10 +95,14 @@
 | `tele-sttc-3d-model.js` | `lessons/02.html` عبر `import()` من المحمّل | نموذج مجس Tele-STTC |
 | `offline.js` | `offline.html` | ربط زرّ «إعادة المحاولة» بالصفحة المطلوبة (مسارات الموقع نفسه فقط)، وإعادة المحاولة تلقائيًا عند عودة الاتصال |
 | `sw-register.js` | `index.html` | تسجيل عامل الخدمة في صفحة الغلاف |
-| `visitor-counter.js` | `home.html` | عدّاد الزيارات (GoatCounter) بإصدار ثابت وبصمة سلامة (SRI) |
+| `visitor-counter.js` | `home.html` | عدّاد الزيارات (GoatCounter): يسجّل الزيارة بإصدار ثابت وبصمة سلامة (SRI)، ويعرض المجموع من `TOTAL.json` نصًّا عاديًا (دون إطار) |
+| `progress-transfer.js` | `home.html` | «نقل تقدّمك إلى جهاز آخر»: تنزيل ملف JSON بقيم التقدّم المحفوظة، واستيراده بعد التحقق منه (دون خادم) |
+| `pdf-manifest.js` | `references.html` | **مولَّد** بـ `node scripts/build-search-index.mjs`: قائمة ملفات PDF كلها وأحجامها |
+| `save-docs.js` | `references.html` | «المراجع دون اتصال»: حفظ كل ملفات PDF دفعة واحدة مع شريط تقدّم (الحفظ نفسه في `sw.js` عبر الرسائل `docs:save` و`docs:clear`)، وحذفها |
+| `lesson-check.js` | `lessons/01–05.html` | «اختبر فهمك لهذا الدرس»: ثلاثة أسئلة من `quiz-bank.js` في نهاية كل درس؛ الخطأ يدخل المراجعة الذكية |
 | `range-audit.js` | `lessons/02.html` | فتح «ملاحظات التدقيق» عند الضغط على علامات نطاقات القياس |
 
-لا تحمّل صفحة `index.html` سوى `sw-register.js` لتسجيل عامل الخدمة `sw.js`؛ ولا تحمّل `help.html` و`references.html` سوى `main.js` الذي يسجّل `sw.js`، وتضيف `home.html` إليه `visitor-counter.js`. ولا توجد سكربتات مضمَّنة في أي صفحة: سياسة أمان المحتوى (CSP) في كل صفحة لا تسمح بها (يتحقق `tests/csp.spec.js` من ذلك).
+لا تحمّل صفحة `index.html` سوى `sw-register.js` لتسجيل عامل الخدمة `sw.js`؛ ولا تحمّل `help.html` سوى `main.js` الذي يسجّل `sw.js`، وتضيف `references.html` إليه `pdf-manifest.js` و`save-docs.js`، و`home.html` إليه `progress-transfer.js` و`visitor-counter.js`. ولا توجد سكربتات مضمَّنة في أي صفحة: سياسة أمان المحتوى (CSP) في كل صفحة لا تسمح بها (يتحقق `tests/csp.spec.js` من ذلك).
 
 ### ملفات التنسيق
 
@@ -142,12 +146,13 @@ python -m http.server 8765
 
 ## العمل دون إنترنت وحزمة التدريب
 
-- بعد زيارة واحدة للموقع يعمل دون إنترنت (الصفحات والأنشطة والنماذج ثلاثية الأبعاد). ملفات PDF تُحفظ بعد فتحها أول مرة.
+- بعد زيارة واحدة للموقع يعمل دون إنترنت (الصفحات والأنشطة والنماذج ثلاثية الأبعاد). ملفات PDF تُحفظ بعد فتحها أول مرة، أو كلها دفعة واحدة من زر «حفظ كل المراجع» في صفحة المراجع (نحو 64 MB).
+- **رؤوس HTTP:** ملف `_headers` يضبطها على Cloudflare Pages (منع تضمين الموقع في إطار من مواقع أخرى، HSTS، `Permissions-Policy`، وعدم تخزين `sw.js`)؛ GitHub Pages يتجاهله.
 - لإنتاج حزمة لقاعة التدريب: `python scripts/build-offline-bundle.py` ← `dist/course-offline.zip`، وفيها ملف «تشغيل الدورة.bat» يشغّل خادمًا محليًا ويفتح المتصفح (يتطلب Python على الجهاز).
 
 ## الفحص الآلي
 
-مع كل Pull Request يشغّل GitHub Actions فحوصات Playwright (انظر `tests/README.md`): صياغة JavaScript، والروابط، وأخطاء التشغيل، ومعايير الوصول WCAG 2 AA، والعرض على الجوال، والنماذج ثلاثية الأبعاد، والاختبار الختامي، وقائمة `PRECACHE`. محليًا: `npm install` ثم `npx playwright install chromium` ثم `npm test`.
+مع كل Pull Request يشغّل GitHub Actions فحوصات Playwright مقسومة على ثلاث آلات متوازية (`--shard`)، ثم يجمع نتيجتها الفحص المطلوب `site-checks` (انظر `tests/README.md`): صياغة JavaScript، والروابط، وأخطاء التشغيل، ومعايير الوصول WCAG 2 AA، والعرض على الجوال، والنماذج ثلاثية الأبعاد، والاختبار الختامي، وقائمة `PRECACHE`. محليًا: `npm install` ثم `npx playwright install chromium` ثم `npm test`.
 
 **ورقة المراجعة:** في قسم «خلاصة للمراجعة» بكل درس زران: «طباعة ورقة المراجعة» (صفحة واحدة: العنوان والهدف والرسم الرئيسي والخلاصة) و«طباعة الدرس كاملًا». الرسم الرئيسي هو العنصر الذي عليه الوسم `data-print-figure`، والمنطق في `assets/js/print-sheet.js` وأنماط الطباعة في `assets/css/components.css`.
 
