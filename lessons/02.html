@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radiation-course.goatcounter.com; font-src 'self'; connect-src 'self' https://radiation-course.goatcounter.com; frame-src 'self' https://radiation-course.goatcounter.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الكواشف وأجهزة القياس — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="فئات الأجهزة، والغرض من كل فئة في مراحل البحث المختلفة.">
@@ -908,24 +909,6 @@
 <script src="../assets/js/spectrum-vs-time.js"></script>
 <script src="../assets/js/what-you-know.js"></script>
 <script src="../assets/js/same-reading.js"></script>
-<script>
-/* فتح «ملاحظات التدقيق» عند الضغط على علامة «يختلف عن نشرة المصنّع» أو عند فتح الصفحة برابط داخلها */
-(function () {
-  var d = document.getElementById('range-audit');
-  if (!d) return;
-  function openForHash() {
-    var id = '';
-    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
-    var t = id && document.getElementById(id);
-    if (t && d.contains(t)) { d.open = true; t.scrollIntoView(); }
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.range-warn, a.range-unverified');
-    if (a) d.open = true;
-  });
-  window.addEventListener('hashchange', openForHash);
-  openForHash();
-})();
-</script>
+<script src="../assets/js/range-audit.js"></script>
 </body>
 </html>

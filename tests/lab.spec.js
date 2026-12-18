@@ -87,6 +87,14 @@ test.describe('محاكي البحث بالعدّاد', () => {
     await expect(page.locator('#lab-feedback')).toContainText('وجدت المصدرين');
   });
 
+  test('عدد الخطوات في رسالة النجاح يوافق قواعد العدد في العربية', async ({ page }) => {
+    await openLab(page);
+    const out = await page.evaluate(() => [1, 2, 3, 9, 10, 11, 25, 100, 103, 150].map((n) =>
+      window.RSS_LAB.countAr(n, 'خطوة واحدة', 'خطوتين', 'خطوات', 'خطوةً', 'خطوة')));
+    expect(out).toEqual(['خطوة واحدة', 'خطوتين', '3 خطوات', '9 خطوات', '10 خطوات', '11 خطوةً',
+      '25 خطوةً', '100 خطوة', '103 خطوات', '150 خطوةً']);
+  });
+
   test('القراءة المعروضة تتبع النقرات، وزر الصوت يبدّل حالته', async ({ page }) => {
     await openLab(page);
     await page.evaluate(() => window.RSS_LAB.pushClicks(20));

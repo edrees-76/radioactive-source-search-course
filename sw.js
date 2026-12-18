@@ -49,6 +49,7 @@ var PRECACHE = [
   'scenarios.html',
   'review.html',
   'search.html',
+  'offline.html',
   'manifest.webmanifest',
 
   'assets/css/base.css',
@@ -88,6 +89,10 @@ var PRECACHE = [
   'assets/js/review.js',
   'assets/js/quiz-chart.js',
   'assets/js/search.js',
+  'assets/js/offline.js',
+  'assets/js/sw-register.js',
+  'assets/js/visitor-counter.js',
+  'assets/js/range-audit.js',
   'assets/js/search-index.js',
   'assets/js/glossary-tips-data.js',
   'assets/js/glossary-tips.js',
@@ -294,13 +299,27 @@ function networkFirst(event, request, cacheName) {
     return response;
   }).catch(function () {
     return fromCache().then(function (cached) {
-      return cached || Response.error();
+      return cached || offlineFallback(request);
     });
   });
 
   return Promise.race([networkOrCache, timedOut]).then(function (response) {
     clearTimeout(timer);
     return response;
+  });
+}
+
+/* صفحة لم تُحفظ بعد ولا اتصال: بدل صفحة خطأ المتصفح نحوّل إلى offline.html
+   (تحويلاً لا عرضاً في المكان، حتى تعمل مساراتها النسبية من أي مجلد)، ونمرّر
+   المسار المطلوب في ‎?from=‎ ليعود إليه زر «إعادة المحاولة». غير التنقّل: خطأ شبكة. */
+function offlineFallback(request) {
+  if (request.mode !== 'navigate') return Response.error();
+  var offlineUrl = new URL(SCOPE_PATH + 'offline.html', self.location.origin);
+  return caches.match(new Request(offlineUrl.href), { ignoreVary: true }).then(function (page) {
+    if (!page) return Response.error();
+    var u = new URL(request.url);
+    offlineUrl.searchParams.set('from', u.pathname + u.search);
+    return Response.redirect(offlineUrl.href, 302);
   });
 }
 

@@ -18,7 +18,7 @@ test.describe('المراجعة الذكية', () => {
   test('البداية: كل الأسئلة جديدة ويُعرض خمسة منها', async ({ page }) => {
     await page.goto('/review.html?debug=1');
     await expect(page.locator('.rv-stats')).toContainText('جديدة');
-    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
+    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText(String(await page.evaluate(() => window.FQ_BANK.length)));
     await expect(page.locator('#rv-start')).toBeVisible();
     await expect(page.locator('#review-app')).toContainText('5 أسئلة');
   });
@@ -102,7 +102,7 @@ test.describe('المراجعة الذكية', () => {
     await expect(page.locator('.rv-stats div').nth(3).locator('dd')).toHaveText('0');
     page.once('dialog', (d) => d.accept());
     await page.getByRole('button', { name: 'مسح سجل المراجعة' }).click();
-    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
+    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText(String(await page.evaluate(() => window.FQ_BANK.length)));
     expect(await page.evaluate(() => localStorage.getItem('rss_review'))).toBeNull();
   });
 
@@ -121,6 +121,6 @@ test.describe('المراجعة الذكية', () => {
   test('سجل مراجعة تالف (مصفوفة أو صندوق خارج النطاق) لا يكسر الصفحة', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('rss_review', JSON.stringify({ q1: { box: 99, due: 1 }, q3: 'x' })));
     await page.goto('/review.html?debug=1');
-    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText('20');
+    await expect(page.locator('.rv-stats div').nth(1).locator('dd')).toHaveText(String(await page.evaluate(() => window.FQ_BANK.length)));
   });
 });

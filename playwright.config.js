@@ -27,7 +27,7 @@ module.exports = defineConfig({
 
   projects: [
     // فحوص لا تحتاج متصفحًا: صياغة JavaScript والروابط المكسورة
-    { name: 'static', testMatch: /(static|images|pwa|scenarios-data|search-index)\.spec\.js/ },
+    { name: 'static', testMatch: /(static|images|pwa|scenarios-data|search-index|quiz-bank|csp)\.spec\.js/ },
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',

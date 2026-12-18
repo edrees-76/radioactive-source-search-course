@@ -67,6 +67,16 @@
   function writeBest(obj) {
     try { window.localStorage.setItem(BEST_KEY, JSON.stringify(obj)); } catch (e) { /* التخزين معطّل */ }
   }
+  /* العدد مع معدوده بقواعد العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11–99 مفرد منصوب،
+     ومئة فما فوق بحسب آخر رقمين (مثل 103 خطوات و150 خطوةً و200 خطوة). */
+  function countAr(n, one, two, plural, singAcc, singGen) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    var r = n % 100;
+    if (r >= 3 && r <= 10) return n + ' ' + plural;
+    if (r >= 11) return n + ' ' + singAcc;
+    return n + ' ' + singGen;      // 100، 101، 102، 200 …
+  }
   function stars(n) {
     var out = '';
     for (var i = 0; i < 3; i++) out += i < n ? '★' : '☆';
@@ -128,32 +138,49 @@
     render();
   }
 
-  /* ---------- النقرات (عملية بواسون) ---------- */
+  /* ---------- النقرات (عملية بواسون) ----------
+     تُولَّد النقرات على دفعات كل PUMP_MS بدل مؤقّت مستقل لكل نقرة: عند المصدر
+     يتجاوز المعدل 100 نقرة/ثانية، ومؤقّت لكل نقرة يُغرق الخيط الرئيسي على
+     الأجهزة الضعيفة فتتجمّد الصفحة. التوزيع الإحصائي نفسه (فواصل أُسّية). */
+  var PUMP_MS = 50;
+  var nextAt = 0;        // زمن النقرة القادمة (ms)
+
+  /* فاصل أُسّي بالمللي ثانية؛ حدّ أدنى صغير يمنع حلقة لا نهائية لو أعاد Math.random صفرًا */
+  function gap(rate) { return Math.max(0.05, -Math.log(1 - Math.random()) / rate * 1000); }
+
+  /* يُستدعى عند بدء اللعب أو تغيّر الموقع: يعيد ضبط النقرة القادمة بالمعدل الجديد
+     (عملية بواسون بلا ذاكرة، فإعادة الضبط لا تغيّر التوزيع). */
   function scheduleClick() {
     if (timer) { clearTimeout(timer); timer = null; }
     if (!st || st.done || document.hidden) return;
-    var rate = rateAt(st.x, st.y);
-    var wait = -Math.log(1 - Math.random()) / rate * 1000;
-    timer = setTimeout(onClick, wait);
+    nextAt = Date.now() + gap(rateAt(st.x, st.y));
+    timer = setTimeout(pump, PUMP_MS);
   }
-  function onClick() {
+  function pump() {
     timer = null;
-    clicks.push(Date.now());
-    if (soundOn) playClick();
-    scheduleClick();
+    if (!st || st.done || document.hidden) return;
+    var now = Date.now();
+    var rate = rateAt(st.x, st.y);
+    while (nextAt <= now) {
+      clicks.push(nextAt);
+      // تأخير الصوت دفعة واحدة ليتوزّع على زمنه الحقيقي بدل أن يُسمع متكتّلًا
+      if (soundOn) playClick((nextAt - now + PUMP_MS) / 1000);
+      nextAt += gap(rate);
+    }
+    timer = setTimeout(pump, PUMP_MS);
   }
-  function playClick() {
+  function playClick(delay) {
     if (!audio || audio.state !== 'running') return;
-    var now = audio.currentTime;
-    if (now - (playClick.last || 0) < 0.012) return;   // حدّ أقصى ~80 نقرة/ثانية
-    playClick.last = now;
+    var when = audio.currentTime + Math.max(0, delay || 0);
+    if (when - (playClick.last || 0) < 0.012) return;   // حدّ أقصى ~80 نقرة/ثانية
+    playClick.last = when;
     var src = audio.createBufferSource();
     src.buffer = playClick.buf;
     var g = audio.createGain();
     g.gain.value = 0.35;
     src.connect(g);
     g.connect(audio.destination);
-    src.start();
+    src.start(when);
   }
   function setupAudio() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -337,8 +364,11 @@
     var tip = n === 3
       ? 'أداء ممتاز. المسح المنتظم هو سر قلّة الخطوات.'
       : 'جرّب مسحًا منتظمًا في صفوف متوازية، فهو يغطي الموقع بخطوات أقل.';
+    var stepsTxt = countAr(st.steps, 'خطوة واحدة', 'خطوتين', 'خطوات', 'خطوةً', 'خطوة');
+    var missTxt = st.misses === 0 ? 'ودون إعلانات خاطئة'
+      : 'ومع ' + countAr(st.misses, 'إعلان خاطئ واحد', 'إعلانين خاطئين', 'إعلانات خاطئة', 'إعلانًا خاطئًا', 'إعلان خاطئ');
     el.feedback.textContent = 'وجدت ' + (st.sources.length > 1 ? 'المصدرين' : 'المصدر') +
-      ' في ' + st.steps + ' خطوة ' + (st.misses === 0 ? 'ودون إعلانات خاطئة' : 'وبـ ' + (st.misses === 1 ? 'إعلان خاطئ واحد' : st.misses === 2 ? 'إعلانين خاطئين' : st.misses + (st.misses <= 10 ? ' إعلانات خاطئة' : ' إعلانًا خاطئًا'))) + '. تقييمك ' + stars(n) + '. ' + tip;
+      ' في ' + stepsTxt + ' ' + missTxt + '. تقييمك ' + stars(n) + '. ' + tip;
     el.live.textContent = el.feedback.textContent;
     render();
   }
@@ -372,6 +402,7 @@
     window.RSS_LAB = {
       state: function () { return st; },
       rateAt: function (x, y) { return rateAt(x, y); },
+      countAr: countAr,
       pushClicks: function (n) { for (var i = 0; i < n; i++) clicks.push(Date.now()); tickReading(); }
     };
   }
