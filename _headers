@@ -1,0 +1,17 @@
+# رؤوس HTTP لـ Cloudflare Pages (GitHub Pages يتجاهل هذا الملف).
+# سياسة CSP الأساسية في وسم <meta> داخل كل صفحة؛ وهنا ما لا يعمل إلا رأسًا:
+# frame-ancestors (منع عرض الموقع داخل إطار في موقع آخر) وبقية رؤوس الحماية.
+# إن أُضيف رأس CSP هنا فالمتصفح يطبّق السياستين معًا، فلا يكتب فيه إلا frame-ancestors.
+
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)
+
+# عامل الخدمة: يُسأل الخادم عنه دائمًا حتى تصل التحديثات فورًا
+/sw.js
+  Cache-Control: no-cache

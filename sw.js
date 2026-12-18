@@ -93,6 +93,10 @@ var PRECACHE = [
   'assets/js/sw-register.js',
   'assets/js/visitor-counter.js',
   'assets/js/range-audit.js',
+  'assets/js/pdf-manifest.js',
+  'assets/js/save-docs.js',
+  'assets/js/progress-transfer.js',
+  'assets/js/lesson-check.js',
   'assets/js/search-index.js',
   'assets/js/glossary-tips-data.js',
   'assets/js/glossary-tips.js',
@@ -124,6 +128,12 @@ var PRECACHE = [
   'assets/vendor/three.module.min.js',
 
   'assets/img/hero-field.webp',
+  'assets/img/cards/lesson-01-field-480.webp',
+  'assets/img/cards/lesson-01-field-720.webp',
+  'assets/img/cards/hero-field-480.webp',
+  'assets/img/cards/hero-field-720.webp',
+  'assets/img/cards/lesson-03-team-briefing-480.webp',
+  'assets/img/cards/lesson-03-team-briefing-720.webp',
   'assets/img/logo-aee.png',
   'assets/img/logo-center.png',
   'assets/img/shield-mini.svg',
@@ -369,4 +379,73 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   event.respondWith(staleWhileRevalidate(event, request));
+});
+
+/* ---------- حفظ المراجع (PDF) كلها للعمل دون اتصال ----------
+   صفحة المراجع ترسل {type: 'docs:save', urls} أو {type: 'docs:clear', urls}
+   (urls من assets/js/pdf-manifest.js، نسبية إلى نطاق عامل الخدمة)، ونردّ عليها
+   برسائل docs:progress ثم docs:done. أسماء الذاكرة تبقى هنا وحدها. */
+var DOCS_CONCURRENCY = 3;
+
+function scopedUrl(u) {
+  var url = new URL(u, self.registration.scope);
+  /* لا نقبل إلا ملفات PDF من موقعنا داخل النطاق */
+  if (url.origin !== self.location.origin || url.pathname.indexOf(SCOPE_PATH) !== 0 || !isPdf(url)) return null;
+  return url.href;
+}
+
+function saveDocs(urls, reply) {
+  var list = urls.map(scopedUrl).filter(Boolean);
+  var done = 0, failed = 0, quota = false, next = 0;
+  function report() { reply({ type: 'docs:progress', done: done, failed: failed, total: list.length }); }
+  return caches.open(DOCS_CACHE).then(function (cache) {
+    function worker() {
+      if (quota || next >= list.length) return Promise.resolve();
+      var url = list[next++];
+      return caches.match(url, { ignoreVary: true }).then(function (hit) {
+        if (hit) return null;
+        return fetch(url, { cache: 'no-cache' }).then(function (res) {
+          if (!isCacheable(res)) throw new Error('HTTP ' + res.status);
+          return cache.put(url, cleanResponse(res));
+        });
+      }).then(function () {
+        done++;
+      }, function (err) {
+        failed++;
+        if (err && err.name === 'QuotaExceededError') quota = true;
+      }).then(function () {
+        report();
+        return worker();
+      });
+    }
+    var workers = [];
+    for (var i = 0; i < DOCS_CONCURRENCY; i++) workers.push(worker());
+    report();
+    return Promise.all(workers);
+  }).then(function () {
+    reply({ type: 'docs:done', done: done, failed: failed, total: list.length, quota: quota });
+  });
+}
+
+function clearDocs(urls, reply) {
+  var list = urls.map(scopedUrl).filter(Boolean);
+  return caches.keys().then(function (names) {
+    var ours = names.filter(function (n) { return n.indexOf(CACHE_PREFIX) === 0; });
+    return Promise.all(ours.map(function (name) {
+      return caches.open(name).then(function (cache) {
+        return Promise.all(list.map(function (u) { return cache.delete(u, { ignoreVary: true, ignoreSearch: true }); }));
+      });
+    }));
+  }).then(function () {
+    reply({ type: 'docs:cleared', total: list.length });
+  });
+}
+
+self.addEventListener('message', function (event) {
+  var data = event.data || {};
+  if (!Array.isArray(data.urls) || !event.source) return;
+  var source = event.source;
+  function reply(msg) { try { source.postMessage(msg); } catch (e) { /* أُغلقت الصفحة */ } }
+  if (data.type === 'docs:save') event.waitUntil(saveDocs(data.urls, reply));
+  else if (data.type === 'docs:clear') event.waitUntil(clearDocs(data.urls, reply));
 });

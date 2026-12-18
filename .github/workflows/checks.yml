@@ -15,10 +15,15 @@ permissions:
   contents: read
 
 jobs:
-  checks:
-    name: site-checks
+  # الاختبارات مقسومة على ثلاث آلات تعمل في الوقت نفسه (Playwright --shard)
+  tests:
+    name: tests (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
 
@@ -30,18 +35,41 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # المتصفح يُخزَّن بين التشغيلات بحسب إصدار Playwright في package-lock.json
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
 
+      - name: Install Chromium system dependencies
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
       - name: Run checks
-        run: npm test
+        run: npx playwright test --shard=${{ matrix.shard }}/3
 
       - name: Upload report (on failure)
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           retention-days: 14
+
+  # الفحص المطلوب في حماية فرع main باسمه «site-checks»: ينجح فقط إذا نجحت كل الأجزاء
+  checks:
+    name: site-checks
+    needs: tests
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All shards passed
+        run: test "${{ needs.tests.result }}" = "success"

@@ -1042,3 +1042,17 @@
   main.references-reader .ref-actions .btn-doc { flex: 1 1 8rem; max-width: 100%; }
   main.references-reader .ref-actions .ref-btn-note { flex-basis: 100%; }
 }
+
+/* صفحة المراجع: «المراجع دون اتصال» (save-docs.js) */
+.docs-offline { margin-bottom: 1.5rem; }
+.docs-offline-title { margin-top: 0; font-size: 1.15rem; }
+.docs-offline-status { font-weight: 700; }
+.docs-offline-progress { display: block; width: 100%; height: .8rem; margin: .5rem 0 .75rem; accent-color: var(--petrol); }
+.docs-offline-progress[hidden] { display: none; }
+.docs-offline-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* الصفحة الرئيسية: «نقل تقدّمك إلى جهاز آخر» (progress-transfer.js) */
+.progress-transfer { margin-top: 1.25rem; padding: .75rem 1rem; border: 1px solid var(--line, #d7dee2); border-radius: 10px; background: var(--white, #fff); }
+.progress-transfer > summary { cursor: pointer; font-weight: 700; }
+.progress-transfer-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0; }
+.progress-transfer-status:empty { display: none; }

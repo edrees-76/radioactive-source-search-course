@@ -1,6 +1,8 @@
 /* عدّاد الزيارات في الصفحة الرئيسية (GoatCounter: دون ملفات تعريف ارتباط).
-   يُحمَّل الإصدار الثابت count.v4.js مع بصمة سلامة (SRI): إن تغيّر محتواه على
-   خادمهم يرفض المتصفح تشغيله، فلا يعمل في الموقع إلا الكود الذي راجعناه.
+   - تسجيل الزيارة: الإصدار الثابت count.v4.js مع بصمة سلامة (SRI)؛ إن تغيّر محتواه
+     على خادمهم يرفض المتصفح تشغيله، فلا يعمل في الموقع إلا الكود الذي راجعناه.
+   - عرض العدد: يُقرأ من ‎/counter/TOTAL.json‎ ويُكتب نصًّا بخط الموقع، بدل إطار
+     (iframe) من موقعهم لا يمكن تنسيقه ويبقى بجواره نص «جارٍ التحميل».
    عند تحديث الإصدار: احسب البصمة الجديدة بـ
      curl -s https://gc.zgo.at/count.vN.js | openssl dgst -sha384 -binary | openssl base64 -A
    وحدّث النطاقات في سياسة CSP لكل الصفحات إن تغيّرت. */
@@ -8,46 +10,50 @@
   'use strict';
   var COUNTER_SRC = 'https://gc.zgo.at/count.v4.js';
   var COUNTER_SRI = 'sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+';
-  var ENDPOINT = 'https://radiation-course.goatcounter.com/count';
+  var SITE = 'https://radiation-course.goatcounter.com';
+  var LABEL = 'عدد زيارات الموقع: ';
 
   var el = document.getElementById('visitor-counter');
   if (!el) return;
-  var loaded = false;
+  var started = false;
 
-  function showFallback(text) {
-    el.textContent = text;
+  function show(text) { el.textContent = LABEL + text; }
+
+  /* «1,234» أو «1 234» بحسب إعدادات الموقع لديهم: نستخرج الأرقام ونعيد تنسيقها */
+  function formatCount(raw) {
+    var n = parseInt(String(raw).replace(/[^0-9]/g, ''), 10);
+    return isFinite(n) ? n.toLocaleString('en-US') : null;
   }
 
-  function loadCounter() {
-    if (loaded || !navigator.onLine) {
-      if (!navigator.onLine) showFallback('عدد زيارات الموقع: غير متاح دون اتصال');
-      return;
-    }
-    loaded = true;
+  function recordVisit() {
     var script = document.createElement('script');
     script.async = true;
     script.src = COUNTER_SRC;
     script.integrity = COUNTER_SRI;
     script.crossOrigin = 'anonymous';
-    script.setAttribute('data-goatcounter', ENDPOINT);
-    script.onload = function () {
-      var tries = 0;
-      var timer = setInterval(function () {
-        if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-          clearInterval(timer);
-          window.goatcounter.visit_count({ path: 'TOTAL', append: '#visitor-counter', no_branding: true });
-        } else if (++tries > 40) {
-          clearInterval(timer);
-          showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
-        }
-      }, 100);
-    };
-    script.onerror = function () {
-      showFallback('عدد زيارات الموقع: غير متاح مؤقتًا');
-    };
+    script.setAttribute('data-goatcounter', SITE + '/count');
     document.head.appendChild(script);
   }
 
-  loadCounter();
-  window.addEventListener('online', loadCounter, { once: true });
+  function showTotal() {
+    if (!window.fetch) { show('غير متاح'); return; }
+    fetch(SITE + '/counter/TOTAL.json', { credentials: 'omit' })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (data) {
+        var text = data && formatCount(data.count);
+        show(text || 'غير متاح مؤقتًا');
+      })
+      .catch(function () { show('غير متاح مؤقتًا'); });
+  }
+
+  function start() {
+    if (started) return;
+    if (!navigator.onLine) { show('غير متاح دون اتصال'); return; }
+    started = true;
+    recordVisit();
+    showTotal();
+  }
+
+  start();
+  window.addEventListener('online', start);
 })();

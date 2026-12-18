@@ -2361,3 +2361,9 @@
   .sc-question button { flex-basis:100%; }
   .sc-demo .sc-step { padding:10px; }
 }
+
+/* «اختبر فهمك لهذا الدرس» (lesson-check.js): بطاقات الأسئلة من quiz-glossary.css */
+.lesson-reader .lesson-check { scroll-margin-top: 6rem; }
+.lesson-reader .lesson-check-app { margin-top: 1rem; }
+.lesson-reader .lesson-check .lc-result-title { margin-top: 0; }
+@media print { .lesson-reader .lesson-check { display: none !important; } }

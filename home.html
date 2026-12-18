@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radiation-course.goatcounter.com; font-src 'self'; connect-src 'self' https://radiation-course.goatcounter.com; frame-src 'self' https://radiation-course.goatcounter.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radiation-course.goatcounter.com; font-src 'self'; connect-src 'self' https://radiation-course.goatcounter.com; frame-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرئيسية — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="دورة تدريبية في البحث عن المصادر المشعة وتأمينها">
@@ -105,7 +105,7 @@
       <h2 id="lessons-title">دروس الدورة</h2>
       <ol class="course-lessons" id="progress-lessons">
         <li class="lesson-row course-card" data-lesson-id="01">
-          <div class="course-cover"><img src="assets/img/lessons/lesson-01-field.webp" width="1140" height="760" alt=""><bdi dir="ltr">01</bdi></div>
+          <div class="course-cover"><img src="assets/img/lessons/lesson-01-field.webp" srcset="assets/img/cards/lesson-01-field-480.webp 480w, assets/img/cards/lesson-01-field-720.webp 720w, assets/img/lessons/lesson-01-field.webp 1140w" sizes="(max-width: 760px) 100vw, 240px" width="1140" height="760" alt="" fetchpriority="high"><bdi dir="ltr">01</bdi></div>
           <div class="course-copy">
             <h3><a href="lessons/01.html">المصادر المشعة اليتيمة</a></h3>
             <p class="course-goal">معنى المصدر اليتيم وكيف تُفقد الرقابة عليه ويشكّل خطرًا.</p>
@@ -116,7 +116,7 @@
           </div>
         </li>
         <li class="lesson-row course-card" data-lesson-id="02">
-          <div class="course-cover"><img src="assets/img/hero-field.webp" width="1200" height="896" alt=""><bdi dir="ltr">02</bdi></div>
+          <div class="course-cover"><img src="assets/img/hero-field.webp" srcset="assets/img/cards/hero-field-480.webp 480w, assets/img/cards/hero-field-720.webp 720w, assets/img/hero-field.webp 1200w" sizes="(max-width: 760px) 100vw, 240px" width="1200" height="896" alt="" loading="lazy"><bdi dir="ltr">02</bdi></div>
           <div class="course-copy">
             <h3><a href="lessons/02.html">الكواشف وأجهزة القياس</a></h3>
             <p class="course-goal">فئات الأجهزة وفهم القراءة وما يمكن استنتاجه منها.</p>
@@ -127,7 +127,7 @@
           </div>
         </li>
         <li class="lesson-row course-card" data-lesson-id="03">
-          <div class="course-cover"><img src="assets/img/lessons/lesson-03-team-briefing.webp" width="1536" height="1024" alt=""><bdi dir="ltr">03</bdi></div>
+          <div class="course-cover"><img src="assets/img/lessons/lesson-03-team-briefing.webp" srcset="assets/img/cards/lesson-03-team-briefing-480.webp 480w, assets/img/cards/lesson-03-team-briefing-720.webp 720w, assets/img/lessons/lesson-03-team-briefing.webp 1536w" sizes="(max-width: 760px) 100vw, 240px" width="1536" height="1024" alt="" loading="lazy"><bdi dir="ltr">03</bdi></div>
           <div class="course-copy">
             <h3><a href="lessons/03.html">الاستعداد والتخطيط</a></h3>
             <p class="course-goal">أدوار فريق البحث والتنسيق مع الجهات قبل بدء المهمة.</p>
@@ -160,6 +160,16 @@
           </div>
         </li>
       </ol>
+      <details class="progress-transfer" id="progress-transfer" hidden>
+        <summary>نقل تقدّمك إلى جهاز آخر</summary>
+        <p>يُحفظ تقدّمك في متصفح هذا الجهاز فقط: الدروس المكتملة، والمراجعة الذكية، ونتائج المعمل والسيناريوهات، ورقم بطاقة الجيب. نزّل ملف التقدّم، ثم افتحه من هذا القسم على الجهاز الآخر.</p>
+        <div class="progress-transfer-actions">
+          <button type="button" class="btn btn-primary" id="progress-export">تنزيل ملف التقدّم</button>
+          <button type="button" class="btn btn-outline" id="progress-import-btn">استيراد ملف تقدّم</button>
+          <input type="file" id="progress-import" accept=".json,application/json" hidden aria-label="ملف التقدّم">
+        </div>
+        <p class="progress-transfer-status" id="progress-transfer-status" role="status"></p>
+      </details>
     </div>
   </section>
   <section class="container course-extras" aria-label="تدريب ومراجعة">
@@ -222,6 +232,7 @@
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/progress-transfer.js"></script>
 <script src="assets/js/visitor-counter.js"></script>
 </body>
 </html>

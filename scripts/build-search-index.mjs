@@ -1,4 +1,5 @@
-// يبني assets/js/search-index.js من صفحات الموقع: أقسام الدروس وبطاقات القاموس والمراجع وغيرها.
+// يبني assets/js/search-index.js من صفحات الموقع: أقسام الدروس وبطاقات القاموس والمراجع وغيرها،
+// وassets/js/pdf-manifest.js: قائمة كل ملفات PDF وأحجامها (لزر «حفظ المراجع للعمل دون اتصال»).
 // التشغيل:  node scripts/build-search-index.mjs          (يكتب الملف)
 //           node scripts/build-search-index.mjs --check  (يفشل إذا كان الملف قديمًا)
 import fs from 'node:fs';
@@ -8,6 +9,20 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'assets/js/search-index.js');
 const OUT_TIPS = path.join(ROOT, 'assets/js/glossary-tips-data.js');
+const OUT_PDF = path.join(ROOT, 'assets/js/pdf-manifest.js');
+const PDF_DIRS = ['assets/refs', 'assets/docs', 'assets/amman-workshop-pdfs'];
+
+// كل ملفات PDF في مجلدات المراجع مع أحجامها بالبايت، مرتبة ثابتًا
+function pdfManifest() {
+  const list = [];
+  for (const dir of PDF_DIRS) {
+    for (const name of fs.readdirSync(path.join(ROOT, dir)).sort()) {
+      if (!name.toLowerCase().endsWith('.pdf')) continue;
+      list.push({ u: dir + '/' + name, s: fs.statSync(path.join(ROOT, dir, name)).size });
+    }
+  }
+  return list;
+}
 
 const PAGES = [
   { file: 'lessons/01.html', group: 'الدرس 1' },
@@ -153,13 +168,14 @@ export function build() {
   const head = '/* ملف مولَّد تلقائيًا: لا تعدّله يدويًا. شغّل: node scripts/build-search-index.mjs */\n';
   return {
     index: head + 'window.SEARCH_INDEX = ' + JSON.stringify(entries) + ';\n',
-    tips: head + 'window.GL_TIPS = ' + JSON.stringify(tips) + ';\n'
+    tips: head + 'window.GL_TIPS = ' + JSON.stringify(tips) + ';\n',
+    pdfs: head + 'window.PDF_MANIFEST = ' + JSON.stringify(pdfManifest()) + ';\n'
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = build();
-  const pairs = [[OUT, out.index], [OUT_TIPS, out.tips]];
+  const pairs = [[OUT, out.index], [OUT_TIPS, out.tips], [OUT_PDF, out.pdfs]];
   if (process.argv.includes('--check')) {
     let stale = false;
     for (const [file, content] of pairs) {
