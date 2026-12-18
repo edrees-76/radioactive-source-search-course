@@ -106,13 +106,13 @@
   #print-sheet .ps-badge { margin: 0; font-size: 10pt; color: #444; }
   #print-sheet .ps-title { margin: .2rem 0 .8rem; font-size: 20pt; line-height: 1.4; }
   #print-sheet .ps-figure { margin: .8rem 0; text-align: center; }
-  #print-sheet .ps-figure img { max-height: 9.5cm; width: auto; }
+  #print-sheet .ps-figure img { max-height: 7.5cm; width: auto; }
   /* مخطط HTML منسوخ في الورقة: صوره مصغّرات، لا تُمدّ كصورة الرسم */
   #print-sheet .ps-figure [data-print-diagram] img { width: 44px; height: 33px; max-height: none; }
   #print-sheet .ps-figure [data-print-diagram] { text-align: start; zoom: .72; }
   #print-sheet .ps-figure figcaption { font-size: 10pt; color: #444; margin-top: .3rem; }
   #print-sheet .ps-summary-title { font-size: 15pt; margin: 1rem 0 .4rem; }
-  #print-sheet ul, #print-sheet ol { line-height: 1.9; }
+  #print-sheet ul, #print-sheet ol { line-height: 1.75; }
   #print-sheet .ps-foot { margin-top: 1.2rem; padding-top: .5rem; border-top: 1px solid #999; font-size: 9pt; color: #555; word-break: break-all; }
   #print-sheet a::after { content: none; }
 }
