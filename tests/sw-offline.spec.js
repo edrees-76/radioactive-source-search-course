@@ -90,6 +90,8 @@ async function openOffline(page, url) {
 }
 
 test('offline: كل الصفحات تفتح بالأشكال الثلاثة ثم تعمل النشاطان', async ({ browser }) => {
+  // يفتح كل صفحة بصيغتين أو ثلاث (نحو 40 تنقّلًا)، فيقترب من مهلة 60 ثانية على الأجهزة البطيئة
+  test.slow();
   const { server, base } = await startServer();
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, serviceWorkers: 'allow' });
   const page = await ctx.newPage();
@@ -170,6 +172,8 @@ test('offline: بعد نشر جديد تعرض صيغتا الصفحة النس�
 });
 
 test('offline: النشر تحت بادئة فرعية (GitHub Pages) يعمل بالأشكال كلها', async ({ browser }) => {
+  // يفتح كل صفحة بصيغتين أو ثلاث (نحو 40 تنقّلًا)، فيقترب من مهلة 60 ثانية على الأجهزة البطيئة
+  test.slow();
   const prefix = '/radioactive-source-search-course';
   const { server, base } = await startServer({ prefix });
   const origin = new URL(base).origin;
@@ -222,13 +226,20 @@ test('offline: فشل حفظ ملف واحد أثناء التثبيت لا يُ
     const r5 = await openOffline(page, `${base}/lessons/05.html`);
     expect(r5 && r5.status()).toBe(200);
 
-    // الصفحة التي فشل حفظها لا تُعرض دون اتصال (خطأ شبكة المتصفح) بدل تعطل عامل الخدمة
-    await expect(page.goto(`${base}/lessons/04`, { waitUntil: 'domcontentloaded' })).rejects.toThrow();
+    // الصفحة التي فشل حفظها تحوّل دون اتصال إلى صفحة «لا يوجد اتصال» بدل خطأ المتصفح،
+    // وزر «إعادة المحاولة» فيها يعود إلى الصفحة المطلوبة
+    await openOffline(page, `${base}/lessons/04`);
+    await expect(page).toHaveURL(/\/offline\.html\?from=%2Flessons%2F04$/);
+    await expect(page.locator('h1')).toContainText('غير محفوظة');
+    await expect(page.locator('#offline-retry')).toHaveAttribute('href', '/lessons/04');
+    await expect(page.locator('#offline-path')).toHaveText('/lessons/04');
 
-    // وبعد عودة الاتصال تُفتح وتُحفظ عند أول زيارة، فتعمل دون اتصال لاحقًا
-    await ctx.setOffline(false);
+    // وبعد عودة الاتصال تعود صفحة «لا يوجد اتصال» تلقائيًا إلى الصفحة المطلوبة،
+    // فتُفتح وتُحفظ عند أول زيارة، فتعمل دون اتصال لاحقًا
     failPaths.clear();
-    await page.goto(`${base}/lessons/04`, { waitUntil: 'networkidle' });
+    await ctx.setOffline(false);
+    await page.waitForURL(`${base}/lessons/04`);
+    await page.waitForLoadState('networkidle');
     await expect.poll(() => page.evaluate(async (u) => !!(await caches.match(u, { ignoreVary: true })), `${base}/lessons/04.html`)).toBe(true);
     await ctx.setOffline(true);
     const r4 = await openOffline(page, `${base}/lessons/04.html`);

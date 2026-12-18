@@ -1,0 +1,15 @@
+# توحيد نهايات الأسطر على LF في كل الأنظمة (Windows أيضًا).
+# بدونه يحوّل Git الملفات إلى CRLF على Windows فيفشل
+# «node scripts/build-search-index.mjs --check» لأن الفهرس المولَّد بنهايات LF.
+* text=auto eol=lf
+
+# ملفات ثنائية: لا تُمَس
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.gif    binary
+*.ico    binary
+*.woff2  binary
+*.zip    binary

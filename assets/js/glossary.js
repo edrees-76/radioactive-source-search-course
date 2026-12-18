@@ -36,7 +36,10 @@
     if (visible === 0) return 'لا توجد مصطلحات مطابقة للبحث';
     if (visible === 1) return 'عرض مصطلح واحد من ' + total;
     if (visible === 2) return 'عرض مصطلحَين من ' + total;
-    return 'عرض ' + visible + ' من ' + total + ' مصطلحات';
+    // المعدود يتبع العدد الأخير (total): 3–10 جمع، و11–99 مفرد منصوب
+    var r = total % 100;
+    var noun = r >= 3 && r <= 10 ? 'مصطلحات' : r >= 11 ? 'مصطلحًا' : 'مصطلح';
+    return 'عرض ' + visible + ' من ' + total + ' ' + noun;
   }
 
   function applyFilter() {
