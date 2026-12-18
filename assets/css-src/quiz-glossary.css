@@ -1276,3 +1276,8 @@
 @media print {
   .help-reader .help-shortcuts { display: none; }
 }
+
+/* تحجز مكان المحتوى قبل أن ترسمه السكربتات (الاختبار والمراجعة والسيناريوهات)، فلا يقفز التذييل (CLS) */
+#fq-stage:empty { min-height: 560px; }
+#rv-stage:empty, #sc-stage:empty { min-height: 430px; }
+@media (max-width: 760px) { #rv-stage:empty, #sc-stage:empty { min-height: 590px; } }

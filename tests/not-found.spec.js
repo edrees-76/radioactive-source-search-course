@@ -52,3 +52,13 @@ test('على GitHub Pages (مسار فرعي) تُحمَّل الموارد من
   // لا طلب لأي مورد خارج جذر المشروع (مثل /assets/... على جذر النطاق)
   expect(requested.filter((p) => p.startsWith('/assets/'))).toEqual([]);
 });
+
+test('رابط «انتقل إلى المحتوى» في صفحة 404 يبقى في الصفحة وينقل التركيز إلى المحتوى', async ({ page }) => {
+  await page.goto('/lessons/no-such-page.html');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  expect(new URL(page.url()).pathname).toBe('/lessons/no-such-page.html');
+  await expect(page.locator('h1')).toHaveText('لم نجد هذه الصفحة');
+});

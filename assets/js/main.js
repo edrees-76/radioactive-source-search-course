@@ -11,6 +11,19 @@
   var PREV_COUNT_KEY = 'rss_prev_completed_count';
   var TOTAL_LESSONS = 5;
 
+  /* رابط «انتقل إلى المحتوى»: في صفحة 404 يضيف سكربت صغير <base> فيصير «#main» رابطًا
+     إلى جذر الموقع بدل الصفحة نفسها. هنا يبقى الانتقال داخل الصفحة وينتقل التركيز إلى المحتوى. */
+  Array.prototype.forEach.call(document.querySelectorAll('a.skip-link[href^="#"]'), function (link) {
+    link.addEventListener('click', function (event) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target || link.pathname === window.location.pathname) return;
+      event.preventDefault();
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus();
+      target.scrollIntoView();
+    });
+  });
+
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
