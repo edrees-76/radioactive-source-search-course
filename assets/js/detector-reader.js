@@ -4,6 +4,25 @@
   var root = document.getElementById("detector-reader");
   if (!root) return;
 
+  // أبعاد صور الأجهزة: تمنع قفز الصفحة عند تحميلها (يتحقق منها tests/static.spec.js)
+  var IMG_SIZE = {
+    "inspector-1000.jpg": [695, 521],
+    "ludlum-2224-1.jpg": [376, 248],
+    "ludlum-43-10-1.jpg": [696, 556],
+    "packeye.jpg": [446, 334],
+    "radeye-prd-er.jpg": [489, 367],
+    "radiagem-2000.jpg": [683, 513],
+    "sab-100.jpg": [540, 405],
+    "sabg-15.jpg": [243, 181],
+    "sg-2r.jpg": [362, 272],
+    "spir-ace.jpg": [373, 280],
+    "tele-sttc.jpg": [621, 465]
+  };
+  function imgSizeAttrs(src) {
+    var d = IMG_SIZE[src.split("/").pop()];
+    return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : "";
+  }
+
   var DEVICES = [
     {
       id: "radeye-prd-er",
@@ -725,7 +744,7 @@
     stage.innerHTML =
       '<div class="reader-grid">' +
         '<div class="device-visual">' +
-          '<div class="device-visual-img"><img src="' + dev.image + '" alt="' + dev.imageAlt + '" loading="lazy" decoding="async"></div>' +
+          '<div class="device-visual-img"><img src="' + dev.image + '" alt="' + dev.imageAlt + '"' + imgSizeAttrs(dev.image) + ' loading="lazy" decoding="async"></div>' +
           '<h4><bdi dir="ltr">' + dev.name + "</bdi></h4>" +
           '<span class="device-kind">' + dev.kindLabel + "</span>" +
           hostHtml +

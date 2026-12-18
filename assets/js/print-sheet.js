@@ -41,13 +41,26 @@
       g.removeAttribute('id');
       s.appendChild(g);
     }
-    var img = figureHost && figureHost.querySelector('img');
-    if (img) {
+    // الرسم الرئيسي: مخطط HTML كامل (data-print-diagram) إن وُجد، وإلا أول صورة
+    var diagram = figureHost && figureHost.querySelector('[data-print-diagram]');
+    var img = !diagram && figureHost && figureHost.querySelector('img');
+    if (diagram || img) {
       var fig = el('figure', 'ps-figure');
-      var copy = img.cloneNode(false);
-      copy.removeAttribute('loading');
-      copy.removeAttribute('class');
-      copy.removeAttribute('id');
+      var copy;
+      if (diagram) {
+        copy = diagram.cloneNode(true);
+        // لا معرّفات مكررة في الصفحة، والصور تُحمَّل فورًا للطباعة
+        [copy].concat([].slice.call(copy.querySelectorAll('[id], [aria-labelledby], img'))).forEach(function (n) {
+          n.removeAttribute('id');
+          n.removeAttribute('aria-labelledby');
+          if (n.tagName === 'IMG') n.removeAttribute('loading');
+        });
+      } else {
+        copy = img.cloneNode(false);
+        copy.removeAttribute('loading');
+        copy.removeAttribute('class');
+        copy.removeAttribute('id');
+      }
       fig.appendChild(copy);
       var cap = figureHost.querySelector('figcaption');
       if (cap) fig.appendChild(el('figcaption', '', cap.textContent.trim()));
