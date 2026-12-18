@@ -75,3 +75,18 @@ test('طباعة الدرس كاملًا تخفي الأزرار والأنشط�
   await expect(page.locator('.lesson-body h2').first()).toBeVisible();
   await expect(page.locator('#print-sheet')).toHaveCount(0);
 });
+
+// ورقة المراجعة صفحة A4 واحدة لكل درس (page.pdf متاح في Chromium فقط)
+test('ورقة المراجعة لكل درس تُطبع في صفحة A4 واحدة', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'page.pdf في Chromium فقط');
+  test.setTimeout(90000);
+  for (const n of LESSONS) {
+    await page.goto(`/lessons/${n}.html`, { waitUntil: 'load' });
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator('.print-actions button').first().evaluate((b) => b.click());
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#print-sheet img')].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+    const pdf = await page.pdf({ format: 'A4', printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    expect(pages, `الدرس ${n}`).toBe(1);
+  }
+});
