@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'assets/css-src');
 const OUT = path.join(ROOT, 'assets/css');
 
-const CORE = ['base', 'layout', 'components', 'pages', 'lesson-widgets', 'quiz-glossary', 'effects', 'media'];
+const CORE = ['base', 'layout', 'components', 'pages', 'lesson-widgets', 'quiz-glossary', 'effects', 'media', 'dark'];
 
 // اسم الحزمة ← ملفاتها المصدرية بالترتيب. الصفحة تربط core.css ثم حزمة واحدة من «extra-…»،
 // أو mind-map-all.css وحده (خريطة الدورة لا تحمّل lesson-widgets).
@@ -27,7 +27,7 @@ export const BUNDLES = {
   'extra-lesson.css': ['image-zoom', 'viewer-3d', 'train'],
   'extra-pocket.css': ['viewer-3d', 'pocket'],
   'extra-lab.css': ['viewer-3d', 'lab'],
-  'mind-map-all.css': ['base', 'layout', 'components', 'pages', 'quiz-glossary', 'effects', 'media', 'mind-map'],
+  'mind-map-all.css': ['base', 'layout', 'components', 'pages', 'quiz-glossary', 'effects', 'media', 'mind-map', 'dark'],
 };
 
 function build(files) {

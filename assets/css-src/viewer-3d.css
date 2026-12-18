@@ -13,18 +13,18 @@
   font-family: inherit;
 }
 .btn-doc-3d {
-  background: var(--navy);
+  background: var(--navy-fill);
   color: #fff;
 }
 .btn-doc-3d:hover,
 .btn-doc-3d:focus-visible {
-  background: var(--petrol);
+  background: var(--petrol-fill);
   color: #fff;
 }
 
 .device-3d-panel {
   grid-column: 1 / -1;
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--petrol-light);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -71,7 +71,7 @@
 }
 .device-3d-status.is-error {
   background: var(--warn-bg);
-  color: #5c3d00;
+  color: #5c3d00; color: light-dark(#5c3d00, #ebd3a2);
 }
 .device-3d-controls {
   display: flex;
@@ -91,7 +91,7 @@
   font-size: .92rem;
 }
 .device-3d-btns .btn[data-tele-sttc-mode][aria-pressed="true"] {
-  background: var(--petrol);
+  background: var(--petrol-fill);
   color: #fff;
   border-color: var(--petrol);
 }
@@ -115,7 +115,7 @@
   position: relative;
   width: 100%;
   height: clamp(280px, 54vw, 410px);
-  background: #f4f1e8;
+  background: #f4f1e8; background: light-dark(#f4f1e8, #37301a);
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
@@ -202,7 +202,7 @@
   margin-inline: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--surface);
   padding: .5rem;
 }
 .device-3d-fallback-img img {
@@ -271,8 +271,8 @@
   border-radius: 999px;
   font-size: 1rem;
 }
-.fq-pass-verdict.is-pass { background: #E3F2E8; color: #145C33; border: 1.5px solid #1B7A43; }
-.fq-pass-verdict.is-fail { background: var(--red-bg); color: #8A1C15; border: 1.5px solid var(--red); }
+.fq-pass-verdict.is-pass { background: #E3F2E8; background: light-dark(#E3F2E8, #1b3a25); color: #145C33; color: light-dark(#145C33, #a3ebc2); border: 1.5px solid #1B7A43; }
+.fq-pass-verdict.is-fail { background: var(--red-bg); color: #8A1C15; color: light-dark(#8A1C15, #eba7a2); border: 1.5px solid var(--red); }
 
 /* ==========================================================
    العارض ثلاثي الأبعاد: تكبير/تصغير، ملء الشاشة، تسميات مدمجة، وتخطيط الجوال
@@ -285,7 +285,7 @@
   cursor: not-allowed;
 }
 .device-3d-btns .btn[data-device-3d-fullscreen][aria-pressed="true"] {
-  background: var(--petrol);
+  background: var(--petrol-fill);
   color: #fff;
   border-color: var(--petrol);
 }
@@ -309,7 +309,7 @@
   border-radius: 0;
   border: 0;
   overflow: auto;
-  background: #fff;
+  background: var(--surface);
 }
 .device-3d-panel.is-fullscreen .device-3d-stage {
   flex: 1 0 auto;
@@ -357,9 +357,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) max(31%, 215px);
   direction: ltr;
-  border: 1px solid #b6ceca;
+  border: 1px solid #b6ceca; border: 1px solid light-dark(#b6ceca, #37524e);
   border-radius: 14px;
-  background: #f6faf9;
+  background: #f6faf9; background: light-dark(#f6faf9, #14222a);
   overflow: hidden;
 }
 .insp-studio .device-3d-stage {
@@ -368,10 +368,11 @@
   min-height: 450px;
   border: 0;
   border-radius: 0;
-  background:
-    linear-gradient(#10545409 1px, transparent 1px) center / 36px 36px,
+  background: linear-gradient(#10545409 1px, transparent 1px) center / 36px 36px,
     linear-gradient(90deg,#10545409 1px, transparent 1px) center / 36px 36px,
-    radial-gradient(ellipse at 48% 40%,#fff 8%,#e4efed 67%,#c1d9d7);
+    radial-gradient(ellipse at 48% 40%,#fff 8%,#e4efed 67%,#c1d9d7); background: linear-gradient(#10545409 1px, transparent 1px) center / 36px 36px,
+    linear-gradient(90deg,#10545409 1px, transparent 1px) center / 36px 36px,
+    radial-gradient(ellipse at 48% 40%,light-dark(#fff, #14222a) 8%,light-dark(#e4efed, #203632) 67%,light-dark(#c1d9d7, #2a4543));
 }
 .insp-studio .device-3d-stage:focus-visible { outline-offset: -4px; }
 .insp-studio .device-3d-stage canvas { position:absolute; inset:0; }
@@ -403,8 +404,8 @@
   padding:6px 10px;
   min-height:46px;
   color:var(--petrol);
-  background:white;
-  border:1px solid #b6ceca;
+  background: var(--surface);
+  border: 1px solid #b6ceca; border: 1px solid light-dark(#b6ceca, #37524e);
   border-radius:8px;
   gap:8px;
 }
@@ -418,7 +419,7 @@
   padding:0;
   border-radius:50%;
   color:white;
-  background:var(--petrol) padding-box;
+  background:var(--petrol-fill) padding-box;
   filter:drop-shadow(0 2px 3px #032b3044);
   box-shadow: inset 0 0 0 2px white;
 }
@@ -429,20 +430,20 @@
   height:26px;
   flex:none;
   border-radius:50%;
-  background:#e3efed;
+  background: #e3efed; background: light-dark(#e3efed, #1f3733);
 }
 .insp-keys button:hover { border-color:var(--petrol); }
-.insp-keys [aria-pressed=true] { background:var(--petrol); color:white; }
+.insp-keys [aria-pressed=true] { background:var(--petrol-fill); color:white; }
 .insp-keys [aria-pressed=true] span,
 .insp-point[aria-pressed=true], .insp-point:hover {
-  background-color:#ffcc45;
-  color:var(--navy);
+  background-color: #ffcc45; background-color: #ffcc45;
+  color: var(--on-yellow);
 }
 .insp-studio button:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
 .insp-parts p {
   margin:0;
   padding-block-start:10px;
-  border-top:1px solid #b6ceca;
+  border-top: 1px solid #b6ceca; border-top: 1px solid light-dark(#b6ceca, #37524e);
   line-height:1.65;
   font-size:.9rem;
   min-height:7em;

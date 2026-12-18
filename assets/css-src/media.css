@@ -1,7 +1,7 @@
 /* ---------- صور الدروس الميدانية ---------- */
 .lesson-media-card {
   scroll-margin-top: 5.5rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1rem;
@@ -209,7 +209,7 @@
   grid-template-columns: 68px minmax(0, 1fr);
   gap: .65rem;
   align-items: center;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: .5rem;
@@ -218,7 +218,7 @@
   width: 68px;
   height: 51px;
   object-fit: contain;
-  background: #fff;
+  background: var(--surface);
   border-radius: 6px;
   border: 1px solid var(--line);
 }
@@ -226,7 +226,7 @@
 .cls-text strong { color: var(--navy); }
 .cls-dev, .cls-devs { font-size: .82rem; color: var(--petrol); font-weight: 700; }
 .cls-tier {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-inline-start: 5px solid var(--petrol);
   border-radius: 8px;
@@ -242,7 +242,7 @@
 .cls-devs { display: block; line-height: 1.6; }
 .cls-dev bdi, .cls-devs bdi { white-space: nowrap; }
 .cls-meter { display: inline-flex; gap: 3px; direction: ltr; }
-.cls-meter i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--petrol); }
+.cls-meter i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--petrol-fill); }
 .cls-meter i.off { background: var(--line); }
 .cls-visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -309,7 +309,7 @@
   align-items: center;
   text-align: center;
   gap: .3rem;
-  background: var(--navy);
+  background: var(--navy-fill);
   color: #fff;
   border-radius: 14px;
   padding: 1.1rem .8rem;
@@ -327,7 +327,7 @@
   grid-template-columns: 2.4rem minmax(0, 1fr);
   gap: .6rem;
   align-items: center;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: .55rem .65rem;
@@ -375,7 +375,7 @@
   align-items: center;
   justify-content: center;
   gap: .3rem;
-  background: var(--navy);
+  background: var(--navy-fill);
   color: #fff;
   border-radius: 14px;
   padding: 1rem .9rem;
@@ -396,9 +396,9 @@
   border-top: 2px solid var(--petrol);
 }
 .flow-none { background: var(--cream); }
-.flow-found { background: var(--warn-bg); border-color: #e9d48a; }
+.flow-found { background: var(--warn-bg); border-color: #e9d48a; border-color: light-dark(#e9d48a, #5a5030); }
 .flow-label { margin: 0 0 .55rem; font-weight: 800; color: var(--navy); }
-.flow-found .flow-label { color: #6b4e00; }
+.flow-found .flow-label { color: #6b4e00; color: light-dark(#6b4e00, #ebd8a2); }
 .flow-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem 1.4rem; }
 .flow-step {
   position: relative;
@@ -409,7 +409,7 @@
   align-items: center;
   text-align: center;
   gap: .2rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: .55rem .5rem .6rem;
@@ -450,7 +450,7 @@
   color: var(--petrol);
 }
 .flow-ico svg { width: 1.3rem; height: 1.3rem; }
-.flow-found .flow-ico { background: #fff0c2; color: #8a5a00; }
+.flow-found .flow-ico { background: #fff0c2; background: light-dark(#fff0c2, #443a1a); color: #8a5a00; color: light-dark(#8a5a00, #ebd2a2); }
 
 @media (max-width: 760px) {
   .roles-diagram { grid-template-columns: minmax(0, 1fr); grid-template-areas: "plan" "a" "b"; gap: .65rem; }
@@ -485,28 +485,28 @@
 .lc-title { margin: 0 0 .7rem; text-align: center; font-weight: 800; color: var(--navy); font-size: 1.05rem; }
 .lc-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .lc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "loops stage loss"; align-items: center; gap: 1.2rem; position: relative; }
-.lc-stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; border: 2px solid; border-radius: 10px; padding: .55rem .7rem; line-height: 1.55; background: #fff; }
+.lc-stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; border: 2px solid; border-radius: 10px; padding: .55rem .7rem; line-height: 1.55; background: var(--surface); }
 .lc-stage strong { color: var(--navy); font-size: 1rem; }
 .lc-stage span { font-size: .86rem; color: var(--petrol); }
 /* سهم المسار الرئيسي بين المراحل */
 .lc-row + .lc-row .lc-stage::before { content: "↓"; position: absolute; bottom: 100%; inset-inline-start: 50%; transform: translateX(50%); line-height: 1.5rem; color: var(--navy); font-weight: 800; }
-.lc-s1 { border-color: #9b7fd4; background: #f5effd; }
-.lc-s2 { border-color: #4f9a5f; background: #eef7ef; }
-.lc-s3 { border-color: #d6a21b; background: #fff8dc; }
+.lc-s1 { border-color: #9b7fd4; background: #f5effd; background: light-dark(#f5effd, #231436); }
+.lc-s2 { border-color: #4f9a5f; background: #eef7ef; background: light-dark(#eef7ef, #19351c); }
+.lc-s3 { border-color: #d6a21b; background: #fff8dc; background: light-dark(#fff8dc, #3b3417); }
 .lc-s4 { border-color: var(--petrol); background: var(--info-bg); }
-.lc-s5 { border-color: #8a98ad; background: #eef2f7; }
+.lc-s5 { border-color: #8a98ad; background: #eef2f7; background: light-dark(#eef2f7, #192535); }
 .lc-side { margin: 0; }
 .lc-loops { grid-area: loops; list-style: none; padding: 0; display: grid; gap: .5rem; }
 .lc-loops li, .lc-loss { position: relative; display: flex; flex-direction: column; gap: .1rem; border-radius: 10px; padding: .45rem .6rem; line-height: 1.5; font-size: .86rem; }
-.lc-loops li { background: #fff; border: 1px solid var(--petrol-light); }
+.lc-loops li { background: var(--surface); border: 1px solid var(--petrol-light); }
 .lc-loops strong { color: var(--navy); }
 .lc-loops span { color: var(--ink-soft); }
 .lc-loops li::before { content: "↺"; position: absolute; inset-inline-end: -1.05rem; top: 50%; transform: translateY(-50%); color: var(--petrol); font-weight: 800; }
-.lc-loss { grid-area: loss; border: 2px dashed #b42318; background: #fdf1ef; text-align: center; align-items: center; }
-.lc-loss strong { color: #9b2c2c; }
-.lc-loss span { color: #9b2c2c; font-size: .8rem; }
+.lc-loss { grid-area: loss; border: 2px dashed #b42318; background: #fdf1ef; background: light-dark(#fdf1ef, #361914); text-align: center; align-items: center; }
+.lc-loss strong { color: #9b2c2c; color: light-dark(#9b2c2c, #e6a8a8); }
+.lc-loss span { color: #9b2c2c; color: light-dark(#9b2c2c, #e6a8a8); font-size: .8rem; }
 .lc-loss em { font-style: normal; font-weight: 800; color: #fff; background: #b42318; border-radius: 6px; padding: .05rem .55rem; margin-top: .15rem; }
-.lc-loss::before { content: "←"; position: absolute; inset-inline-start: -1.1rem; top: 50%; transform: translateY(-50%); color: #b42318; font-weight: 800; }
+.lc-loss::before { content: "←"; position: absolute; inset-inline-start: -1.1rem; top: 50%; transform: translateY(-50%); color: #b42318; color: light-dark(#b42318, #eba8a2); font-weight: 800; }
 .lc-legend { margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .84rem; color: var(--ink-soft); }
 .lc-key::before { content: ""; display: inline-block; width: 1.6rem; vertical-align: middle; margin-inline-end: .4rem; border-top: 3px solid var(--petrol); }
 .lc-key-loss::before { border-top: 3px dashed #b42318; }
@@ -516,7 +516,7 @@
   .lc-loops { padding-inline-start: .8rem; border-inline-start: 3px solid var(--petrol-light); }
   .lc-loss { margin-inline-start: .8rem; }
   /* على الجوال يقع الفرع بين مرحلتين، فنوضح أنه خارج المسار الرئيسي */
-  .lc-loss::before { display: block; position: static; transform: none; content: "فرع خارج المسار المراقَب ↲"; font-size: .76rem; color: #9b2c2c; }
+  .lc-loss::before { display: block; position: static; transform: none; content: "فرع خارج المسار المراقَب ↲"; font-size: .76rem; color: #9b2c2c; color: light-dark(#9b2c2c, #e6a8a8); }
 }
 @media print {
   .lc-row { grid-template-columns: 1fr 1.35fr 1fr; grid-template-areas: "loops stage loss"; }

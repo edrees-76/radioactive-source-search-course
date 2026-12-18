@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radiation-course.goatcounter.com; font-src 'self'; connect-src 'self' https://radiation-course.goatcounter.com; frame-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/theme-init.js"></script>
 <title>بحث في الموقع — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="ابحث في الدروس والقاموس والمراجع والمساعدة من مكان واحد، دون اتصال بالإنترنت.">
 <!-- og:start (مولَّد: node scripts/build-og-images.mjs) -->
@@ -40,6 +41,12 @@
         <img src="assets/img/shield-reversed.svg" alt="" width="42" height="42">
         <span class="brand-name"><span class="l1">البحث وتأمين</span> <span class="l2">المصادر المشعة</span></span>
       </a>
+      <button class="theme-toggle" type="button" data-pref="auto" aria-label="المظهر: تلقائي. اضغط للتبديل إلى داكن" title="المظهر: تلقائي">
+        <svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        <svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        <span class="theme-toggle-text">تلقائي</span>
+      </button>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="label">القائمة</span>

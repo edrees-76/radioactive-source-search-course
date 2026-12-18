@@ -1,0 +1,108 @@
+/* الوضع الداكن.
+   يضبطه assets/js/theme-init.js على <html data-theme="dark"> (اختيار المستخدم أو إعداد الجهاز).
+   للشاشة فقط: الطباعة وورقة المراجعة تبقيان فاتحتين دائمًا.
+   القاعدة: تُعاد تعريف المتغيرات أولًا؛ ألوان النص (--navy، --petrol، --red) تُفتَّح لتُقرأ على
+   الخلفية الداكنة، وألوان التعبئة (--navy-fill، --petrol-fill، --red-fill) تبقى داكنة لأن عليها نصًا أبيض.
+   ثم استثناءات قليلة لألوان مكتوبة مباشرة في الملفات الأخرى.
+   التباين مُختبَر بـ axe (WCAG AA) في tests/dark-mode.spec.js. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --navy: #A9DCE3;
+    --navy-2: #12323D;
+    --petrol: #7CCFD4;
+    --petrol-light: #4F9A9E;
+    --yellow: #F4C21B;
+    --warn-bg: #2B2410;
+    --red: #FF9B91;
+    --red-bg: #3A1D1B;
+    --ink: #E3EBED;
+    --ink-soft: #AFBEC4;
+    --cream: #0D171B;
+    --ivory: #16252C;
+    --line: #2E4049;
+    --info-bg: #102A2D;
+    --navy-fill: #0B2A35;
+    --petrol-fill: #0E5960;
+    --red-fill: #A3221B;
+    --surface: #14222A;
+    --surface-2: #192B33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .3);
+  }
+
+  html[data-theme="dark"] a:hover { color: #D2F0F3; }
+
+  /* الصور والرسوم ذات الخلفية الشفافة أو البيضاء: تبقى على أرضية فاتحة لتُقرأ خطوطها الداكنة */
+  html[data-theme="dark"] figure img,
+  html[data-theme="dark"] .lesson-media-figure img,
+  html[data-theme="dark"] img[src$=".svg"]:not(.brand img):not([width="42"]),
+  html[data-theme="dark"] figure > svg {
+    background-color: #fff;
+  }
+  html[data-theme="dark"] img { color-scheme: light; }
+
+  /* نموذج الإدخال */
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+    background-color: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  html[data-theme="dark"] ::placeholder { color: #8FA0A7; }
+}
+
+/* الرسوم المضمّنة (SVG) فوق أرضية بيضاء: تعود إليها ألوان الوضع الفاتح */
+@media screen {
+  html[data-theme="dark"] figure > svg {
+    color-scheme: light; color: #1C2226;
+    --navy: #0A2E3B; --petrol: #0F5E66; --petrol-light: #5fa9ad; --red: #B3261E;
+    --ink: #1C2226; --ink-soft: #4a545a; --cream: #FAF7F0; --ivory: #EFE9DB; --line: #ddd5c3;
+    --warn-bg: #FFF6D6; --red-bg: #FDECEA; --info-bg: #E6F1F1; --surface: #fff; --surface-2: #F6F3EC;
+    --navy-fill: #0A2E3B; --petrol-fill: #0F5E66; --red-fill: #B3261E;
+  }
+}
+
+/* زر المظهر في رأس الصفحة (في الوضعين) */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  flex: none; min-width: 48px; min-height: 48px; padding: 0 .6rem; margin-inline-start: auto;
+  background: transparent; color: #fff; font: inherit; font-size: .85rem; font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 10px; cursor: pointer;
+}
+.theme-toggle:hover { border-color: #fff; }
+.theme-toggle:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .ti { display: none; }
+.theme-toggle[data-pref="auto"] .ti-auto,
+.theme-toggle[data-pref="dark"] .ti-dark,
+.theme-toggle[data-pref="light"] .ti-light { display: block; }
+.theme-toggle-text { white-space: nowrap; }
+@media (max-width: 420px) {
+  .theme-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { .theme-toggle { display: none !important; } }
+
+/* ألوان التمييز المعرّفة في متغيرات محلية: نسخة فاتحة للنص، وأرضية داكنة بدل الأرضية الباهتة */
+@media screen {
+  html[data-theme="dark"] .qty-card,
+  html[data-theme="dark"] .qty-path-node {
+    --qty-ink: color-mix(in srgb, var(--qty-accent) 38%, #fff);
+    --qty-tint: color-mix(in srgb, var(--qty-accent) 22%, var(--surface));
+  }
+  html[data-theme="dark"] .sc-row { --tone-ink: color-mix(in srgb, var(--tone) 42%, #fff); }
+  html[data-theme="dark"] [class*="branch-"] { --branch-ink: color-mix(in srgb, var(--branch-color, #0f5e66) 40%, #fff); }
+  html[data-theme="dark"] .is-interactive .dist-row { opacity: .78; }
+}
+@media (min-width: 1100px) {
+  .theme-toggle { margin-inline-start: .6rem; min-width: 40px; min-height: 40px; padding: 0 .45rem; }
+  .theme-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* بين 1100 و1280 بكسل لا تتسع القائمة مع الزر: يُخفى نص الشعار بصريًا ويبقى للقارئ الآلي */
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+  .header-bar .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1280px) {
+  .header-bar .brand-name { font-size: .92rem; }
+  .theme-toggle { margin-inline-start: .35rem; min-width: 38px; min-height: 38px; padding: 0 .4rem; }
+}
