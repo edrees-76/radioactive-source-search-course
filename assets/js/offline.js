@@ -23,6 +23,9 @@
     label.textContent = shown;
     box.hidden = false;
   }
-  // عند عودة الاتصال: إعادة المحاولة تلقائيًا
-  window.addEventListener('online', function () { window.location.href = retry.href; });
+  // عند عودة الاتصال: إعادة المحاولة تلقائيًا بعد لحظة، فالشبكة قد لا تكون جاهزة
+  // لحظة إطلاق الحدث، وفشل الطلب حينها يعيد الصفحة نفسها دون حدث «online» آخر
+  window.addEventListener('online', function () {
+    setTimeout(function () { window.location.href = retry.href; }, 1000);
+  });
 })();
