@@ -2401,3 +2401,45 @@
   .dist-control { display: none !important; }
   .is-interactive .dist-row { opacity: 1; background: none; }
 }
+
+/* ---------- الدرس الأول: إضافات من كتاب الوكالة NW-T-1.3 ---------- */
+.iaea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: .8rem 0 1rem; }
+.iaea-grid .iaea-fig { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem; display: flex; flex-direction: column; gap: .35rem; }
+.iaea-grid .iaea-fig img { width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.iaea-grid .iaea-fig-wide { grid-column: 1 / -1; }
+.iaea-grid .iaea-fig-wide img { max-width: 520px; margin-inline: auto; }
+.iaea-fig .lesson-media-caption { text-align: start; font-weight: 400; line-height: 1.6; font-size: .92rem; }
+.iaea-fig .lesson-media-source { font-size: .78rem; }
+.size-table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.6; }
+.size-table th, .size-table td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.size-table thead th { background: var(--navy); color: #fff; }
+.size-table tbody th { color: var(--navy); }
+.size-table tbody th small { display: block; color: var(--ink-soft); font-weight: 400; }
+.size-table td strong { color: #8a3b00; }
+.disused-block { margin-top: 1.2rem; }
+.disused-cards { list-style: none; margin: .6rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.disused-cards li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.6; font-size: .92rem; }
+.disused-cards strong { color: var(--navy); }
+.disused-cards span { color: var(--ink-soft); }
+.disused-cards .disused-decay { grid-column: 1 / -1; border-color: #e9d48a; background: var(--warn-bg); }
+.decay-bar { display: flex; height: 1.7rem; border-radius: 6px; overflow: hidden; font-size: .78rem; font-weight: 700; margin: .2rem 0; }
+.decay-bar .decay-full { flex: 85; background: repeating-linear-gradient(-45deg, #f3e2a6 0 6px, #f8ecc4 6px 12px); color: #6b4e00; display: flex; align-items: center; padding-inline: .5rem; }
+.decay-bar .decay-left { flex: 15; min-width: 6.5rem; background: #b42318; color: #fff; display: flex; align-items: center; justify-content: center; }
+.id-card { background: linear-gradient(135deg, #0A2E3B, #0F5E66); color: #fff; border-radius: 14px; padding: .9rem 1rem 1rem; margin: .6rem 0; }
+.id-card-title { margin: 0 0 .6rem; font-weight: 800; color: var(--yellow); }
+.id-card-fields { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .9rem; }
+.id-card-fields div { background: rgba(255, 255, 255, .08); border-radius: 8px; padding: .45rem .6rem; }
+.id-card-fields dt { font-weight: 800; color: #fff; }
+.id-card-fields dd { margin: 0; color: #cfe3e4; font-size: .9rem; line-height: 1.6; }
+@media (max-width: 760px) {
+  .iaea-grid, .disused-cards, .id-card-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .id-card { background: none; color: #000; border: 1px solid #999; }
+  .id-card-title, .id-card-fields dt { color: #000; }
+  .id-card-fields dd { color: #333; }
+  .iaea-fig, .disused-cards li, .size-table tr { break-inside: avoid; }
+}
+.iaea-grid { align-items: start; }
+.iaea-grid .iaea-fig-wide img { max-width: 360px; }
+.iaea-fig .lesson-media-source bdi { white-space: nowrap; }
