@@ -160,3 +160,9 @@ test('كل صورة أكبر من 100 KB وأعرض من 900 بكسل في ال�
   }
   expect(bad).toEqual([]);
 });
+
+// صور المشاركة (og:image) ووسومها مولَّدة من عنوان كل صفحة ووصفها
+test('وسوم المشاركة وصورها محدّثة (node scripts/build-og-images.mjs --check)', () => {
+  const r = spawnSync('node', ['scripts/build-og-images.mjs', '--check'], { cwd: ROOT, encoding: 'utf8' });
+  expect(r.status, r.stderr).toBe(0);
+});

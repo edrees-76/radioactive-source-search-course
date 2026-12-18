@@ -6,6 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="ما المصدر اليتيم، وأين يُستخدم عادةً، ولماذا يشكّل خطرًا إذا خرج عن الرقابة.">
+<!-- og:start (مولَّد: node scripts/build-og-images.mjs) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="البحث وتأمين المصادر المشعة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة">
+<meta property="og:description" content="ما المصدر اليتيم، وأين يُستخدم عادةً، ولماذا يشكّل خطرًا إذا خرج عن الرقابة.">
+<meta property="og:url" content="https://radioactive-source-search-course.pages.dev/lessons/01">
+<meta property="og:image" content="https://radioactive-source-search-course.pages.dev/assets/og/lesson-01.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المصادر المشعة اليتيمة — البحث وتأمين المصادر المشعة">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og:end -->
 <meta name="theme-color" content="#0A2E3B">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/img/icons/icon-180.png">
@@ -104,6 +117,32 @@
     <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>الفرق بين نوع الإشعاع ونوع المصدر المشع</span></div>
     <p><strong>المصدر المشع</strong> هو المادة المشعة (أو الكبسولة التي تحويها، مثل مصدر سيزيوم-<bdi dir="ltr">137</bdi> أو كوبالت-<bdi dir="ltr">60</bdi>)، بينما <strong>نوع الإشعاع</strong> هو ما ينبعث من تلك المادة (مثل جسيمات بيتا وأشعة غاما). أمّا أنبوب الأشعة السينية الكهربائي فيُعدّ مولّد إشعاع لا مصدرًا مشعًا، لأن الإشعاع يتوقف بمجرد إيقاف تشغيله. وتجدر الإشارة إلى أن <bdi dir="ltr">XRF</bdi> اسم لتقنية التحليل بالأشعة السينية الفلورية، وقد تستخدم أنبوبًا كهربائيًا أو مصدرًا مشعًا، بحسب الجهاز. ويساعدك <a href="02">الدرس الثاني</a> على معرفة أيّ أجهزة الكشف يلتقط كل نوع.</p>
   </div>
+<h3 id="source-shapes-h">كيف يبدو المصدر المختوم من الداخل؟</h3>
+<p>يختلف تصميم المصدر باختلاف نوع الإشعاع الذي يصدره. ومعرفة هذه الأشكال تساعد على فهم سبب خطورة المصدر المتضرر.</p>
+<div class="iaea-grid" id="source-shapes">
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-gamma-capsule.webp" width="900" height="437" alt="رسم مقطعي لمصدرين من مصادر غاما: مادة مشعة صفراء داخل كبسولة فولاذية مختومة بإحكام ومغلّفة مرتين" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>مصادر غاما:</strong> المادة المشعة صلبة في الغالب، داخل كبسولة فولاذية مغلّفة مرتين. والاستثناء كلوريد السيزيوم-137، فهو مسحوق يذوب بسهولة.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 1، ص 10. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-beta-alpha-shapes.webp" width="900" height="502" alt="رسوم لأشكال متنوعة من مصادر بيتا وألفا السطحية: أسطوانات وأقراص وحلقات وصفائح بنوافذ رقيقة" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>مصادر بيتا:</strong> كبسولة معدنية ذات نافذة رقيقة يخرج منها الإشعاع، وطولها في العادة لا يتجاوز 40 مم.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 2، ص 11. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-alpha-foil.webp" width="895" height="551" alt="رسم لشريط رقيق من رقائق مصدر ألفا يبيّن طبقة نشطة بسماكة ميكرون تقريبًا تغطيها طبقة رقيقة من الذهب أو البلاديوم فوق خلفية فضية" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>مصادر ألفا:</strong> رقائق رقيقة جدًا؛ الطبقة النشطة نحو ميكرون واحد، يغطيها ذهب أو بلاديوم بسماكة ميكرونين تقريبًا.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 3، ص 11. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-radium-ampoules.webp" width="900" height="330" alt="صورتان لحاويات قديمة فيها قوارير زجاجية صغيرة تحوي سائل الراديوم-226" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>مصادر الراديوم القديمة:</strong> سائل في قوارير زجاجية. تُرك هذا الأسلوب منذ سنوات، لكن هذه المصادر لا تزال موجودة.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 4، ص 12. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+</div>
+<p>أما <strong>المصادر النيوترونية</strong> فمعظمها مزيج من الأمريسيوم-241 والبريليوم، مضغوط ومغلّف بالفولاذ مرتين، وطولها من 3 إلى 40 مم.</p>
+<div class="box box-warn"><div class="box-label"><span>لماذا يهمّ الشكل؟</span></div><p>النافذة الرقيقة والرقاقة والقارورة الزجاجية تتلف أسهل من الكبسولة الفولاذية. والمصدر المتضرر قد يسبب <strong>تلوثًا</strong> لا تعرّضًا فقط، ولذلك لا يُلمس أي جسم مشبوه.</p></div>
 </section>
 <section id="units" aria-labelledby="units-h">
   <h2 id="units-h">ماذا تقيس هذه الوحدة؟</h2>
@@ -357,7 +396,24 @@
   <p>توقّف جهاز يحتوي على مصدر مشع عن العمل. هل أصبح مصدره يتيمًا؟ اختر مسارًا لترى كيف تتغير الإجابة.</p>
   <div class="lesson-media-card">
     <figure class="lesson-media-figure">
-      <img class="lesson-media-wide" src="../assets/img/lessons/lesson-01-source-lifecycle.svg" alt="رسم تعليمي مبسّط لدورة حياة المصدر المشع المغلق يوضح تسلسل المراحل تحت الرقابة من الإنتاج والتصنيع والتوزيع والتركيب والاستخدام والتخزين والصيانة وصولًا إلى توقف الاستخدام والتكييف والتخلص، مع تفرّع تعليمي يبيّن أن المصدر يصبح يتيمًا فقط عند فقدان الرقابة التنظيمية." width="760" height="560" loading="lazy" decoding="async">
+      <div class="lc-diagram" data-no-zoom>
+        <p class="lc-title">دورة حياة المصدر المشع المغلق</p>
+        <ol class="lc-stages">
+          <li class="lc-row"><div class="lc-stage lc-s1"><strong>الإنتاج وتصنيع الجهاز</strong></div></li>
+          <li class="lc-row"><div class="lc-stage lc-s2"><strong>التوزيع والتركيب والتشغيل</strong></div></li>
+          <li class="lc-row"><div class="lc-stage lc-s3"><strong>الاستخدام • التخزين • الصيانة</strong></div>
+            <ul class="lc-side lc-loops" aria-label="مسارات تعود إلى مراحل سابقة">
+              <li><strong>نقل أو إعادة استخدام</strong><span>يعود إلى التوزيع والتركيب</span></li>
+              <li><strong>إعادة التدوير</strong><span>يعود إلى الإنتاج والتصنيع</span></li>
+            </ul>
+          </li>
+          <li class="lc-row"><div class="lc-stage lc-s4"><strong>توقف الاستخدام</strong><span>مرحلة طبيعية تحت الرقابة التنظيمية</span></div>
+            <div class="lc-side lc-loss"><strong>فقدان الرقابة</strong><span>إضافة تعليمية للدرس</span><em>يصبح المصدر يتيمًا</em></div>
+          </li>
+          <li class="lc-row"><div class="lc-stage lc-s5"><strong>التكييف للتخزين والتخلص</strong><span>التخزين الآمن ← التخلص النهائي</span></div></li>
+        </ol>
+        <p class="lc-legend"><span class="lc-key lc-key-ok">مسار خاضع للرقابة: توقف الاستخدام لا يعني أن المصدر يتيم</span><span class="lc-key lc-key-loss">فقدان الرقابة: يتحوّل المصدر إلى يتيم</span></p>
+      </div>
       <figcaption class="lesson-media-caption">رسم تعليمي مبسّط استنادًا إلى عرض دورة حياة المصادر المشعة المغلقة، ص 16</figcaption>
       <p class="lesson-media-summary"><strong>خلاصة المخطط:</strong> يمر المصدر المشع المغلق تحت الرقابة التنظيمية بمراحل متتابعة: الإنتاج والتصنيع ← التوزيع والتركيب ← الاستخدام والتخزين والصيانة ← <strong>توقف الاستخدام</strong> (وهو مرحلة طبيعية تبقى تحت الرقابة) ← التكييف والتخزين الآمن ثم التخلص النهائي، مع إمكانية النقل أو إعادة الاستخدام أو إعادة التدوير. أمّا <strong>فرع «فقدان الرقابة ← يصبح المصدر يتيمًا»</strong> فهو إضافة تعليمية تشرح سيناريو هذا الدرس عندما يخرج المصدر عن الرقابة التنظيمية.</p>
       <p class="lesson-media-source">المصدر: <a href="../references#ref-amman-lifecycle">عرض «دورة حياة المصادر المشعة المغلقة» (<bdi dir="ltr">Life cycle of sealed radioactive sources</bdi>)، أبريل 2024، ص 16</a>.</p>
@@ -421,6 +477,21 @@
         <button type="button" class="btn btn-outline" id="orphan-retry">أعد التجربة</button>
       </div>
     </div>
+  </div>
+  <div class="disused-block" id="why-disused">
+    <h3 id="why-disused-h">لماذا يتوقف استخدام المصدر؟</h3>
+    <p>يذكر دليل الوكالة عدة أسباب تجعل المصدر <strong>مهمَلًا</strong>، أي متوقفًا عن الاستخدام وما زال تحت الرقابة:</p>
+    <ul class="disused-cards">
+      <li class="disused-decay"><strong>اضمحلال النشاط</strong><span>مصدر الإيريديوم-192 (عمره النصفي 74 يومًا) يصبح غير مفيد في التصوير خلال شهرين إلى ثلاثة أشهر. ومصادر الكوبالت-60 العلاجية تُستبدل كل 5 إلى 10 سنوات.</span>
+        <span class="decay-bar" aria-hidden="true"><span class="decay-full">النشاط الأصلي 100%</span><span class="decay-left">يبقى <bdi dir="ltr">10–15%</bdi></span></span>
+        <span>مصادر الكوبالت-60 في أجهزة التشعيع الصناعية تعمل 15 إلى 20 عامًا، وتبقى عادة حتى ينخفض نشاطها إلى <bdi dir="ltr">10–15%</bdi> من قيمته الأصلية.</span></li>
+      <li><strong>التسرب أو التلف</strong><span>المصدر المسرّب، أو المنحني أو المتآكل أو المخدوش بشدة، يُعدّ مهملًا ويُخرَج من الخدمة فورًا.</span></li>
+      <li><strong>تقادم الجهاز</strong><span>قد يبقى المصدر قويًا بينما الجهاز نفسه لم يعد صالحًا، كجهاز قياس رطوبة أو كثافة بإلكترونيات متقادمة.</span></li>
+      <li><strong>تقنية بديلة</strong><span>مثل أجهزة بصرية بدل الأمريسيوم-241 في كواشف الدخان، والموجات فوق الصوتية بدل السيزيوم-137 في القياس، والمعجّلات الخطية بدل الكوبالت-60 في العلاج.</span></li>
+      <li><strong>تغيّر الأولويات</strong><span>انتهاء مشروع أو برنامج بحثي، أو تغيّر مجال عمل الشركة، فلا يعود المصدر مطلوبًا.</span></li>
+    </ul>
+    <div class="box box-warn"><div class="box-label"><span>انتهاء الفائدة لا يعني انتهاء الخطر</span></div><p>المصدر المستهلك قد لا يصلح لغرضه الأصلي، لكنه <strong>لا يزال مشعًا جدًا</strong>، ويبقى خطرًا محتملًا على الناس والبيئة حتى بعد انقضاء عدة أعمار نصفية. وهذا ما يجعل المصدر المهمَل الذي يخرج عن الرقابة مصدرًا يتيمًا خطرًا.</p></div>
+    <p class="source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، القسم 5-4، ص <bdi dir="ltr">49–51</bdi>.</p>
   </div>
   <div class="box box-info" id="orphan-source-worksheet-note" aria-label="مادة تدريبية مرافقة">
     <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>مادة تدريبية مرافقة</span></div>
@@ -528,6 +599,36 @@
   <li><strong>قضبان الصواعق الإشعاعية القديمة:</strong> رُكّبت تاريخيًا فوق المباني باستخدام رقائق <bdi dir="ltr">Ra-226</bdi> أو <bdi dir="ltr">Am-241</bdi> (قبل حظرها وتوقّف استخدامها)، وقد توجد في مبانٍ مهجورة أو مخازن قديمة مع قابلية لتلوث السطح المحيط بالمصدر.</li>
 </ul>
 <div class="box box-info"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>متى يُعدّ المصدر داخل الجهاز يتيمًا؟</span></div><p>رؤية جهاز صناعي أو طبي من هذه الطرز — أو حتى توقّفه عن العمل — لا يعني وحده أن مصدره يتيم؛ فمعرفة ما إذا كان المصدر يتيمًا تتطلب معرفة وضعه تحت الرقابة التنظيمية (هل ما زال مرخّصًا ومسجلًا وتحت مسؤولية جهة خاضعة للرقابة أم فُقدت الرقابة عليه).</p></div>
+<h3 id="small-source-h">المصدر صغير، والجهاز ثقيل</h3>
+<p>المصدر المشع نفسه قطعة معدنية صغيرة، أما الجهاز الذي يحويه فثقيل لأن معظمه تدريع. لذلك قد يُعثر في ساحة خردة على <strong>كبسولة صغيرة انفصلت عن جهازها</strong>، لا يلفت حجمها النظر.</p>
+<div class="table-wrap" role="region" aria-label="مقارنة حجم المصدر بكتلة الجهاز" tabindex="0">
+<table class="size-table" id="small-source">
+  <thead><tr><th scope="col">الاستخدام</th><th scope="col">المصدر نفسه</th><th scope="col">الجهاز الذي يحويه</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">التصوير الإشعاعي الصناعي <small>(الفئة 2)</small></th><td>قطره حتى <bdi dir="ltr">7 mm</bdi> وطوله حتى <bdi dir="ltr">15 mm</bdi>، على طرف كابل مرن حتى <bdi dir="ltr">200 mm</bdi></td><td><strong><bdi dir="ltr">8–35</bdi> كغ</strong>، نحو <bdi dir="ltr">35 × 20 × 24 cm</bdi></td></tr>
+    <tr><th scope="row">القياس الصناعي بأشعة غاما <small>(الفئة 3 أو 4)</small></th><td>كبسولة قطرها <bdi dir="ltr">3–12 mm</bdi> وطولها <bdi dir="ltr">5–15 mm</bdi></td><td>جهاز قياس الكثافة أو المستوى: <strong><bdi dir="ltr">20–400</bdi> كغ</strong></td></tr>
+    <tr><th scope="row">المعالجة البُعادية بالكوبالت-60 <small>(الفئة 1)</small></th><td>أسطوانة قطرها <bdi dir="ltr">20 mm</bdi> وطولها <bdi dir="ltr">30 mm</bdi></td><td><strong><bdi dir="ltr">500–1000</bdi> كغ</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الجدول 3 (ص 13) والجدول 5 (ص 44).</p>
+<div class="iaea-grid">
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-radiography-cameras.webp" width="835" height="751" alt="أربعة أجهزة تصوير إشعاعي صناعي محمولة بمقابض وعليها رمز الإشعاع، بألوان مختلفة" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>الجهاز:</strong> أجهزة تصوير إشعاعي نموذجية للأغراض الصناعية، يزن الواحد منها <bdi dir="ltr">8–35</bdi> كغ.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 19، ص 28. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-radiography-capsules.webp" width="796" height="244" alt="كبسولتان معدنيتان صغيرتان لامعتان لمصدر التصوير الإشعاعي بأشعة غاما" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>المصدر:</strong> كبسولة مصدر التصوير الإشعاعي قبل تغليفها في طرف الكابل؛ قطرها لا يتجاوز 7 مم.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 22، ص 29. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+  <figure class="lesson-media-figure iaea-fig iaea-fig-wide">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-cs-gauge-sources.webp" width="771" height="582" alt="ست كبسولات أسطوانية معدنية لامعة بأحجام مختلفة لمصادر السيزيوم أُزيلت من أجهزة القياس" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>مصادر سيزيوم أُزيلت من أجهزة القياس:</strong> كبسولات معدنية صغيرة قد تبدو قطعًا عادية بين الخردة.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 34، ص 37. © الوكالة الدولية للطاقة الذرية.</p>
+  </figure>
+</div>
 </section><section id="danger" aria-labelledby="danger-h"><h2 id="danger-h">لماذا يشكّل خطرًا؟</h2>
 <ul>
   <li><strong>لأنه خارج الرقابة:</strong> فلا تُتخذ حوله احتياطات، وقد يؤدي إلى حدث يمسّ الأمن الإشعاعي.</li>
@@ -644,6 +745,31 @@
   </div>
   <p class="source">المصدر: <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/EPR-Medical_T_2011/PDF/FrequentlyAskedQuestionsFAQs.pdf" rel="noopener" target="_blank">الأسئلة الشائعة للاستجابة الطبية للطوارئ الإشعاعية (<bdi dir="ltr">IAEA EPR-Medical</bdi>)</a>، و<a href="https://www-pub.iaea.org/MTCD/Publications/PDF/IAEA-NSS-GLOweb.pdf" rel="noopener" target="_blank">مسرد الوكالة للأمان والأمن النوويين</a>، و<a href="../references#ref-iaea-gsr-part-3">معايير الأمان الأساسية <bdi dir="ltr">IAEA GSR Part 3</bdi></a> (النسخة العربية الكاملة: تعريف «تعرّض» ص368–369 المطبوعة [ص398–399 في ملف <bdi dir="ltr">PDF</bdi>]، وتعريف «تلوّث» ص370 المطبوعة [ص400 في ملف <bdi dir="ltr">PDF</bdi>])، و<a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_3761d926-c16f-4477-a63b-741a9db1c16c/c_6f5c19ad-2808-4a05-b97d-cae2476685f1__6_0.Html" rel="noopener" target="_blank">تعريفات <bdi dir="ltr">GSR Part 3</bdi> على موقع الوكالة</a>.</p>
 </div>
+<div class="box box-info tds-box" id="time-distance-shielding">
+  <div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span>الزمن والمسافة والتدريع</span></div>
+  <p>ثلاث وسائل تقلّل التعرّض من مصدر <strong>خارج الجسم</strong>، ويُطبَّق معها مبدأ إبقاء التعرّض أقل ما يمكن عمليًا (<bdi dir="ltr">ALARA</bdi>) أثناء البحث. أما المادة المشعة إذا دخلت الجسم فلا تنفع معها هذه الوسائل، ولذلك يكون منع التلوث هو الأهم.</p>
+  <ul class="tds-cards">
+    <li><strong>الزمن</strong><span>نصف الوقت قرب المصدر يعني نصف الجرعة. تحرّك بكفاءة، ولا تتوقف في مناطق ارتفاع معدل الجرعة.</span></li>
+    <li><strong>المسافة</strong><span>ضعف المسافة عن المصدر يعني ربع معدل الجرعة. ابتعد لمناقشة الخطوة التالية، واستخدم أدوات وأجهزة طويلة المقبض.</span></li>
+    <li><strong>التدريع</strong><span>يحجب جزءًا من الإشعاع عند التعامل مع مصدر عُثر عليه. وانتبه: المصدر المدرَّع أصعب كشفًا أثناء البحث.</span></li>
+  </ul>
+  <div class="dist-widget" data-dist-widget>
+    <p class="dist-title" id="dist-title">مثال الدورة: مصدر نقطي يعطي <bdi dir="ltr">1 mSv/h</bdi> على بعد متر واحد. كيف يتغيّر معدل الجرعة إذا ابتعدت؟</p>
+    <div class="dist-control" hidden>
+      <label for="dist-range">المسافة عن المصدر</label>
+      <input type="range" id="dist-range" min="1" max="4" step="1" value="1" aria-describedby="dist-readout">
+      <output id="dist-readout" for="dist-range" aria-live="polite"></output>
+    </div>
+    <ol class="dist-rows" aria-labelledby="dist-title">
+      <li class="dist-row" data-d="1"><span class="dist-m"><bdi dir="ltr">1 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:100%"></span></span><span class="dist-val"><bdi dir="ltr">1 mSv/h</bdi> <small>(المرجع)</small></span></li>
+      <li class="dist-row" data-d="2"><span class="dist-m"><bdi dir="ltr">2 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:25%"></span></span><span class="dist-val"><bdi dir="ltr">0.25 mSv/h</bdi> <small>(الربع)</small></span></li>
+      <li class="dist-row" data-d="3"><span class="dist-m"><bdi dir="ltr">3 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:11%"></span></span><span class="dist-val"><bdi dir="ltr">0.11 mSv/h</bdi> <small>(التسع تقريبًا)</small></span></li>
+      <li class="dist-row" data-d="4"><span class="dist-m"><bdi dir="ltr">4 m</bdi></span><span class="dist-track" aria-hidden="true"><span class="dist-fill" style="width:6.25%"></span></span><span class="dist-val"><bdi dir="ltr">0.06 mSv/h</bdi> <small>(جزء من 16)</small></span></li>
+    </ol>
+    <p class="dist-note">قيم توضيحية تتبع قاعدة التربيع العكسي لمصدر نقطي (المعدل ∝ <bdi dir="ltr">1/d²</bdi>)، وليست قراءات ميدانية. لحساب حالات أخرى بالزمن والحجب: <a href="../tools#lab-dose">حاسبة المسافة والزمن والحجب في المعمل</a>.</p>
+  </div>
+  <p class="source">المصدر: <a href="../assets/amman-workshop-pdfs/aaea-basic-radiation-protection.pdf" target="_blank" rel="noopener">أساسيات الوقاية من الإشعاع (<bdi dir="ltr">Basic Radiation Protection</bdi>)</a>.</p>
+</div>
 </section><section id="signs" aria-labelledby="signs-h"><h2 id="signs-h">كيف تتعرّف على العلامات؟</h2>
 <ul>
   <li><strong>علامات الإشعاع:</strong> رمز الإشعاع وعلامات التحذير.</li>
@@ -657,6 +783,27 @@
     <img class="lesson-media-symbol" src="../assets/img/lessons/lesson-01-radiation-warning-symbol.svg" alt="رمز التحذير من الإشعاع المؤيّن: مثلث أصفر داخله ثلاث شفرات سوداء متناظرة" width="600" height="600" loading="lazy" decoding="async">
     <figcaption class="lesson-media-caption">رمز التحذير من الإشعاع المؤيّن</figcaption>
     <p class="lesson-media-source">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Radiation_warning_symbol.svg" target="_blank" rel="noopener">ويكيميديا كومنز (نطاق عام — <bdi dir="ltr">ISO 361</bdi>)</a>.</p>
+  </figure>
+</div>
+<h3 id="source-id-h">بطاقة هوية المصدر</h3>
+<p>لكل مصدر مختوم سجلّ لدى الجهة المرخّص لها، ويُبلَّغ عنه السجل الوطني. والأرقام المحفورة على الكبسولة أو المكتوبة على الجهاز هي ما يربط الجسم الذي عُثر عليه بسجله، فتُعرف حالته: مهمَل تحت الرقابة، أم يتيم خارجها.</p>
+<div class="id-card" id="source-id-card" role="group" aria-labelledby="id-card-title">
+  <p class="id-card-title" id="id-card-title">ما يحفظه سجل المصادر عن كل مصدر (حدًا أدنى)</p>
+  <dl class="id-card-fields">
+    <div><dt>الهوية</dt><dd>الرقم التسلسلي أو الرمز التعريفي الفريد، والجهة المصنّعة</dd></div>
+    <div><dt>النويدة</dt><dd>الرمز العنصري والرقم الكتلي، مثل <bdi dir="ltr">Cs-137</bdi></dd></div>
+    <div><dt>النشاط</dt><dd>في تاريخ محدد</dd></div>
+    <div><dt>الشكل والانبعاث</dt><dd>الشكل الفيزيائي والخصائص الكيميائية، ونوع الإشعاع: ألفا أو بيتا أو غاما أو نيوترونات</dd></div>
+    <div><dt>المكان والجهاز</dt><dd>موقع المصدر، والجهاز أو المعدات التي يُستخدم فيها</dd></div>
+    <div><dt>التاريخ</dt><dd>تاريخ الاقتناء والاستخدام، وتفاصيل الاستلام والنقل أو التخلص</dd></div>
+  </dl>
+</div>
+<p class="source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، القسم 5-3، ص 49.</p>
+<div class="lesson-media-card">
+  <figure class="lesson-media-figure iaea-fig">
+    <img class="lesson-media-wide" src="../assets/img/iaea/iaea-check-sources-labels.webp" width="900" height="254" alt="أربعة مصادر معايرة صغيرة بجانب مسطرة: قرص برتقالي مكتوب عليه Co-60 وعمره النصفي ونوع إشعاعه، وأنبوب مكتوب عليه Cesium-137 Source ونشاطه، وقرص أخضر مكتوب عليه Sr-90 Beta، ومصدر راديوم معدني" loading="lazy" decoding="async">
+    <figcaption class="lesson-media-caption"><strong>بيانات على المصدر نفسه:</strong> مصادر معايرة منخفضة النشاط (الكوبالت-60، والسيزيوم-137، والسترونشيوم-90، والراديوم-226) تحمل النويدة والنشاط والعمر النصفي ونوع الإشعاع. لاحظ صغر حجمها مقارنة بالمسطرة.</figcaption>
+    <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 25، ص 31. © الوكالة الدولية للطاقة الذرية.</p>
   </figure>
 </div>
 <div class="box box-warn"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.01"/></svg><span>تنبيه</span></div><p>غياب العلامات لا يعني أن الجسم آمن. فالطقس والصدأ وأشكال الضرر الأخرى قد تمحو المعلومات المكتوبة على المصدر أو الجهاز.</p></div><div class="box box-danger"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>خطر: لا تلمس</span></div><p>إذا رأيت أيًّا من هذه العلامات، فلا تقترب من الجسم ولا تلمسه، وأبلغ الجهة المختصة. وحتى الفريق المختص، حين يجد جسمًا مشبوهًا أثناء البحث، يحدد المنطقة ويبلغ قائد الفريق قبل أي متابعة.</p></div></section>
@@ -776,5 +923,6 @@
 <script src="../assets/js/orphan-diagram.js"></script>
 <script src="../assets/js/quantities-visual.js"></script>
 <script src="../assets/js/source-categories.js"></script>
+<script src="../assets/js/distance-dose.js"></script>
 </body>
 </html>

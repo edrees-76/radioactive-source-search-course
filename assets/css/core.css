@@ -4265,6 +4265,82 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .lesson-reader .lesson-check .lc-result-title { margin-top: 0; }
 @media print { .lesson-reader .lesson-check { display: none !important; } }
 
+/* ---------- الدرس الأول: الزمن والمسافة والتدريع (#time-distance-shielding) ---------- */
+.tds-cards { list-style: none; margin: .8rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.tds-cards li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; display: flex; flex-direction: column; gap: .2rem; line-height: 1.6; font-size: .92rem; }
+.tds-cards strong { color: var(--navy); font-size: 1rem; }
+.tds-cards span { color: var(--ink-soft); }
+.dist-widget { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; margin: .4rem 0 .6rem; }
+.dist-title { margin: 0 0 .55rem; font-weight: 700; color: var(--navy); }
+.dist-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .6rem; }
+.dist-control label { font-weight: 700; }
+.dist-control input[type=range] { flex: 1 1 10rem; accent-color: var(--petrol); min-height: 44px; }
+.dist-control output { font-weight: 800; color: var(--petrol); min-width: 12rem; }
+.dist-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.dist-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 10.5rem; align-items: center; gap: .6rem; padding: .25rem .4rem; border-radius: 8px; }
+.dist-m { font-weight: 800; color: var(--navy); }
+.dist-track { position: relative; height: .85rem; background: var(--cream); border-radius: 999px; overflow: hidden; }
+/* الشريط يبدأ من جهة المصدر (اليمين) */
+.dist-fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--petrol-light); border-radius: 999px; min-width: 4px; }
+.dist-val { font-size: .9rem; }
+.dist-val small { color: var(--ink-soft); }
+.is-interactive .dist-row { opacity: .55; transition: opacity .15s, background .15s; }
+.is-interactive .dist-row.is-current { opacity: 1; background: var(--info-bg); }
+.is-interactive .dist-row.is-current .dist-fill { background: var(--petrol); }
+.dist-note { margin: .6rem 0 0; font-size: .86rem; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .tds-cards { grid-template-columns: minmax(0, 1fr); }
+  .dist-row { grid-template-columns: 2.8rem minmax(0, 1fr); }
+  .dist-val { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .is-interactive .dist-row { transition: none; } }
+@media print {
+  .dist-control { display: none !important; }
+  .is-interactive .dist-row { opacity: 1; background: none; }
+}
+
+/* ---------- الدرس الأول: إضافات من كتاب الوكالة NW-T-1.3 ---------- */
+.iaea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: .8rem 0 1rem; }
+.iaea-grid .iaea-fig { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem; display: flex; flex-direction: column; gap: .35rem; }
+.iaea-grid .iaea-fig img { width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.iaea-grid .iaea-fig-wide { grid-column: 1 / -1; }
+.iaea-grid .iaea-fig-wide img { max-width: 520px; margin-inline: auto; }
+.iaea-fig .lesson-media-caption { text-align: start; font-weight: 400; line-height: 1.6; font-size: .92rem; }
+.iaea-fig .lesson-media-source { font-size: .78rem; }
+.size-table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.6; }
+.size-table th, .size-table td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.size-table thead th { background: var(--navy); color: #fff; }
+.size-table tbody th { color: var(--navy); }
+.size-table tbody th small { display: block; color: var(--ink-soft); font-weight: 400; }
+.size-table td strong { color: #8a3b00; }
+.disused-block { margin-top: 1.2rem; }
+.disused-cards { list-style: none; margin: .6rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.disused-cards li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.6; font-size: .92rem; }
+.disused-cards strong { color: var(--navy); }
+.disused-cards span { color: var(--ink-soft); }
+.disused-cards .disused-decay { grid-column: 1 / -1; border-color: #e9d48a; background: var(--warn-bg); }
+.decay-bar { display: flex; height: 1.7rem; border-radius: 6px; overflow: hidden; font-size: .78rem; font-weight: 700; margin: .2rem 0; }
+.decay-bar .decay-full { flex: 85; background: repeating-linear-gradient(-45deg, #f3e2a6 0 6px, #f8ecc4 6px 12px); color: #6b4e00; display: flex; align-items: center; padding-inline: .5rem; }
+.decay-bar .decay-left { flex: 15; min-width: 6.5rem; background: #b42318; color: #fff; display: flex; align-items: center; justify-content: center; }
+.id-card { background: linear-gradient(135deg, #0A2E3B, #0F5E66); color: #fff; border-radius: 14px; padding: .9rem 1rem 1rem; margin: .6rem 0; }
+.id-card-title { margin: 0 0 .6rem; font-weight: 800; color: var(--yellow); }
+.id-card-fields { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .9rem; }
+.id-card-fields div { background: rgba(255, 255, 255, .08); border-radius: 8px; padding: .45rem .6rem; }
+.id-card-fields dt { font-weight: 800; color: #fff; }
+.id-card-fields dd { margin: 0; color: #cfe3e4; font-size: .9rem; line-height: 1.6; }
+@media (max-width: 760px) {
+  .iaea-grid, .disused-cards, .id-card-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .id-card { background: none; color: #000; border: 1px solid #999; }
+  .id-card-title, .id-card-fields dt { color: #000; }
+  .id-card-fields dd { color: #333; }
+  .iaea-fig, .disused-cards li, .size-table tr { break-inside: avoid; }
+}
+.iaea-grid { align-items: start; }
+.iaea-grid .iaea-fig-wide img { max-width: 360px; }
+.iaea-fig .lesson-media-source bdi { white-space: nowrap; }
+
 /* ===== quiz-glossary.css ===== */
 /* ==========================================================
    صفحة المساعدة وروابط التذييل
@@ -6489,4 +6565,54 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
   .flow-branch::before { display: block; }
   .flow-step + .flow-step::before { content: "←"; inset-inline-end: 100%; inset-inline-start: auto; top: 50%; bottom: auto; transform: translateY(-50%); width: 1.4rem; }
   .roles-card, .flow-step, .flow-branch { break-inside: avoid; }
+}
+
+/* ---------- تسلسل البحث في الموقع في الدرس الثالث (#on-site-diagram) — يعيد استعمال .flow-step ---------- */
+.search-flow { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; }
+.search-flow .flow-steps { gap: .5rem 1.4rem; }
+.search-flow .flow-step strong a { text-decoration: underline; }
+
+/* ---------- دورة حياة المصدر في الدرس الأول (#how-orphan) ---------- */
+.lc-diagram { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .9rem; }
+.lc-title { margin: 0 0 .7rem; text-align: center; font-weight: 800; color: var(--navy); font-size: 1.05rem; }
+.lc-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.lc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "loops stage loss"; align-items: center; gap: 1.2rem; position: relative; }
+.lc-stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; border: 2px solid; border-radius: 10px; padding: .55rem .7rem; line-height: 1.55; background: #fff; }
+.lc-stage strong { color: var(--navy); font-size: 1rem; }
+.lc-stage span { font-size: .86rem; color: var(--petrol); }
+/* سهم المسار الرئيسي بين المراحل */
+.lc-row + .lc-row .lc-stage::before { content: "↓"; position: absolute; bottom: 100%; inset-inline-start: 50%; transform: translateX(50%); line-height: 1.5rem; color: var(--navy); font-weight: 800; }
+.lc-s1 { border-color: #9b7fd4; background: #f5effd; }
+.lc-s2 { border-color: #4f9a5f; background: #eef7ef; }
+.lc-s3 { border-color: #d6a21b; background: #fff8dc; }
+.lc-s4 { border-color: var(--petrol); background: var(--info-bg); }
+.lc-s5 { border-color: #8a98ad; background: #eef2f7; }
+.lc-side { margin: 0; }
+.lc-loops { grid-area: loops; list-style: none; padding: 0; display: grid; gap: .5rem; }
+.lc-loops li, .lc-loss { position: relative; display: flex; flex-direction: column; gap: .1rem; border-radius: 10px; padding: .45rem .6rem; line-height: 1.5; font-size: .86rem; }
+.lc-loops li { background: #fff; border: 1px solid var(--petrol-light); }
+.lc-loops strong { color: var(--navy); }
+.lc-loops span { color: var(--ink-soft); }
+.lc-loops li::before { content: "↺"; position: absolute; inset-inline-end: -1.05rem; top: 50%; transform: translateY(-50%); color: var(--petrol); font-weight: 800; }
+.lc-loss { grid-area: loss; border: 2px dashed #b42318; background: #fdf1ef; text-align: center; align-items: center; }
+.lc-loss strong { color: #9b2c2c; }
+.lc-loss span { color: #9b2c2c; font-size: .8rem; }
+.lc-loss em { font-style: normal; font-weight: 800; color: #fff; background: #b42318; border-radius: 6px; padding: .05rem .55rem; margin-top: .15rem; }
+.lc-loss::before { content: "←"; position: absolute; inset-inline-start: -1.1rem; top: 50%; transform: translateY(-50%); color: #b42318; font-weight: 800; }
+.lc-legend { margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .84rem; color: var(--ink-soft); }
+.lc-key::before { content: ""; display: inline-block; width: 1.6rem; vertical-align: middle; margin-inline-end: .4rem; border-top: 3px solid var(--petrol); }
+.lc-key-loss::before { border-top: 3px dashed #b42318; }
+@media (max-width: 760px) {
+  .lc-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "loops" "loss"; gap: .5rem; }
+  .lc-loops li::before, .lc-loss::before { display: none; }
+  .lc-loops { padding-inline-start: .8rem; border-inline-start: 3px solid var(--petrol-light); }
+  .lc-loss { margin-inline-start: .8rem; }
+  /* على الجوال يقع الفرع بين مرحلتين، فنوضح أنه خارج المسار الرئيسي */
+  .lc-loss::before { display: block; position: static; transform: none; content: "فرع خارج المسار المراقَب ↲"; font-size: .76rem; color: #9b2c2c; }
+}
+@media print {
+  .lc-row { grid-template-columns: 1fr 1.35fr 1fr; grid-template-areas: "loops stage loss"; }
+  .lc-loops li::before, .lc-loss::before { display: block; }
+  .lc-loops { padding: 0; border: 0; }
+  .lc-row { break-inside: avoid; }
 }
