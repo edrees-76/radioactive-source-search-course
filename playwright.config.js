@@ -31,7 +31,7 @@ module.exports = defineConfig({
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson1-quantities|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search|visitor-counter|docs-offline|progress-transfer|lesson-check|not-found|dark-mode)\.spec\.js/,
+      testMatch: /(pages|lesson1-quantities|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search|visitor-counter|docs-offline|progress-transfer|lesson-check|not-found|dark-mode|lesson5-iaea)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
     // قفزة المحتوى (CLS) بشبكة ومعالج مُبطَّأين: تعمل وحدها بعد سطح المكتب حتى لا يتزاحم التبطيء مع غيرها
