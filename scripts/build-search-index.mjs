@@ -63,7 +63,10 @@ const TIP_TERMS = {
   spectrum: ['الطيف'],
   timeline: ['الرسم الزمني'],
   'ambient-dose-equivalent': ['مكافئ الجرعة المحيطي'],
-  'personal-dose-equivalent': ['مكافئ الجرعة الشخصي']
+  'personal-dose-equivalent': ['مكافئ الجرعة الشخصي'],
+  'gamma-constant': ['ثابت غاما'],
+  bremsstrahlung: ['إشعاع الصدم'],
+  'swipe-test': ['اختبار المسحة']
 };
 
 const ENT = { '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&larr;': '←', '&rarr;': '→', '&mdash;': '—', '&ndash;': '–' };
