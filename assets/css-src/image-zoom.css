@@ -35,13 +35,13 @@
 .iz-btn.iz-compact { padding: 0; width: 44px; }
 .iz-btn.iz-compact .iz-btn-text { display: none; }
 .iz-btn:focus-visible {
-  outline: 3px solid var(--navy, #0A2E3B);
+  outline: 3px solid var(--navy, #0A2E3B); outline: 3px solid var(--navy, light-dark(#0A2E3B, #53a7c6));
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #fff;
 }
 .iz-overlay button:focus-visible,
 .iz-stage:focus-visible {
-  outline: 3px solid var(--yellow, #F4C21B);
+  outline: 3px solid var(--yellow, #F4C21B); outline: 3px solid var(--yellow, light-dark(#F4C21B, #5a5030));
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--navy, #0A2E3B);
 }
@@ -80,7 +80,7 @@ html.iz-lock body { overflow: hidden; }
   align-items: center;
   gap: .75rem;
   padding: .6rem .85rem;
-  background: #0A2E3B;
+  background: var(--navy-fill);
 }
 .iz-top {
   padding-top: max(.6rem, env(safe-area-inset-top));
@@ -104,8 +104,8 @@ html.iz-lock body { overflow: hidden; }
   padding: .4rem 1rem;
   border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: #0A2E3B;
+  background: var(--surface);
+  color: var(--navy);
   font: inherit;
   font-size: 1.02rem;
   font-weight: 800;
@@ -141,7 +141,7 @@ html.iz-lock body { overflow: hidden; }
   flex: none;
   display: block;
   margin: auto;
-  background: #fff;
+  background: var(--surface);
   border-radius: 6px;
   max-width: none;
   -webkit-user-drag: none;
@@ -186,8 +186,8 @@ html.iz-lock body { overflow: hidden; }
   max-width: 22rem;
   padding: .6rem .9rem;
   border-radius: 12px;
-  background: #F4C21B;
-  color: #0A2E3B;
+  background: #F4C21B; background: #F4C21B;
+  color: var(--on-yellow);
   font-weight: 800;
   font-size: .92rem;
   text-align: center;

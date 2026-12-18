@@ -1,7 +1,7 @@
 /* بطاقة الجيب: صفحة ميدانية بخط كبير تُقرأ في ثوانٍ وتُطبع على ورقة واحدة */
 .pocket-wrap { max-width: 44rem; padding-block: 1.5rem 3rem; display: grid; gap: 1rem; }
 .pocket-card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   border-inline-start: 6px solid var(--petrol); padding: 1rem 1.25rem; box-shadow: var(--shadow);
 }
 .pocket-card h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
@@ -17,7 +17,7 @@
 .pk-rules li::before {
   content: counter(pk); position: absolute; inset-inline-start: 0; top: .1rem;
   width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center;
-  background: var(--navy); color: #fff; font-weight: 800;
+  background: var(--navy-fill); color: #fff; font-weight: 800;
 }
 .pk-list { padding-inline-start: 1.3rem; margin: 0 0 .75rem; }
 .pk-list li { margin-bottom: .45rem; }
@@ -61,15 +61,15 @@
     box-shadow: 0 6px 24px #12373b0d;
   }
   .pocket-reader .pocket-card h2 { font-size: clamp(1.22rem, 2.7vw, 1.5rem); line-height: 1.55; }
-  .pocket-reader .pocket-card[aria-labelledby="pk-rules-h"] { background: #edf6f5; }
+  .pocket-reader .pocket-card[aria-labelledby="pk-rules-h"] { background: #edf6f5; background: light-dark(#edf6f5, #1a3431); }
   .pocket-reader .pk-rules {
     grid-template-columns: minmax(0, 1fr);
     gap: .65rem;
     margin-block-start: .85rem;
   }
   .pocket-reader .pk-rules li {
-    background: #fff;
-    border: 1px solid #cbdada;
+    background: var(--surface);
+    border: 1px solid #cbdada; border: 1px solid light-dark(#cbdada, #395050);
     border-radius: 10px;
     padding: .7rem;
     padding-inline-start: 3rem;
@@ -99,8 +99,8 @@
   .pocket-reader .pk-howto {
     margin-block: .65rem;
     padding: .7rem .85rem;
-    background: white;
-    border: 1px solid #cbdada;
+    background: var(--surface);
+    border: 1px solid #cbdada; border: 1px solid light-dark(#cbdada, #395050);
     border-radius: 10px;
   }
   .pocket-reader .pk-howto h3 { margin-block: 0 .35rem; }

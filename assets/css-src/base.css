@@ -74,6 +74,14 @@
   --ivory: #EFE9DB;
   --line: #ddd5c3;
   --info-bg: #E6F1F1;
+  /* ألوان التعبئة (خلفيات عليها نص أبيض) منفصلة عن ألوان النص، لأن الوضع الداكن يفتّح النص ويُبقي التعبئة داكنة */
+  --navy-fill: #0A2E3B;
+  --petrol-fill: #0F5E66;
+  --red-fill: #B3261E;
+  --surface: #fff;
+  --on-fill: #FAF7F0;
+  --on-yellow: #0A2E3B;
+  --surface-2: #F6F3EC;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(10, 46, 59, .06), 0 4px 14px rgba(10, 46, 59, .06);
   --content: 46rem;
@@ -137,7 +145,7 @@ strong { font-weight: 700; color: var(--navy); }
 
 .skip-link {
   position: absolute; inset-inline-start: 1rem; top: -4rem; z-index: 100;
-  background: var(--yellow); color: var(--navy); font-weight: 700;
+  background: var(--yellow); color: var(--on-yellow); font-weight: 700;
   padding: .5rem 1rem; border-radius: 8px; text-decoration: none;
 }
 .skip-link:focus { top: .75rem; }
@@ -153,10 +161,10 @@ strong { font-weight: 700; color: var(--navy); }
   text-decoration: none; cursor: pointer;
   transition: background-color .15s, color .15s, border-color .15s;
 }
-.btn-primary { background: var(--petrol); color: #fff; }
-.btn-primary:hover { background: var(--navy); color: #fff; }
+.btn-primary { background: var(--petrol-fill); color: #fff; }
+.btn-primary:hover { background: var(--navy-fill); color: #fff; }
 .btn-outline { background: transparent; color: var(--petrol); border-color: var(--petrol); }
-.btn-outline:hover { background: var(--petrol); color: #fff; }
-.btn-light { background: #fff; color: var(--navy); }
+.btn-outline:hover { background: var(--petrol-fill); color: #fff; }
+.btn-light { background: var(--surface); color: var(--navy); }
 .btn-light:hover { background: var(--ivory); color: var(--navy); }
 
