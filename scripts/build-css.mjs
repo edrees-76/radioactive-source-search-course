@@ -30,12 +30,54 @@ export const BUNDLES = {
   'mind-map-all.css': ['base', 'layout', 'components', 'pages', 'quiz-glossary', 'effects', 'media', 'mind-map', 'dark'],
 };
 
+// ضغط محافظ: يحذف التعليقات والمسافات الزائدة فقط، ولا يمسّ ما داخل النصوص المقتبسة.
+// لا يحذف المسافات حول + و- و~ ولا قبل «:» (تبقى calc() والمحدِّدات مثل «.a :is()» كما هي)؛
+// المسافة بعد «:» لا معنى لها في CSS فتُحذف.
+export function minify(css) {
+  let out = '';
+  let i = 0;
+  const n = css.length;
+  while (i < n) {
+    const c = css[i];
+    if (c === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      i = end < 0 ? n : end + 2;
+      out += ' ';
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < n && css[j] !== c) j += css[j] === '\\' ? 2 : 1;
+      out += css.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (/\s/.test(c)) {
+      while (i < n && /\s/.test(css[i])) i++;
+      out += ' ';
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  // حذف المسافات حول { } ; , > خارج النصوص: النصوص لا تحتوي مسافات مكررة بعد هذه المرحلة إلا كما هي،
+  // لذا نعالج الأجزاء بين علامات الاقتباس فقط.
+  return out
+    .split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/)
+    .map((part, k) => (k % 2 ? part : part
+      .replace(/ *([{};,>]) */g, '$1')
+      .replace(/: /g, ':')
+      .replace(/;}/g, '}')))
+    .join('')
+    .trim() + '\n';
+}
+
 function build(files) {
   const parts = files.map((name) => {
-    const text = fs.readFileSync(path.join(SRC, name + '.css'), 'utf8').replace(/\r\n/g, '\n').replace(/\s+$/, '');
-    return `/* ===== ${name}.css ===== */\n${text}\n`;
+    const text = fs.readFileSync(path.join(SRC, name + '.css'), 'utf8').replace(/\r\n/g, '\n');
+    return minify(text);
   });
-  return `/* مولَّد بـ node scripts/build-css.mjs — لا تعدّله؛ عدّل assets/css-src/ ثم أعد التوليد. */\n\n${parts.join('\n')}`;
+  return `/* مولَّد بـ node scripts/build-css.mjs ومضغوط — لا تعدّله؛ عدّل assets/css-src/ ثم أعد التوليد. */\n${parts.join('')}`;
 }
 
 const check = process.argv.includes('--check');

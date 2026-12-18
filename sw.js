@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v23';
+var CACHE_VERSION = 'v24';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -125,19 +125,23 @@ var PRECACHE = [
   'assets/vendor/three.module.min.js',
 
   'assets/img/hero-field.webp',
-  'assets/img/cards/lesson-01-field-480.webp',
-  'assets/img/cards/lesson-01-field-720.webp',
   'assets/img/cards/hero-field-480.webp',
   'assets/img/cards/hero-field-720.webp',
-  'assets/img/cards/lesson-03-team-briefing-480.webp',
-  'assets/img/cards/lesson-03-team-briefing-720.webp',
   'assets/img/cards/hero-field-800.webp',
   'assets/img/cards/lesson-01-exposure-vs-contamination-480.webp',
   'assets/img/cards/lesson-01-exposure-vs-contamination-800.webp',
+  'assets/img/cards/lesson-01-field-480.webp',
+  'assets/img/cards/lesson-01-field-720.webp',
   'assets/img/cards/lesson-01-field-800.webp',
+  'assets/img/cards/lesson-02-real-detector-closeup-card-360.webp',
+  'assets/img/cards/lesson-02-real-detector-closeup-card-515.webp',
+  'assets/img/cards/lesson-03-team-briefing-480.webp',
+  'assets/img/cards/lesson-03-team-briefing-720.webp',
   'assets/img/cards/lesson-03-team-briefing-800.webp',
   'assets/img/cards/lesson-04-radiation-protection-sign-480.webp',
   'assets/img/cards/lesson-04-radiation-protection-sign-800.webp',
+  'assets/img/cards/lesson-05-real-scrapyard-second-view-card-360.webp',
+  'assets/img/cards/lesson-05-real-scrapyard-second-view-card-502.webp',
   'assets/img/cards/lesson-05-real-scrapyard-team-480.webp',
   'assets/img/cards/lesson-05-real-scrapyard-team-800.webp',
   'assets/img/logo-aee.png',

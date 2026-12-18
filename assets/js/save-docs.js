@@ -5,8 +5,14 @@
   'use strict';
   var box = document.getElementById('docs-offline');
   var LIST = window.PDF_MANIFEST;
-  if (!box || !Array.isArray(LIST) || !LIST.length) return;
-  if (!('serviceWorker' in navigator) || !window.caches || location.protocol === 'file:') return;
+  if (!box) return;
+  // الصندوق ظاهر من البداية حين يعمل JavaScript (حتى لا تقفز الصفحة عند إظهاره)؛
+  // يُخفى هنا فقط إن تعذّر الحفظ في هذا المتصفح.
+  if (!Array.isArray(LIST) || !LIST.length ||
+      !('serviceWorker' in navigator) || !window.caches || location.protocol === 'file:') {
+    box.hidden = true;
+    return;
+  }
 
   var statusEl = document.getElementById('docs-offline-status');
   var bar = document.getElementById('docs-offline-progress');

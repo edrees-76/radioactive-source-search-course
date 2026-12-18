@@ -6,8 +6,9 @@
   var app = document.getElementById('lab-app');
   var canvas = document.getElementById('lab-canvas');
   var grid = document.getElementById('lab-grid');
-  if (!app || !canvas || !grid || !canvas.getContext) return;
-  app.hidden = false;
+  if (!app) return;
+  // المحاكي ظاهر من البداية حين يعمل JavaScript (حتى لا تقفز الصفحة)؛ يُخفى إن لم يدعم المتصفح canvas.
+  if (!canvas || !grid || !canvas.getContext) { app.hidden = true; return; }
 
   var ctx = canvas.getContext('2d');
   var N = 10;                 // أبعاد الشبكة (خلية = متر تقريبًا)

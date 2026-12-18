@@ -1057,3 +1057,8 @@
 .progress-transfer > summary { cursor: pointer; font-weight: 700; }
 .progress-transfer-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0; }
 .progress-transfer-status:empty { display: none; }
+
+/* «المراجع دون اتصال» ومحاكي المعمل يحتاجان JavaScript: تُخفى لمن لا يعمل عنده (theme-init.js يضبط data-theme) */
+html:not([data-theme]) #docs-offline, html:not([data-theme]) #lab-app { display: none; }
+/* نص الحالة يتغيّر بعد فحص الملفات المحفوظة (سطر أو سطران)، فيُحجز له سطران حتى لا يقفز ما تحته */
+.docs-offline-status { min-height: 3.4em; min-height: 2lh; }
