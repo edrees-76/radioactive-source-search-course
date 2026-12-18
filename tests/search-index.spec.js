@@ -22,8 +22,8 @@ test('كل مدخل يشير إلى صفحة وقسم موجودَين', () => {
   }
 });
 
-test('الفهرس يغطي الدروس الخمسة والقاموس وفيه ثمانية مصطلحات للتلميحات', () => {
+test('الفهرس يغطي الدروس الخمسة والقاموس وفيه أحد عشر مصطلحًا للتلميحات', () => {
   const pages = new Set(win.SEARCH_INDEX.map((e) => e.p));
   for (const p of ['lessons/01', 'lessons/02', 'lessons/03', 'lessons/04', 'lessons/05', 'glossary', 'references']) expect(pages.has(p), p).toBe(true);
-  expect(win.GL_TIPS).toHaveLength(8);
+  expect(win.GL_TIPS).toHaveLength(11);
 });
