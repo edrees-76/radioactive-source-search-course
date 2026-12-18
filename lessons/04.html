@@ -70,10 +70,28 @@
 </ul>
 <div data-print-figure class="lesson-media-card" id="after-search-diagram">
   <figure class="lesson-media-figure">
-    <img class="lesson-media-wide" src="../assets/img/lessons/lesson-04-after-search-flow.webp" alt="مخطط انسيابي يُقرأ من اليمين إلى اليسار. يبدأ بصندوق «نتيجة البحث» ويتفرع إلى مسارين. المسار العلوي «لم يُعثر على مصدر» يؤدي إلى «تقرير البحث» ثم إلى تقييم الجهة الرقابية. المسار السفلي «عُثر على مصدر» يمرّ بأربع محطات متتالية: علامات تحذير، ثم تقييم المخاطر، ثم وصف وتوثيق، ثم تأمين المصدر." width="1264" height="580" loading="lazy" decoding="async">
+    <div class="flow-diagram" data-no-zoom data-print-diagram>
+      <div class="flow-start"><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><strong>نتيجة البحث</strong></div>
+      <div class="flow-branch flow-none" role="group" aria-labelledby="flow-none-h">
+        <p class="flow-label" id="flow-none-h">لم يُعثر على مصدر</p>
+        <ol class="flow-steps">
+          <li class="flow-step"><span class="flow-num">1</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><strong>تقرير البحث</strong><span>نطاق البحث والقراءات والنتائج</span></li>
+          <li class="flow-step"><span class="flow-num">2</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><strong>تقييم الجهة الرقابية</strong><span>والنظر في رفع الموقع من قائمة الأولويات</span></li>
+        </ol>
+      </div>
+      <div class="flow-branch flow-found" role="group" aria-labelledby="flow-found-h">
+        <p class="flow-label" id="flow-found-h">عُثر على مصدر</p>
+        <ol class="flow-steps">
+          <li class="flow-step"><span class="flow-num">1</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><strong><a href="#risk">علامات تحذير</a></strong><span>قبل التقييم، لتنبيه الجمهور والعاملين</span></li>
+          <li class="flow-step"><span class="flow-num">2</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/><circle cx="12" cy="16" r="1.5"/></svg></span><strong><a href="#risk">تقييم المخاطر</a></strong><span>لكل مصدر على حدة، ليحدد الإجراءات</span></li>
+          <li class="flow-step"><span class="flow-num">3</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span><strong><a href="#document">وصف وتوثيق</a></strong><span>معلومات المصدر الفريدة والإشعاعية</span></li>
+          <li class="flow-step"><span class="flow-num">4</span><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></span><strong><a href="#secure">تأمين المصدر</a></strong><span>بالتنسيق مع الجهة الرقابية</span></li>
+        </ol>
+      </div>
+    </div>
     <figcaption class="lesson-media-caption">ما يحدث بعد انتهاء البحث: تقرير، أو تقييم وتوثيق وتأمين</figcaption>
     <p class="lesson-media-summary"><strong>خلاصة المخطط:</strong> إذا لم يُعثر على مصدر يُرفع تقرير للجهة الرقابية. وإذا عُثر على مصدر توضع علامات التحذير أولًا، ثم يُقيَّم الخطر، ثم يُوصف المصدر ويُوثَّق، ثم يؤمَّن بالتنسيق مع الجهة الرقابية.</p>
-    <p class="lesson-media-source">رسم توضيحي مولَّد بالذكاء الاصطناعي (<bdi dir="ltr">Gemini</bdi>) وأُضيفت إليه التسميات العربية لأغراض تدريبية.</p>
+    <p class="lesson-media-source">المخطط مبني من نص هذا الدرس.</p>
   </figure>
 </div>
 </section><section id="risk" aria-labelledby="risk-h"><h2 id="risk-h">تقييم المخاطر</h2>
@@ -113,7 +131,7 @@
 </ol>
 <div class="lesson-media-card" id="radiation-sign-card">
   <figure class="lesson-media-figure">
-    <img class="lesson-media-wide" src="../assets/img/lessons/lesson-04-radiation-protection-sign.webp" alt="لافتة تحذير إشعاعي صفراء وسوداء معلّقة على سياج أمني في منشأة نووية توضّح متطلبات الحماية من الإشعاع" width="1080" height="717" loading="lazy" decoding="async">
+    <img class="lesson-media-wide" src="../assets/img/lessons/lesson-04-radiation-protection-sign.webp" srcset="../assets/img/cards/lesson-04-radiation-protection-sign-480.webp 480w, ../assets/img/cards/lesson-04-radiation-protection-sign-800.webp 800w, ../assets/img/lessons/lesson-04-radiation-protection-sign.webp 1080w" sizes="(max-width: 760px) calc(100vw - 74px), 766px" alt="لافتة تحذير إشعاعي صفراء وسوداء معلّقة على سياج أمني في منشأة نووية توضّح متطلبات الحماية من الإشعاع" width="1080" height="717" loading="lazy" decoding="async">
     <figcaption class="lesson-media-caption">مثال على لافتة تحذير إشعاعي في منشأة</figcaption>
     <p class="lesson-media-source">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Nuclear_Plant_Security_-_Radiation_Protection_Sign_(9680482754).jpg" target="_blank" rel="noopener"><bdi dir="ltr">Nuclear Regulatory Commission</bdi> عبر ويكيميديا كومنز</a> — الترخيص: <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener"><bdi dir="ltr">CC BY 2.0</bdi></a> (دون قصّ، مع تصغير الأبعاد للويب وتحويلها إلى <bdi dir="ltr">WebP</bdi>).</p>
   </figure>

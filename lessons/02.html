@@ -42,7 +42,7 @@
 <main id="main" class="lesson-reader">
   <div class="reading-position" aria-hidden="true"></div>
   <div class="lesson-head">
-    <img class="lesson-banner-photo" src="../assets/img/hero-field.webp" width="1200" height="896" alt="" fetchpriority="high">
+    <img class="lesson-banner-photo" src="../assets/img/hero-field.webp" srcset="../assets/img/cards/hero-field-480.webp 480w, ../assets/img/cards/hero-field-720.webp 720w, ../assets/img/cards/hero-field-800.webp 800w, ../assets/img/hero-field.webp 1200w" sizes="(max-width: 760px) 58vw, (max-width: 1170px) 56vw, 656px" width="1200" height="896" alt="" fetchpriority="high">
     <div class="container">
       <p class="breadcrumb"><a href="../home">الرئيسية</a> / الدروس</p>
       <span class="badge">الدرس 2 من 5</span>
@@ -161,10 +161,31 @@
 </ul>
 <div data-print-figure class="lesson-media-card" id="classification-diagram">
   <figure class="lesson-media-figure">
-    <img class="lesson-media-wide" src="../assets/img/lessons/lesson-02-two-classifications.webp" alt="رسم يقارن بين تصنيفين للكواشف. على اليمين تصنيف «حسب الوظيفة»: ثلاثة أجهزة مختلفة الشكل والغرض، منها جهاز محمول صغير وجهاز بمقبض ومجس خارجي وجهاز كبير بشاشة. وعلى اليسار تصنيف «حسب الحساسية»: ثلاثة أجهزة مرتبة من الأصغر إلى الأكبر ومعها أعمدة وسهم صاعد يدل على ارتفاع الحساسية. وبين الجانبين سهم برأسين يدل على أن التصنيفين مستقلان." width="1264" height="540" loading="lazy" decoding="async">
+    <div class="cls-diagram" data-no-zoom data-print-diagram>
+      <div class="cls-panel" role="group" aria-labelledby="cls-func-h">
+        <p class="cls-head" id="cls-func-h"><span class="cls-kicker">التصنيف الأول</span>حسب الوظيفة</p>
+        <p class="cls-q">ماذا يفعل الجهاز؟</p>
+        <ul class="cls-list">
+          <li class="cls-item"><img class="is-radeye" src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة الكاشف الشخصي RadEye PRD-ER" width="489" height="367" loading="lazy" decoding="async"><span class="cls-text"><strong>كاشف شخصي (<bdi dir="ltr">PRD</bdi>)</strong><span>ينبّه حامله إلى ارتفاع مستويات الإشعاع</span><span class="cls-dev"><bdi dir="ltr">RadEye PRD-ER</bdi></span></span></li>
+          <li class="cls-item"><img class="is-radiagem" src="../assets/img/devices/radiagem-2000.jpg" alt="صورة جهاز المسح Radiagem 2000" width="683" height="513" loading="lazy" decoding="async"><span class="cls-text"><strong>جهاز مسح</strong><span>يحدد موقع المواد المشعة</span><span class="cls-dev"><bdi dir="ltr">Radiagem 2000</bdi></span></span></li>
+          <li class="cls-item"><img src="../assets/img/devices/spir-ace.jpg" alt="صورة جهاز تحديد النظائر SPIR-Ace" width="373" height="280" loading="lazy" decoding="async"><span class="cls-text"><strong>تحديد النظائر (<bdi dir="ltr">RID</bdi>)</strong><span>يحلل طاقة غاما ويقترح نوع النظير</span><span class="cls-dev"><bdi dir="ltr">SPIR-Ace</bdi></span></span></li>
+        </ul>
+      </div>
+      <div class="cls-mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span>تصنيفان مستقلان</span></div>
+      <div class="cls-panel" role="group" aria-labelledby="cls-sens-h">
+        <p class="cls-head" id="cls-sens-h"><span class="cls-kicker">التصنيف الثاني</span>حسب الحساسية</p>
+        <p class="cls-q">كم هو حساس مقارنةً بإشعاع الخلفية؟</p>
+        <ol class="cls-tiers">
+          <li class="cls-tier cls-t1"><span class="cls-tier-top"><span class="cls-tier-name">معدات أولية</span><span class="cls-meter" aria-hidden="true"><i></i><i></i><i></i></span><span class="cls-visually-hidden">الحساسية: الأعلى</span></span><span class="cls-use">البحث الأولي الواسع، والبحث في الشبكة</span><span class="cls-thumbs"><img src="../assets/img/devices/packeye.jpg" alt="صورة حقيبة الظهر PackEye" width="446" height="334" loading="lazy" decoding="async"><img src="../assets/img/devices/spir-ace.jpg" alt="صورة جهاز تحديد النظائر SPIR-Ace" width="373" height="280" loading="lazy" decoding="async"><img class="is-radiagem" src="../assets/img/devices/sg-2r.jpg" alt="صورة Radiagem 2000 مع المجس SG-2R" width="362" height="272" loading="lazy" decoding="async"></span><span class="cls-devs"><bdi dir="ltr">PackEye</bdi> · <bdi dir="ltr">SPIR-Ace</bdi> · <bdi dir="ltr">Radiagem 2000</bdi> مع <bdi dir="ltr">SG-2R</bdi></span></li>
+          <li class="cls-tier cls-t2"><span class="cls-tier-top"><span class="cls-tier-name">معدات ثانوية</span><span class="cls-meter" aria-hidden="true"><i></i><i></i><i class="off"></i></span><span class="cls-visually-hidden">الحساسية: أقل من الأولية</span></span><span class="cls-use">تحديد مكان المصدر، لا البحث الأولي</span><span class="cls-thumbs"><img class="is-radeye" src="../assets/img/devices/radeye-prd-er.jpg" alt="صورة الكاشف الشخصي RadEye PRD-ER" width="489" height="367" loading="lazy" decoding="async"><img class="is-radiagem" src="../assets/img/devices/radiagem-2000.jpg" alt="صورة جهاز المسح Radiagem 2000" width="683" height="513" loading="lazy" decoding="async"></span><span class="cls-devs"><bdi dir="ltr">RadEye PRD-ER</bdi> · <bdi dir="ltr">Radiagem 2000</bdi> وحده</span></li>
+          <li class="cls-tier cls-t3"><span class="cls-tier-top"><span class="cls-tier-name">معدات دعم</span><span class="cls-meter" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span><span class="cls-visually-hidden">الحساسية: الأقل</span></span><span class="cls-use">الجرعات المرتفعة ورصد التلوث، ولا تُستخدم أبدًا في البحث عن المصادر</span><span class="cls-thumbs"><img class="is-radiagem" src="../assets/img/devices/sab-100.jpg" alt="صورة المجس SAB-100 لجهاز Radiagem 2000" width="540" height="405" loading="lazy" decoding="async"><img src="../assets/img/devices/ludlum-2224-1.jpg" alt="صورة جهاز Ludlum 2224-1 في عدّاد المسحات" width="376" height="248" loading="lazy" decoding="async"></span><span class="cls-devs"><bdi dir="ltr">Radiagem 2000</bdi> مع <bdi dir="ltr">Tele-STTC</bdi> أو <bdi dir="ltr">SAB-100</bdi> أو <bdi dir="ltr">SABG-15+</bdi> · عدّاد المسحات</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="cls-same"><span class="cls-key cls-key-radeye" aria-hidden="true"></span><bdi dir="ltr">RadEye PRD-ER</bdi> كاشف شخصي في وظيفته، وجهاز ثانوي في حساسيته. <span class="cls-key cls-key-radiagem" aria-hidden="true"></span><bdi dir="ltr">Radiagem 2000</bdi> جهاز مسح في وظيفته، ويقع في فئات الحساسية الثلاث بحسب المجس المركّب عليه.</p>
     <figcaption class="lesson-media-caption">تصنيفان مستقلان للكواشف: حسب الوظيفة وحسب الحساسية</figcaption>
     <p class="lesson-media-summary"><strong>خلاصة المخطط:</strong> الوظيفة تجيب عن سؤال ماذا يفعل الجهاز، والحساسية تجيب عن سؤال كم هو حساس مقارنةً بإشعاع الخلفية. والجهاز الواحد قد يقع في أكثر من فئة حساسية بحسب طريقة تجهيزه.</p>
-    <p class="lesson-media-source">رسم توضيحي مولَّد بالذكاء الاصطناعي (<bdi dir="ltr">Gemini</bdi>) وأُضيفت إليه التسميات العربية لأغراض تدريبية.</p>
+    <p class="lesson-media-source">صور الأجهزة من مواد الدورة، والمخطط مبني من نص هذا الدرس.</p>
   </figure>
 </div>
 <p>والتصنيفان مستقلان. فالجهاز الواحد قد يقع في أكثر من فئة حساسية بحسب طريقة تجهيزه. <bdi dir="ltr">Radiagem 2000</bdi> مثلًا جهاز أولي مع مجس <bdi dir="ltr">SG-2R</bdi>، وثانوي وحده (وفق تصنيف مواد الدورة لاستخدام أنبوبه الداخلي في تحديد المكان)، وجهاز دعم مع مجسات التلوث — بينما يظهر <bdi dir="ltr">Radiagem 2000 Base Unit</bdi> في <a href="#dose-ranges">مخطط نطاقات القياس المصدري</a> بوسم «دعم» لأنه يجمع وحدات القاعدة وأجهزة معدلات الجرعة الأعلى (حتى <bdi dir="ltr">100 mSv/h</bdi>) في سياق ذلك المخطط. و<bdi dir="ltr">RadEye PRD-ER</bdi> كاشف شخصي في وظيفته، وجهاز ثانوي في حساسيته.</p></section>

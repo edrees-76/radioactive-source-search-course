@@ -11,9 +11,6 @@ const PAGES = ['index.html', 'home.html', 'glossary.html', 'help.html', 'quiz.ht
 // صور أي رسم جديد مولَّد بالذكاء الاصطناعي يُضاف هنا ليُفرض عليه الوسم
 const AI_GENERATED = [
   'lesson-01-exposure-vs-contamination.webp',
-  'lesson-02-two-classifications.webp',
-  'lesson-03-roles-around-plan.webp',
-  'lesson-04-after-search-flow.webp',
 ];
 const MIN_ALT = 12;
 

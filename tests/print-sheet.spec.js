@@ -29,8 +29,11 @@ for (const n of LESSONS) {
           mainVisible: visible(document.querySelector('main')),
           title: s && s.querySelector('.ps-title') && s.querySelector('.ps-title').textContent,
           hasGoal: !!(s && s.querySelector('.box-goal')),
-          figure: !!(s && s.querySelector('.ps-figure img')),
-          figureAlt: s && s.querySelector('.ps-figure img') ? s.querySelector('.ps-figure img').alt : '',
+          figure: !!(s && s.querySelector('.ps-figure > img, .ps-figure > [data-print-diagram]')),
+          diagram: !!(s && s.querySelector('.ps-figure > [data-print-diagram]')),
+          // للصورة نصها البديل، وللمخطط نصه المكتوب
+          figureAlt: !s ? '' : s.querySelector('.ps-figure > img') ? s.querySelector('.ps-figure > img').alt : (s.querySelector('.ps-figure > [data-print-diagram]') || { textContent: '' }).textContent.trim(),
+          dupIds: [].slice.call(document.querySelectorAll('[id]')).map(function (e) { return e.id; }).filter(function (id, i, a) { return a.indexOf(id) !== i; }).length,
           items: s ? s.querySelectorAll('ul li, ol li').length : 0,
           buttonsInSheet: s ? s.querySelectorAll('button').length : 0,
         };
@@ -51,6 +54,8 @@ for (const n of LESSONS) {
     if (HAS_FIGURE.has(n)) {
       expect(snap.figure, 'الرسم الرئيسي ضمن الورقة').toBe(true);
       expect(snap.figureAlt.length, 'نص بديل للرسم').toBeGreaterThan(30);
+      expect(snap.dupIds, 'لا معرّفات مكررة بعد نسخ الرسم').toBe(0);
+      if (n !== '01') expect(snap.diagram, 'مخطط HTML كامل لا صورة منه').toBe(true);
     }
 
     // بعد الطباعة تُزال الورقة ويعود كل شيء (المتصفح الحقيقي يطلق afterprint؛ نحاكيه لأن print() مستبدلة)

@@ -107,6 +107,9 @@
   #print-sheet .ps-title { margin: .2rem 0 .8rem; font-size: 20pt; line-height: 1.4; }
   #print-sheet .ps-figure { margin: .8rem 0; text-align: center; }
   #print-sheet .ps-figure img { max-height: 9.5cm; width: auto; }
+  /* مخطط HTML منسوخ في الورقة: صوره مصغّرات، لا تُمدّ كصورة الرسم */
+  #print-sheet .ps-figure [data-print-diagram] img { width: 44px; height: 33px; max-height: none; }
+  #print-sheet .ps-figure [data-print-diagram] { text-align: start; zoom: .72; }
   #print-sheet .ps-figure figcaption { font-size: 10pt; color: #444; margin-top: .3rem; }
   #print-sheet .ps-summary-title { font-size: 15pt; margin: 1rem 0 .4rem; }
   #print-sheet ul, #print-sheet ol { line-height: 1.9; }

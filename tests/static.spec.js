@@ -140,3 +140,23 @@ test('كل صفحة تربط حزم CSS المولَّدة فقط، وcore.css �
     expect(html.includes('css-src'), `${page} يربط مصدرًا بدل الحزمة`).toBe(false);
   }
 });
+
+// الصور الثقيلة العريضة لها نسخ أصغر (srcset) حتى لا يحمّل الجوال الأصل كاملًا.
+// لتوليد النسخ: python scripts/make-image-variants.py <مسار الصورة>
+test('كل صورة أكبر من 100 KB وأعرض من 900 بكسل في الصفحات لها srcset', () => {
+  const bad = [];
+  for (const page of listPages()) {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+      const tag = m[0];
+      const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+      if (!src || /^https?:/.test(src)) continue;
+      const file = path.join(ROOT, path.dirname(page), src);
+      if (!fs.existsSync(file) || fs.statSync(file).size <= 100 * 1024) continue;
+      const w = Number((tag.match(/\swidth="(\d+)"/) || [])[1] || 0);
+      if (w > 900 && !/\ssrcset="/.test(tag)) bad.push(`${page}: ${src}`);
+      if (/\ssrcset="/.test(tag) && !/\ssizes="/.test(tag)) bad.push(`${page}: ${src} (srcset بلا sizes)`);
+    }
+  }
+  expect(bad).toEqual([]);
+});
