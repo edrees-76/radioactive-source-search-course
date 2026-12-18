@@ -2470,3 +2470,10 @@
 .gamma-bars .gb-bar { display: block; height: 100%; width: var(--w); min-width: 3px; border-radius: 99px; background: var(--petrol); }
 .gamma-bars .gb-val { text-align: end; font-variant-numeric: tabular-nums; }
 @media print { .gamma-bars { display: none; } }
+
+/* الدرس الثالث: قائمة تحقق خطة العمل */
+.plan-checklist { list-style: none; padding: 0; margin: .6rem 0 1rem; display: grid; gap: .45rem; }
+.plan-checklist li { position: relative; padding: .55rem .9rem; padding-inline-start: 2.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.plan-checklist li::before { content: ""; position: absolute; inset-inline-start: .8rem; top: .85rem; width: .95rem; height: .95rem; border: 2px solid var(--petrol); border-radius: 4px; }
+.plan-checklist li::after { content: ""; position: absolute; inset-inline-start: 1.12rem; top: 1rem; width: .32rem; height: .55rem; border: solid var(--petrol); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@media print { .plan-checklist li { break-inside: avoid; } }
