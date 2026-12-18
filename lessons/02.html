@@ -742,7 +742,43 @@
   <li><strong><bdi dir="ltr">InSpector 1000</bdi> و<bdi dir="ltr">SPIR-Ace</bdi>:</strong> يستخدمان أساسًا كاشفًا لغاما (<bdi dir="ltr">NaI</bdi>) لتحديد النظائر. بالنسبة إلى النيوترونات، يوثّق <a href="../assets/refs/inspector-1000-guide.pdf#page=5" target="_blank" rel="noopener">دليل <bdi dir="ltr">InSpector 1000</bdi> (ص5)</a> تهيئة <bdi dir="ltr">Inspector 1000 Neutron</bdi> عند الاشتباه بوجود مصدر نيوتروني؛ أما <bdi dir="ltr">SPIR-Ace</bdi> فتذكر <a href="https://fr.mirion.com/hubfs/SPIR-Ace_Spec%20Sheet_SPC-132-FR-A.pdf?hsLang=fr#page=2" target="_blank" rel="noopener">نشرة <bdi dir="ltr">Mirion</bdi> الرسمية (<bdi dir="ltr">SPC-132-FR-A</bdi>، ص2)</a> أن كاشف النيوترونات (<bdi dir="ltr">6LiZnS:Ag</bdi>) خيار متاح لهذا الطراز، لكن تهيئة الجهاز المستخدم في الدورة تبقى غير مؤكدة حتى تتوفر وثيقة تخصه (ولم يرد تفصيلها في <a href="../assets/docs/spir-ace.pdf" target="_blank" rel="noopener">ملخص <bdi dir="ltr">SPIR-Ace</bdi></a>).</li>
   <li><strong>Radiagem 2000 مع مجسات ألفا وبيتا وغاما</strong> يرصد تلوث الأسطح؛ فمجس <bdi dir="ltr">SAB-100</bdi> يرصد ألفا وبيتا، بينما يرصد <bdi dir="ltr">SABG-15+</bdi> ألفا وبيتا وغاما، وتُقاس معدلات الجرعة المرتفعة بوحدة القاعدة أو مجس <bdi dir="ltr">TELE-STTC</bdi>.</li>
   <li><strong>عدّاد المسحات</strong> يقيس التلوث المنخفض بألفا وبيتا على المسحات المأخوذة من الأسطح. ويهم ذلك حين تُخترق كبسولة المصدر فيحدث تلوث.</li>
-</ul></section><section id="spectrum" aria-labelledby="spectrum-h"><h2 id="spectrum-h">فكرة التحليل الطيفي</h2>
+</ul>
+<h3 id="gamma-visibility-h">لماذا يُرى مصدر بسهولة ويختفي آخر؟</h3>
+<p>لا تصدر النظائر الإشعاع بالقدر نفسه. ويقارن كتاب الوكالة بينها بـ<strong>ثابت غاما</strong>: معدل الجرعة على بعد متر واحد من مصدر نشاطه <bdi dir="ltr">1 GBq</bdi>. فكلما كبر الثابت، ارتفعت قراءة كاشف غاما من مصدر بالنشاط نفسه.</p>
+<div class="table-wrap" role="region" aria-label="ثابت غاما لنظائر شائعة في المصادر المختومة" tabindex="0">
+  <table class="size-table" id="gamma-constants">
+    <caption>نظائر شائعة في المصادر المختومة (مختارة من الجدول 1 في الكتاب). ثابت غاما بوحدة <bdi dir="ltr">µSv/h</bdi> لكل <bdi dir="ltr">GBq</bdi> على بعد متر.</caption>
+    <thead><tr><th scope="col">النظير</th><th scope="col">عمر النصف</th><th scope="col">الإشعاع الرئيسي</th><th scope="col">ثابت غاما</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">كوبالت‑60 <bdi dir="ltr">(Co‑60)</bdi></th><td>5.27 سنة</td><td>بيتا وغاما عالية الطاقة</td><td><bdi dir="ltr">360</bdi></td></tr>
+      <tr><th scope="row">راديوم‑226 <bdi dir="ltr">(Ra‑226)</bdi></th><td>1600 سنة</td><td>ألفا، وغاما من نواتج اضمحلاله</td><td><bdi dir="ltr">220</bdi></td></tr>
+      <tr><th scope="row">إيريديوم‑192 <bdi dir="ltr">(Ir‑192)</bdi></th><td>74 يومًا</td><td>بيتا وغاما</td><td><bdi dir="ltr">140</bdi></td></tr>
+      <tr><th scope="row">سيزيوم‑137 <bdi dir="ltr">(Cs‑137)</bdi></th><td>30 سنة</td><td>بيتا وغاما</td><td><bdi dir="ltr">86</bdi></td></tr>
+      <tr><th scope="row">سيلينيوم‑75 <bdi dir="ltr">(Se‑75)</bdi></th><td>120 يومًا</td><td>غاما متوسطة الطاقة</td><td><bdi dir="ltr">39</bdi></td></tr>
+      <tr><th scope="row">أمريسيوم‑241 <bdi dir="ltr">(Am‑241)</bdi></th><td>433 سنة</td><td>ألفا، وغاما منخفضة الطاقة</td><td><bdi dir="ltr">4</bdi></td></tr>
+      <tr><th scope="row">سترونشيوم‑90 <bdi dir="ltr">(Sr‑90)</bdi></th><td>29 سنة</td><td>بيتا فقط (غاما من إشعاع الصدم)</td><td><bdi dir="ltr">3.5</bdi></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="gamma-bars" aria-hidden="true">
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Co‑60</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:100.0%"></span></span><span class="gb-val"><bdi dir="ltr">360</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Ra‑226</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:61.1%"></span></span><span class="gb-val"><bdi dir="ltr">220</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Ir‑192</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:38.9%"></span></span><span class="gb-val"><bdi dir="ltr">140</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Cs‑137</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:23.9%"></span></span><span class="gb-val"><bdi dir="ltr">86</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Se‑75</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:10.8%"></span></span><span class="gb-val"><bdi dir="ltr">39</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Am‑241</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:1.1%"></span></span><span class="gb-val"><bdi dir="ltr">4</bdi></span></div>
+    <div class="gb-row"><span class="gb-name"><bdi dir="ltr">Sr‑90</bdi></span><span class="gb-track"><span class="gb-bar" style="--w:1.0%"></span></span><span class="gb-val"><bdi dir="ltr">3.5</bdi></span></div>
+</div>
+<p>فمصدر كوبالت‑60 يعطي على المسافة نفسها نحو <strong>90 ضعف</strong> ما يعطيه مصدر أمريسيوم‑241 له النشاط نفسه. أما سترونشيوم‑90 فمصدر بيتا خالص، لا يصل إلى كاشف غاما منه إلا <strong>إشعاع الصدم</strong> الضعيف الذي ينتج حين تتباطأ جسيمات بيتا في المعدن المحيط بها. ولذلك قد يمر الكاشف بمصدر نشط دون أن ترتفع قراءته كثيرًا.</p>
+<div class="box box-warn"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.01"/></svg><span>تنبيه</span></div><p>هذه القيم لفهم الفرق بين النظائر فقط، وليست لحساب مسافة آمنة أو تقدير نشاط مصدر من قراءة الجهاز. ذلك عمل الفرق المختصة وفق إجراءات الجهة الرقابية.</p></div>
+<p class="lesson-media-source iaea-src">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الجدول 1، ص 9، وتعريف إشعاع الصدم، ص 5.</p>
+<h3 id="swipe-h">ما الذي يقيسه عدّاد المسحات؟</h3>
+<figure class="lesson-media-figure iaea-fig" id="swipe-tests-fig">
+  <img class="lesson-media-wide" src="../assets/img/iaea/iaea-swipe-tests.webp" width="641" height="327" alt="سبع صور: قطعة قماش تُمسح بها أسطح حاويات مصادر وأجهزة صفراء وحمراء بأيدٍ في قفازات، وجهاز رصد تلوث بمجسه، وكاشف في حاضنة لعدّ المسحة" loading="lazy" decoding="async">
+  <figcaption class="lesson-media-caption"><strong>اختبارات المسحة:</strong> تُمسح أسطح الحاوية أو الجهاز بقطعة نظيفة، ثم تُقاس المسحة بعدّاد. فإذا ظهر عليها نشاط، فالمصدر قد يكون متسرّبًا. ويجري الفريق المختص هذا الاختبار قبل التعامل مع أي مصدر مهمَل.</figcaption>
+  <p class="lesson-media-source">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، الشكل 45، القسم <bdi dir="ltr">7‑5</bdi>، ص 76. © الوكالة الدولية للطاقة الذرية.</p>
+</figure>
+</section><section id="spectrum" aria-labelledby="spectrum-h"><h2 id="spectrum-h">فكرة التحليل الطيفي</h2>
 <p>لمعظم النظائر المشعة طيف مميز من أشعة غاما، يشبه بصمة الإصبع للإنسان. يقارن جهاز تحديد النظائر الطيف الذي يقيسه بمكتبة النظائر المخزّنة فيه.</p>
 <p>وتتأثر قدرته على التحديد بعوامل عدة، منها:</p>
 <ul>
@@ -752,7 +788,16 @@
   <li>مدة القياس؛</li>
   <li>قرب الكاشف من المصدر.</li>
 </ul>
-<p>ولذلك يُحافظ أثناء القياس على موضع ومسافة ثابتين. وقد تحتاج النتائج إلى رأي جهة دعم متخصصة، مثلًا عند وجود مصادر مختلطة أو محمية.</p></section><section id="which-detector" aria-labelledby="which-detector-h">
+<p>ولذلك يُحافظ أثناء القياس على موضع ومسافة ثابتين. وقد تحتاج النتائج إلى رأي جهة دعم متخصصة، مثلًا عند وجود مصادر مختلطة أو محمية.</p>
+<h3 id="beyond-gamma-h">ما لا يراه طيف غاما</h3>
+<p>يذكر كتاب الوكالة أن كثيرًا من المصادر يُعرف نظيرها من طاقات أشعة غاما، مثل الكوبالت‑60 والسيزيوم‑137 والإيريديوم‑192 والأمريسيوم‑241 والراديوم‑226. لكن لهذه الطريقة حدودًا:</p>
+<ul>
+  <li>بعض النظائر لا يُعرف بقياس غاما لضعف ما يصدره منها، مثل البلوتونيوم‑238 والبلوتونيوم‑239.</li>
+  <li>مصادر النيوترونات تُكشف بعدّ النيوترونات، وأكثر عدّاداتها استخدامًا كاشف غاز الهيليوم‑3.</li>
+  <li>قد يلزم إلى جانب ذلك معرفة ما يحيط بالمصدر من دروع ومواد، أو تقنيات أكثر تقدمًا.</li>
+</ul>
+<p>فإذا لم يتعرّف جهاز تحديد النظائر على نظير، فلا يعني ذلك أنه لا يوجد مصدر. وقد تحتاج النتيجة عندها إلى رأي جهة دعم متخصصة.</p>
+<p class="lesson-media-source iaea-src">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، القسم <bdi dir="ltr">7‑4‑3</bdi>، ص 75–76.</p></section><section id="which-detector" aria-labelledby="which-detector-h">
   <h2 id="which-detector-h">أيّ كاشف يناسب المهمة؟</h2>
   <p>الجهاز الواحد قد يدعم أكثر من وظيفة قياس. في الحالات الثلاث التالية، اختر <strong>وظيفة القياس المناسبة</strong> للهدف المطلوب وتعرّف على حدود ما تخبرنا به كل قراءة.</p>
   <div class="wyk-widget" id="wd-app">
@@ -884,6 +929,12 @@
   <li><strong>طريقة المسح:</strong> يُحرَّك الجهاز ببطء في قوس، من جانب إلى جانب أو من أعلى إلى أسفل، وتُمسح كل المناطق التي يمكن الوصول إليها.</li>
   <li><strong>التسجيل:</strong> تُسجَّل الإنذارات وعلامات الإشعاع والأجسام المشبوهة على خريطة الموقع.</li>
 </ul>
+<div class="box box-team" id="site-monitoring"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>كيف يراقب الفريق الإشعاع في موقع العمل؟</span></div><p>يوصي كتاب الوكالة الفرق التي تتعامل مع المصادر المهمَلة بما يلي:</p><ul>
+  <li>مزيج من أجهزة رصد المنطقة، والأجهزة المحمولة، ومقاييس الجرعة الشخصية، ومنها قياس الجرعة الإلكتروني.</li>
+  <li>أدوات إنذار في المهام التي قد تغيّر مستويات الإشعاع بسرعة.</li>
+  <li>تقييم مستويات التلوث عند كل خطوة يُزال فيها درع أو تُفتح حاوية.</li>
+  <li>إيقاف العمل فورًا إذا تجاوز التلوث المستوى المسموح به.</li>
+</ul><p class="lesson-media-source iaea-src">المصدر: <a href="../references#ref-iaea-nw-t-1-3">كتاب الوكالة الدولية للطاقة الذرية «التصرف في المصادر المشعة المختومة المهملة» (<bdi dir="ltr">IAEA NW-T-1.3</bdi>)</a>، القسم <bdi dir="ltr">5‑12</bdi>، ص 58.</p></div>
 <div class="box box-team"><div class="box-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>للفرق المختصة فقط</span></div><p>إعدادات الأجهزة ومستويات الإنذار وحدود السلامة وإجراءات التشغيل تحددها إجراءات الجهة الرقابية ودليل الفريق، وتطبيقها مسؤولية الفرق المختصة، وهي خارج نطاق هذه الدورة.</p></div></section>
       <section class="lesson-check" id="lesson-check" data-lesson="2" aria-labelledby="lesson-check-h">
         <h2 id="lesson-check-h">اختبر فهمك لهذا الدرس</h2>
