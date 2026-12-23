@@ -188,6 +188,7 @@ var PRECACHE = [
   'assets/img/devices/spir-ace.jpg',
   'assets/img/devices/tele-sttc.jpg',
   'assets/img/lessons/lesson-01-cases.jpg',
+  'assets/img/lab/site-map.svg',
   'assets/img/iaea/iaea-alpha-foil.webp',
   'assets/img/iaea/iaea-beta-alpha-shapes.webp',
   'assets/img/iaea/iaea-check-sources-labels.webp',

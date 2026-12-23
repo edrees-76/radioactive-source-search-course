@@ -33,6 +33,7 @@ async function openReport(page) {
 
 // لكل لقطة: الصفحة، وخطوات التحضير (run)، والعناصر التي تحدّ الصورة (cut) أو ارتفاع من أعلى الصفحة (top)،
 // والعلامات المرقّمة على الأزرار (marks) ورقم أولها (from). open: قائمة أو تلميح يُغلَق إذا فقد التركيز.
+// width: عرض النافذة (1366 إن لم يُذكر)؛ الأصغر يكبّر نص الصفحة على الورق.
 const SHOTS = {
   enter: { url: 'index.html', top: 768, marks: ['.btn-enter'] },
   home: { url: 'home.html', phone: true, store: { rss_last_lesson: '02' }, top: 844 },
@@ -53,8 +54,8 @@ const SHOTS = {
   tip: { url: 'lessons/04.html', phone: true, cut: ['#risk li:has(.gl-tip)', '#gl-pop'], pad: 14, open: true, run: (p) => click(p, '#risk .gl-tip') },
   search: { url: 'search.html?q=التلوث الاشعاعي', cut: ['#site-search-form', '#sr-list > :nth-child(2)'], pad: 14 },
   quiz: { url: 'quiz.html', cut: ['#fq-stage'], run: async (p) => { await p.locator('#fq-stage .fq-radio').first().check({ force: true }); await click(p, '#fq-check-btn'); } },
-  lab: { url: 'tools.html?debug=1&seed=7', cut: ['#lab-app'], run: async (p) => { for (const k of ['up', 'up', 'up', 'right', 'right', 'up']) await click(p, `.lab-${k}`); } },
-  scenario: { url: 'scenarios.html', cut: ['#sc-stage .fq-card'], run: async (p) => { await click(p, '[data-start="plan"]'); await click(p, 'label[for="sc-opt-1"]'); await click(p, '#sc-decide'); } },
+  lab: { url: 'tools.html?debug=1&seed=7', cut: ['#lab-app'], run: async (p) => { for (let i = 0; i < 8; i++) { await click(p, '.lab-up'); await p.waitForTimeout(320); } } },   // المصدر في أعلى المسار: وقفة في كل خلية تُسجّل قراءتها
+  scenario: { url: 'scenarios.html', width: 900, cut: ['#sc-stage .scn'], run: async (p) => { await click(p, '[data-start="plan"]'); await click(p, 'label[for="sc-opt-1"]'); await click(p, '#sc-decide'); } },
   refs: { url: 'references.html', cut: ['.ref-search', '#ref-packeye'], pad: 14, run: (p) => p.fill('#ref-search-input', 'PackEye') },
   pocket: { url: 'pocket.html', phone: true, top: 844 },
 };
@@ -63,7 +64,7 @@ const SHOTS = {
 async function shoot(browser, name, width) {
   const s = SHOTS[name];
   const ctx = await browser.newContext({
-    viewport: { width: s.phone ? 390 : 1366, height: Math.max(s.top || 0, s.phone ? 844 : 768) },
+    viewport: { width: s.phone ? 390 : s.width || 1366, height: Math.max(s.top || 0, s.phone ? 844 : 768) },
     isMobile: !!s.phone, hasTouch: !!s.phone, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'ar',
   });
   const page = await ctx.newPage();

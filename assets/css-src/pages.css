@@ -227,8 +227,6 @@
 
 /* فهرس المراجع ومعلومات الوثائق */
 @media screen {
-  main.references-reader .lesson-head h1 { width: auto; }
-  main.references-reader .lesson-head .container { padding-inline-end: 0; }
   main.references-reader .lesson-body { width: 100%; max-width: 54rem; }
 
   main.references-reader .toc a::before,
