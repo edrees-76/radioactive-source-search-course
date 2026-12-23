@@ -142,8 +142,7 @@
     const prefix = root.querySelector('a[href$="home"]').getAttribute('href').slice(0, -4);
     const desktop = window.matchMedia('(min-width: 1100px)');
     const lessons = Array.from(root.children).filter(li => li.querySelector('a[href*="lessons/"]'));
-    const training = ['tools', 'quiz', 'glossary'].map(name =>
-      root.querySelector('a[href$="' + name + '"]').parentElement);
+    const item = name => root.querySelector('a[href$="' + name + '"]').parentElement;
     let openGroup = null;
 
     function entry(url, title) {
@@ -197,11 +196,15 @@
     }
 
     group('nav-lessons', 'الدروس', lessons);
-    group('nav-training', 'التدريب التفاعلي', [
-      training[0], entry('lessons/05#simulation', 'المحاكاة الميدانية'),
-      entry('scenarios', 'سيناريوهات القرار'), training[1],
-      entry('review', 'مراجعة الأخطاء'), training[2], entry('pocket', 'بطاقة الجيب')
-    ]).after(entry('lessons/02#devices', 'الأجهزة ثلاثية الأبعاد'));
+    // عناصر قليلة ظاهرة: ما يُستعمل كثيرًا في الشريط، والباقي داخل ثلاث مجموعات
+    group('nav-training', 'التدريب', [
+      item('tools'), entry('lessons/05#simulation', 'المحاكاة الميدانية'),
+      entry('scenarios', 'سيناريوهات القرار'), item('quiz'), entry('review', 'مراجعة الأخطاء')
+    ]).after(entry('home#devices', 'الأجهزة'), item('mind-map'));
+    group('nav-references', 'المراجع', [
+      item('references'), item('glossary'), entry('pocket', 'بطاقة الجيب'), item('help')
+    ]);
+    nav.querySelector('#nav-references a').textContent = 'مراجع الدورة';
 
     const search = nav.querySelector('a[href$="search"]');
     search.parentElement.className = 'nav-search';
@@ -366,10 +369,13 @@
     if (errEl) errEl.hidden = state.ok;
 
     var rows = listEl.querySelectorAll('.lesson-row[data-lesson-id]');
+    var nextFound = false; // أول درس لم يكتمل هو «التالي»
     Array.prototype.forEach.call(rows, function (row) {
       var id = row.getAttribute('data-lesson-id');
       var done = Boolean(completedSet[id]);
       row.classList.toggle('is-completed', done);
+      row.classList.toggle('is-next', !done && !nextFound);
+      if (!done) nextFound = true;
       row.classList.remove('is-just-completed');
       var badge = row.querySelector('[data-lesson-status]');
       if (badge) {
@@ -387,6 +393,17 @@
     });
   }
 
+  // محطات الدروس في غلاف الدرس: المكتمل بعلامة صح، وكلمة «مكتمل» في اسم الرابط للقارئ الآلي
+  function updateLessonSteps(completedIds) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lesson-step]'), function (link) {
+      var done = completedIds.indexOf(link.getAttribute('data-lesson-step')) !== -1;
+      var note = link.querySelector('.sr-only');
+      link.parentNode.classList.toggle('is-done', done);
+      if (done && !note) link.insertAdjacentHTML('beforeend', '<span class="sr-only">، مكتمل</span>');
+      if (!done && note) link.removeChild(note);
+    });
+  }
+
   var completeBox = document.querySelector('[data-lesson-complete]');
   function syncLessonCompleteUI(feedbackMessage) {
     if (!completeBox || !currentLessonId) return;
@@ -399,6 +416,7 @@
     var errEl = completeBox.querySelector('[data-complete-error]');
 
     completeBox.classList.toggle('is-completed', done);
+    updateLessonSteps(state.ids);
     if (badge) {
       badge.classList.toggle('is-done', done);
       badge.classList.toggle('is-pending', !done);

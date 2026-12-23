@@ -112,7 +112,7 @@
 
     var heading = target.querySelector('h3') || target;
     var header = document.querySelector('.site-header');
-    var topOffset = header ? Math.ceil(header.getBoundingClientRect().height) : 80;
+    var topOffset = header ? Math.ceil(header.getBoundingClientRect().bottom) : 80;
     var triggered = false;
     var observer = null;
     var initialRafId = 0;
@@ -120,7 +120,7 @@
 
     function isHeadingVisibleBelowHeader() {
       var hdr = document.querySelector('.site-header');
-      var offset = hdr ? Math.ceil(hdr.getBoundingClientRect().height) : topOffset;
+      var offset = hdr ? Math.ceil(hdr.getBoundingClientRect().bottom) : topOffset;
       var rect = heading.getBoundingClientRect();
       return rect.height > 0 && rect.top >= offset && rect.bottom <= window.innerHeight;
     }

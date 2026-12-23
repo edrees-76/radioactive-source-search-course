@@ -33,7 +33,7 @@
 <link rel="preload" href="assets/fonts/cairo-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cairo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/core.css">
-<link rel="stylesheet" href="assets/css/extra.css">
+<link rel="stylesheet" href="assets/css/extra-home.css">
 </head>
 <body>
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
@@ -64,64 +64,35 @@
 </header>
 <main id="main" class="course-home">
   <section class="course-hero">
-    <img class="course-field" src="assets/img/lessons/lesson-05-real-scrapyard-team.webp" srcset="assets/img/cards/lesson-05-real-scrapyard-team-480.webp 480w, assets/img/cards/lesson-05-real-scrapyard-team-800.webp 800w, assets/img/lessons/lesson-05-real-scrapyard-team.webp 928w" sizes="(max-width: 760px) 100vw, 60vw" width="928" height="669" alt="فريق التدريب أثناء تمرين ميداني في ساحة خردة" fetchpriority="high">
-    <div class="container">
-      <p class="course-eyebrow">دورة تدريبية تفاعلية</p>
-      <h1>البحث وتأمين المصادر المشعة</h1>
-      <p class="course-intro">من التعرّف على المصادر المشعة إلى التمرين الميداني، تعلّم كيف يعمل فريق البحث وما دورك عند الاشتباه بمصدر مشع.</p>
-      <a class="course-cta" id="resume-link" href="lessons/01" hidden>
-        <span><strong>تابع من حيث توقفت</strong><small id="resume-lesson-name"></small></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
-      </a>
-      <a class="course-cta course-start" href="lessons/01">ابدأ التعلّم
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
-      </a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>البحث وتأمين <span class="ink-line">المصادر المشعة<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11.5C62 3.6 176 .4 297 6.6c2.6.2 2.6 3.4 0 3.6-104-2.4-206 .4-292 8.2-4.4.4-6.6-6.2-3-6.9Z"/></svg></span></h1>
+        <p class="course-intro">من التعرّف على المصادر المشعة إلى التمرين الميداني، تعلّم كيف يعمل فريق البحث وما دورك عند الاشتباه بمصدر مشع.</p>
+        <a class="course-cta" id="resume-link" href="lessons/01" hidden>
+          <span><strong>تابع من حيث توقفت</strong><small id="resume-lesson-name"></small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
+        </a>
+        <a class="course-cta course-start" href="lessons/01">ابدأ التعلّم
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg>
+        </a>
+      </div>
+      <div class="hero-photo"><img class="course-field" src="assets/img/lessons/lesson-05-real-scrapyard-team.webp" srcset="assets/img/cards/lesson-05-real-scrapyard-team-480.webp 480w, assets/img/cards/lesson-05-real-scrapyard-team-800.webp 800w, assets/img/lessons/lesson-05-real-scrapyard-team.webp 928w" sizes="(max-width: 860px) calc(100vw - 40px), 540px" width="928" height="669" alt="فريق التدريب أثناء تمرين ميداني في ساحة خردة" fetchpriority="high"></div>
     </div>
   </section>
 
-  <section id="progress-path" aria-labelledby="lessons-title">
-    <div class="course-band">
-      <div class="container">
-        <div class="course-progress">
-          <div class="course-ring" role="progressbar" id="progress-bar" aria-label="التقدّم في الدورة" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 من 5 دروس مكتملة">
-            <bdi id="progress-percent" dir="ltr">0%</bdi><span id="progress-fill" hidden></span>
-          </div>
-          <div>
-            <strong>تقدّمك في الدورة</strong>
-            <p><span id="progress-summary">أكملت 0 من 5 دروس</span> · <span id="progress-left">المتبقي 5</span></p>
-            <small class="course-save">يُحفظ تقدّمك في هذا المتصفح.</small>
-            <small id="progress-storage-error" role="alert" hidden>تعذّر حفظ التقدّم. يمكنك مواصلة التعلّم.</small>
-          </div>
-        </div>
-        <nav class="course-shortcuts" aria-label="وصول سريع">
-          <a href="tools" id="lab-promo-title">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10m-8 0v10L5 26q-1 3 2 3h18q3 0 2-3l-8-13V3"/><path d="M9 20q3-2 7 0t7 0"/><circle cx="15" cy="24.5" r="1"/><path d="M19 8h-3m3 4h-2"/></svg>
-            المعمل التفاعلي
-          </a>
-          <a href="lessons/05#simulation" id="sim-promo-title">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="3"/><path d="M13 9v9l8-4.5Zm3 14v5m-6 0h12"/></svg>
-            جرّب المحاكاة
-          </a>
-          <a href="quiz">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 5H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><rect x="11" y="2" width="10" height="6" rx="2"/><path d="m11 17 4 4 7-8"/></svg>
-            اختبر فهمك
-          </a>
-          <a href="mind-map">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="3"/><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><path d="M14 9.5 9 21m9-11.5 5 11.5M10 24h12"/></svg>
-            خريطة الدورة
-          </a>
-          <a href="glossary">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q10 4 2 6v20q8-2 14 2 6-4 14-2V6Q22 4 16 8v20M6 12q3-1 6 1m8 0q3-2 6-1M6 17q3-1 6 1m8 0q3-2 6-1"/></svg>
-            قاموس المصطلحات
-          </a>
-        </nav>
+  <section id="progress-path" class="journey" aria-labelledby="lessons-title">
+    <div class="container">
+      <div class="journey-head">
+        <h2 id="lessons-title">رحلتك في خمسة دروس</h2>
+        <p class="journey-sum"><strong id="progress-summary">أكملت 0 من 5 دروس</strong> <span id="progress-left">المتبقي 5</span></p>
       </div>
-    </div>
-    <div class="container course-path">
-      <h2 id="lessons-title">دروس الدورة</h2>
+      <div class="journey-track" role="progressbar" id="progress-bar" aria-label="التقدّم في الدورة" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 من 5 دروس مكتملة">
+        <span class="progress-fill" id="progress-fill"></span><bdi id="progress-percent" dir="ltr">0%</bdi>
+      </div>
       <ol class="course-lessons" id="progress-lessons">
-        <li class="lesson-row course-card" data-lesson-id="01">
-          <div class="course-cover"><img src="assets/img/lessons/lesson-01-field.webp" srcset="assets/img/cards/lesson-01-field-480.webp 480w, assets/img/cards/lesson-01-field-720.webp 720w, assets/img/cards/lesson-01-field-800.webp 800w, assets/img/lessons/lesson-01-field.webp 1140w" sizes="(max-width: 510px) calc(100vw - 40px), (max-width: 760px) calc(50vw - 28px), 240px" width="1140" height="760" alt="" fetchpriority="high"><bdi dir="ltr">01</bdi></div>
+        <li class="lesson-row" data-lesson-id="01">
+          <span class="lesson-node" aria-hidden="true">1</span>
+          <div class="course-cover"><img src="assets/img/lessons/lesson-01-field.webp" srcset="assets/img/cards/lesson-01-field-480.webp 480w, assets/img/cards/lesson-01-field-720.webp 720w, assets/img/cards/lesson-01-field-800.webp 800w, assets/img/lessons/lesson-01-field.webp 1140w" sizes="(max-width: 760px) 100px, 240px" width="1140" height="760" alt="" loading="lazy"></div>
           <div class="course-copy">
             <h3><a href="lessons/01">المصادر المشعة اليتيمة</a></h3>
             <p class="course-goal">معنى المصدر اليتيم وكيف تُفقد الرقابة عليه ويشكّل خطرًا.</p>
@@ -131,8 +102,9 @@
             </div>
           </div>
         </li>
-        <li class="lesson-row course-card" data-lesson-id="02">
-          <div class="course-cover"><img src="assets/img/hero-field.webp" srcset="assets/img/cards/hero-field-480.webp 480w, assets/img/cards/hero-field-720.webp 720w, assets/img/cards/hero-field-800.webp 800w, assets/img/hero-field.webp 1200w" sizes="(max-width: 510px) calc(100vw - 40px), (max-width: 760px) calc(50vw - 28px), 240px" width="1200" height="896" alt="" loading="lazy"><bdi dir="ltr">02</bdi></div>
+        <li class="lesson-row" data-lesson-id="02">
+          <span class="lesson-node" aria-hidden="true">2</span>
+          <div class="course-cover"><img src="assets/img/hero-field.webp" srcset="assets/img/cards/hero-field-480.webp 480w, assets/img/cards/hero-field-720.webp 720w, assets/img/cards/hero-field-800.webp 800w, assets/img/hero-field.webp 1200w" sizes="(max-width: 760px) 100px, 240px" width="1200" height="896" alt="" loading="lazy"></div>
           <div class="course-copy">
             <h3><a href="lessons/02">الكواشف وأجهزة القياس</a></h3>
             <p class="course-goal">فئات الأجهزة وفهم القراءة وما يمكن استنتاجه منها.</p>
@@ -142,8 +114,9 @@
             </div>
           </div>
         </li>
-        <li class="lesson-row course-card" data-lesson-id="03">
-          <div class="course-cover"><img src="assets/img/lessons/lesson-03-team-briefing.webp" srcset="assets/img/cards/lesson-03-team-briefing-480.webp 480w, assets/img/cards/lesson-03-team-briefing-720.webp 720w, assets/img/cards/lesson-03-team-briefing-800.webp 800w, assets/img/lessons/lesson-03-team-briefing.webp 1536w" sizes="(max-width: 510px) calc(100vw - 40px), (max-width: 760px) calc(50vw - 28px), 240px" width="1536" height="1024" alt="" loading="lazy"><bdi dir="ltr">03</bdi></div>
+        <li class="lesson-row" data-lesson-id="03">
+          <span class="lesson-node" aria-hidden="true">3</span>
+          <div class="course-cover"><img src="assets/img/lessons/lesson-03-team-briefing.webp" srcset="assets/img/cards/lesson-03-team-briefing-480.webp 480w, assets/img/cards/lesson-03-team-briefing-720.webp 720w, assets/img/cards/lesson-03-team-briefing-800.webp 800w, assets/img/lessons/lesson-03-team-briefing.webp 1536w" sizes="(max-width: 760px) 100px, 240px" width="1536" height="1024" alt="" loading="lazy"></div>
           <div class="course-copy">
             <h3><a href="lessons/03">الاستعداد والتخطيط</a></h3>
             <p class="course-goal">أدوار فريق البحث والتنسيق مع الجهات قبل بدء المهمة.</p>
@@ -153,8 +126,9 @@
             </div>
           </div>
         </li>
-        <li class="lesson-row course-card" data-lesson-id="04">
-          <div class="course-cover"><img src="assets/img/cards/lesson-02-real-detector-closeup-card-515.webp" srcset="assets/img/cards/lesson-02-real-detector-closeup-card-360.webp 360w, assets/img/cards/lesson-02-real-detector-closeup-card-515.webp 515w" sizes="(max-width: 510px) calc(100vw - 40px), (max-width: 760px) calc(50vw - 28px), 240px" width="515" height="318" alt="" loading="lazy"><bdi dir="ltr">04</bdi></div>
+        <li class="lesson-row" data-lesson-id="04">
+          <span class="lesson-node" aria-hidden="true">4</span>
+          <div class="course-cover"><img src="assets/img/cards/lesson-02-real-detector-closeup-card-515.webp" srcset="assets/img/cards/lesson-02-real-detector-closeup-card-360.webp 360w, assets/img/cards/lesson-02-real-detector-closeup-card-515.webp 515w" sizes="(max-width: 760px) 100px, 240px" width="515" height="318" alt="" loading="lazy"></div>
           <div class="course-copy">
             <h3><a href="lessons/04">التعامل مع المصدر وتأمينه</a></h3>
             <p class="course-goal">دور الفريق المختص بعد الإبلاغ في التقييم والتوثيق والتأمين.</p>
@@ -164,8 +138,9 @@
             </div>
           </div>
         </li>
-        <li class="lesson-row course-card" data-lesson-id="05">
-          <div class="course-cover"><img src="assets/img/cards/lesson-05-real-scrapyard-second-view-card-502.webp" srcset="assets/img/cards/lesson-05-real-scrapyard-second-view-card-360.webp 360w, assets/img/cards/lesson-05-real-scrapyard-second-view-card-502.webp 502w" sizes="(max-width: 510px) calc(100vw - 40px), (max-width: 760px) calc(50vw - 28px), 240px" width="502" height="310" alt="" loading="lazy"><bdi dir="ltr">05</bdi></div>
+        <li class="lesson-row" data-lesson-id="05">
+          <span class="lesson-node" aria-hidden="true">5</span>
+          <div class="course-cover"><img src="assets/img/cards/lesson-05-real-scrapyard-second-view-card-502.webp" srcset="assets/img/cards/lesson-05-real-scrapyard-second-view-card-360.webp 360w, assets/img/cards/lesson-05-real-scrapyard-second-view-card-502.webp 502w" sizes="(max-width: 760px) 100px, 240px" width="502" height="310" alt="" loading="lazy"></div>
           <div class="course-copy">
             <h3><a href="lessons/05">التمرين العملي</a></h3>
             <p class="course-goal">تطبيق دور الشاهد في محاكاة ميدانية لموقف جسم مشبوه.</p>
@@ -176,6 +151,8 @@
           </div>
         </li>
       </ol>
+      <p class="journey-note"><small class="course-save">يُحفظ تقدّمك في هذا المتصفح.</small>
+        <small id="progress-storage-error" role="alert" hidden>تعذّر حفظ التقدّم. يمكنك مواصلة التعلّم.</small></p>
       <details class="progress-transfer" id="progress-transfer" hidden>
         <summary>نقل تقدّمك إلى جهاز آخر</summary>
         <p>يُحفظ تقدّمك في متصفح هذا الجهاز فقط: الدروس المكتملة، والمراجعة الذكية، ونتائج المعمل والسيناريوهات، ورقم بطاقة الجيب. نزّل ملف التقدّم، ثم افتحه من هذا القسم على الجهاز الآخر.</p>
@@ -188,39 +165,126 @@
       </details>
     </div>
   </section>
-  <section class="container course-extras" aria-label="تدريب ومراجعة">
-    <div class="course-support">
-      <div>
-        <h2 id="train-promo-title">تدرّب على اتخاذ القرار</h2>
-        <p>اختر تصرّفك في ثلاثة مواقف، ثم راجع الأسئلة التي أخطأت فيها.</p>
-        <a href="scenarios">سيناريوهات القرار</a>
-        <a href="review">المراجعة الذكية</a>
-      </div>
-      <div>
-        <h2 id="pocket-promo-title">الدورة معك دون إنترنت</h2>
-        <p>اطبع بطاقة الجيب أو ثبّت الموقع على هاتفك لتعود إليه في أي وقت.</p>
-        <a href="pocket">افتح بطاقة الجيب</a>
-        <a href="pocket#install">كيف أثبّت التطبيق؟</a>
+
+  <section id="devices" class="devices" aria-labelledby="devices-title">
+    <div class="container">
+      <div class="devices-panel">
+        <div class="devices-copy">
+          <h2 id="devices-title">تسعة أجهزة، دوّرها بيدك</h2>
+          <p class="devices-lead">اختر جهازًا من الصف، ثم اسحبه لتراه من كل جهة.</p>
+          <div class="device-info" aria-live="polite">
+            <h3 id="device-name"><bdi>Inspector 1000</bdi></h3>
+            <p id="device-text">محلل طيف محمول يعرض طيف غاما ويساعد على تحديد النظير.</p>
+          </div>
+          <p class="device-links">
+            <a class="course-cta" href="lessons/02#devices">أجزاء الأجهزة في الدرس الثاني</a>
+            <a id="device-doc" href="assets/docs/inspector-1000.pdf" target="_blank" rel="noopener">ملف الجهاز (PDF)<span class="sr-only">، يفتح في تبويب جديد</span></a>
+          </p>
+        </div>
+        <div class="device-view">
+          <div class="device-stand" id="device-stand">
+            <img id="device-poster" src="assets/img/devices-3d/inspector-1000.webp" alt="جهاز Inspector 1000 بهيئته الكاملة" width="720" height="720" loading="lazy">
+          </div>
+          <button type="button" class="device-spin" id="device-spin" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4m0 0 3-3m-3 3 3 3"/></svg>
+            <span>دوّر الجهاز</span>
+          </button>
+        </div>
+        <ul class="device-picker" aria-label="أجهزة الدورة">
+          <li><button type="button" data-device="inspector-1000" aria-pressed="true"><img src="assets/img/devices-3d/inspector-1000-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>Inspector 1000</bdi></button></li>
+          <li><button type="button" data-device="radeye" aria-pressed="false"><img src="assets/img/devices-3d/radeye-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>RadEye PRD-ER</bdi></button></li>
+          <li><button type="button" data-device="packeye" aria-pressed="false"><img src="assets/img/devices-3d/packeye-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>PackEye</bdi></button></li>
+          <li><button type="button" data-device="radiagem-2000" aria-pressed="false"><img src="assets/img/devices-3d/radiagem-2000-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>Radiagem 2000</bdi></button></li>
+          <li><button type="button" data-device="spir-ace" aria-pressed="false"><img src="assets/img/devices-3d/spir-ace-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>SPIR-Ace</bdi></button></li>
+          <li><button type="button" data-device="sg-2r" aria-pressed="false"><img src="assets/img/devices-3d/sg-2r-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>SG-2R</bdi></button></li>
+          <li><button type="button" data-device="sabg-15" aria-pressed="false"><img src="assets/img/devices-3d/sabg-15-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>SABG-15+</bdi></button></li>
+          <li><button type="button" data-device="sab-100" aria-pressed="false"><img src="assets/img/devices-3d/sab-100-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>SAB-100</bdi></button></li>
+          <li><button type="button" data-device="tele-sttc" aria-pressed="false"><img src="assets/img/devices-3d/tele-sttc-thumb.webp" alt="" width="200" height="200" loading="lazy"><bdi>Tele-STTC</bdi></button></li>
+        </ul>
       </div>
     </div>
-      <div class="rules-strip" aria-label="أربع قواعد لا تُنسى">
-        <h3>أربع قواعد لا تُنسى</h3>
-        <ol>
-          <li>تعرّف على العلامات</li>
-          <li>ابتعد</li>
-          <li>لا تلمس ولا تحرّك</li>
-          <li>أبلغ من مكان آمن</li>
-        </ol>
-      </div>
+  </section>
 
-      <div class="refs-strip">
-        <div>
-          <h3><a href="references">المراجع ومواد الدورة</a></h3>
-          <p>13 مرجعًا من مواد الدورة و9 ملخصات للأجهزة والمجسات</p>
-        </div>
-        <a class="btn btn-outline" href="references">تصفّح المراجع</a>
+  <section id="training" class="training" aria-labelledby="training-title">
+    <div class="container">
+      <h2 id="training-title">تدرّب قبل النزول إلى الميدان</h2>
+      <div class="train-grid">
+        <article class="train-card wide">
+          <svg class="train-art art-lab" viewBox="0 0 480 200" aria-hidden="true"><rect class="a" style="--i:0" x="3" y="3" width="34" height="34" rx="7"/><rect class="a" style="--i:1" x="43" y="3" width="34" height="34" rx="7"/><rect class="a" style="--i:2" x="83" y="3" width="34" height="34" rx="7"/><rect class="a" style="--i:3" x="123" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:4" x="163" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:5" x="203" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:6" x="243" y="3" width="34" height="34" rx="7"/><rect class="c" style="--i:7" x="283" y="3" width="34" height="34" rx="7"/><rect class="c" style="--i:8" x="323" y="3" width="34" height="34" rx="7"/><rect class="c" style="--i:9" x="363" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:10" x="403" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:11" x="443" y="3" width="34" height="34" rx="7"/><rect class="b" style="--i:12" x="443" y="43" width="34" height="34" rx="7"/><rect class="c" style="--i:13" x="403" y="43" width="34" height="34" rx="7"/><rect class="c" style="--i:14" x="363" y="43" width="34" height="34" rx="7"/><rect class="d" style="--i:15" x="323" y="43" width="34" height="34" rx="7"/><rect class="c" style="--i:16" x="283" y="43" width="34" height="34" rx="7"/><rect class="c" style="--i:17" x="243" y="43" width="34" height="34" rx="7"/><rect class="b" style="--i:18" x="203" y="43" width="34" height="34" rx="7"/><rect class="b" style="--i:19" x="163" y="43" width="34" height="34" rx="7"/><rect class="b" style="--i:20" x="123" y="43" width="34" height="34" rx="7"/><rect class="a" style="--i:21" x="83" y="43" width="34" height="34" rx="7"/><rect class="a" style="--i:22" x="43" y="43" width="34" height="34" rx="7"/><rect class="a" style="--i:23" x="3" y="43" width="34" height="34" rx="7"/><rect class="a" style="--i:24" x="3" y="83" width="34" height="34" rx="7"/><rect class="a" style="--i:25" x="43" y="83" width="34" height="34" rx="7"/><rect class="a" style="--i:26" x="83" y="83" width="34" height="34" rx="7"/><rect class="b" style="--i:27" x="123" y="83" width="34" height="34" rx="7"/><rect class="b" style="--i:28" x="163" y="83" width="34" height="34" rx="7"/><rect class="b" style="--i:29" x="203" y="83" width="34" height="34" rx="7"/><rect class="c" style="--i:30" x="243" y="83" width="34" height="34" rx="7"/><rect class="d" style="--i:31" x="283" y="83" width="34" height="34" rx="7"/><rect class="e" style="--i:32" x="323" y="83" width="34" height="34" rx="7"/><rect class="d" style="--i:33" x="363" y="83" width="34" height="34" rx="7"/><rect class="c" style="--i:34" x="403" y="83" width="34" height="34" rx="7"/><rect class="b" style="--i:35" x="443" y="83" width="34" height="34" rx="7"/><rect class="b" style="--i:36" x="443" y="123" width="34" height="34" rx="7"/><rect class="c" style="--i:37" x="403" y="123" width="34" height="34" rx="7"/><rect class="c" style="--i:38" x="363" y="123" width="34" height="34" rx="7"/><rect class="d" style="--i:39" x="323" y="123" width="34" height="34" rx="7"/><rect class="c" style="--i:40" x="283" y="123" width="34" height="34" rx="7"/><rect class="c" style="--i:41" x="243" y="123" width="34" height="34" rx="7"/><rect class="b" style="--i:42" x="203" y="123" width="34" height="34" rx="7"/><rect class="b" style="--i:43" x="163" y="123" width="34" height="34" rx="7"/><rect class="b" style="--i:44" x="123" y="123" width="34" height="34" rx="7"/><rect class="a" style="--i:45" x="83" y="123" width="34" height="34" rx="7"/><rect class="a" style="--i:46" x="43" y="123" width="34" height="34" rx="7"/><rect class="a" style="--i:47" x="3" y="123" width="34" height="34" rx="7"/><rect class="a" style="--i:48" x="3" y="163" width="34" height="34" rx="7"/><rect class="a" style="--i:49" x="43" y="163" width="34" height="34" rx="7"/><rect class="a" style="--i:50" x="83" y="163" width="34" height="34" rx="7"/><rect class="a" style="--i:51" x="123" y="163" width="34" height="34" rx="7"/><rect class="b" style="--i:52" x="163" y="163" width="34" height="34" rx="7"/><rect class="b" style="--i:53" x="203" y="163" width="34" height="34" rx="7"/><rect class="b" style="--i:54" x="243" y="163" width="34" height="34" rx="7"/><rect class="c" style="--i:55" x="283" y="163" width="34" height="34" rx="7"/><rect class="c" style="--i:56" x="323" y="163" width="34" height="34" rx="7"/><rect class="c" style="--i:57" x="363" y="163" width="34" height="34" rx="7"/><rect class="b" style="--i:58" x="403" y="163" width="34" height="34" rx="7"/><rect class="b" style="--i:59" x="443" y="163" width="34" height="34" rx="7"/><circle class="walker" r="13" cx="340" cy="100"/></svg>
+          <div><h3 id="lab-promo-title"><a href="tools">المعمل التفاعلي</a></h3><p>امشِ بالجهاز على الشبكة وحدّد مكان مصدر مخفي من قراءاته.</p></div>
+        </article>
+        <article class="train-card">
+          <svg class="train-art art-sim" viewBox="0 0 480 200" aria-hidden="true">
+            <path class="ground" d="M20 172h440"/>
+            <path class="scrap" d="M44 172v-26l22-12 20 14v24M88 172v-14h34v14M150 172l10-22 18 6 6 16"/>
+            <g class="waves"><circle cx="122" cy="150" r="40"/><circle cx="122" cy="150" r="78"/><circle cx="122" cy="150" r="118"/></g>
+            <g class="thing"><rect x="104" y="134" width="36" height="30" rx="7"/><path d="M122 151.8l5 8.6a10 10 0 0 1-10 0zM119.4 147.2h-9.9a10 10 0 0 1 5-8.6zM124.6 147.2l5-8.6a10 10 0 0 1 5 8.6z"/><circle cx="122" cy="149" r="1.8"/></g>
+            <g class="person"><path class="legs" d="M352 146l-5 25M362 146l5 25"/><path class="vest" d="M343 104q14-7 28 0l3 43h-34z"/><path class="tape" d="M349 103l2 43M365 103l-2 43"/><circle class="face" cx="357" cy="88" r="10"/><path class="helmet" d="M344 86a13 13 0 0 1 26 0z"/></g>
+            <g class="bubble"><path d="M392 28h66q10 0 10 10v52q0 10-10 10h-58l-16 14 4-18q-6-3-6-10V38q0-10 10-10z"/><path class="lines" d="M398 48h48M398 64h48M398 80h30"/></g>
+          </svg>
+          <div><h3 id="sim-promo-title"><a href="lessons/05#simulation">جرّب المحاكاة</a></h3><p>جسم مشبوه في ساحة خردة: ابتعد، ثم أبلغ بما رأيت.</p></div>
+        </article>
+        <article class="train-card">
+          <svg class="train-art art-quiz" viewBox="0 0 480 200" aria-hidden="true">
+            <path class="ask" d="M150 26h260M250 46h160"/>
+            <g class="opt"><rect x="70" y="66" width="340" height="34" rx="11"/><path d="M200 83h170"/><circle cx="390" cy="83" r="7"/></g>
+            <g class="opt right"><rect x="70" y="108" width="340" height="34" rx="11"/><path d="M150 125h220"/><circle cx="390" cy="125" r="7"/><path class="tick" pathLength="1" d="M88 125l8 8 15-17"/></g>
+            <g class="opt"><rect x="70" y="150" width="340" height="34" rx="11"/><path d="M230 167h140"/><circle cx="390" cy="167" r="7"/></g>
+          </svg>
+          <div><h3><a href="quiz">اختبر فهمك</a></h3><p>عشرة أسئلة، وتفسير بعد كل إجابة.</p></div>
+        </article>
+        <article class="train-card wide">
+          <svg class="train-art art-map" viewBox="0 0 480 200" aria-hidden="true"><path class="branch" pathLength="1" style="--i:0" d="M282 92C320 78 330 46 356 42"/><path class="branch" pathLength="1" style="--i:1" d="M282 108C320 122 330 150 362 154"/><path class="branch" pathLength="1" style="--i:2" d="M240 124V154"/><path class="branch" pathLength="1" style="--i:3" d="M198 108C160 122 150 150 124 154"/><path class="branch" pathLength="1" style="--i:4" d="M198 92C160 78 150 46 128 42"/><g class="leaf" style="--i:0"><rect x="354" y="25" width="88" height="34" rx="17"/><text x="398" y="48">المصادر</text></g><g class="leaf" style="--i:1"><rect x="364" y="137" width="88" height="34" rx="17"/><text x="408" y="160">الكواشف</text></g><g class="leaf" style="--i:2"><rect x="196" y="155" width="88" height="34" rx="17"/><text x="240" y="178">التخطيط</text></g><g class="leaf" style="--i:3"><rect x="34" y="137" width="88" height="34" rx="17"/><text x="78" y="160">التأمين</text></g><g class="leaf" style="--i:4"><rect x="40" y="25" width="88" height="34" rx="17"/><text x="84" y="48">التمرين</text></g><rect class="core" x="192" y="76" width="96" height="48" rx="24"/><text class="core-t" x="240" y="107">الدورة</text></svg>
+          <div><h3><a href="mind-map">خريطة الدورة</a></h3><p>موضوعات الدروس الخمسة وروابطها في صفحة واحدة.</p></div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <section class="safety" aria-labelledby="rules-title">
+    <div class="container">
+      <h2 id="rules-title">أربع قواعد لا تُنسى</h2>
+      <ol class="rule-pairs">
+        <li>
+          <p class="wrong"><span class="sr-only">تصرّف خاطئ: </span><s>أقترب لأقرأ الملصق<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11.5C62 3.6 176 .4 297 6.6c2.6.2 2.6 3.4 0 3.6-104-2.4-206 .4-292 8.2-4.4.4-6.6-6.2-3-6.9Z"/></svg></s></p>
+          <p class="right"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span><span class="sr-only">التصرّف الصحيح: </span><strong>تعرّف على العلامات</strong> <small>من مكانك</small></span></p>
+        </li>
+        <li>
+          <p class="wrong"><span class="sr-only">تصرّف خاطئ: </span><s>أبقى لأرى ما يحدث<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11.5C62 3.6 176 .4 297 6.6c2.6.2 2.6 3.4 0 3.6-104-2.4-206 .4-292 8.2-4.4.4-6.6-6.2-3-6.9Z"/></svg></s></p>
+          <p class="right"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span><span class="sr-only">التصرّف الصحيح: </span><strong>ابتعد</strong> <small>وأبعد من حولك</small></span></p>
+        </li>
+        <li>
+          <p class="wrong"><span class="sr-only">تصرّف خاطئ: </span><s>أنقله بسيارتي لأسلّمه<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11.5C62 3.6 176 .4 297 6.6c2.6.2 2.6 3.4 0 3.6-104-2.4-206 .4-292 8.2-4.4.4-6.6-6.2-3-6.9Z"/></svg></s></p>
+          <p class="right"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span><span class="sr-only">التصرّف الصحيح: </span><strong>لا تلمس ولا تحرّك</strong> <small>مهما بدا صغيرًا</small></span></p>
+        </li>
+        <li>
+          <p class="wrong"><span class="sr-only">تصرّف خاطئ: </span><s>أتصل وأنا واقف بجانبه<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11.5C62 3.6 176 .4 297 6.6c2.6.2 2.6 3.4 0 3.6-104-2.4-206 .4-292 8.2-4.4.4-6.6-6.2-3-6.9Z"/></svg></s></p>
+          <p class="right"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span><span class="sr-only">التصرّف الصحيح: </span><strong>أبلغ من مكان آمن</strong> <small>وقل ماذا رأيت وأين ومتى</small></span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container course-extras" aria-label="مواد للمراجعة">
+    <div>
+      <h2 id="train-promo-title">تدرّب على اتخاذ القرار</h2>
+      <p>اختر تصرّفك في ثلاثة مواقف، ثم راجع الأسئلة التي أخطأت فيها.</p>
+      <a href="scenarios">سيناريوهات القرار</a>
+      <a href="review">المراجعة الذكية</a>
+    </div>
+    <div>
+      <h2 id="pocket-promo-title">الدورة معك دون إنترنت</h2>
+      <p>اطبع بطاقة الجيب أو ثبّت الموقع على هاتفك لتعود إليه في أي وقت.</p>
+      <a href="pocket">افتح بطاقة الجيب</a>
+      <a href="pocket#install">كيف أثبّت التطبيق؟</a>
+    </div>
+    <div>
+      <h2>المراجع والمصطلحات</h2>
+      <p>13 مرجعًا من مواد الدورة و9 ملخصات للأجهزة والمجسات، وقاموس مصوّر.</p>
+      <a href="references">تصفّح المراجع</a>
+      <a href="glossary">قاموس المصطلحات</a>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -248,6 +312,8 @@
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/gpu-check.js"></script>
+<script src="assets/js/home.js"></script>
 <script src="assets/js/progress-transfer.js"></script>
 <script src="assets/js/visitor-counter.js"></script>
 </body>

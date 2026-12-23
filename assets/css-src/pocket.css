@@ -2,11 +2,11 @@
 .pocket-wrap { max-width: 44rem; padding-block: 1.5rem 3rem; display: grid; gap: 1rem; }
 .pocket-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  border-inline-start: 6px solid var(--petrol); padding: 1rem 1.25rem; box-shadow: var(--shadow);
+  padding: 1rem 1.25rem; box-shadow: var(--shadow);
 }
 .pocket-card h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
 .pocket-card p:last-child, .pocket-card ul:last-child { margin-bottom: 0; }
-.pk-dont { border-inline-start-color: var(--red); background: var(--red-bg); }
+.pk-dont { border-color: var(--red); background: var(--red-bg); }
 .pk-dont h2 { color: var(--red); }
 
 .pk-rules { counter-reset: pk; list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
@@ -21,13 +21,13 @@
 }
 .pk-list { padding-inline-start: 1.3rem; margin: 0 0 .75rem; }
 .pk-list li { margin-bottom: .45rem; }
-.pk-tip { background: var(--warn-bg); border-radius: 10px; padding: .6rem .85rem; margin: .5rem 0 0; }
+.pk-tip { background: var(--warn-bg); border-radius: var(--radius-md); padding: .6rem .85rem; margin: .5rem 0 0; }
 
 .pk-phone label { display: block; font-weight: 700; color: var(--navy); margin-bottom: .25rem; }
 .pk-phone-row { display: flex; gap: .6rem; flex-wrap: wrap; }
 .pk-phone-row input {
   flex: 1 1 12rem; min-height: 48px; padding: .4rem .8rem; font: inherit; font-size: 1.15rem;
-  border: 2px solid var(--petrol); border-radius: 10px; text-align: end;
+  border: 2px solid var(--petrol); border-radius: var(--radius-md); text-align: end;
 }
 .pk-phone-row input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-color: var(--petrol); }
 .pk-phone-msg { min-height: 1.6em; margin: .4rem 0 0; color: var(--ink-soft); font-size: 1rem; }
@@ -40,7 +40,7 @@
 
 @media print {
   .pocket-wrap { max-width: none; padding: 0; gap: .5rem; }
-  .pocket-card { box-shadow: none; break-inside: avoid; padding: .5rem .8rem; border: 1px solid #999; border-inline-start-width: 5px; }
+  .pocket-card { box-shadow: none; break-inside: avoid; padding: .5rem .8rem; border: 1px solid #999; }
   .pocket-card h2 { font-size: 13pt; margin-bottom: .3rem; }
   .pk-rules li { font-size: 12pt; min-height: 0; }
   .pk-phone, .pocket-actions, .pk-install { display: none !important; }
@@ -57,7 +57,6 @@
   .pocket-reader .pocket-card {
     min-width: 0;
     padding: clamp(.9rem, 2.8vw, 1.4rem);
-    border-inline-start-width: 4px;
     box-shadow: 0 6px 24px #12373b0d;
   }
   .pocket-reader .pocket-card h2 { font-size: clamp(1.22rem, 2.7vw, 1.5rem); line-height: 1.55; }
@@ -70,7 +69,7 @@
   .pocket-reader .pk-rules li {
     background: var(--surface);
     border: 1px solid #cbdada; border: 1px solid light-dark(#cbdada, #395050);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     padding: .7rem;
     padding-inline-start: 3rem;
     font-size: 1.05rem;
@@ -80,14 +79,13 @@
     top: .75rem;
     width: 1.9rem;
     height: 1.9rem;
-    border-radius: 6px;
   }
   .pocket-reader .pk-rules strong { color: var(--navy); }
   .pocket-reader .pk-phone-row input { min-width: 0; width: 100%; }
   .pocket-reader .pk-phone-msg:empty { min-height: 0; margin: 0; }
   .pocket-reader .pk-phone-row .btn,
   .pocket-reader .pocket-actions .btn,
-  .pocket-reader #pk-install { min-height: 48px; border-radius: 10px; }
+  .pocket-reader #pk-install { min-height: 48px; border-radius: var(--radius-md); }
   .pocket-reader .pk-list li { line-height: 1.8; }
   .pocket-reader .pk-list li::marker { color: var(--petrol); }
   .pocket-reader .pk-dont .pk-list li::marker { color: var(--red); }
@@ -101,7 +99,7 @@
     padding: .7rem .85rem;
     background: var(--surface);
     border: 1px solid #cbdada; border: 1px solid light-dark(#cbdada, #395050);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
   }
   .pocket-reader .pk-howto h3 { margin-block: 0 .35rem; }
   .pocket-reader .pk-howto ol { margin-block: 0; padding-inline-start: 1.2rem; }

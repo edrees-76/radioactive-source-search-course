@@ -25,7 +25,7 @@
    أو من مسار فرعي مثل GitHub Pages /radioactive-source-search-course/ */
 'use strict';
 
-var CACHE_VERSION = 'v28';
+var CACHE_VERSION = 'v29';
 var CACHE_PREFIX = 'rss-';
 var STATIC_CACHE = CACHE_PREFIX + 'static-' + CACHE_VERSION;
 var DOCS_CACHE = CACHE_PREFIX + 'docs-' + CACHE_VERSION;
@@ -55,6 +55,8 @@ var PRECACHE = [
   // حزم الأنماط المولَّدة (node scripts/build-css.mjs)؛ المصادر في assets/css-src لا تُحفظ
   'assets/css/core.css',
   'assets/css/extra.css',
+  'assets/css/extra-entrance.css',
+  'assets/css/extra-home.css',
   'assets/css/extra-train.css',
   'assets/css/extra-zoom.css',
   'assets/css/extra-lesson.css',
@@ -69,11 +71,14 @@ var PRECACHE = [
   'assets/fonts/cairo-latin-700-normal.woff2',
   'assets/fonts/cairo-latin-800-normal.woff2',
 
+  'assets/js/entrance.js',
+  'assets/js/home.js',
   'assets/js/detector-reader.js',
   'assets/js/device-3d-loader.js',
   'assets/js/device-3d-viewer.js',
   'assets/js/equipment-matching.js',
   'assets/js/glossary.js',
+  'assets/js/gpu-check.js',
   'assets/js/image-zoom.js',
   'assets/js/lab-calc.js',
   'assets/js/lab-sim.js',
@@ -124,6 +129,25 @@ var PRECACHE = [
   'assets/js/who-does-what.js',
   'assets/vendor/three.module.min.js',
 
+  'assets/img/devices-3d/inspector-1000-thumb.webp',
+  'assets/img/devices-3d/inspector-1000.webp',
+  'assets/img/devices-3d/packeye-thumb.webp',
+  'assets/img/devices-3d/packeye.webp',
+  'assets/img/devices-3d/radeye-cover.webp',
+  'assets/img/devices-3d/radeye-thumb.webp',
+  'assets/img/devices-3d/radeye.webp',
+  'assets/img/devices-3d/radiagem-2000-thumb.webp',
+  'assets/img/devices-3d/radiagem-2000.webp',
+  'assets/img/devices-3d/sab-100-thumb.webp',
+  'assets/img/devices-3d/sab-100.webp',
+  'assets/img/devices-3d/sabg-15-thumb.webp',
+  'assets/img/devices-3d/sabg-15.webp',
+  'assets/img/devices-3d/sg-2r-thumb.webp',
+  'assets/img/devices-3d/sg-2r.webp',
+  'assets/img/devices-3d/spir-ace-thumb.webp',
+  'assets/img/devices-3d/spir-ace.webp',
+  'assets/img/devices-3d/tele-sttc-thumb.webp',
+  'assets/img/devices-3d/tele-sttc.webp',
   'assets/img/hero-field.webp',
   'assets/img/cards/hero-field-480.webp',
   'assets/img/cards/hero-field-720.webp',

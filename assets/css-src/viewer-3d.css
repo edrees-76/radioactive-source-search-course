@@ -63,7 +63,7 @@
 .device-3d-status {
   margin: 0;
   padding: .55rem .8rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--info-bg);
   color: var(--navy);
   font-size: .94rem;
@@ -117,7 +117,7 @@
   height: clamp(280px, 54vw, 410px);
   background: #f4f1e8; background: light-dark(#f4f1e8, #37301a);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
@@ -201,7 +201,7 @@
   max-width: 420px;
   margin-inline: auto;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   padding: .5rem;
 }
@@ -231,7 +231,7 @@
 .device-3d-note {
   margin: 0;
   padding: .6rem .8rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--ivory);
   font-size: .88rem;
   line-height: 1.65;
@@ -358,7 +358,7 @@
   grid-template-columns: minmax(0, 1fr) max(31%, 215px);
   direction: ltr;
   border: 1px solid #b6ceca; border: 1px solid light-dark(#b6ceca, #37524e);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: #f6faf9; background: light-dark(#f6faf9, #14222a);
   overflow: hidden;
 }
@@ -406,7 +406,7 @@
   color:var(--petrol);
   background: var(--surface);
   border: 1px solid #b6ceca; border: 1px solid light-dark(#b6ceca, #37524e);
-  border-radius:8px;
+  border-radius:var(--radius-md);
   gap:8px;
 }
 .insp-point {
