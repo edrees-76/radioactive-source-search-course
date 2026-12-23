@@ -62,3 +62,18 @@ test('من يفضّل تقليل الحركة ينتقل بلا حركة', async
   await page.waitForURL(/lessons\/02/);
   expect(await transition(page)).toEqual({ state: 'none' });
 });
+
+test('بلا كرت شاشة يُغادَر المعمل بلا حركة انتقال، ومعه يبقى كبقية الصفحات', async ({ browser }) => {
+  for (const gpu of [false, true]) {
+    const page = await browser.newPage({ serviceWorkers: 'block' });
+    await page.route('**/gpu-check.js', (route) => route.fulfill({ contentType: 'text/javascript', body: `postMessage(${gpu});` }));
+    await page.addInitScript(holdTransition);
+    const answered = page.waitForEvent('worker').then((worker) => new Promise((done) => worker.once('close', done)));
+    await page.goto('/tools.html');
+    await answered;
+    await page.locator('.site-nav a[href$="search"]').first().click();
+    await page.waitForURL(/search/);
+    await expect.poll(async () => (await transition(page)).state).toBe(gpu ? 'held' : 'none');
+    await page.close();
+  }
+});

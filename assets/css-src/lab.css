@@ -33,6 +33,7 @@
 }
 .lab-grid:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 2px #fff; }
 .lab-map, .lab-grid canvas, .lab-places { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lab-map { will-change: opacity, translate; }   /* طبقة وحدها، وإلا أُعيد رسم مئات مساراتها مع كل قراءة وحركة فتتأخر الصفحة التالية. القيمتان معًا: opacity وحدها تعيد رسمها مع أول حركة، وtransform يغيّر عرضها على الهاتف */
 .lab-places span {
   position: absolute; transform: translate(-50%, -50%); padding: .08rem .5rem; border-radius: 99px;
   background: rgba(5, 38, 49, .8); color: #eafaf8; font-size: .76rem; font-weight: 700; line-height: 1.6; white-space: nowrap;
