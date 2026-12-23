@@ -160,6 +160,7 @@
 .lab-gain { color: var(--navy); font-weight: 700; }
 .lab-note-inline { color: var(--ink-soft); font-size: 1rem; }
 .lab-note { color: var(--ink-soft); font-size: .98rem; }
+.lab-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .lab-meter-fill { transition: none; }
