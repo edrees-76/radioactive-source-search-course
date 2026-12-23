@@ -85,7 +85,8 @@ test('ورقة المراجعة لكل درس تُطبع في صفحة A4 واح
     await page.evaluate(() => { window.print = () => {}; });
     await page.locator('.print-actions button').first().evaluate((b) => b.click());
     await page.evaluate(() => Promise.all([...document.querySelectorAll('#print-sheet img')].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
-    const pdf = await page.pdf({ format: 'A4', printBackground: true });
+    const margin = '10mm'; // هوامش المتصفح المعتادة
+    const pdf = await page.pdf({ format: 'A4', printBackground: true, margin: { top: margin, bottom: margin, left: margin, right: margin } });
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     expect(pages, `الدرس ${n}`).toBe(1);
   }

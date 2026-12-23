@@ -114,7 +114,7 @@ async function renderImages(pages) {
   for (const p of pages) {
     const info = pageInfo(p);
     if (!info.lesson) continue;
-    const h1 = (info.html.match(/<h1>([^<]*)<\/h1>/) || [])[1] || info.title;
+    const h1 = (info.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() || info.title;
     jobs.push({ file: info.image, title: unesc(h1), desc: info.desc, badge: `الدرس ${Number(info.lesson)} من 5`, photo: LESSONS[info.lesson].photo });
   }
   const tmp = path.join(OUT, '_card.html');

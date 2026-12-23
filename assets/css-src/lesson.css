@@ -1,0 +1,145 @@
+/* صفحات الدروس الخمسة وحدها (lessons/*.html). ما تشترك فيه مع بقية الصفحات في lesson-widgets.css وlayout.css.
+   الخيط الواصل هو «الرحلة» كما في الرئيسية: محطات الدروس في الغلاف، ومحطات الأقسام في الفهرس، والمحطة التالية في النهاية.
+   الأصفر = أنت هنا، والمملوء = ما مررت به. */
+
+/* ---------- الغلاف ---------- */
+@media screen {
+  .lesson-cover {
+    display: grid; column-gap: clamp(1.5rem, 5vw, 4.5rem);
+    grid-template: "where photo" 1fr "title photo" auto "steps photo" 1fr / minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .lesson-where { grid-area: where; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+  .lesson-reader .lesson-where .breadcrumb { margin: 0; }
+  .lesson-cover h1 { grid-area: title; }
+  .lesson-steps { grid-area: steps; align-self: start; margin-top: clamp(1.1rem, 2.4vw, 1.9rem); }
+  .lesson-photo { grid-area: photo; position: relative; align-self: center; aspect-ratio: 1.55; }
+  .lesson-photo::before {
+    content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; pointer-events: none; width: 220%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: repeating-radial-gradient(circle, transparent 0 41px, #7cc4c759 41px 42.3px);
+    -webkit-mask-image: radial-gradient(circle, #000 24%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 24%, transparent 68%);
+  }
+  .lesson-banner-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; border-radius: var(--radius-lg); box-shadow: 0 30px 60px -28px #000c; }
+  [data-lesson="03"] .lesson-banner-photo { object-position: 42% 53%; }
+  [data-lesson="04"] .lesson-banner-photo { object-position: 42% 78%; }
+  [data-lesson="05"] .lesson-banner-photo { object-position: 42% 40%; }
+
+  /* محطات الدروس: العنوان يظهر تحت المحطة عند المرور عليها أو الوصول إليها بلوحة المفاتيح */
+  .lesson-steps ol { list-style: none; display: flex; max-width: 27rem; margin: 0; padding: 0; }
+  .lesson-steps li { position: relative; flex: 1; margin: 0; }
+  .lesson-steps li:last-child { flex: none; }
+  .lesson-steps li:not(:last-child)::after { content: ""; position: absolute; top: 20.5px; inset-inline: 42px 0; height: 3px; background: #ffffff33; }
+  .lesson-steps li.is-done::after { background: #7cc4c7; }
+  .lesson-steps a { position: relative; z-index: 1; display: block; width: 44px; border-radius: 50%; color: #fff; text-decoration: none; }
+  .lesson-steps b { display: grid; place-content: center; width: 44px; height: 44px; border-radius: 50%; background: #0a3643; box-shadow: inset 0 0 0 2px #7cc4c78c; font-size: 1.08rem; font-weight: 800; line-height: 1; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .lesson-steps a:hover b { transform: scale(1.1); }
+  .lesson-steps .is-done b { background: #7cc4c7; box-shadow: none; font-size: 0; }
+  .lesson-steps .is-done b::after { content: ""; width: 9px; height: 17px; margin-top: -5px; border: solid #06222d; border-width: 0 3.5px 3.5px 0; transform: rotate(45deg); }
+  .lesson-steps a[aria-current] b { background: #f4c21b; box-shadow: 0 0 0 4px #0c4552, 0 0 0 6.5px #f4c21b99; color: var(--on-yellow); }
+  .lesson-steps a > span:not(.sr-only) {
+    position: absolute; top: calc(100% + 9px); right: 50%; transform: translateX(50%); padding: .1rem .75rem; border-radius: 99px;
+    background: #fff; color: #0a2e3b; font-size: .85rem; font-weight: 700; line-height: 1.9; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  .lesson-steps li:first-child a > span:not(.sr-only) { right: 0; transform: none; }
+  .lesson-steps a:is(:hover, :focus-visible) > span:not(.sr-only) { opacity: 1; }
+  .lesson-steps a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: none; }
+
+  /* ---------- الفهرس: محطات على خط ---------- */
+  .lesson-reader .toc li { position: relative; }
+  .lesson-reader .toc a::before {
+    content: counter(part); flex: none; display: grid; place-content: center; width: 26px; height: 26px; margin-top: -.12rem; border-radius: 50%;
+    background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink-soft); font-size: .8rem; font-weight: 800; line-height: 1;
+  }
+  .lesson-reader .toc li:not(:last-child)::after { content: ""; position: absolute; top: 35px; bottom: -7px; inset-inline-start: calc(.6rem + 12px); width: 2px; background: var(--line); }
+  .lesson-reader .toc li:has(~ li > .is-active) > a::before { background: var(--petrol-fill); box-shadow: none; color: #fff; }
+  .lesson-reader .toc li:has(~ li > .is-active)::after { background: var(--petrol-fill); }
+  .lesson-reader .toc a.is-active::before { background: #f4c21b; box-shadow: 0 0 0 3px #f4c21b59; color: var(--on-yellow); }
+
+  /* ---------- هدف الدرس ---------- */
+  .lesson-reader .box-goal { position: relative; margin: 0 0 clamp(1.8rem, 3.5vw, 2.8rem); padding: 1.3rem 6.6rem 1.4rem 1.5rem; border-radius: var(--radius-lg); line-height: 1.85; }
+  .lesson-reader .toc-mobile { margin-bottom: 2.1rem; }
+  .lesson-reader .box-goal p { font-size: 1.12rem; text-wrap: pretty; }
+  .lesson-reader .box-goal .box-label { margin: 0 0 .1rem; font-size: 1.15rem; }
+  .lesson-reader .box-goal svg { position: absolute; right: 1.4rem; top: 1.4rem; width: 3.9rem; height: 3.9rem; padding: .85rem; }
+
+  /* ---------- نهاية الدرس ---------- */
+  .lesson-reader .summary-box { position: relative; isolation: isolate; overflow: hidden; overflow: clip; margin-top: clamp(2.6rem, 5vw, 4rem); padding: clamp(1.3rem, 3.4vw, 2.3rem); border-radius: var(--radius-lg); background: var(--panel); color: #e4f1f2; }
+  .summary-box::before {
+    content: ""; position: absolute; left: -9rem; bottom: -12rem; z-index: -1; width: 34rem; aspect-ratio: 1; pointer-events: none;
+    background: repeating-radial-gradient(circle, transparent 0 37px, #9fdcde40 37px 38.2px);
+    -webkit-mask-image: radial-gradient(circle, #000 16%, transparent 66%);
+    mask-image: radial-gradient(circle, #000 16%, transparent 66%);
+  }
+  .summary-box :is(h2, strong) { color: #fff; }
+  .summary-box ul { list-style: none; margin: 0; padding: 0; }
+  .summary-box li { position: relative; margin: 0 0 .75rem; padding-inline-start: 2.1rem; line-height: 1.85; }
+  .summary-box li:last-child { margin: 0; }
+  .summary-box li::before { content: ""; position: absolute; inset-inline-start: .3rem; top: .38em; width: .5rem; height: .95rem; border: solid #f4c21b; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .summary-box .print-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0 0; }
+  .summary-box .print-actions .btn { min-height: 50px; background: #ffffff1f; border-color: #ffffff59; color: #fff; font-size: 1rem; }
+  .summary-box .print-actions .btn:hover { background: #fff; border-color: #fff; color: #0a2e3b; }
+
+  .lesson-complete-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.25rem;
+    position: relative; margin-top: 2.2rem; padding: 1.3rem 5.9rem 1.3rem 1.4rem; border-radius: var(--radius-lg); background: var(--info-bg);
+  }
+  /* محطة هذا الدرس: فارغة، ثم تمتلئ بعلامة صح عند الإكمال */
+  .lesson-complete-box::before { content: ""; position: absolute; right: 1.4rem; top: 1.4rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 3px var(--petrol); transition: background-color .3s; }
+  .lesson-complete-box::after { content: ""; position: absolute; right: calc(1.4rem + 1.2rem); top: calc(1.4rem + .62rem); width: .8rem; height: 1.5rem; border: solid var(--line); border-width: 0 4px 4px 0; transform: rotate(45deg); }
+  .lesson-complete-box.is-completed::before { background: var(--petrol-fill); box-shadow: 0 0 0 6px #5fa9ad40; }
+  .lesson-complete-box.is-completed::after { border-color: #fff; }
+  .lesson-complete-info { flex: 1 1 15rem; min-width: 0; }
+  .lesson-complete-badge { display: block; font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+  .lesson-complete-badge .status-icon { display: none; }
+  .lesson-complete-badge.is-done { color: #135e34; color: light-dark(#135e34, #a2ebc3); }
+  .lesson-complete-msg { margin: 0; font-size: 1rem; line-height: 1.75; }
+  .lesson-complete-error { flex-basis: 100%; margin: 0; padding: .6rem 1rem; border-radius: var(--radius-md); background: var(--red-bg); color: var(--red); font-size: .95rem; font-weight: 700; }
+
+  .lesson-reader .pager { grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 1rem; margin-top: 1rem; padding: 0; border: 0; }
+  .lesson-reader .pager a { justify-content: center; gap: .15rem; padding: 1.2rem 1.4rem; border: 0; border-radius: var(--radius-lg); box-shadow: 0 0 0 1px var(--line), var(--shadow); transition: transform .35s cubic-bezier(.23, 1, .32, 1), box-shadow .25s; }
+  .lesson-reader .pager a:hover { box-shadow: 0 0 0 1.5px var(--petrol), 0 24px 44px -26px #0a2e3b99; transform: translateY(-3px); }
+  .lesson-reader .pager small { font-size: .92rem; }
+  .lesson-reader .pager strong { font-size: 1.1rem; font-weight: 800; }
+  .lesson-reader .pager .next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); align-items: center; gap: 1.2rem; padding: 12px; background: var(--panel); text-align: start; }
+  .lesson-reader .pager .next > span { display: block; padding: .8rem 1.1rem; }
+  .lesson-reader .pager .next:not(:has(img)) { display: flex; align-items: flex-start; padding: 1.2rem 1.6rem; }
+  .lesson-reader .pager .next small { display: block; color: #ffd548; font-weight: 700; }
+  .lesson-reader .pager .next strong { color: #fff; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.5; text-wrap: balance; }
+  .lesson-reader .pager .next img { grid-column: 2; grid-row: 1; width: 100%; height: 100%; min-height: 8.5rem; max-height: 11rem; object-fit: cover; border-radius: 18px; }
+}
+
+/* ---------- الهاتف ---------- */
+@media screen and (max-width: 760px) {
+  .lesson-cover { grid-template: "where where" auto "title photo" auto "steps steps" auto / minmax(0, 1fr) 33vw; column-gap: 1rem; row-gap: .5rem; }
+  .lesson-cover h1 { align-self: center; margin: 0; }
+  .lesson-photo { aspect-ratio: 1; }
+  .lesson-photo::before { background: repeating-radial-gradient(circle, transparent 0 25px, #7cc4c759 25px 26.2px); }
+  .lesson-banner-photo { border-radius: 22px; }
+  .lesson-steps { margin-top: .5rem; }
+  .lesson-steps ol { max-width: none; }
+  .lesson-reader .box-goal { padding: 1rem 1.1rem 1.1rem; border-radius: 22px; }
+  .lesson-reader .box-goal p { font-size: 1.05rem; }
+  .lesson-reader .box-goal svg { position: static; width: 38px; height: 38px; padding: 8px; }
+  .lesson-reader .summary-box, .lesson-complete-box, .lesson-reader .pager a { border-radius: 24px; }
+  .summary-box .print-actions .btn { flex: 1 1 100%; }
+  .lesson-complete-actions, .lesson-complete-actions .btn { flex: 1 1 100%; }
+  .lesson-reader .pager { grid-template-columns: minmax(0, 1fr); }
+  .lesson-reader .pager :is(.prev, .next) { grid-column: 1; }
+  .lesson-reader .pager .prev { padding-block: .9rem; }
+  .lesson-reader .pager .next { grid-template-columns: minmax(0, 1fr) 38%; gap: .4rem; }
+  .lesson-reader .pager .next > span { padding: .6rem .7rem; }
+}
+
+/* ---------- حركة هادئة مع التمرير: إزاحة فقط، فلا يختفي نص أبدًا ----------
+   ليست على حاويات المجسّمات ثلاثية الأبعاد: التحويل يكسر وضع ملء الشاشة فيها. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .summary-box, .lesson-complete-box, .pager .next { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes rise { from { transform: translateY(44px); } }
+
+@media print {
+  .summary-box { padding: .8rem 1rem; border: 1px solid #999; border-radius: var(--radius-md); }
+  .summary-box h2 { margin-top: 0; }
+}

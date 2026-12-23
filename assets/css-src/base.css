@@ -82,7 +82,14 @@
   --on-fill: #FAF7F0;
   --on-yellow: #0A2E3B;
   --surface-2: #F6F3EC;
-  --radius: 12px;
+  /* الزوايا: لوح كبير، ثم بطاقة، ثم زر أو عنصر داخل بطاقة، ثم شارة صغيرة */
+  --radius-lg: 28px;
+  --radius: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  /* اللوح الداكن: تدرّج غلاف الرئيسية نفسه */
+  --panel: radial-gradient(ellipse 95% 140% at 8% 0%, #125f69 0%, #0c4552 46%, #06262f 100%);
+  --panel-bar: linear-gradient(90deg, #125f69, #0c4552 42%, #06262f);
   --shadow: 0 1px 2px rgba(10, 46, 59, .06), 0 4px 14px rgba(10, 46, 59, .06);
   --content: 46rem;
   --font: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
@@ -127,9 +134,7 @@ strong { font-weight: 700; color: var(--navy); }
 
 .site-header :focus-visible,
 .site-footer :focus-visible,
-.hero :focus-visible,
 .summary-box :focus-visible,
-.splash-v2 :focus-visible,
 .gl-pop :focus-visible,
 .iz-overlay :focus-visible {
   outline: 3px solid var(--yellow);
@@ -146,7 +151,7 @@ strong { font-weight: 700; color: var(--navy); }
 .skip-link {
   position: absolute; inset-inline-start: 1rem; top: -4rem; z-index: 100;
   background: var(--yellow); color: var(--on-yellow); font-weight: 700;
-  padding: .5rem 1rem; border-radius: 8px; text-decoration: none;
+  padding: .5rem 1rem; border-radius: var(--radius-md); text-decoration: none;
 }
 .skip-link:focus { top: .75rem; }
 
@@ -157,7 +162,7 @@ strong { font-weight: 700; color: var(--navy); }
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 48px; padding: .6rem 1.5rem;
   font: inherit; font-weight: 700; font-size: 1.05rem;
-  border-radius: 10px; border: 2px solid transparent;
+  border-radius: var(--radius-md); border: 2px solid transparent;
   text-decoration: none; cursor: pointer;
   transition: background-color .15s, color .15s, border-color .15s;
 }

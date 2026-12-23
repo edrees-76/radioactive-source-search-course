@@ -22,9 +22,11 @@ const CORE = ['base', 'layout', 'components', 'pages', 'lesson-widgets', 'quiz-g
 export const BUNDLES = {
   'core.css': CORE,
   'extra.css': ['viewer-3d'],
+  'extra-entrance.css': ['entrance'],
+  'extra-home.css': ['home'],
   'extra-train.css': ['viewer-3d', 'train'],
   'extra-zoom.css': ['image-zoom', 'viewer-3d'],
-  'extra-lesson.css': ['image-zoom', 'viewer-3d', 'train'],
+  'extra-lesson.css': ['image-zoom', 'viewer-3d', 'train', 'lesson'],
   'extra-pocket.css': ['viewer-3d', 'pocket'],
   'extra-lab.css': ['viewer-3d', 'lab'],
   'mind-map-all.css': ['base', 'layout', 'components', 'pages', 'quiz-glossary', 'effects', 'media', 'mind-map', 'dark'],

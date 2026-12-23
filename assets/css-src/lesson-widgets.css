@@ -1,12 +1,16 @@
+/* ---------- لوح النشاط: الإطار المشترك لكل نشاط داخل الدروس ---------- */
+.reader-widget, .wyk-widget, .sr-widget, .orphan-widget, .tm-widget, .risk-card, .range-chart-card, .qty-visual {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 2.8vw, 1.6rem);
+}
+
 /* ==========================================================
    اقرأ شاشة الكاشف (الدرس الثاني)
    ========================================================== */
 .reader-widget {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
   margin-block: 1.5rem 2rem;
   scroll-margin-top: 88px;
 }
@@ -73,7 +77,7 @@
   color: var(--navy);
   background: var(--cream);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color .15s, color .15s, border-color .15s;
 }
@@ -100,7 +104,7 @@
   font-size: .75rem;
   font-weight: 700;
   padding: .1rem .4rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(15, 94, 102, .12);
   color: var(--petrol);
 }
@@ -131,7 +135,7 @@
 }
 .device-visual-img {
   background: var(--surface);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .5rem;
   margin-bottom: .75rem;
   display: flex;
@@ -165,7 +169,7 @@
   font-size: .88rem;
   color: var(--navy);
   background: var(--ivory);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .45rem .65rem;
   margin: .4rem 0 0;
 }
@@ -207,13 +211,13 @@
   color: var(--on-yellow);
   font-weight: 800;
   padding: .1rem .5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: .78rem;
 }
 .sim-readout {
   background: #072029;
   border: 1px solid rgba(95, 169, 173, .35);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .9rem 1rem;
   margin-bottom: .75rem;
 }
@@ -248,7 +252,7 @@
   font: inherit;
   font-size: .86rem;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1.5px solid rgba(255, 255, 255, .35);
   background: transparent;
   color: #fff;
@@ -322,7 +326,7 @@
 .indicators-list li {
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .6rem .85rem;
   margin: 0;
   font-size: .95rem;
@@ -335,15 +339,14 @@
 
 .doc-note {
   background: var(--warn-bg);
-  border-inline-start: 4px solid var(--yellow);
-  border-radius: 8px;
-  padding: .75rem .95rem;
+  border-radius: var(--radius-md);
+  padding: .85rem 1.1rem;
   font-size: .94rem;
 }
 
 .source-box {
   background: var(--ivory);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .75rem .95rem;
   font-size: .88rem;
   color: var(--ink-soft);
@@ -370,7 +373,7 @@
   font: inherit;
   font-size: .98rem;
   font-weight: 800;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--petrol);
   background: var(--surface);
   color: var(--petrol);
@@ -403,7 +406,7 @@
   padding: .4rem .9rem;
   font: inherit;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--petrol);
   background: var(--surface);
   color: var(--petrol);
@@ -415,10 +418,10 @@
   color: #fff;
 }
 .highlight-reading {
-  background: var(--navy-fill);
+  background: var(--panel-bar);
   color: #fff;
   padding: .75rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   margin-block: .6rem;
   display: flex;
   flex-wrap: wrap;
@@ -436,11 +439,6 @@
    تمرين «ماذا تعرف فعلًا؟» (الدرس الثاني)
    ========================================================== */
 .wyk-widget {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
   margin-block: 1.25rem 2rem;
   scroll-margin-top: 88px;
 }
@@ -465,10 +463,9 @@
   border-radius: 999px;
 }
 .wyk-scenario {
-  background: var(--cream);
-  border-inline-start: 4px solid var(--petrol);
-  border-radius: 8px;
-  padding: .85rem 1rem;
+  background: var(--info-bg);
+  border-radius: var(--radius-md);
+  padding: .9rem 1.1rem;
   margin-bottom: 1rem;
   font-size: .98rem;
 }
@@ -480,7 +477,7 @@
   margin-bottom: .25rem;
 }
 .wyk-statement {
-  background: var(--navy-fill);
+  background: var(--panel-bar);
   color: #fff;
   border-radius: var(--radius);
   padding: 1rem 1.15rem;
@@ -509,7 +506,7 @@
   color: var(--navy);
   background: var(--cream);
   border: 2px solid var(--petrol);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   text-align: center;
   line-height: 1.45;
@@ -535,7 +532,7 @@
   box-shadow: inset 0 0 0 1px currentColor;
 }
 .wyk-feedback {
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .85rem 1rem;
   margin-bottom: .9rem;
   border: 1.5px solid var(--line);
@@ -567,7 +564,7 @@
   gap: .6rem;
 }
 .wyk-summary-score {
-  background: var(--navy-fill);
+  background: var(--panel-bar);
   color: #fff;
   border-radius: var(--radius);
   padding: 1rem 1.15rem;
@@ -593,7 +590,7 @@
 .wyk-summary-list li {
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .7rem .9rem;
   margin: 0;
   font-size: .95rem;
@@ -627,7 +624,7 @@
 .insp-chart-wrap {
   background: #04161d;
   border: 1px solid rgba(95, 169, 173, .3);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .65rem .75rem;
   margin-bottom: .6rem;
 }
@@ -645,7 +642,7 @@
 .insp-cps-box {
   background: var(--navy-fill);
   border: 1px solid var(--petrol-light);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .55rem .85rem;
   text-align: center;
 }
@@ -684,7 +681,7 @@
 }
 .insp-table-wrap {
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(95, 169, 173, .35);
   margin-bottom: .6rem;
 }
@@ -712,11 +709,6 @@
    رسم «كيف يصبح المصدر يتيمًا؟» (الدرس الأول)
    ========================================================== */
 .orphan-widget {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
   margin-block: 1.25rem 2rem;
   scroll-margin-top: 88px;
 }
@@ -737,7 +729,7 @@
 .orphan-node {
   background: var(--navy-fill);
   color: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .65rem 1rem;
   font-weight: 700;
   font-size: .96rem;
@@ -796,7 +788,7 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 800;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -835,7 +827,7 @@
 }
 .orphan-outcome {
   background: var(--surface);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .75rem .9rem;
   border: 1px solid var(--line);
   font-size: .95rem;
@@ -852,15 +844,14 @@
 .orphan-badge.warn { background: var(--red-bg); color: var(--red); }
 .orphan-note {
   background: var(--warn-bg);
-  border-inline-start: 4px solid var(--yellow);
-  border-radius: 8px;
-  padding: .7rem .95rem;
+  border-radius: var(--radius-md);
+  padding: .85rem 1.1rem;
   font-size: .94rem;
   margin-bottom: .9rem;
 }
 .orphan-refs {
   background: var(--ivory);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .75rem .95rem;
   font-size: .88rem;
   color: var(--ink-soft);
@@ -885,10 +876,7 @@
 @media (min-width: 600px) {
   .orphan-quiz-opts { grid-template-columns: 1fr 1fr; }
 }
-.orphan-quiz-opts .quiz-option {
-  min-height: 48px;
-  text-align: center;
-}
+.orphan-quiz-opts .quiz-option { min-height: 48px; }
 .orphan-actions {
   display: flex;
   flex-wrap: wrap;
@@ -922,7 +910,7 @@
   background: var(--surface);
   color: var(--ink);
   border: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -951,7 +939,7 @@
   flex: none;
   width: 1.4rem;
   height: 1.4rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 2px solid var(--line);
   background: var(--surface);
   display: grid;
@@ -972,9 +960,8 @@
 
 .report-draft {
   background: var(--cream);
-  border: 1.5px solid var(--line);
-  border-inline-start: 5px solid var(--navy);
-  border-radius: 12px;
+  border: 1.5px dashed var(--petrol-light);
+  border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
   margin-bottom: 1rem;
 }
@@ -993,9 +980,8 @@
 .report-draft-missing {
   margin: .65rem 0 0;
   padding: .55rem .8rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--warn-bg);
-  border-inline-start: 4px solid #b78103;
   font-size: .94rem;
   font-weight: 700;
   color: #5c3d00; color: light-dark(#5c3d00, #ebd3a2);
@@ -1004,7 +990,7 @@
 .report-feedback {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin-bottom: 1rem;
 }
@@ -1022,9 +1008,9 @@
   gap: .55rem;
 }
 .report-eval-item {
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .65rem .85rem;
-  border-inline-start: 4px solid var(--line);
+  border: 1.5px solid var(--line);
   background: var(--cream);
 }
 .report-eval-item.is-ok { background: var(--info-bg); border-color: var(--petrol); }
@@ -1059,7 +1045,7 @@
 
 .report-rule-note {
   background: var(--info-bg);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .75rem .95rem;
   font-size: .95rem;
   color: var(--ink);
@@ -1069,7 +1055,7 @@
 .sim-review-box {
   background: var(--cream);
   border: 1.5px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin: 1.15rem 0;
 }
@@ -1105,14 +1091,13 @@
 }
 .sim-review-item {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--line);
-  border-radius: 10px;
-  padding: .6rem .85rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: .7rem .95rem;
 }
-.sim-review-item.is-ok { border-inline-start-color: var(--petrol); }
-.sim-review-item.is-warn { border-inline-start-color: #b78103; }
-.sim-review-item.is-bad { border-inline-start-color: var(--red); }
+.sim-review-item.is-ok { border-color: var(--petrol-light); }
+.sim-review-item.is-warn { border-color: #b78103; }
+.sim-review-item.is-bad { border-color: var(--red); }
 .sim-review-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1151,14 +1136,14 @@
   margin: 0;
   background: var(--surface);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: .85rem;
   display: flex;
   flex-direction: column;
   gap: .65rem;
 }
-.exposure-card--irradiation { border-top: 4px solid var(--petrol); }
-.exposure-card--contamination { border-top: 4px solid var(--red); }
+.exposure-card--irradiation { border-color: var(--petrol); }
+.exposure-card--contamination { border-color: var(--red); }
 .exposure-svg {
   width: 100%;
   height: auto;
@@ -1176,11 +1161,9 @@
   font-size: 1rem;
 }
 .exposure-takeaway {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--navy);
-  border-radius: 10px;
-  padding: .75rem 1rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: .9rem 1.1rem;
   margin-block: .75rem 1rem;
   font-size: .98rem;
 }
@@ -1189,11 +1172,6 @@
    نطاقات القياس للأجهزة ومصفوفات الدرس الثاني
    ========================================================== */
 .range-chart-card {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.15rem;
   margin-block: 1.25rem;
 }
 .range-chart-svg-wrap {
@@ -1212,7 +1190,7 @@
 .range-mobile-item {
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .7rem .85rem;
 }
 .range-mobile-head {
@@ -1260,7 +1238,7 @@
 .audit-details {
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .75rem 1rem;
   margin-block: 1rem;
 }
@@ -1272,6 +1250,17 @@
   display: flex;
   align-items: center;
 }
+.audit-details summary::after {
+  content: "";
+  flex: none;
+  width: .55rem;
+  height: .55rem;
+  margin-inline: auto .3rem;
+  border: solid var(--petrol);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.audit-details[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .audit-details ul {
   margin-top: .5rem;
   margin-bottom: .25rem;
@@ -1279,11 +1268,6 @@
 
 /* نشاط مطابقة الأجهزة والمهام */
 .tm-widget {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.15rem;
   margin-block: 1.25rem;
 }
 .tm-scenarios {
@@ -1295,7 +1279,7 @@
 .tm-scenario-btn {
   min-height: 44px;
   padding: .5rem .85rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--line);
   background: var(--cream);
   color: var(--navy);
@@ -1313,7 +1297,7 @@
 .tm-prompt-box {
   background: var(--info-bg);
   border: 1px solid #b8d4df; border: 1px solid light-dark(#b8d4df, #304e5a);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .85rem 1rem;
   margin-bottom: 1rem;
 }
@@ -1327,7 +1311,7 @@
 .tm-device-btn {
   min-height: 48px;
   padding: .55rem .8rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--line);
   background: var(--surface);
   color: var(--navy);
@@ -1375,7 +1359,7 @@
   margin-bottom: .9rem;
 }
 .tm-feedback {
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .85rem 1rem;
   border: 1.5px solid var(--line);
   background: var(--cream);
@@ -1400,7 +1384,7 @@
   background: var(--warn-bg);
   color: #7a5200; color: light-dark(#7a5200, #ebd3a2);
   border: 1px solid #d97706;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: .1rem .4rem;
 }
 
@@ -1416,7 +1400,7 @@
   padding: .5rem .75rem;
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .legend-item {
   display: inline-flex;
@@ -1495,20 +1479,21 @@
   margin-top: .5rem;
 }
 .range-cat {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   padding: .05rem .5rem;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid #c9d6db; border: 1px solid light-dark(#c9d6db, #374b53);
-  border-inline-start-width: 5px;
   color: var(--navy);
   font-size: .72rem;
   font-weight: 800;
   line-height: 1.5;
 }
-.range-cat--primary { border-inline-start-color: #b91c1c; }
-.range-cat--secondary { border-inline-start-color: #a16207; }
-.range-cat--support { border-inline-start-color: #0f5e66; }
+.range-cat::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: #0f5e66; }
+.range-cat--primary::before { background: #b91c1c; }
+.range-cat--secondary::before { background: #a16207; }
 .range-warn {
   display: inline-flex;
   align-items: center;
@@ -1547,7 +1532,7 @@
   position: relative;
   height: 22px;
   background: #f1f5f7; background: light-dark(#f1f5f7, #1c2a30);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid #dbe4e8; border: 1px solid light-dark(#dbe4e8, #364b54);
   overflow: hidden;
   direction: ltr;
@@ -1615,18 +1600,11 @@
   line-height: 1.4;
   text-align: start;
 }
-/* العنوان الإنجليزي في رأس الجدول الداكن: كان رماديًا على كحلي (تباين 1.85) */
-.req-matrix-table thead .req-en { color: #cfe3e4; }
 
 /* ==========================================================
    بطاقة النقاش: كيف نقرأ تقديرات المخاطر؟ (الدرس الأول)
    ========================================================== */
 .risk-card {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.15rem;
   margin-block: 1.25rem;
 }
 .risk-questions {
@@ -1636,7 +1614,7 @@
 }
 .risk-q-item {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--cream);
   overflow: hidden;
 }
@@ -1660,8 +1638,8 @@
   background: var(--info-bg);
 }
 .risk-q-btn[aria-expanded="true"] {
-  background: var(--navy-fill);
-  color: #fff;
+  background: var(--info-bg);
+  color: var(--petrol);
 }
 .risk-q-panel {
   padding: .75rem .95rem;
@@ -1702,6 +1680,7 @@
 
 /* بطاقات مختصرة بعمودين لمصفوفة المتطلبات على الهاتف */
 @media (max-width: 719px) {
+  .table-wrap:has(> .req-matrix-table) { overflow: visible; border: 0; border-radius: 0; background: none; }
   .req-matrix-table.stack-mobile,
   .req-matrix-table.stack-mobile tbody {
     display: block;
@@ -1726,17 +1705,17 @@
     margin-bottom: .75rem;
     background: var(--surface);
     border: 1.5px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     box-sizing: border-box;
     width: 100%;
   }
-  .req-matrix-table.stack-mobile td {
+  .table-wrap .req-matrix-table.stack-mobile td {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: .35rem;
     border: 1px solid #e2e8f0; border: 1px solid light-dark(#e2e8f0, #30425a);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: .42rem .55rem;
     background: #f8fafb; background: light-dark(#f8fafb, #14222a);
     width: auto;
@@ -1754,15 +1733,15 @@
   .req-matrix-table.stack-mobile td:nth-child(1) {
     grid-column: 1 / -1;
     justify-content: flex-start;
-    background: var(--navy-fill);
-    color: #fff;
-    border-color: var(--navy);
+    background: var(--info-bg);
+    color: var(--petrol);
+    border-color: transparent;
     font-weight: 800;
     padding: .3rem .65rem;
   }
   .req-matrix-table.stack-mobile td:nth-child(1)::before {
     content: "المتطلب #";
-    color: var(--yellow);
+    color: inherit;
   }
   .req-matrix-table.stack-mobile td:nth-child(2) {
     grid-column: 1 / -1;
@@ -1782,11 +1761,6 @@
    ---------------------------------------------------------- */
 .qty-visual {
   margin: 1.5rem 0 2rem;
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 .qty-flow-banner {
   display: flex;
@@ -1797,8 +1771,7 @@
   padding: .75rem 1rem;
   margin-bottom: 1.15rem;
   background: var(--info-bg);
-  border-inline-start: 4px solid var(--petrol);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .qty-flow-title {
   margin: 0;
@@ -1820,7 +1793,7 @@
   padding: .85rem;
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 .qty-path-node {
   display: flex;
@@ -1831,7 +1804,7 @@
   padding: .55rem .45rem;
   background: var(--surface);
   border: 1.5px solid var(--qty-accent, var(--petrol));
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 .qty-path-node-step {
   font-size: .76rem;
@@ -1847,7 +1820,7 @@
 .qty-path-node-unit {
   display: inline-block;
   padding: .08rem .45rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--qty-accent, var(--navy-fill));
   color: #fff;
   font-size: .8rem;
@@ -1877,9 +1850,7 @@
   margin: 0 0 1.15rem;
   padding: .8rem 1rem;
   background: var(--warn-bg);
-  border: 1px solid #e6cf7a; border: 1px solid light-dark(#e6cf7a, #5a5130);
-  border-inline-start: 4px solid var(--yellow);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   font-size: .94rem;
   line-height: 1.65;
   color: var(--ink);
@@ -1896,8 +1867,7 @@
   flex-direction: column;
   background: var(--cream);
   border: 1.5px solid var(--line);
-  border-top: 4px solid var(--qty-accent);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem;
   transition: border-color .18s, box-shadow .18s;
 }
@@ -1939,7 +1909,7 @@
   justify-content: center;
   min-width: 2.75rem;
   padding: .2rem .65rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--qty-accent);
   color: #fff;
   font-weight: 800;
@@ -1956,7 +1926,7 @@
   margin: .25rem 0 .75rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .6rem .75rem;
 }
 .qty-illustration svg {
@@ -1982,7 +1952,7 @@
   display: inline-flex;
   align-items: center;
   padding: .1rem .5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--qty-tint);
   color: var(--navy);
   font-size: .84rem;
@@ -2021,7 +1991,7 @@
   color: var(--navy);
   background: var(--surface);
   border: 1.5px solid var(--qty-accent);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color .15s, color .15s;
 }
@@ -2048,7 +2018,7 @@
   padding: .85rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   font-size: .94rem;
   line-height: 1.7;
 }
@@ -2061,8 +2031,7 @@
 .qty-example-chip {
   padding: .55rem .75rem;
   background: var(--qty-tint);
-  border-radius: 8px;
-  border-inline-start: 3px solid var(--qty-accent);
+  border-radius: var(--radius-md);
   margin-bottom: .65rem;
 }
 .qty-more {
@@ -2089,7 +2058,7 @@
   margin: .35rem 0;
   padding: .25rem .6rem;
   background: var(--ivory);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--navy);
   font-weight: 700;
   direction: ltr;
@@ -2098,9 +2067,7 @@
   margin-top: 1rem;
   padding: .85rem 1rem;
   background: var(--info-bg);
-  border: 1px solid #c5dede; border: 1px solid light-dark(#c5dede, #325858);
-  border-inline-start: 4px solid var(--petrol);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   font-size: .95rem;
   line-height: 1.7;
 }
@@ -2127,179 +2094,105 @@
 }
 
 @media (max-width: 760px) {
-  .qty-visual {
-    padding: .9rem;
-  }
   .qty-grid {
     grid-template-columns: 1fr;
   }
 }
 
 
-/* الدرس الأول — واجهة القراءة */
+/* ==========================================================
+   قالب القراءة المشترك (main.lesson-reader): الدروس والتدريب والقاموس والمراجع والمساعدة والمعمل.
+   غلافه وألواحه من تصميم الرئيسية؛ وما يخص الدروس الخمسة وحدها في lesson.css.
+   ========================================================== */
 @media screen {
   .lesson-reader .reading-position {
-    position:fixed; top:64px; inset-inline:0; height:3px;
+    position:fixed; top:0; inset-inline:0; height:4px;
     background:var(--yellow); transform:scaleX(0); transform-origin:right;
     z-index:45; pointer-events:none;
   }
   .lesson-reader .lesson-head {
-    position:relative; isolation:isolate; background:var(--navy-fill);
-    padding:1.5rem 0 2rem; border:none;
-  }
-  .lesson-reader .lesson-banner-photo,.lesson-reader .lesson-head::after {
-    position:absolute; inset:0 auto 0 0; width:min(56%,41rem); height:100%;
-    z-index:-2; object-fit:cover; object-position:50% 59%;
+    position:relative; isolation:isolate; overflow:hidden; overflow:clip; border:0; border-radius:0 0 36px 36px;
+    padding:clamp(1.1rem,2.4vw,2rem) 0 clamp(1.5rem,3vw,2.5rem);
+    background:radial-gradient(ellipse 62% 100% at 20% 50%,#125f69 0%,#0c4552 42%,transparent 78%),#06222d;
   }
   .lesson-reader .lesson-head::after {
-    content:""; z-index:-1;
-    background:linear-gradient(90deg,#092e3c30 10%,#092e3c36 38%,#092e3cb0 62%,#092e3c 98%);
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.075;
+    background:linear-gradient(#bfe9ea 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#bfe9ea 1px,transparent 1px) 0 0/56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 110% at 24% 50%,#000 10%,transparent 80%);
+    mask-image:radial-gradient(ellipse 70% 110% at 24% 50%,#000 10%,transparent 80%);
   }
-  .lesson-reader .breadcrumb {color:#d8e8ed; margin-bottom:1.25rem}
+  .lesson-reader .breadcrumb {color:#d6e8ea; margin:0 0 .6rem}
   .lesson-reader .breadcrumb a {color:inherit; text-decoration:none}
   .lesson-reader .breadcrumb a:hover {text-decoration:underline}
   .lesson-reader .breadcrumb a:focus-visible {outline-color:var(--yellow)}
-  .lesson-reader .lesson-head .badge {
-    background:none; padding:0; border:0; color:#ffd13e;
-    display:flex; gap:.6rem; align-items:center; font-size:1rem; line-height:1.65;
-  }
-  .lesson-reader .lesson-head .badge::before {content:"";width:32px;height:3px;background:currentColor}
-  .lesson-reader .lesson-head h1 {color:white; font-size:clamp(1.8rem,3.5vw,2.9rem); margin:.35rem 0 0}
-  .lesson-reader .lesson-layout {gap:clamp(1.25rem,3vw,2.8rem)}
+  .lesson-reader .lesson-head .badge {display:block; padding:0; border-radius:0; background:none; color:#ffd548; font-size:1rem; line-height:1.65}
+  .lesson-reader .lesson-head h1 {color:#fff; font-size:clamp(1.9rem,3.7vw,3.2rem); line-height:1.35; margin:.2rem 0 0; text-wrap:balance}
+
+  .lesson-reader .lesson-layout {gap:clamp(1.25rem,3vw,2.8rem); padding-top:clamp(1.3rem,3vw,2.6rem)}
   .lesson-reader .lesson-body {max-width:50rem; margin-inline:auto; counter-reset:chapter}
   .lesson-reader .lesson-aside {
-    background: var(--surface); border: 1px solid #e6e4dd; border: 1px solid light-dark(#e6e4dd, #4f4b3a); box-shadow:0 4px 16px #082f3708;
-    padding:1rem .6rem .7rem; border-radius:14px; max-height:calc(100dvh - 110px);
+    background:var(--surface); box-shadow:0 0 0 1px var(--line),var(--shadow);
+    padding:1.1rem .7rem .8rem; border-radius:24px; max-height:calc(100dvh - 110px);
     overflow:auto; scrollbar-width:thin; scrollbar-color:#b6cecb transparent;
   }
-  .lesson-reader .toc-title {font-size:1.08rem; margin:0 .55rem .5rem; display:flex; gap:.6rem; align-items:center}
-  .lesson-reader .toc-title::before {content:""; width:4px; height:1.1em; background:var(--yellow); border-radius:3px}
+  .lesson-reader .toc-title {font-size:1.12rem; margin:0 .6rem .6rem}
   .lesson-reader .toc ol {border:0; counter-reset:part}
   .lesson-reader .toc li {counter-increment:part}
   .lesson-reader .toc a {
-    display:flex; align-items:center; gap:.65rem; border:0;
-    font-size:.91rem; line-height:1.55; margin:0; padding:.4rem .55rem;
-    min-height:42px; color: #304951; color: light-dark(#304951, #b9ced5); border-radius:8px;
+    display:flex; align-items:flex-start; gap:.7rem; border:0; min-height:42px; margin:0; padding:.5rem .6rem;
+    font-size:.93rem; line-height:1.6; color:var(--ink-soft); border-radius:var(--radius-md);
   }
-  .lesson-reader .toc a::before {
-    content:counter(part, decimal-leading-zero); font-size:.82rem;
-    font-weight:800; font-variant-numeric:tabular-nums; color:var(--petrol);
-    min-width:1.45rem; text-align:center;
-  }
-  .lesson-reader .toc a:hover {background: #edf5f4; background: light-dark(#edf5f4, #1c3330)}
-  .lesson-reader .toc a.is-active {background:var(--petrol-fill); color:white}
-  .lesson-reader .toc a.is-active::before {color:#ffdc61}
-  .lesson-reader .toc-mobile {border: 1px solid #c2d6d4; border: 1px solid light-dark(#c2d6d4, #375250); margin-bottom:1.3rem}
-  .lesson-reader .toc-mobile summary {padding:.5rem .9rem; color:var(--petrol)}
-  .lesson-reader .toc-mobile .toc {padding:0 .45rem .5rem}
+  .lesson-reader .toc a:hover {background:var(--info-bg); color:var(--petrol)}
+  .lesson-reader .toc a.is-active {background:var(--info-bg); color:var(--navy); font-weight:800}
+  .lesson-reader .toc-mobile {border:0; border-radius:var(--radius); box-shadow:0 0 0 1px var(--line),var(--shadow); margin-bottom:1.3rem}
+  .lesson-reader .toc-mobile summary {min-height:54px; padding:.5rem 1.1rem; color:var(--petrol); font-weight:800}
+  .lesson-reader .toc-mobile .toc {padding:0 .6rem .7rem}
   .lesson-reader .toc-mobile a {min-height:46px}
-  .lesson-reader .box-goal {
-    margin:0 0 1.6rem; padding:1rem 5.3rem 1.05rem 1.2rem; position:relative;
-    background: #e5f1ef; background: light-dark(#e5f1ef, #1e3733); color: #163d44; color: light-dark(#163d44, #aadbe4); border: 1px solid #ccdfdc; border: 1px solid light-dark(#ccdfdc, #355550); line-height:1.75;
-  }
-  .lesson-reader .box-goal p {text-wrap:balance}
-  .lesson-reader .box-goal .box-label {font-size:1.12rem; margin:0 0 .15rem}
-  .lesson-reader .box-goal svg {
-    position:absolute; right:1.1rem; top:1.2rem; width:3rem; height:3rem;
-    border-radius:50%; background: var(--surface); padding:.48rem;
-  }
+
   .lesson-reader .lesson-body > section[id] {counter-increment:chapter}
   .lesson-reader .lesson-body > section[id] > h2 {
-    display:flex; align-items:center; gap:.7rem; margin:0 0 .8rem;
-    font-size:clamp(1.32rem,2vw,1.72rem); line-height:1.5; text-wrap:balance;
+    display:flex; align-items:flex-start; gap:.85rem; margin:0 0 1rem;
+    font-size:clamp(1.45rem,1.1rem + 1.5vw,2.1rem); line-height:1.45; text-wrap:balance;
   }
+  /* محطة القسم: دائرة كمحطات الرحلة في الرئيسية */
   .lesson-reader .lesson-body > section[id] > h2::before {
-    content:counter(chapter, decimal-leading-zero); content:counter(chapter, decimal-leading-zero) / ""; border-radius:8px;
-    flex:none; min-width:2.4rem; height:2.25rem; display:grid; place-items:center;
-    font-size:1rem; font-weight:800; background: #ffcf38; background: #ffcf38; color: var(--on-yellow);
+    content:counter(chapter); content:counter(chapter) / ""; flex:none; width:1.72em; height:1.72em; margin-block:-.13em; border-radius:50%;
+    display:grid; place-content:center; background:#f4c21b; color:var(--on-yellow); font-size:.8em; font-weight:800; line-height:1;
   }
-  .lesson-reader .lesson-body > section[id] + section[id]:not(.summary-box) {
-    margin-top:2rem; padding-top:1.65rem; border-top: 1px solid #dbded6; border-top: 1px solid light-dark(#dbded6, #474c3d);
-  }
-  .lesson-reader .lesson-body > section > p {line-height:1.92; margin-bottom:.85rem}
+  .lesson-reader .lesson-body > :is(section[id], .box:not(.box-goal)) + section[id]:not(.summary-box) {margin-top:clamp(2.6rem,5vw,4rem)}
+  .lesson-reader .lesson-body > section > p {line-height:1.95; margin-bottom:.95rem}
   .lesson-reader .lesson-body > section > p a {text-decoration-thickness:1px; text-underline-offset:4px}
-  .lesson-reader .lesson-body .table-wrap {border-radius:10px; background: var(--surface)}
-  .lesson-reader .summary-box {padding:1.55rem; background:#0c3845}
-  .lesson-reader .summary-box li {margin-bottom:.7rem}
-  .lesson-reader .summary-box li:last-child {margin:0}
-  .lesson-reader .lesson-complete-box {border: 1px solid #bdd9d5; border: 1px solid light-dark(#bdd9d5, #325752); background: #e5f1ef; background: light-dark(#e5f1ef, #1e3733)}
-  .lesson-reader .pager .next {background:var(--petrol-fill); border-color:var(--petrol)}
-  .lesson-reader .pager .next:hover {background:var(--navy-fill)}
-  .lesson-reader .pager .next small,.lesson-reader .pager .next strong {color:white}
 }
 @media screen and (min-width:1024px) {
   .lesson-reader .lesson-layout {grid-template-columns:18rem minmax(0,1fr)}
 }
 @media screen and (max-width:760px) {
-  .lesson-reader .lesson-head {padding:1rem 0 1.3rem}
-  .lesson-reader .lesson-head h1 {font-size:clamp(1.35rem,5vw,2rem); width:60%; text-wrap:balance}
-  .lesson-reader .breadcrumb {margin-bottom:1.2rem; font-size:.82rem}
-  .lesson-reader .lesson-head .badge {font-size:.87rem}
-  .lesson-reader .lesson-banner-photo,.lesson-reader .lesson-head::after {width:58%; object-position:46% 55%}
-  .lesson-reader .lesson-head::after {background:linear-gradient(90deg,#092e3c10 15%,#092e3c38 40%,#092e3cf0 75%,#092e3c 96%)}
-  .lesson-reader .lesson-layout {padding-top:1.1rem}
-  .lesson-reader .box-goal {padding:.85rem 1rem; margin-bottom:.85rem; font-size:1.02rem}
-  .lesson-reader .box-goal .box-label {font-size:1rem; margin-bottom:.4rem}
-  .lesson-reader .box-goal svg {position:static; width:30px; height:30px; padding:0; background:none}
-  .lesson-reader .lesson-body > section[id] > h2 {align-items:baseline; gap:.5rem}
-  .lesson-reader .lesson-body > section[id] > h2::before {min-width:2rem; height:2rem; font-size:.91rem}
-  .lesson-reader .summary-box {padding:1rem}
+  .lesson-reader .lesson-head {border-radius:0 0 28px 28px}
+  .lesson-reader .lesson-head h1 {font-size:clamp(1.55rem,7vw,2.3rem)}
+  .lesson-reader .breadcrumb {font-size:.85rem}
+  .lesson-reader .lesson-head .badge {font-size:.9rem}
 }
 @media print {
-  .lesson-reader .reading-position,.lesson-reader .lesson-banner-photo {display:none}
+  .lesson-reader .reading-position,.lesson-reader .lesson-photo,.lesson-reader .lesson-steps {display:none}
 }
 
-@media screen {
-  .lesson-reader .summary-box .print-actions {
-    display:flex; flex-wrap:wrap; gap:.85rem; margin-top:1.2rem;
-    padding-top:1.1rem; border-top: 1px solid #ffffff42; border-top: 1px solid light-dark(#ffffff42, #45454542);
-  }
-  .lesson-reader .print-actions .btn {
-    background:var(--cream); border-color:var(--cream); color:var(--navy);
-    padding:.6rem 1rem; line-height:1.5; font-size:1rem;
-  }
-  .lesson-reader .print-actions .btn:hover {background: #ffcf38; background: #ffcf38; border-color: #ffcf38; border-color: light-dark(#ffcf38, #5a5030)}
-  .lesson-reader .print-actions .btn:focus-visible {outline: 3px solid #ffcf38; outline: 3px solid light-dark(#ffcf38, #5a5030); outline-offset:4px}
-}
-@media screen and (max-width:520px) {
-  .lesson-reader .print-actions .btn {width:100%}
-}
-
-.lesson-reader .orphan-photos {
-  margin-block:1.6rem .5rem; padding-block:1.15rem .6rem;
-  border-block: 1px solid #c6d8d6; border-block: 1px solid light-dark(#c6d8d6, #38524f); scroll-margin-top:6rem;
-}
-.lesson-reader .orphan-photos h3 {
-  color:var(--navy); font-size:1.18rem; line-height:1.65; margin:0;
-  padding-inline-start:.75rem; border-inline-start: 4px solid #f4bd29; border-inline-start: 4px solid light-dark(#f4bd29, #5a4e30);
-}
-.lesson-reader .orphan-photos p {margin:.6rem 0 1rem}
-.lesson-reader .orphan-strip {
-  display:grid; grid-template-columns:1.79fr 1.15fr .69fr; gap:.85rem;
-}
-.lesson-reader .orphan-strip figure {margin:0; min-width:0; position:relative}
-.lesson-reader .orphan-strip img {
-  width:100%; height:auto; display:block; border-radius:.8rem; background: #dae6e3; background: light-dark(#dae6e3, #263834);
-}
-.lesson-reader .orphan-strip figcaption {
-  font-size:.93rem; color:var(--navy); text-align:center; font-weight:700;
-  line-height:1.6; padding:.55rem 0; margin:0;
-}
+/* صور من الميدان (الدرس الأول) */
+.lesson-reader .orphan-photos { margin-block:2rem .5rem; scroll-margin-top:6rem; }
+.lesson-reader .orphan-photos h3 { font-size:1.25rem; margin:0; }
+.lesson-reader .orphan-photos p { margin:.5rem 0 1rem; }
+.lesson-reader .orphan-strip { display:grid; grid-template-columns:1.79fr 1.15fr .69fr; gap:.85rem; }
+.lesson-reader .orphan-strip figure { margin:0; min-width:0; position:relative; }
+.lesson-reader .orphan-strip img { width:100%; height:auto; display:block; border-radius:var(--radius); background:var(--info-bg); }
+.lesson-reader .orphan-strip figcaption { font-size:.93rem; color:var(--navy); text-align:center; font-weight:700; line-height:1.6; padding:.55rem 0; margin:0; }
 @media screen and (max-width:680px) {
-  .lesson-reader .orphan-strip {grid-template-columns:1.15fr .69fr;gap:.45rem .65rem}
-  .lesson-reader .orphan-strip figure:first-child {grid-column:1/-1}
-  .lesson-reader .orphan-strip figcaption {font-size:.87rem}
+  .lesson-reader .orphan-strip { grid-template-columns:1.15fr .69fr; gap:.45rem .65rem; }
+  .lesson-reader .orphan-strip figure:first-child { grid-column:1/-1; }
+  .lesson-reader .orphan-strip figcaption { font-size:.87rem; }
 }
-@media print { .lesson-reader .orphan-photos {break-inside:avoid} }
-
-@media screen {
-  [data-lesson="03"] .lesson-reader .lesson-banner-photo {object-position:42% 53%}
-  [data-lesson="04"] .lesson-reader .lesson-banner-photo {object-position:42% 90%}
-  [data-lesson="05"] .lesson-reader .lesson-banner-photo {object-position:42% 37%}
-}
+@media print { .lesson-reader .orphan-photos { break-inside:avoid; } }
 
 /* Lesson 1 · source categories */
-.sc-lesson { display:block; width:100%; box-sizing:border-box; color:var(--navy); }
+.sc-lesson { display:block; width:100%; box-sizing:border-box; }
 .sc-lesson [hidden] { display:none !important; }
 .sc-lesson bdi { font-variant-numeric:tabular-nums; }
 .sc-c1 { --tone:#8b2635; }
@@ -2307,20 +2200,19 @@
 .sc-c3 { --tone:#965007; }
 .sc-c4 { --tone:#71631a; }
 .sc-c5 { --tone:#146452; }
-.sc-map,.sc-demo { background:var(--navy-fill); color:white; padding:clamp(16px,4vw,30px); border-radius:18px; margin-block:20px; }
+.sc-map,.sc-demo { background:var(--panel); color:white; padding:clamp(16px,4vw,30px); border-radius:var(--radius-lg); margin-block:20px; }
 .sc-map strong,.sc-demo :is(h3,p,strong) { color:inherit; }
 .sc-map strong { font-size:1.12rem; }
 .sc-scale,.sc-ends,.sc-controls,.sc-question > div { display:flex; gap:6px; }
-.sc-scale { margin:16px 0 4px; border-radius:9px; overflow:hidden; }
+.sc-scale { margin:16px 0 4px; border-radius:var(--radius-md); overflow:hidden; }
 .sc-scale span { background:var(--tone); flex:1; text-align:center; font-size:1.25rem; font-weight:800; padding:3px; }
 .sc-ends,.sc-controls { justify-content:space-between; font-size:.91rem; }
-.sc-row,.sc-ref { margin:10px 0; border: 1px solid #bfd3d3; border: 1px solid light-dark(#bfd3d3, #385252); border-radius:14px; background: var(--surface); }
-.sc-row { border-inline-start:5px solid var(--tone); }
+.sc-row,.sc-ref { margin:10px 0; border: 1px solid #bfd3d3; border: 1px solid light-dark(#bfd3d3, #385252); border-radius:var(--radius); background: var(--surface); }
 .sc-row summary,.sc-ref summary { cursor:pointer; padding:14px; font-weight:700; }
 .sc-row summary { list-style:none; display:grid; grid-template-columns:60px 1fr auto 20px; gap:14px; align-items:center; line-height:1.6; }
 .sc-row summary::-webkit-details-marker { display:none; }
-.sc-row summary:hover,.sc-row[open] summary { background:color-mix(in srgb,var(--tone) 5%,var(--surface)); border-radius:10px; }
-.sc-num { display:grid; color:white; background:var(--tone); border-radius:10px; text-align:center; font-size:1.35rem; font-weight:800; padding:4px; line-height:1.4; }
+.sc-row summary:hover,.sc-row[open] summary { background:color-mix(in srgb,var(--tone) 6%,var(--surface)); border-radius:19px; }
+.sc-num { display:grid; color:white; background:var(--tone); border-radius:var(--radius-md); text-align:center; font-size:1.35rem; font-weight:800; padding:4px; line-height:1.4; }
 .sc-num span { font-size:.82rem; }
 .sc-row summary strong { color:var(--tone-ink, var(--tone)); font-size:1.07rem; }
 .sc-row small { display:block; font-weight:400; color: #34535e; color: light-dark(#34535e, #b7cfd7); font-size:.91rem; }
@@ -2329,29 +2221,31 @@
 .sc-row[open] .sc-plus::before { content:'−'; }
 .sc-extra,.sc-ref p,.sc-values { padding-inline:18px; }
 .sc-extra strong { display:inline-block; margin-inline-end:.5rem; color:var(--tone-ink, var(--tone)); }
-.sc-lesson .sc-note { border-inline-start:4px solid #ecb21f; background: #fff6dc; background: light-dark(#fff6dc, #3b3217); padding:14px 18px; border-radius:10px; margin:22px 0; }
+.sc-lesson .sc-note { background: var(--warn-bg); padding:14px 18px; border-radius:var(--radius-md); margin:22px 0; }
 .sc-def,.sc-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.sc-def p,.sc-values bdi { margin:0; background: #edf6f5; background: light-dark(#edf6f5, #1a3431); border-radius:12px; padding:16px; }
+.sc-def p,.sc-values bdi { margin:0; background: #edf6f5; background: light-dark(#edf6f5, #1a3431); border-radius:var(--radius); padding:16px; }
 .sc-def bdi { display:inline-grid; place-items:center; width:36px; height:36px; color:white; background:var(--petrol-fill); font-weight:800; border-radius:50%; margin-inline:0; }
 .sc-def strong { margin-right:10px; color:var(--petrol); }
 .sc-def strong::after { content:''; display:block; height:8px; }
+.sc-def { margin-bottom:16px; }
 .sc-values { margin-bottom:16px; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); }
 .sc-values bdi { padding:8px; text-align:center; }
 .sc-demo h3,.sc-quiz h3 { margin-top:0; }
-.sc-demo .sc-step { background:#154757; border-radius:12px; padding:16px; margin:14px 0; }
+.sc-quiz { margin-bottom:18px; }
+.sc-demo .sc-step { background:#ffffff17; border-radius:var(--radius); padding:16px; margin:14px 0; }
 .sc-step > strong,.sc-step > bdi { color:#ffdc78; font-weight:800; }
 .sc-step > bdi { display:block; font-size:clamp(1rem,3.5vw,1.42rem); text-align:center; line-height:1.65; }
-.sc-lesson button { font:inherit; font-weight:700; color:var(--petrol); background: var(--surface); border:1px solid var(--petrol); border-radius:10px; min-height:46px; padding:7px 16px; cursor:pointer; }
+.sc-lesson button { font:inherit; font-weight:700; color:var(--petrol); background: var(--surface); border:1px solid var(--petrol); border-radius:var(--radius-md); min-height:46px; padding:7px 16px; cursor:pointer; }
 .sc-demo [data-next] { background: #ffcc46; background: #ffcc46; color: var(--on-yellow); border-color:transparent; }
 .sc-demo button:disabled { opacity:.6; cursor:default; }
-.sc-lesson :is(summary,button):focus-visible { outline:3px solid var(--navy); outline-offset:3px; box-shadow:0 0 0 3px white; border-radius:10px; }
+.sc-lesson :is(summary,button):focus-visible { outline:3px solid var(--navy); outline-offset:3px; box-shadow:0 0 0 3px white; }
 .sc-question { border-block-start: 1px solid #bdcece; border-block-start: 1px solid light-dark(#bdcece, #3b4f4f); padding:18px 0; }
 .sc-question > div { margin-top:10px; flex-wrap:wrap; gap:10px; }
 .sc-question button { flex:1 1 120px; }
 .sc-question button[aria-pressed=true] { background:var(--petrol-fill); color:white; }
 .sc-question button:hover { box-shadow:inset 0 0 0 2px var(--petrol); }
 .sc-question [role=status] { margin:0; }
-.sc-question [role=status]:has(span:not([hidden])) { background: #edf6f5; background: light-dark(#edf6f5, #1a3431); padding:10px; border-radius:10px; margin-top:12px; }
+.sc-question [role=status]:has(span:not([hidden])) { background: #edf6f5; background: light-dark(#edf6f5, #1a3431); padding:10px; border-radius:var(--radius-md); margin-top:12px; }
 @media (max-width: 680px) {
   .sc-row summary { grid-template-columns:48px 1fr 16px; padding:12px 10px; gap:8px; }
   .sc-range { grid-column:1/-1; border-top: 1px solid #d6e1e1; border-top: 1px solid light-dark(#d6e1e1, #3a5050); padding-top:8px; }
@@ -2372,17 +2266,17 @@
 
 /* ---------- الدرس الأول: الزمن والمسافة والتدريع (#time-distance-shielding) ---------- */
 .tds-cards { list-style: none; margin: .8rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
-.tds-cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; display: flex; flex-direction: column; gap: .2rem; line-height: 1.6; font-size: .92rem; }
+.tds-cards li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .2rem; line-height: 1.6; font-size: .92rem; }
 .tds-cards strong { color: var(--navy); font-size: 1rem; }
 .tds-cards span { color: var(--ink-soft); }
-.dist-widget { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; margin: .4rem 0 .6rem; }
+.dist-widget { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem .9rem; margin: .4rem 0 .6rem; }
 .dist-title { margin: 0 0 .55rem; font-weight: 700; color: var(--navy); }
 .dist-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .6rem; }
 .dist-control label { font-weight: 700; }
 .dist-control input[type=range] { flex: 1 1 10rem; accent-color: var(--petrol); min-height: 44px; }
 .dist-control output { font-weight: 800; color: var(--petrol); min-width: 12rem; }
 .dist-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-.dist-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 10.5rem; align-items: center; gap: .6rem; padding: .25rem .4rem; border-radius: 8px; }
+.dist-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 10.5rem; align-items: center; gap: .6rem; padding: .25rem .4rem; border-radius: var(--radius-md); }
 .dist-m { font-weight: 800; color: var(--navy); }
 .dist-track { position: relative; height: .85rem; background: var(--cream); border-radius: 999px; overflow: hidden; }
 /* الشريط يبدأ من جهة المصدر (اليمين) */
@@ -2406,31 +2300,31 @@
 
 /* ---------- الدرس الأول: إضافات من كتاب الوكالة NW-T-1.3 ---------- */
 .iaea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: .8rem 0 1rem; }
-.iaea-grid .iaea-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .6rem; display: flex; flex-direction: column; gap: .35rem; }
-.iaea-grid .iaea-fig img { width: 100%; height: auto; border-radius: 8px; background: var(--surface); }
+.iaea-grid .iaea-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .35rem; }
+.iaea-grid .iaea-fig img { width: 100%; height: auto; border-radius: var(--radius-md); background: var(--surface); }
 .iaea-grid .iaea-fig-wide { grid-column: 1 / -1; }
 .iaea-grid .iaea-fig-wide img { max-width: 520px; margin-inline: auto; }
 .iaea-fig .lesson-media-caption { text-align: start; font-weight: 400; line-height: 1.6; font-size: .92rem; }
 .iaea-fig .lesson-media-source { font-size: .78rem; }
 .size-table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.6; }
 .size-table th, .size-table td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
-.size-table thead th { background: var(--navy-fill); color: #fff; }
+.size-table thead th { background: var(--info-bg); color: var(--petrol); font-weight: 800; }
 .size-table tbody th { color: var(--navy); }
 .size-table tbody th small { display: block; color: var(--ink-soft); font-weight: 400; }
 .size-table td strong { color: #8a3b00; color: light-dark(#8a3b00, #ebc2a2); }
 .disused-block { margin-top: 1.2rem; }
 .disused-cards { list-style: none; margin: .6rem 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.disused-cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.6; font-size: .92rem; }
+.disused-cards li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.6; font-size: .92rem; }
 .disused-cards strong { color: var(--navy); }
 .disused-cards span { color: var(--ink-soft); }
 .disused-cards .disused-decay { grid-column: 1 / -1; border-color: #e9d48a; border-color: light-dark(#e9d48a, #5a5030); background: var(--warn-bg); }
-.decay-bar { display: flex; height: 1.7rem; border-radius: 6px; overflow: hidden; font-size: .78rem; font-weight: 700; margin: .2rem 0; }
+.decay-bar { display: flex; height: 1.7rem; border-radius: var(--radius-sm); overflow: hidden; font-size: .78rem; font-weight: 700; margin: .2rem 0; }
 .decay-bar .decay-full { flex: 85; background: repeating-linear-gradient(-45deg, #f3e2a6 0 6px, #f8ecc4 6px 12px); background: repeating-linear-gradient(-45deg, light-dark(#f3e2a6, #51461f) 0 6px, light-dark(#f8ecc4, #463c1a) 6px 12px); color: #6b4e00; color: light-dark(#6b4e00, #ebd8a2); display: flex; align-items: center; padding-inline: .5rem; }
 .decay-bar .decay-left { flex: 15; min-width: 6.5rem; background: #b42318; color: #fff; display: flex; align-items: center; justify-content: center; }
-.id-card { background: linear-gradient(135deg, #0A2E3B, #0F5E66); color: #fff; border-radius: 14px; padding: .9rem 1rem 1rem; margin: .6rem 0; }
+.id-card { background: var(--panel); color: #fff; border-radius: var(--radius-lg); padding: 1.2rem 1.3rem 1.3rem; margin: .6rem 0; }
 .id-card-title { margin: 0 0 .6rem; font-weight: 800; color: var(--yellow); }
 .id-card-fields { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .9rem; }
-.id-card-fields div { background: rgba(255, 255, 255, .08); border-radius: 8px; padding: .45rem .6rem; }
+.id-card-fields div { background: rgba(255, 255, 255, .08); border-radius: var(--radius-md); padding: .45rem .6rem; }
 .id-card-fields dt { font-weight: 800; color: #fff; }
 .id-card-fields dd { margin: 0; color: #cfe3e4; font-size: .9rem; line-height: 1.6; }
 @media (max-width: 760px) {
@@ -2448,11 +2342,10 @@
 /* Lesson 4: IAEA additions (team tools, storage, transport) */
 .iaea-grid .iaea-fig-pano img { max-width: 100%; }
 #transport-delay li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.size-table caption { caption-side: top; text-align: start; font-weight: 800; color: var(--navy); padding: 0 0 .45rem; }
+.size-table caption { caption-side: top; text-align: start; font-weight: 800; color: var(--navy); padding: .85rem 1rem .7rem; }
 .transport-flow { list-style: none; margin: .8rem 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 1.4rem; }
-.transport-flow li { position: relative; display: flex; gap: .75rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--petrol-fill); border-radius: 10px; padding: .7rem .85rem; line-height: 1.65; font-size: .94rem; }
+.transport-flow li { position: relative; display: flex; gap: .75rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: .85rem 1rem; line-height: 1.65; font-size: .94rem; }
 .transport-flow li + li::before { content: ""; position: absolute; inset-inline-start: 1.55rem; top: -1.35rem; height: 1.25rem; border-inline-start: 2px dashed var(--ink-soft); }
-.transport-flow li.tf-end { border-inline-start-color: var(--navy-fill); }
 .transport-flow .tf-n { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--petrol-fill); color: var(--on-fill, #fff); display: grid; place-items: center; font-weight: 800; }
 .transport-flow .tf-end .tf-n { background: var(--navy-fill); }
 .transport-flow div { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
@@ -2460,6 +2353,8 @@
 .transport-flow span b { color: var(--ink); }
 @media print { .transport-flow li { break-inside: avoid; } }
 .iaea-grid .iaea-fig-tall img { width: auto; max-width: 100%; max-height: 300px; margin-inline: auto; }
+/* سطر المصدر أهدأ من نص الدرس */
+.source { font-size: .9rem; line-height: 1.75; color: var(--ink-soft); }
 .iaea-src { text-align: start; margin-bottom: .9rem; }
 .iaea-src bdi { white-space: nowrap; }
 
@@ -2473,7 +2368,7 @@
 
 /* الدرس الثالث: قائمة تحقق خطة العمل */
 .plan-checklist { list-style: none; padding: 0; margin: .6rem 0 1rem; display: grid; gap: .45rem; }
-.plan-checklist li { position: relative; padding: .55rem .9rem; padding-inline-start: 2.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.plan-checklist li { position: relative; padding: .55rem .9rem; padding-inline-start: 2.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .plan-checklist li::before { content: ""; position: absolute; inset-inline-start: .8rem; top: .85rem; width: .95rem; height: .95rem; border: 2px solid var(--petrol); border-radius: 4px; }
 .plan-checklist li::after { content: ""; position: absolute; inset-inline-start: 1.12rem; top: 1rem; width: .32rem; height: .55rem; border: solid var(--petrol); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 @media print { .plan-checklist li { break-inside: avoid; } }

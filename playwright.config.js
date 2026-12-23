@@ -27,11 +27,11 @@ module.exports = defineConfig({
 
   projects: [
     // فحوص لا تحتاج متصفحًا: صياغة JavaScript والروابط المكسورة
-    { name: 'static', testMatch: /(static|images|pwa|scenarios-data|search-index|quiz-bank|csp)\.spec\.js/ },
+    { name: 'static', testMatch: /(static|images|pwa|scenarios-data|search-index|quiz-bank|csp|user-guide)\.spec\.js/ },
     // سطح المكتب: كل الصفحات + العارض ثلاثي الأبعاد + الاختبار النهائي
     {
       name: 'desktop',
-      testMatch: /(pages|lesson1-quantities|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search|visitor-counter|docs-offline|progress-transfer|lesson-check|not-found|dark-mode|lesson5-iaea|lesson2-iaea|lesson3-iaea|glossary-iaea)\.spec\.js/,
+      testMatch: /(pages|home|lesson-steps|lesson1-quantities|lesson2-3d|quiz|dynamic-a11y|image-zoom|sw-offline|activity-keyboard|print-sheet|lab|pocket|scenarios|review|search|visitor-counter|docs-offline|progress-transfer|lesson-check|not-found|dark-mode|lesson5-iaea|lesson2-iaea|lesson3-iaea|glossary-iaea|mind-map-and-categories)\.spec\.js/,
       use: { viewport: { width: 1366, height: 850 } },
     },
     // قفزة المحتوى (CLS) بشبكة ومعالج مُبطَّأين: تعمل وحدها بعد سطح المكتب حتى لا يتزاحم التبطيء مع غيرها

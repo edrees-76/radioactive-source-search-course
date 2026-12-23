@@ -35,7 +35,7 @@
   /* الصور والرسوم ذات الخلفية الشفافة أو البيضاء: تبقى على أرضية فاتحة لتُقرأ خطوطها الداكنة */
   html[data-theme="dark"] figure img,
   html[data-theme="dark"] .lesson-media-figure img,
-  html[data-theme="dark"] img[src$=".svg"]:not(.brand img):not([width="42"]),
+  html[data-theme="dark"] img[src$=".svg"]:not(.brand img):not([width="42"]):not(.map-center img),
   html[data-theme="dark"] figure > svg {
     background-color: #fff;
   }

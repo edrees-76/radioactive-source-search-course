@@ -2,11 +2,11 @@
    المحاكاة
    ========================================================== */
 .sim {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
   box-shadow: var(--shadow); overflow: hidden; margin: 1.5rem 0;
 }
 .sim-head {
-  background: var(--navy-fill); color: #fff; padding: .9rem 1.2rem;
+  background: var(--panel-bar); color: #fff; padding: 1.1rem 1.4rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .sim-head .role { font-size: .9rem; color: #cfe3e2; }
@@ -14,16 +14,16 @@
 .sim-progress span { width: 22px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .25); }
 .sim-progress span.done { background: var(--petrol-light); }
 .sim-progress span.current { background: var(--yellow); }
-.sim-body { padding: 1.25rem 1.2rem 1.5rem; }
+.sim-body { padding: 1.4rem clamp(1rem, 3vw, 1.6rem) 1.6rem; }
 .sim-step-label { font-size: .85rem; font-weight: 700; color: var(--petrol); margin: 0 0 .2rem; }
 .sim-body h3 { margin: 0 0 .6rem; }
-.sim-scene { background: var(--cream); border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1rem; }
+.sim-scene { background: var(--cream); border-radius: var(--radius-md); padding: .9rem 1rem; margin-bottom: 1rem; }
 .sim-options { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
 .sim-options li { margin: 0; }
 .sim-option {
   width: 100%; text-align: start; font: inherit; font-size: 1.02rem; line-height: 1.65;
   min-height: 52px; padding: .75rem 1rem; cursor: pointer;
-  background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: var(--radius-md);
   display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: flex-start;
 }
 .sim-option .txt { flex: 1 1 12rem; min-width: 0; }
@@ -41,7 +41,7 @@
 .sim-option.is-correct .tag { color: var(--petrol); }
 .sim-option.is-wrong .tag { color: var(--red); }
 
-.sim-feedback { border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; border-inline-start: 5px solid; }
+.sim-feedback { border-radius: var(--radius-md); padding: 1rem 1.1rem; margin-bottom: 1rem; border: 1.5px solid; }
 .sim-feedback.ok { background: var(--info-bg); border-color: var(--petrol); }
 .sim-feedback.no { background: var(--red-bg); border-color: var(--red); }
 .sim-feedback .verdict { font-weight: 800; margin-bottom: .25rem; }
@@ -54,7 +54,7 @@
 .order-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; }
 .order-list li {
   margin: 0; display: flex; align-items: center; gap: .6rem;
-  background: var(--cream); border: 2px solid var(--line); border-radius: 10px; padding: .5rem .75rem;
+  background: var(--cream); border: 2px solid var(--line); border-radius: var(--radius-md); padding: .5rem .75rem;
 }
 .order-list li .pos {
   flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center;
@@ -63,7 +63,7 @@
 .order-list li .txt { flex: 1; font-weight: 700; color: var(--navy); line-height: 1.5; }
 .order-list li .mv { display: flex; gap: .3rem; }
 .order-list li .mv button {
-  width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid var(--line);
+  width: 44px; height: 44px; border-radius: var(--radius-md); border: 1.5px solid var(--line);
   background: var(--surface); cursor: pointer; display: grid; place-items: center; color: var(--navy);
 }
 .order-list li .mv button:hover:not([disabled]) { border-color: var(--petrol); }
@@ -76,7 +76,7 @@
 .sim-result .score { font-size: 2.4rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
 .sim-result ul { text-align: start; }
 
-.noscript-note { background: var(--warn-bg); padding: 1rem; border-radius: 10px; }
+.noscript-note { background: var(--warn-bg); padding: 1rem; border-radius: var(--radius-md); }
 
 /* ==========================================================
    التذييل
@@ -93,27 +93,35 @@
   body { background: var(--surface); font-size: 12pt; }
   /* العناصر التفاعلية لا معنى لها على الورق */
   button, .btn, .print-actions, .lesson-complete-box, .iz-btn, .iz-overlay, noscript,
-  .wyk-widget, .tm-widget, .sim, .device-3d-panel, [id$="-app"], .quiz-feedback { display: none !important; }
+  .wyk-widget, .tm-widget, .sim, .device-3d-panel, [id$="-app"], .quiz-feedback, .btn-doc, .orphan-path-card { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; color: light-dark(#555, #c6ced2); word-break: break-all; }
-  figure, .lesson-media-card, .box, .summary-box, table { break-inside: avoid; }
+  figure, .lesson-media-card, .box, .summary-box, table, .qty-card, .sc-demo, .sc-map { break-inside: avoid; }
+  /* الخلفيات لا تُطبع عادة، فيبقى للصندوق إطار */
+  .box { border: 1px solid #999; }
+  .box-label { gap: .4rem; }
+  .box-label svg, .box-label:not(:has(svg))::before { width: 1.35em; height: 1.35em; padding: 0; background: none; color: inherit; }
+  /* اللوحات والشارات الداكنة وأشرطة القياس تُطبع بخلفيتها، وإلا اختفى نصها الأبيض أو الشريط نفسه */
+  .roles-plan, .flow-start, .sc-map, .sc-demo, .sc-num, .sc-def bdi, .id-card, .orphan-node, .decay-bar, .lc-loss em, .qty-path-node-unit, .qty-unit-badge, .tf-n,
+  .dist-track, .range-track, .range-bar-fill, .sim-screen, .gl-card-num, .gl-rate-visual, .insp-chart-wrap, .fq-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h2, h3 { break-after: avoid; }
   img { max-width: 100% !important; height: auto !important; }
 
   /* ورقة المراجعة: صفحة واحدة تُبنى بالجافاسكربت (print-sheet.js) */
   html.print-sheet body > *:not(#print-sheet) { display: none !important; }
-  #print-sheet { display: block !important; max-width: 17cm; margin: 0 auto; padding: 0; color: #111; color: light-dark(#111, #c6ced2); }
+  #print-sheet { display: block !important; max-width: 17cm; margin: 0 auto; padding: 0; font-size: 11pt; color: #111; color: light-dark(#111, #c6ced2); }
   #print-sheet .ps-course { margin: 0 0 .2rem; font-size: 10pt; color: #444; color: light-dark(#444, #c6ced2); }
   #print-sheet .ps-badge { margin: 0; font-size: 10pt; color: #444; color: light-dark(#444, #c6ced2); }
-  #print-sheet .ps-title { margin: .2rem 0 .8rem; font-size: 20pt; line-height: 1.4; }
-  #print-sheet .ps-figure { margin: .8rem 0; text-align: center; }
-  #print-sheet .ps-figure img { max-height: 7.5cm; width: auto; }
+  #print-sheet .ps-title { margin: .1rem 0 .5rem; font-size: 19pt; line-height: 1.4; }
+  #print-sheet .box { margin: 0 0 .6rem; padding: .5rem .9rem; }
+  #print-sheet .ps-figure { margin: .6rem 0; text-align: center; }
+  #print-sheet .ps-figure img { max-height: 7cm; width: auto; margin-inline: auto; }
   /* مخطط HTML منسوخ في الورقة: صوره مصغّرات، لا تُمدّ كصورة الرسم */
-  #print-sheet .ps-figure [data-print-diagram] img { width: 44px; height: 33px; max-height: none; }
+  #print-sheet .ps-figure [data-print-diagram] img { width: 44px; height: 33px; max-height: none; margin-inline: 0; }
   #print-sheet .ps-figure [data-print-diagram] { text-align: start; zoom: .72; }
   #print-sheet .ps-figure figcaption { font-size: 10pt; color: #444; color: light-dark(#444, #c6ced2); margin-top: .3rem; }
-  #print-sheet .ps-summary-title { font-size: 15pt; margin: 1rem 0 .4rem; }
-  #print-sheet ul, #print-sheet ol { line-height: 1.75; }
-  #print-sheet .ps-foot { margin-top: 1.2rem; padding-top: .5rem; border-top: 1px solid #999; font-size: 9pt; color: #555; color: light-dark(#555, #c6ced2); word-break: break-all; }
+  #print-sheet .ps-summary-title { font-size: 15pt; margin: .7rem 0 .3rem; }
+  #print-sheet ul, #print-sheet ol { line-height: 1.65; }
+  #print-sheet .ps-foot { margin-top: .8rem; padding-top: .4rem; border-top: 1px solid #999; font-size: 9pt; color: #555; color: light-dark(#555, #c6ced2); overflow-wrap: anywhere; }
   #print-sheet a::after { content: none; }
 }
 /* لا تظهر الورقة على الشاشة أبدًا */
@@ -142,7 +150,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 /* بطاقات فئات الحساسية */
 .cat-cards { display: grid; gap: 1rem; grid-template-columns: 1fr; margin: 1rem 0 1.5rem; }
 @media (min-width: 900px) { .cat-cards { grid-template-columns: repeat(3, 1fr); } }
-.cat-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--petrol); border-radius: var(--radius); padding: 1rem 1.1rem; font-size: 1rem; }
+.cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; font-size: 1rem; }
 .cat-card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .cat-card p { margin: 0 0 .5rem; line-height: 1.75; }
 .cat-card ul { margin: 0 0 .6rem; }
@@ -168,7 +176,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .device-role { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); }
 .btn-doc {
   margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-  min-height: 44px; padding: .5rem 1rem; border-radius: 10px;
+  min-height: 44px; padding: .5rem 1rem; border-radius: var(--radius-md);
   background: var(--petrol-fill); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; text-align: center;
   transition: background-color .15s;
 }
@@ -176,7 +184,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .btn-doc:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 .device-note {
   margin: auto 0 0; padding: .5rem .75rem; font-size: .9rem; line-height: 1.6;
-  background: var(--ivory); border-radius: 8px; color: var(--ink-soft);
+  background: var(--ivory); border-radius: var(--radius-md); color: var(--ink-soft);
 }
 
 /* ---------- بطاقات المراجع (صفحة المراجع) ---------- */
@@ -194,7 +202,7 @@ section[id], .box[id], .sim, [id$="-h"] { scroll-margin-top: 96px; }
 .ref-meta { margin: 0; font-size: .94rem; line-height: 1.65; color: var(--ink-soft); }
 .ref-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .25rem; }
 .ref-actions .btn-doc { margin-top: 0; font-size: .93rem; padding: .45rem .9rem; }
-.ref-btn-note { font-size: .85rem; font-weight: 700; color: var(--petrol); background: #eef6f6; background: light-dark(#eef6f6, #1b3333); padding: .25rem .6rem; border-radius: 8px; }
+.ref-btn-note { font-size: .85rem; font-weight: 700; color: var(--petrol); background: #eef6f6; background: light-dark(#eef6f6, #1b3333); padding: .25rem .6rem; border-radius: var(--radius-md); }
 .ref-btn-note.is-pub { background: #fff7e0; background: light-dark(#fff7e0, #3a3116); color: #7a5200; color: light-dark(#7a5200, #ebd3a2); }
 .btn-doc-outline {
   background: var(--surface); color: var(--petrol); border: 1.5px solid var(--petrol);

@@ -15,14 +15,14 @@
   width: min(100%, 360px);
   height: auto;
   margin-inline: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--ivory);
 }
 .lesson-media-wide {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--ivory);
 }
@@ -41,6 +41,7 @@
   text-align: center;
   line-height: 1.55;
 }
+:is(section, .box) > .lesson-media-source { text-align: start; }
 .lesson-media-summary {
   margin: .65rem 0 0;
   font-size: .95rem;
@@ -85,7 +86,7 @@
   height: auto;
   margin-inline: auto;
   padding: .65rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--ivory);
 }
@@ -162,9 +163,8 @@
   font-weight: 700;
   color: var(--petrol);
   background: var(--info-bg);
-  border-inline-start: 4px solid var(--petrol);
-  border-radius: 8px;
-  padding: .5rem .75rem;
+  border-radius: var(--radius-md);
+  padding: .5rem .9rem;
 }
 .sim-followup-block p {
   margin: 0 0 .75rem;
@@ -197,7 +197,7 @@
 .cls-panel {
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .8rem;
 }
 .cls-head { margin: 0; font-weight: 800; color: var(--navy); font-size: 1.08rem; line-height: 1.4; }
@@ -211,7 +211,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: .5rem;
 }
 .cls-diagram img {
@@ -219,7 +219,7 @@
   height: 51px;
   object-fit: contain;
   background: var(--surface);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
 }
 .cls-text { display: flex; flex-direction: column; line-height: 1.55; font-size: .92rem; }
@@ -228,12 +228,9 @@
 .cls-tier {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-inline-start: 5px solid var(--petrol);
-  border-radius: 8px;
-  padding: .5rem .65rem;
+  border-radius: var(--radius-md);
+  padding: .6rem .8rem;
 }
-.cls-t2 { border-inline-start-color: var(--petrol-light); }
-.cls-t3 { border-inline-start-color: #b9ae96; }
 .cls-tier-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .cls-tier-name { font-weight: 800; color: var(--navy); }
 .cls-use { display: block; font-size: .86rem; color: var(--ink-soft); line-height: 1.55; }
@@ -267,7 +264,7 @@
   margin: .8rem 0 0;
   padding: .55rem .75rem;
   background: var(--warn-bg);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: .92rem;
   line-height: 1.8;
 }
@@ -309,9 +306,9 @@
   align-items: center;
   text-align: center;
   gap: .3rem;
-  background: var(--navy-fill);
+  background: var(--panel);
   color: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 1.1rem .8rem;
   line-height: 1.55;
 }
@@ -329,7 +326,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .55rem .65rem;
 }
 /* خط يصل كل دور بالخطة في الوسط */
@@ -375,9 +372,9 @@
   align-items: center;
   justify-content: center;
   gap: .3rem;
-  background: var(--navy-fill);
+  background: var(--panel);
   color: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 1rem .9rem;
   font-size: 1.05rem;
   position: relative;
@@ -386,7 +383,7 @@
 .flow-start .flow-ico { background: transparent; color: var(--yellow); }
 .flow-start .flow-ico svg { width: 2rem; height: 2rem; }
 /* سهمان من «نتيجة البحث» إلى المسارين */
-.flow-branch { position: relative; border-radius: 12px; padding: .65rem .75rem .75rem; border: 1px solid var(--line); }
+.flow-branch { position: relative; border-radius: var(--radius); padding: .65rem .75rem .75rem; border: 1px solid var(--line); }
 .flow-branch::before {
   content: "";
   position: absolute;
@@ -411,7 +408,7 @@
   gap: .2rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: .55rem .5rem .6rem;
   line-height: 1.5;
   font-size: .86rem;
@@ -476,16 +473,16 @@
 }
 
 /* ---------- تسلسل البحث في الموقع في الدرس الثالث (#on-site-diagram) — يعيد استعمال .flow-step ---------- */
-.search-flow { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; }
+.search-flow { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; }
 .search-flow .flow-steps { gap: .5rem 1.4rem; }
 .search-flow .flow-step strong a { text-decoration: underline; }
 
 /* ---------- دورة حياة المصدر في الدرس الأول (#how-orphan) ---------- */
-.lc-diagram { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .9rem; }
+.lc-diagram { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; }
 .lc-title { margin: 0 0 .7rem; text-align: center; font-weight: 800; color: var(--navy); font-size: 1.05rem; }
 .lc-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .lc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "loops stage loss"; align-items: center; gap: 1.2rem; position: relative; }
-.lc-stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; border: 2px solid; border-radius: 10px; padding: .55rem .7rem; line-height: 1.55; background: var(--surface); }
+.lc-stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; border: 2px solid; border-radius: var(--radius-md); padding: .55rem .7rem; line-height: 1.55; background: var(--surface); }
 .lc-stage strong { color: var(--navy); font-size: 1rem; }
 .lc-stage span { font-size: .86rem; color: var(--petrol); }
 /* سهم المسار الرئيسي بين المراحل */
@@ -497,7 +494,7 @@
 .lc-s5 { border-color: #8a98ad; background: #eef2f7; background: light-dark(#eef2f7, #192535); }
 .lc-side { margin: 0; }
 .lc-loops { grid-area: loops; list-style: none; padding: 0; display: grid; gap: .5rem; }
-.lc-loops li, .lc-loss { position: relative; display: flex; flex-direction: column; gap: .1rem; border-radius: 10px; padding: .45rem .6rem; line-height: 1.5; font-size: .86rem; }
+.lc-loops li, .lc-loss { position: relative; display: flex; flex-direction: column; gap: .1rem; border-radius: var(--radius-md); padding: .45rem .6rem; line-height: 1.5; font-size: .86rem; }
 .lc-loops li { background: var(--surface); border: 1px solid var(--petrol-light); }
 .lc-loops strong { color: var(--navy); }
 .lc-loops span { color: var(--ink-soft); }
@@ -505,7 +502,7 @@
 .lc-loss { grid-area: loss; border: 2px dashed #b42318; background: #fdf1ef; background: light-dark(#fdf1ef, #361914); text-align: center; align-items: center; }
 .lc-loss strong { color: #9b2c2c; color: light-dark(#9b2c2c, #e6a8a8); }
 .lc-loss span { color: #9b2c2c; color: light-dark(#9b2c2c, #e6a8a8); font-size: .8rem; }
-.lc-loss em { font-style: normal; font-weight: 800; color: #fff; background: #b42318; border-radius: 6px; padding: .05rem .55rem; margin-top: .15rem; }
+.lc-loss em { font-style: normal; font-weight: 800; color: #fff; background: #b42318; border-radius: var(--radius-sm); padding: .05rem .55rem; margin-top: .15rem; }
 .lc-loss::before { content: "←"; position: absolute; inset-inline-start: -1.1rem; top: 50%; transform: translateY(-50%); color: #b42318; color: light-dark(#b42318, #eba8a2); font-weight: 800; }
 .lc-legend { margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .84rem; color: var(--ink-soft); }
 .lc-key::before { content: ""; display: inline-block; width: 1.6rem; vertical-align: middle; margin-inline-end: .4rem; border-top: 3px solid var(--petrol); }

@@ -1,58 +1,4 @@
 /* ==========================================================
-   صفحة الدخول
-   ========================================================== */
-.splash {
-  min-height: 100vh; min-height: 100dvh;
-  display: grid; place-items: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(15, 94, 102, .45), transparent 65%),
-    var(--navy-fill);
-  color: var(--on-fill);
-  padding: 2rem 1.25rem;
-  text-align: center;
-}
-.splash-inner { width: min(100%, 30rem); }
-.splash-shield { width: 96px; height: 96px; margin: 0 auto .75rem; }
-.splash h1 {
-  color: #fff; font-size: clamp(1.6rem, 1.2rem + 2.4vw, 2.4rem);
-  line-height: 1.35; margin: 0 0 .25rem;
-}
-.splash-sub { color: #cfe3e2; font-size: .95rem; margin: 0 0 2rem; }
-
-.orgs {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 1.25rem; align-items: start;
-  margin: 0 auto 2.25rem; max-width: 22rem;
-}
-.org-logo { height: 72px; display: flex; align-items: center; justify-content: center; }
-.org-logo img { width: 72px; height: 72px; object-fit: contain; }
-.org-name {
-  /* مساحة متساوية بارتفاع سطرين، والاسم في وسطها */
-  height: 3em; line-height: 1.5;
-  display: flex; align-items: center; justify-content: center;
-  margin-top: .5rem; font-size: .8rem; color: var(--on-fill);
-}
-.splash .btn { width: 100%; max-width: 22rem; background: var(--petrol-fill); border-color: var(--petrol-light); color: #fff; }
-.splash .btn:hover { background: #12707a; }
-
-@media (min-width: 768px) {
-  .splash-inner { width: min(100%, 44rem); }
-  .splash-row {
-    display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: start; gap: 2.5rem; margin-bottom: 1.5rem;
-  }
-  .splash-row .splash-shield { width: 120px; height: 120px; margin: 0; }
-  .splash-row .org-logo { height: 120px; }
-  .splash-row .org-logo img { width: 88px; height: 88px; }
-  .orgs-mobile { display: none; }
-  .org-name { font-size: .9rem; }
-  .splash .btn { width: auto; min-width: 16rem; }
-}
-@media (max-width: 767.98px) {
-  .splash-row .org { display: none; }
-}
-
-/* ==========================================================
    الرأس والتنقل
    ========================================================== */
 .site-header {
@@ -80,7 +26,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   flex: none; min-width: 48px; min-height: 48px; padding: 0 .75rem;
   background: transparent; color: #fff; font: inherit; font-size: .9rem; font-weight: 700;
-  border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 10px; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, .35); border-radius: var(--radius-md); cursor: pointer;
 }
 .nav-toggle:hover { border-color: #fff; border-color: light-dark(#fff, #454545); }
 .nav-toggle .bars { width: 20px; height: 14px; position: relative; }
@@ -98,7 +44,7 @@
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav a {
   display: block; color: #e7f0ef; text-decoration: none; font-weight: 700; font-size: .95rem;
-  padding: .7rem 1rem; border-radius: 8px; line-height: 1.5;
+  padding: .7rem 1rem; border-radius: var(--radius-md); line-height: 1.5;
 }
 .site-nav a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .site-nav a[aria-current="page"] { color: var(--on-yellow); background: var(--yellow); }
@@ -137,68 +83,14 @@
 }
 
 /* ==========================================================
-   الرئيسية
+   أقسام وشارات مشتركة
    ========================================================== */
-.hero {
-  background: linear-gradient(180deg, var(--navy-fill) 0%, var(--navy-2) 100%);
-  color: var(--on-fill); padding: 3rem 0 3.5rem;
-}
-.hero h1 { color: #fff; }
-.hero p { font-size: 1.15rem; max-width: 40rem; color: #dbe8e7; }
-.hero .btn { margin-top: .5rem; }
-
 .section { padding: 3rem 0; }
-.section-title { margin-top: 0; }
-
-.lesson-grid {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: 1rem; grid-template-columns: 1fr;
-}
-@media (min-width: 768px) { .lesson-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .lesson-grid { grid-template-columns: repeat(3, 1fr); } }
-
-.lesson-card {
-  position: relative; height: 100%;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 1.1rem; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: .4rem;
-  transition: border-color .15s, transform .15s;
-}
-.lesson-card:hover { border-color: var(--petrol); transform: translateY(-2px); }
-.lesson-card:focus-within { border-color: var(--petrol); }
-.lesson-card h3 { margin: 0; font-size: 1.2rem; }
-.lesson-card h3 a { color: var(--navy); text-decoration: none; }
-.lesson-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.lesson-card p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.75; }
-.lesson-card .go { margin-top: auto; padding-top: .4rem; font-weight: 700; color: var(--petrol); font-size: .95rem; }
-
 .badge {
   display: inline-block; align-self: flex-start;
   font-size: .78rem; font-weight: 700; line-height: 1;
   color: var(--petrol); background: var(--info-bg);
   padding: .4rem .65rem; border-radius: 999px;
-}
-
-.rules {
-  background: var(--ivory); border-radius: var(--radius); padding: 1.5rem;
-}
-.rules h2 { margin-top: 0; }
-.rules ol {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: .75rem; grid-template-columns: 1fr;
-  counter-reset: rule;
-}
-@media (min-width: 768px) { .rules ol { grid-template-columns: repeat(4, 1fr); } }
-.rules li {
-  counter-increment: rule; margin: 0;
-  background: var(--surface); border-radius: 10px; padding: .9rem 1rem;
-  border-inline-start: 4px solid var(--petrol);
-  font-weight: 700; color: var(--navy); line-height: 1.6;
-}
-.rules li::before {
-  content: counter(rule); display: inline-grid; place-items: center;
-  width: 1.7em; height: 1.7em; margin-inline-end: .5rem; border-radius: 50%;
-  background: var(--navy-fill); color: #fff; font-size: .85em;
 }
 
 /* ==========================================================
@@ -245,40 +137,25 @@
 .toc-mobile[open] summary .chev { transform: rotate(180deg); }
 .toc-mobile .toc { padding: 0 1rem 1rem; }
 
-/* ---------- الصناديق ---------- */
-.box {
-  border-radius: var(--radius); padding: 1rem 1.15rem; margin: 1.5rem 0;
-  border-inline-start: 5px solid; background: var(--surface);
-}
+/* ---------- الصناديق: اللون والأيقونة والعنوان معًا تقول النوع ---------- */
+.box { --tone: var(--petrol-fill); --on-tone: #fff; border-radius: var(--radius); padding: 1.15rem 1.35rem; margin: 1.5rem 0; background: var(--info-bg); }
 .box > :last-child { margin-bottom: 0; }
-.box-label {
-  display: flex; align-items: center; gap: .5rem;
-  font-weight: 800; margin-bottom: .35rem; font-size: 1rem;
-}
-.box-label svg { width: 22px; height: 22px; flex: none; }
-.box-goal { background: var(--info-bg); border-color: var(--petrol); }
-.box-goal .box-label { color: var(--petrol); }
-.box-info { background: var(--info-bg); border-color: var(--petrol); }
-.box-info .box-label { color: var(--petrol); }
-.box-warn { background: var(--warn-bg); border-color: var(--yellow); }
+.box-label { display: flex; align-items: center; gap: .7rem; margin-bottom: .45rem; font-size: 1.05rem; font-weight: 800; color: var(--petrol); }
+.box-label svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--tone); color: var(--on-tone); }
+/* عنوان بلا أيقونة مرسومة: حرف بدلها */
+.box-label:not(:has(svg))::before { content: "i"; content: "i" / ""; flex: none; display: grid; place-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tone); color: var(--on-tone); font-size: 1.25rem; font-weight: 800; line-height: 1; }
+:is(.box-warn, .box-danger) .box-label:not(:has(svg))::before { content: "!"; content: "!" / ""; }
+.box-warn { --tone: #f4c21b; --on-tone: var(--on-yellow); background: var(--warn-bg); }
 .box-warn .box-label { color: #6b5200; color: light-dark(#6b5200, #ebdaa2); }
-.box-danger { background: var(--red-bg); border-color: var(--red); }
+.box-danger { --tone: var(--red-fill); background: var(--red-bg); }
 .box-danger .box-label { color: var(--red); }
-.box-team { background: var(--ivory); border-color: var(--navy); }
+.box-team { --tone: var(--navy-fill); background: var(--ivory); }
 .box-team .box-label { color: var(--navy); }
-.box-supp { background: var(--surface); border: 1px dashed var(--petrol-light); border-inline-start: 5px solid var(--petrol-light); }
-.box-supp .box-label { color: var(--petrol); }
-.box-supp .source { font-size: .88rem; color: var(--ink-soft); margin-top: .5rem; }
-
-.summary-box { background: var(--navy-fill); color: var(--on-fill); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-top: 2.5rem; }
-.summary-box h2 { color: #fff; margin-top: 0; }
-.summary-box li::marker { color: var(--yellow); }
-.summary-box strong { color: #fff; }
 
 .role-list { list-style: none; padding: 0; display: grid; gap: .65rem; }
 @media (min-width: 640px) { .role-list { grid-template-columns: 1fr 1fr; } }
 .role-list li {
-  margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
   padding: .8rem 1rem; line-height: 1.7; font-size: 1rem;
 }
 .role-list strong { display: block; }
@@ -296,9 +173,10 @@
 
 .cat-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 1rem; background: var(--surface); }
 .cat-table th, .cat-table td { text-align: start; padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.7; }
-.cat-table th { background: var(--navy-fill); color: #fff; font-weight: 700; }
-.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.cat-table th { background: var(--info-bg); color: var(--petrol); font-weight: 800; }
+.table-wrap { overflow-x: auto; margin-block: 1rem 1.6rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .table-wrap .cat-table { margin: 0; }
+.table-wrap tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 420px) {
   #units .cat-table { font-size: .8rem; table-layout: auto; }
   #units .cat-table th,
@@ -324,13 +202,10 @@
 .sources { font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2rem; }
 
 /* ---------- السابق والتالي ---------- */
-.pager {
-  display: grid; gap: .75rem; grid-template-columns: 1fr 1fr;
-  margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
-}
+.pager { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
 .pager a {
   display: flex; flex-direction: column; gap: .1rem;
-  padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+  padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-md);
   background: var(--surface); text-decoration: none; color: var(--navy); line-height: 1.5;
 }
 .pager a:hover { border-color: var(--petrol); }
@@ -360,7 +235,7 @@
   border-width:0 1.75px 1.75px 0; transform:translateY(-2px) rotate(45deg);
 }
 .nav-ready .nav-group button[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg); }
-.nav-ready .nav-group ul { display:block; background:var(--surface); padding:.45rem; border-radius:10px; }
+.nav-ready .nav-group ul { display:block; background:var(--surface); padding:.45rem; border-radius:var(--radius-md); }
 .nav-ready .nav-group ul[hidden] { display:none; }
 .nav-ready .nav-group a {
   font-size:.95rem; padding:.65rem .8rem; color:var(--navy);
@@ -419,3 +294,54 @@
 
 /* احتياط: إن تعذّر تحميل main.js تظهر القائمة بعد 4 ثوانٍ */
 @keyframes nav-reveal { to { visibility:visible; } }
+
+/* ----------------------------------------------------------
+   الشريط العائم (كل الصفحات)
+   كبسولة فوق غلاف الصفحة الداكن بدل شريط بعرض الشاشة. تعمل مع JavaScript فقط
+   (theme-init.js يضبط data-theme قبل الرسم)؛ وبدونه يبقى الشريط الكامل أعلاه.
+   الشريط لا يحجز مكانًا في الصفحة، فيبدأ غلاف كل صفحة بمسافة تساوي ارتفاعه.
+   ---------------------------------------------------------- */
+@media screen {
+  html[data-theme] { --bar: 62px; --bar-gap: 10px; --bar-space: 72px; }
+  html[data-theme] .site-header {
+    top: var(--bar-gap);
+    width: min(76rem, 100% - 2 * var(--bar-gap));
+    height: var(--bar);
+    margin: 0 auto calc(-1 * var(--bar));
+    border-radius: 20px;
+    background: #0b2f3df5;
+    box-shadow: inset 0 0 0 1px #ffffff26, 0 16px 34px -18px #02141c;
+  }
+  html[data-theme] .header-wrap { width: auto; height: 100%; padding-inline: 1rem .6rem; }
+  html[data-theme] .header-bar { min-height: 0; height: 100%; padding-block: 0; }
+  html[data-theme] .brand img { width: 40px; height: 40px; }
+  html[data-theme] .brand-name { font-size: .96rem; }
+  html[data-theme] .theme-toggle { min-width: 44px; min-height: 44px; border-color: transparent; border-radius: var(--radius); }
+  html[data-theme] .theme-toggle:hover { background: #ffffff1a; }
+  html[data-theme] .theme-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-theme] .nav-toggle { min-height: 44px; border: 0; border-radius: var(--radius); background: #ffffff1a; }
+  html[data-theme] :is(.lesson-head, .mind-map-hero)::before { content: ""; display: block; height: var(--bar-space); }
+
+  .site-nav.nav-ready > ul > li > a, .nav-ready .nav-group button { border-radius: var(--radius); transition: background-color .2s, color .2s; }
+  .site-nav.nav-ready > ul > li > a:hover, .nav-ready .nav-group button:is([aria-expanded=true], :hover) { background: #ffffff14; color: #fff; }
+  .site-nav.nav-ready > ul > li > a[aria-current], .nav-ready .nav-current button, .site-nav.nav-ready > ul > .is-here > :is(a, button) { background: #ffffff1f; color: var(--yellow); }
+  /* في الرئيسية يتبع الإبراز القسم الظاهر (home.js)، فلا يبقى عنصران مُبرَزين */
+  .site-nav.nav-ready:has(.is-here) > ul > li > a[aria-current] { background: none; color: #eff7f7; }
+  .nav-ready .nav-group ul { border-radius: var(--radius); }
+  .site-nav.nav-ready .nav-exit a { border-color: #ffffff40; }
+}
+@media screen and (min-width: 1100px) {
+  html[data-theme] .header-wrap { gap: .75rem; }
+  .nav-ready > ul { gap: .2rem; }
+  .site-nav.nav-ready > ul > li > a, .nav-ready .nav-group button { padding: .3rem .85rem; min-height: 44px; }
+  .site-nav.nav-ready > ul > li > a[aria-current]::before, .nav-ready .nav-current button::before { content: none; }
+  html[data-theme] .nav-ready .nav-group ul { top: calc(100% + 16px); }
+}
+@media screen and (max-width: 1099.98px) {
+  html[data-theme] .site-nav {
+    position: absolute; inset-inline: 0; top: calc(100% + 8px);
+    padding: .6rem; border: 0; border-radius: 20px; background: #0b2f3d;
+    box-shadow: inset 0 0 0 1px #ffffff26, 0 24px 48px -18px #02141c;
+  }
+  html[data-theme] .nav-ready.is-open { max-height: calc(100dvh - var(--bar) - 3 * var(--bar-gap)); }
+}

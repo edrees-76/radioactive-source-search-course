@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<!-- مصدر دليل الاستخدام المطبوع. يُحوَّل إلى assets/docs/user-guide.pdf بالأمر: node scripts/build-user-guide.mjs
+     اللقطات (data-shot) يصوّرها السكربت من الموقع نفسه، والعلامات المرقّمة (data-marks) تُوضع على الأزرار تلقائيًا.
+     النص يتبع صفحة المساعدة (help.html): إذا تغيّر زر أو رقم هناك فغيّره هنا ثم أعد البناء. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</title>
+<style>
+@page { size: A4; margin: 0; }
+@font-face { font-family: Cairo; font-weight: 800; src: url(../assets/fonts/cairo-arabic-800-normal.woff2); }
+:root { --navy: #06262f; --deep: #0c4552; --petrol: #125f69; --yellow: #f4c21b; --cream: #faf7f0; --mist: #e6f1f1; --line: #ddd8cb; --ink: #12303a; --soft: #4b6168; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 10.8pt/1.7 'Segoe UI', Tahoma, sans-serif; color: var(--ink); background: #fff; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 700; color: var(--petrol); }
+bdi { font-weight: inherit; }
+
+.page { position: relative; display: flex; flex-direction: column; gap: 5.5mm; width: 210mm; height: 297mm; padding: 14mm 15mm 19mm; overflow: hidden; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { position: absolute; inset: auto 15mm 8mm; display: flex; justify-content: space-between; padding-top: 2mm; border-top: .3mm solid var(--line); font-size: 8pt; line-height: 1.5; color: var(--soft); }
+
+/* رأس الصفحة: رقمها في محطة صفراء كمحطات الدروس في الموقع */
+.head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 4.5mm; }
+.no { display: grid; place-items: center; width: 12.5mm; height: 12.5mm; border-radius: 50%; background: var(--yellow); color: var(--navy); font-size: 16pt; font-weight: 700; line-height: 1; }
+h2 { font-size: 20pt; line-height: 1.35; color: var(--navy); }
+.head p { grid-column: 2; font-size: 11.4pt; color: var(--soft); }
+h3 { font-size: 13.4pt; line-height: 1.5; color: var(--navy); }
+h3 + * { margin-top: 1mm; }
+p + p { margin-top: 1.6mm; }
+.small { font-size: 9.8pt; color: var(--soft); }
+
+.card { padding: 5mm 6mm; border-radius: 5mm; background: var(--cream); }
+.row { display: grid; align-items: center; gap: 7mm; }
+.row.top { align-items: start; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.stack { display: grid; gap: 4mm; }
+.note { padding: 3mm 5mm; border-radius: 4mm; background: var(--mist); color: var(--ink); }
+
+/* اللقطات */
+.shot { position: relative; }
+.shot > span { position: relative; display: block; }
+.shot img { display: block; width: 100%; border: .3mm solid var(--line); border-radius: 3.5mm; }
+.shot.phone > span { padding: 1.6mm; border-radius: 6.5mm; background: var(--navy); }
+.shot.phone img { border: 0; border-radius: 5mm; }
+.shot figcaption { margin-top: 1.6mm; font-size: 8.8pt; line-height: 1.5; text-align: center; color: var(--soft); }
+.mark, .keys li::before { display: grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: var(--yellow); color: var(--navy); font-size: 9.5pt; font-weight: 700; line-height: 1; }
+/* العلامة بجانب الزر لا فوق نصه */
+.mark { position: absolute; margin: -3.5mm -6.4mm -3.5mm 0; border: .5mm solid #fff; box-sizing: content-box; }
+
+ul, ol { list-style: none; }
+.keys { counter-reset: k; display: grid; gap: 2.6mm; }
+.keys li { counter-increment: k; display: grid; grid-template-columns: auto 1fr; gap: 3mm; }
+.keys li::before { content: counter(k); margin-top: .5mm; }
+.dots { display: grid; gap: 1.8mm; }
+.dots li { position: relative; padding-inline-start: 5mm; }
+.dots li::before { content: ""; position: absolute; inset-inline-start: 0; top: .68em; width: 2mm; height: 2mm; border-radius: 50%; background: var(--petrol); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1.9mm 0; border-bottom: .25mm solid var(--line); text-align: start; vertical-align: top; }
+tr:last-child > * { border-bottom: 0; }
+th { width: 34mm; color: var(--navy); font-weight: 700; }
+
+/* خط المحطات: مواعيد المراجعة الذكية */
+.line { display: flex; margin-top: 3mm; }
+.line li { position: relative; flex: 1; padding-top: 7.5mm; text-align: center; font-weight: 600; font-size: 10.2pt; }
+.line li::before { content: ""; position: absolute; top: 0; inset-inline-start: calc(50% - 2.6mm); width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--petrol); }
+.line li:first-child::before { background: var(--yellow); }
+.line li:not(:last-child)::after { content: ""; position: absolute; top: 2.2mm; inset-inline-start: calc(50% + 3.6mm); width: calc(100% - 7.2mm); height: .8mm; border-radius: 1mm; background: #b9cfd0; }
+
+/* الغلاف */
+.cover { padding: 0; gap: 0; }
+.cover-top { position: relative; height: 178mm; padding: 14mm 16mm 0; overflow: hidden; border-radius: 0 0 12mm 12mm; color: #fff; background: radial-gradient(ellipse 95% 120% at 8% 0%, #125f69 0%, #0c4552 46%, #06262f 100%); }
+.rings { position: absolute; left: -38mm; top: 34mm; width: 190mm; height: 190mm; }
+.orgs { position: relative; display: flex; gap: 8mm; font-size: 9.4pt; line-height: 1.5; }
+.orgs span { display: flex; align-items: center; gap: 2.6mm; }
+.orgs i { display: grid; place-items: center; width: 11mm; height: 11mm; border-radius: 50%; background: #fff; }
+.orgs img { width: 8.4mm; height: 8.4mm; object-fit: contain; }
+.cover h1 { position: relative; margin-top: 9mm; font: 800 37pt/1.35 Cairo, 'Segoe UI'; }
+.cover h1 + p { position: relative; margin-top: 1mm; font-size: 16pt; font-weight: 600; line-height: 1.5; color: var(--yellow); }
+.cover .lead { position: relative; width: 118mm; margin-top: 2.5mm; font-size: 11pt; color: #d7e6e8; }
+.cover .shot img { border-color: #ffffff40; }
+.cover .desk { position: absolute; left: 14mm; bottom: -9mm; width: 136mm; }
+.cover .phone { position: absolute; right: 16mm; bottom: 8mm; width: 41mm; }
+.cover .phone > span { background: #0b3a45; }
+.toc { padding: 8mm 16mm 0; }
+.toc h2 { font-size: 14pt; }
+.toc ol { columns: 2; column-gap: 10mm; margin-top: 2.5mm; }
+.toc li { position: relative; break-inside: avoid; padding: 1.35mm 12mm 1.35mm 0; }
+.toc li:not(.end)::after { content: ""; position: absolute; right: 3.6mm; top: 9.4mm; bottom: -1.6mm; width: .7mm; background: #c9d9da; }
+.toc a { display: block; line-height: 1.45; }
+.toc a > i { position: absolute; right: 0; top: 2mm; display: grid; place-items: center; width: 7.9mm; height: 7.9mm; border-radius: 50%; background: var(--petrol); color: #fff; font-style: normal; font-weight: 700; font-size: 10pt; line-height: 1; }
+.toc strong { display: block; color: var(--navy); font-size: 10.8pt; }
+.toc small { display: block; font-size: 8.7pt; color: var(--soft); }
+.cover .note { margin: 4.5mm 16mm 0; font-size: 9.6pt; }
+
+/* القواعد الأربع */
+.rules { padding: 7mm 8mm; border-radius: 7mm; color: #fff; background: radial-gradient(ellipse 95% 140% at 8% 0%, #125f69 0%, #0c4552 46%, #06262f 100%); }
+.rules h3 { color: #fff; font-size: 15pt; }
+.rules ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4mm; }
+.rules i { display: grid; place-items: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--yellow); color: var(--navy); font-style: normal; font-weight: 700; font-size: 13pt; line-height: 1; }
+.rules strong { display: block; margin-top: 2.4mm; font-size: 12pt; line-height: 1.45; }
+.rules small { font-size: 9.2pt; color: #cfe3e4; }
+.faq { display: grid; gap: 4mm; }
+.faq p { margin-top: .8mm; }
+</style>
+</head>
+<body>
+
+<section class="page cover" aria-label="الغلاف والفهرس">
+  <div class="cover-top">
+    <svg class="rings" viewBox="0 0 190 190" fill="none" stroke="#7fc3c8" stroke-width=".35" aria-hidden="true"><circle cx="95" cy="95" r="30" opacity=".5"/><circle cx="95" cy="95" r="46" opacity=".4"/><circle cx="95" cy="95" r="62" opacity=".3"/><circle cx="95" cy="95" r="78" opacity=".22"/><circle cx="95" cy="95" r="94" opacity=".16"/></svg>
+    <div class="orgs">
+      <span><i><img src="../assets/img/logo-center.png" alt=""></i>مركز القياسات الإشعاعية والتدريب</span>
+      <span><i><img src="../assets/img/logo-aee.png" alt=""></i>مؤسسة الطاقة الذرية</span>
+    </div>
+    <h1>دليل استخدام الموقع</h1>
+    <p>دورة «البحث وتأمين المصادر المشعة»</p>
+    <p class="lead">مرجع عملي مختصر للتنقل بين الدروس، ومتابعة التقدّم، وقراءة الكواشف، والمحاكاة، والقاموس، والمعمل.</p>
+    <figure class="shot desk"><span><img data-shot="enter" alt="شاشة الترحيب على الكمبيوتر"></span></figure>
+    <figure class="shot phone"><span><img data-shot="home" alt="الصفحة الرئيسية على الهاتف"></span></figure>
+  </div>
+  <nav class="toc" aria-label="فهرس الدليل">
+    <h2>فهرس الدليل</h2>
+    <ol>
+      <li><a href="#p2"><i>2</i><strong>ابدأ في دقيقة</strong><small>الدخول، وبدء درس، والمتابعة، والخروج</small></a></li>
+      <li><a href="#p3"><i>3</i><strong>التنقل وقائمة الهاتف</strong><small>أين أجد كل قسم، وفهرس الدرس</small></a></li>
+      <li><a href="#p4"><i>4</i><strong>الدروس والأنشطة التفاعلية</strong><small>محطات الدروس، و«كيف يصبح المصدر يتيمًا؟»</small></a></li>
+      <li><a href="#p5"><i>5</i><strong>اقرأ شاشة الكاشف</strong><small>الأجهزة والمجسات، و«ماذا تعرف فعلًا؟»</small></a></li>
+      <li><a href="#p6"><i>6</i><strong>المحاكاة</strong><small>«بلاغ من ساحة خردة» و«كوّن بلاغك»</small></a></li>
+      <li class="end"><a href="#p7"><i>7</i><strong>مسار التقدّم</strong><small>«أكملت الدرس»، والنقل إلى جهاز آخر</small></a></li>
+      <li><a href="#p8"><i>8</i><strong>القاموس والبحث</strong><small>17 مصطلحًا، والتلميحات، والبحث في الموقع</small></a></li>
+      <li><a href="#p9"><i>9</i><strong>اختبر فهمك والمراجعة الذكية</strong><small>عشرة أسئلة، ومواعيد المراجعة</small></a></li>
+      <li><a href="#p10"><i>10</i><strong>المعمل وسيناريوهات القرار</strong><small>المحاكي والحاسبتان وثلاثة مواقف</small></a></li>
+      <li><a href="#p11"><i>11</i><strong>المراجع وبطاقة الجيب</strong><small>ملفات PDF، وتثبيت الموقع على الهاتف</small></a></li>
+      <li class="end"><a href="#p12"><i>12</i><strong>أسئلة شائعة</strong><small>والقواعد الأربع</small></a></li>
+    </ol>
+  </nav>
+  <p class="note">هذا الدليل مخصّص لشرح استخدام الموقع التعليمي؛ في أي موقف ميداني حقيقي اتبع تعليمات الجهة المختصة.</p>
+</section>
+
+<section class="page" id="p2">
+  <header class="head"><span class="no" aria-hidden="true">2</span><h2>ابدأ في دقيقة</h2><p>ثلاث خطوات للدخول إلى الدورة، وبدء أي درس، واستئناف التعلّم عند الرجوع.</p></header>
+  <div class="card row" style="grid-template-columns:1fr 103mm">
+    <div>
+      <h3>1. ادخل إلى الموقع</h3>
+      <p>افتح شاشة الترحيب، ثم اضغط <b>«دخول الموقع»</b> للانتقال إلى الصفحة الرئيسية للدورة.</p>
+      <p class="small">الجهاز في المشهد توضيحي: حرّكه بالمؤشر أو بإصبعك، فترتفع قراءته كلما اقترب من المصدر.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="enter" data-marks alt="شاشة الترحيب، والعلامة 1 على زر «دخول الموقع»"></span></figure>
+  </div>
+  <div class="card row" style="grid-template-columns:1fr 47mm">
+    <div class="stack">
+      <div><h3>2. ابدأ درسًا أو تابع من حيث توقفت</h3><p>في أعلى الصفحة الرئيسية زر أصفر يتغيّر بحسب زيارتك:</p></div>
+      <ul class="dots">
+        <li><b>«ابدأ التعلّم»</b> في أول زيارة، ويفتح الدرس الأول مباشرةً.</li>
+        <li><b>«تابع من حيث توقفت»</b> عند الرجوع من المتصفح نفسه، ومعه اسم آخر درس زرته. يعيدك إليه سواء حدّدته كمكتمل أم لا.</li>
+      </ul>
+      <p>ويمكنك اختيار أي درس من قسم <b>«رحلتك في خمسة دروس»</b> أسفل الزر.</p>
+    </div>
+    <figure class="shot phone"><span><img data-shot="home" alt="أعلى الصفحة الرئيسية على الهاتف، وفيه زر «تابع من حيث توقفت»"></span></figure>
+  </div>
+  <div class="card">
+    <h3>3. تنقّل واخرج بأمان</h3>
+    <p>استخدم شريط التنقل أعلى الصفحة (أو زر <b>«القائمة»</b> على الهاتف) للتبديل بين الدروس وبقية الأقسام. عند الضغط على <b>«خروج»</b> تعود إلى شاشة الترحيب، ويبقى تقدّمك وآخر درس محفوظَين في متصفحك.</p>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p3">
+  <header class="head"><span class="no" aria-hidden="true">3</span><h2>التنقل وقائمة الهاتف وفهرس الدرس</h2><p>الأقسام نفسها على الكمبيوتر والهاتف، مرتّبة في مجموعات قليلة.</p></header>
+  <figure class="shot"><span><img data-shot="nav" alt="شريط التنقل على الكمبيوتر ومجموعة «التدريب» مفتوحة"></span><figcaption>شريط التنقل على الكمبيوتر، ومجموعة «التدريب» مفتوحة</figcaption></figure>
+  <table>
+    <tr><th scope="row">الدروس</th><td>الدروس الخمسة</td></tr>
+    <tr><th scope="row">التدريب</th><td>المعمل، والمحاكاة الميدانية، وسيناريوهات القرار، واختبر فهمك، ومراجعة الأخطاء</td></tr>
+    <tr><th scope="row">الأجهزة</th><td>معرض الأجهزة التسعة في الرئيسية: اختر جهازًا ثم اسحبه لتدويره (على الهاتف اضغط «دوّر الجهاز» أولًا)</td></tr>
+    <tr><th scope="row">خريطة الدورة</th><td>موضوعات الدروس الخمسة وروابطها في صفحة واحدة</td></tr>
+    <tr><th scope="row">المراجع</th><td>مراجع الدورة، وقاموس المصطلحات، وبطاقة الجيب، والمساعدة</td></tr>
+  </table>
+  <div class="row top" style="grid-template-columns:44mm 1fr 44mm">
+    <figure class="shot phone"><span><img data-shot="menu" alt="قائمة الهاتف مفتوحة ومجموعة «المراجع» مفتوحة داخلها"></span></figure>
+    <div class="stack">
+      <div class="card"><h3>قائمة الهاتف</h3><p>اضغط <b>«القائمة»</b> أعلى اليسار، ثم اسم المجموعة لتظهر روابطها. للإغلاق اضغط <b>«إغلاق»</b> أو أي مكان خارج القائمة.</p></div>
+      <div class="card"><h3>فهرس الدرس</h3><p>على الهاتف اضغط <b>«فهرس الدرس»</b> أعلى الدرس، ثم اختر أي قسم للانتقال إليه. على الكمبيوتر تجد قائمة <b>«في هذا الدرس»</b> بجانب المحتوى.</p></div>
+      <p class="small">«المساعدة» و«بحث في الموقع» في التذييل أيضًا.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="toc" alt="«فهرس الدرس» مفتوح على الهاتف"></span></figure>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p4">
+  <header class="head"><span class="no" aria-hidden="true">4</span><h2>الدروس والأنشطة التفاعلية</h2><p>خمسة دروس بشروح مختصرة وأسئلة فهم وأنشطة تفاعلية لترسيخ المفاهيم الأساسية.</p></header>
+  <div class="row" style="grid-template-columns:1fr 116mm">
+    <div class="stack">
+      <ol class="keys">
+        <li><span><b>محطات الدروس الخمسة:</b> الدرس المفتوح بارز، وما أكملته يظهر بعلامة صح. اضغط رقمًا لتنتقل إلى درسه.</span></li>
+        <li><span><b>«في هذا الدرس»:</b> أقسام الدرس، والقسم الذي تقرؤه الآن بارز.</span></li>
+      </ol>
+      <p>أسفل كل درس رابطا <b>«الدرس السابق»</b> و<b>«الدرس التالي»</b> للانتقال بالترتيب.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="lesson" data-marks alt="رأس الدرس الثاني: العلامة 1 على محطات الدروس والعلامة 2 على قائمة «في هذا الدرس»"></span></figure>
+  </div>
+  <div class="card stack">
+    <div><h3>رسم «كيف يصبح المصدر يتيمًا؟» (الدرس الأول)</h3><p>يبدأ الرسم بنقطة واحدة: جهاز مرخّص قيد الاستخدام، ثم يتوقف عن الاستخدام ويتفرّع إلى مسارين.</p></div>
+    <div class="row top" style="grid-template-columns:1fr 104mm">
+      <ol class="keys">
+        <li><span><b>استكشف المسارين:</b> اضغط على أي منهما لعرض نتيجته وقراءة السبب.</span></li>
+        <li><span><b>أجب عن سؤال الفهم</b> أسفل الرسم، فيظهر لك التقييم والشرح الفوري.</span></li>
+        <li><span><b>«أعد التجربة»</b> يعيد الرسم والسؤال من البداية في أي وقت.</span></li>
+      </ol>
+      <div class="stack">
+        <figure class="shot"><span><img data-shot="orphan" alt="رسم «كيف يصبح المصدر يتيمًا؟» بعد اختيار مسار فقدان الرقابة"></span></figure>
+        <figure class="shot"><span><img data-shot="question" alt="سؤال الفهم أسفل الرسم بعد الإجابة عنه"></span></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p5">
+  <header class="head"><span class="no" aria-hidden="true">5</span><h2>اقرأ شاشة الكاشف و«ماذا تعرف فعلًا؟»</h2><p>في الدرس الثاني اختر أي جهاز أو مجس، وعاين قراءاته ومعناها.</p></header>
+  <div class="row top" style="grid-template-columns:1fr 108mm">
+    <ol class="keys">
+      <li><span>اختر من <b>«الأجهزة المستقلة»</b> أو من <b>«المجسات والملحقات المرتبطة بجهاز»</b> لعرض صورة الجهاز ومعنى قراءاته.</span></li>
+      <li><span><b>«جهازي غير موجود في القائمة»</b> يعرض القواعد العامة لقراءة الشاشات.</span></li>
+      <li><span>عند اختيار <bdi>Inspector 1000</bdi> تظهر أسفل شاشته ثلاثة أزرار: <b>«عرض الطيف»</b>، و<b>«تغيّر معدل العدّ مع الزمن»</b>، و<b>«نتائج التعرّف على النظائر»</b>.</span></li>
+      <li><span><b>«فتح المرجع (PDF)»</b>، ومعه <b>«فتح الملخص التعريفي»</b> للأجهزة التي يتوفر لها ملخص.</span></li>
+    </ol>
+    <div class="stack">
+      <figure class="shot"><span><img data-shot="devices" data-marks alt="قائمة الأجهزة والمجسات: العلامة 1 على الأجهزة المستقلة والعلامة 2 على «جهازي غير موجود في القائمة»"></span></figure>
+      <figure class="shot"><span><img data-shot="screen" data-marks alt="شاشة Inspector 1000 التعليمية: العلامة 3 على أزرار العروض الثلاثة"></span></figure>
+      <figure class="shot" style="width:64mm"><span><img data-shot="source" data-marks alt="مصدر القراءة: العلامة 4 على زري فتح المرجع والملخص"></span></figure>
+    </div>
+  </div>
+  <div class="card row" style="grid-template-columns:1fr 92mm">
+    <div>
+      <h3>تمرين «ماذا تعرف فعلًا؟»</h3>
+      <p>تجده في الدرس الثاني بعد قسم «الطيف أم الرسم الزمني؟». اختر <b>«ملاحظة»</b> أو <b>«استنتاج يحتاج إلى تحقق»</b>، ثم اقرأ التفسير: يدرّبك على التمييز بين ما تلاحظه على الشاشة وما يحتاج إلى تحقق إضافي.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="know" alt="تمرين «ماذا تعرف فعلًا؟» بعد الإجابة"></span></figure>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p6">
+  <header class="head"><span class="no" aria-hidden="true">6</span><h2>المحاكاة وتمرين «كوّن بلاغك»</h2><p>دورك شاهد في «بلاغ من ساحة خردة»: في الدرس الخامس، أو من «جرّب المحاكاة» في الرئيسية.</p></header>
+  <ul class="dots">
+    <li>في كل خطوة اختر التصرف الأنسب من الخيارات الثلاثة، ثم اقرأ الشرح واضغط <b>«الخطوة التالية»</b>.</li>
+    <li>بعد خطوة الإبلاغ يظهر تمرين <b>«كوّن بلاغك»</b>: حدّد البطاقات التي تصلح للبلاغ، ثم اضغط <b>«كوّن البلاغ»</b>.</li>
+  </ul>
+  <figure class="shot" style="width:140mm;margin-inline:auto"><span><img data-shot="report" alt="بطاقات تمرين «كوّن بلاغك» وقد اختيرت بطاقتان"></span><figcaption>بطاقات «كوّن بلاغك» وزر «كوّن البلاغ» داخل المحاكاة</figcaption></figure>
+  <div class="three">
+    <div class="card"><h3>ما شاهدته</h3><p>اذكر المكان والوقت ووصف الجسم وموقفك الحالي.</p></div>
+    <div class="card"><h3>ما سمعته</h3><p>انسب المعلومة لقائلها: «أخبرني زميل أن…».</p></div>
+    <div class="card"><h3>ما لا تعرفه</h3><p>استبعد التخمينات، مثل نوع المادة أو الجزم بعدم اللمس.</p></div>
+  </div>
+  <ul class="dots">
+    <li>تعمل البطاقات باللمس وبلوحة المفاتيح (<bdi>Tab</bdi> ثم <bdi>Space</bdi> أو <bdi>Enter</bdi>). بعد عرض البلاغ اضغط <b>«عدّل اختياراتك»</b> أو <b>«تابع المحاكاة»</b>.</li>
+    <li>في شاشة النتيجة درجتك من 5، ومراجعة البلاغ ملاحظة تعليمية مستقلة عنها. زر <b>«أعد المحاكاة»</b> يبدأ المحاولة من جديد.</li>
+  </ul>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p7">
+  <header class="head"><span class="no" aria-hidden="true">7</span><h2>مسار التقدّم</h2><p>قسم «رحلتك في خمسة دروس» في الرئيسية: خط يمتلئ مع كل درس تكمله، والدرس التالي بارز.</p></header>
+  <figure class="shot"><span><img data-shot="journey" alt="قسم «رحلتك في خمسة دروس» بعد إكمال درسين"></span><figcaption>بعد إكمال درسين</figcaption></figure>
+  <div class="card row" style="grid-template-columns:1fr 96mm">
+    <div>
+      <h3>تحديد إكمال الدرس</h3>
+      <p>قرب نهاية كل درس اضغط <b>«أكملت الدرس»</b> فتظهر رسالة «تم تحديد الدرس كمكتمل». لتصحيح اختيارك اضغط <b>«إلغاء تحديد الاكتمال»</b> في الموضع نفسه.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="complete" alt="زر «أكملت الدرس» قرب نهاية الدرس"></span></figure>
+  </div>
+  <div class="three">
+    <div class="card"><h3>أين يُحفظ؟</h3><p>في المتصفح نفسه على هذا الجهاز فقط. لا يُرسَل إلى أي خادم.</p></div>
+    <div class="card"><h3>النقل إلى جهاز آخر</h3><p>من <b>«نقل تقدّمك إلى جهاز آخر»</b> أسفل قائمة الدروس نزّل ملف التقدّم، ثم استورده من القسم نفسه على الجهاز الآخر.</p></div>
+    <div class="card"><h3>جهاز مشترك؟</h3><p>قبل مغادرة قاعة التدريب امسح التقدّم المحفوظ من صفحة «المساعدة»، قسم «مسار التقدّم».</p></div>
+  </div>
+  <p class="note"><b>ماذا ينقل ملف التقدّم؟</b> الدروس المكتملة، والمراجعة الذكية، ونتائج المعمل والسيناريوهات، ورقم بطاقة الجيب.</p>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p8">
+  <header class="head"><span class="no" aria-hidden="true">8</span><h2>القاموس المصوّر والبحث</h2><p>17 مصطلحًا في 7 مجموعات، وتعريف قصير للمصطلح في مكانه، وبحث في الموقع كله.</p></header>
+  <div class="row top" style="grid-template-columns:1fr 112mm">
+    <div class="stack">
+      <h3>قاموس المصطلحات</h3>
+      <ul class="dots">
+        <li>تصل إليه من <b>«المراجع»</b> في شريط التنقل. لكل مصطلح تعريف موجز، ولبعضها مثال من الدورة أو رسم توضيحي.</li>
+        <li>اكتب كلمة مثل «التعرّض» أو اختصارًا مثل <bdi>cps</bdi> لتصفية البطاقات، واضغط <b>«مسح»</b> لإعادتها كلها.</li>
+        <li>رابط <b>«راجع الشرح في الدرس»</b> أسفل كل بطاقة ينقلك إلى القسم المعني داخل الدرس.</li>
+      </ul>
+    </div>
+    <figure class="shot"><span><img data-shot="glossary" alt="حقل البحث في القاموس وبطاقتا «التعرّض» و«التلوّث»"></span></figure>
+  </div>
+  <div class="row top" style="grid-template-columns:1fr 1fr">
+    <div class="card stack">
+      <div><h3>تلميحات المصطلحات</h3><p>الخط المنقّط تحت بعض المصطلحات في الدروس يفتح تعريفًا قصيرًا ورابطًا إلى القاموس. أغلقه بالمفتاح <bdi>Esc</bdi> أو بالضغط خارجه.</p></div>
+      <figure class="shot"><span><img data-shot="tip" alt="تعريف قصير مفتوح تحت مصطلح داخل الدرس"></span></figure>
+    </div>
+    <div class="card stack">
+      <div><h3>البحث في الموقع</h3><p>اضغط <b>«بحث»</b> واكتب كلمة أو أكثر (تُشترط كل الكلمات)، فتظهر الأقسام المطابقة مع رابط يفتح كل قسم. لا يفرّق البحث بين التشكيل والهمزات.</p></div>
+      <figure class="shot"><span><img data-shot="search" alt="نتائج البحث عن «التلوث الاشعاعي»"></span></figure>
+    </div>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p9">
+  <header class="head"><span class="no" aria-hidden="true">9</span><h2>«اختبر فهمك» والمراجعة الذكية</h2><p>عشرة أسئلة تُختار عشوائيًا، سؤالان من كل درس. حدّ الاجتياز 8 من 10.</p></header>
+  <div class="row top" style="grid-template-columns:1fr 104mm">
+    <ol class="keys">
+      <li><span><b>الوصول:</b> زر «اختبر فهمك» في نهاية الدرس الخامس، أو من شاشة نتيجة المحاكاة، أو من «التدريب» في شريط التنقل.</span></li>
+      <li><span><b>الإجابة:</b> يظهر سؤال واحد في كل مرة بثلاثة خيارات. حدّد إجابتك واضغط «تحقق من إجابتي» لقراءة التفسير، ثم «السؤال التالي».</span></li>
+      <li><span><b>روابط المراجعة:</b> بعد كل سؤال وفي شاشة النتيجة روابط إلى القسم المقصود في الدروس.</span></li>
+      <li><span><b>إعادة المحاولة:</b> «أعد الاختبار» يبدأ بأسئلة مختلفة، و«أعد أسئلة المراجعة فقط» يعيد ما أخطأت فيه.</span></li>
+    </ol>
+    <figure class="shot"><span><img data-shot="quiz" alt="سؤال من «اختبر فهمك» بعد التحقق من الإجابة"></span></figure>
+  </div>
+  <p class="note">نتيجة الاختبار مستقلة عن درجة المحاكاة، ولا تغيّر آخر درس محفوظ.</p>
+  <div class="card">
+    <h3>المراجعة الذكية (في «التدريب» باسم «مراجعة الأخطاء»)</h3>
+    <p>أسئلة البنك نفسه بفواصل متباعدة. السؤال الذي تخطئ فيه يعود في الجلسة نفسها مرة واحدة ثم يتكرر قريبًا، والذي تصيب فيه يتأخر موعده كل مرة:</p>
+    <ol class="line"><li>غدًا</li><li>3 أيام</li><li>أسبوع</li><li>أسبوعان</li><li>شهر</li></ol>
+    <p style="margin-top:3mm">الأسئلة التي تخطئ فيها في «اختبر فهمك» تدخل هنا عبر رابط <b>«راجعها لاحقًا في المراجعة الذكية»</b> في شاشة النتيجة. زر <b>«مسح سجل المراجعة»</b> يعيد كل شيء جديدًا.</p>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p10">
+  <header class="head"><span class="no" aria-hidden="true">10</span><h2>المعمل وسيناريوهات القرار</h2><p>للتدريب بعد قراءة الدروس. تعمل دون اتصال، وأفضل نتائجك تبقى في متصفحك فقط.</p></header>
+  <div class="row top" style="grid-template-columns:1fr 96mm">
+    <div class="stack">
+      <h3>المعمل: ثلاث أدوات</h3>
+      <ol class="keys">
+        <li><span><b>محاكي البحث بالعدّاد:</b> فعّل الصوت، ثم تحرّك على الشبكة. يرتفع إيقاع النقرات كلما اقتربت من المصدر المخفي، وعندما تحدّد مكانه اضغط «أعلن: المصدر هنا».</span></li>
+        <li><span><b>حاسبة المسافة والزمن والحجب:</b> تطبّق قانون التربيع العكسي والحجب بطبقة نصف التوهين، وتقبل وحدات مثل <bdi>µSv/h</bdi> و<bdi>mSv/h</bdi>.</span></li>
+        <li><span><b>حساب اضمحلال النشاط الإشعاعي:</b> يحسب النشاط المتبقي بعد مدة معيّنة لنظائر شائعة.</span></li>
+      </ol>
+      <p class="note">القيم تعليمية، وليست مرجعًا لقرار ميداني.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="lab" alt="محاكي البحث بالعدّاد أثناء البحث عن مصدر مخفي"></span></figure>
+  </div>
+  <div class="card row top" style="grid-template-columns:1fr 104mm">
+    <div>
+      <h3>سيناريوهات القرار</h3>
+      <p>ثلاثة مواقف متفرعة: «قبل أن تنطلق»، و«انتهى المسح ولم تجد شيئًا»، و«عُثر على مصدر».</p>
+      <p>اختر قرارًا ثم اضغط <b>«قرّر»</b>: يظهر تقييمه (سليم أو مقبول أو غير سليم) مع التعليل ورابط إلى قسم الدرس المناسب، ثم ينتقل الموقف بحسب قرارك.</p>
+      <p>في النهاية ملخص بقراراتك ونسبة سلامتها، وتُحفظ أفضل نتيجة لكل سيناريو.</p>
+    </div>
+    <figure class="shot"><span><img data-shot="scenario" alt="سيناريو «قبل أن تنطلق» بعد اتخاذ قرار"></span></figure>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p11">
+  <header class="head"><span class="no" aria-hidden="true">11</span><h2>المراجع وبطاقة الجيب وتثبيت الموقع</h2><p>كل ملفات الدورة في صفحة واحدة، وأهم القواعد في جيبك.</p></header>
+  <div class="row top" style="grid-template-columns:1fr 104mm">
+    <div class="stack">
+      <div><h3>البحث في المراجع</h3><p>اكتب اسم الجهاز أو الموضوع بالعربية أو الإنجليزية، مثل <bdi>PackEye</bdi> أو «باك آي». <b>«فتح المرجع (PDF)»</b> يفتح الملف في تبويب جديد.</p></div>
+      <div><h3>أنواع الملفات</h3>
+        <ul class="dots">
+          <li><b>ملف كامل:</b> المرجع التدريبي الأصلي بكامل صفحاته.</li>
+          <li><b>نسخة معدّة للنشر:</b> استُبعدت منها تفاصيل تشغيلية ميدانية، والسبب مكتوب في البطاقة.</li>
+          <li><b>الملخص التعريفي:</b> ملف مختصر للجهاز أو المجس.</li>
+        </ul></div>
+    </div>
+    <figure class="shot"><span><img data-shot="refs" alt="نتيجة البحث عن PackEye في صفحة المراجع"></span></figure>
+  </div>
+  <p class="note"><b>قبل الذهاب إلى مكان دون إنترنت:</b> يُحفظ كل ملف بعد فتحه مرة. لحفظها كلها اضغط «حفظ كل المراجع» أعلى صفحة المراجع.</p>
+  <div class="card row" style="grid-template-columns:1fr 47mm">
+    <div class="stack">
+      <div><h3>بطاقة الجيب</h3><p>صفحة واحدة بالقواعد الأربع وما يُقال في البلاغ وما لا يُفعل. تعمل دون اتصال بعد زيارتها مرة، ويمكنك حفظ رقم الجهة المختصة فيها ليبقى على جهازك فقط.</p></div>
+      <div><h3>تثبيت الموقع كتطبيق</h3>
+        <ul class="dots">
+          <li><b>أندرويد (<bdi>Chrome</bdi>):</b> اضغط «تثبيت الموقع الآن» إن ظهر، وإلا فافتح قائمة المتصفح واختر «تثبيت التطبيق».</li>
+          <li><b>آيفون وآيباد (<bdi>Safari</bdi>):</b> اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li>
+          <li><b>بعد التثبيت:</b> افتحه وأنت متصل بالإنترنت بعد كل تحديث ليحمّل أحدث نسخة.</li>
+        </ul></div>
+    </div>
+    <figure class="shot phone"><span><img data-shot="pocket" alt="بطاقة الجيب على الهاتف"></span></figure>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+<section class="page" id="p12">
+  <header class="head"><span class="no" aria-hidden="true">12</span><h2>أسئلة شائعة</h2></header>
+  <div class="faq">
+    <div class="card"><h3>ماذا أفعل إذا نُزّل ملف PDF بدل عرضه؟</h3><p>تقوم بعض متصفحات الهاتف بتنزيل ملفات <bdi>PDF</bdi> بدل فتحها. افتح قائمة «التنزيلات» (<bdi>Downloads</bdi>) في جهازك أو في المتصفح، ثم اختر الملف لفتحه بقارئ <bdi>PDF</bdi>.</p></div>
+    <div class="card"><h3>لماذا يظهر زر «تابع من حيث توقفت» على جهاز سبق استخدامه؟</h3><p>لأن الموقع يخزّن رقم آخر درس فتحته داخل ذلك المتصفح. لا تنتقل هذه المعلومة إلى أجهزة أخرى، ولا تظهر عند استخدام التصفح الخفي أو بعد مسح بيانات المتصفح.</p></div>
+    <div class="card"><h3>كيف أصل إلى صفحة المساعدة أو هذا الدليل في أي وقت؟</h3><p>رابطا «المساعدة» و«دليل الاستخدام (PDF)» في تذييل كل صفحة. وتجد «المساعدة» أيضًا داخل «المراجع» في شريط التنقل.</p></div>
+    <div class="card"><h3>هل تُحفظ نتائجي وسجل المراجعة على الخادم؟</h3><p>لا. تقدّمك ونتائجك وسجل المراجعة ورقم الهاتف في بطاقة الجيب تُحفظ في متصفح هذا الجهاز فقط. زر مسح التقدّم في صفحة «المساعدة» يمسحها جميعًا.</p></div>
+    <div class="card"><h3>لا يظهر زر «تثبيت الموقع الآن» على هاتفي</h3><p>استعمل قائمة المتصفح واختر «تثبيت التطبيق». وعلى آيفون استعمل «إضافة إلى الشاشة الرئيسية» من قائمة المشاركة في <bdi>Safari</bdi>.</p></div>
+  </div>
+  <div class="rules">
+    <h3>القواعد الأربع عند العثور على جسم مشبوه</h3>
+    <ol>
+      <li><i>1</i><strong>تعرّف على العلامات</strong><small>من مكانك</small></li>
+      <li><i>2</i><strong>ابتعد</strong><small>وأبعد من حولك</small></li>
+      <li><i>3</i><strong>لا تلمس ولا تحرّك</strong><small>مهما بدا صغيرًا</small></li>
+      <li><i>4</i><strong>أبلغ من مكان آمن</strong><small>وقل ماذا رأيت وأين ومتى</small></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>دليل استخدام موقع «البحث وتأمين المصادر المشعة»</span><span>مركز القياسات الإشعاعية والتدريب</span></footer>
+</section>
+
+</body>
+</html>

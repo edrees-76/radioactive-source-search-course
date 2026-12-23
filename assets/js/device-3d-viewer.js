@@ -263,7 +263,9 @@ export function initDevice3DViewer(options) {
   pivot.add(centerer);
   scene.add(pivot);
 
-  var labelDefs = modelSpec.labelDefs || [];
+  // options.bare: النموذج وحده بلا تسميات ولا قائمة أجزاء (معرض الأجهزة في الصفحة الرئيسية)
+  var bare = Boolean(options.bare);
+  var labelDefs = bare ? [] : (modelSpec.labelDefs || []);
   var DEFAULT_YAW = typeof modelSpec.defaultYaw === 'number' ? modelSpec.defaultYaw : -0.22;
   var DEFAULT_PITCH = typeof modelSpec.defaultPitch === 'number' ? modelSpec.defaultPitch : 0.12;
   var MIN_PITCH = typeof modelSpec.minPitch === 'number' ? modelSpec.minPitch : -0.95;
@@ -929,7 +931,7 @@ export function initDevice3DViewer(options) {
   }
 
   var resetStudio;
-  if (labelDefs.length) {
+  if (labelDefs.length || bare) {
     scene.background = null;
     hemiLight.intensity = 1.02;
     keyLight.position.set(-3.8, 5.2, 4.3);
@@ -937,7 +939,7 @@ export function initDevice3DViewer(options) {
     fillLight.position.set(5, 1, 2);
     fillLight.intensity = 0.52;
     rimLight.intensity = 2.6;
-    resetStudio = setupStudio(focusPart);
+    if (!bare) resetStudio = setupStudio(focusPart);
   }
   refit();
   updateZoomButtons();
@@ -961,6 +963,9 @@ export function initDevice3DViewer(options) {
       }
     },
     resetView: resetView,
+    view: focusPart,
+    defaultYaw: DEFAULT_YAW,
+    defaultPitch: DEFAULT_PITCH,
     viewSurface: viewSurface,
     zoomIn: zoomIn,
     zoomOut: zoomOut,
