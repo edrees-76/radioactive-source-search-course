@@ -163,6 +163,18 @@ function glossaryCards(html) {
   return out;
 }
 
+// مشهد «أين تختبئ المصادر؟» في الدرس الأول: مدخل له، ومدخل لكل مكان يفتح رابطُه شرحَه.
+// يُقتطع من القسم الذي يحويه، فلا يطول نص القسم ولا تدخله أسماء الأزرار والعدّاد.
+const SCENE = /<div class="hs" id="([^"]+)"[\s\S]*?<!-- \/hidden-sources -->/;
+function sceneEntries(scene) {
+  const pick = (re) => text((scene.match(re) || [])[1] || '');
+  const out = [{ a: scene.match(SCENE)[1], t: pick(/<h3>([\s\S]*?)<\/h3>/), x: pick(/<p class="hs-lead">([\s\S]*?)<\/p>/) }];
+  const re = /<button[^>]*\sid="([^"]+)"[\s\S]*?<h4>([\s\S]*?)<\/h4>([\s\S]*?)<\/div>/g;
+  let m;
+  while ((m = re.exec(scene))) out.push({ a: m[1], t: text(m[2]), x: text(m[3]) });
+  return out;
+}
+
 export function build() {
   const entries = [];
   const tips = [];
@@ -176,10 +188,12 @@ export function build() {
       }
       continue;
     }
-    const secs = sections(html).filter((s) => s.text.length > 25 || s.hasOwnId);
+    const scene = (html.match(SCENE) || [''])[0];
+    const secs = sections(html.replace(scene, '')).filter((s) => s.text.length > 25 || s.hasOwnId);
     const intro = text((body(html).match(/<h1[\s\S]*?(?=<h[23])/) || [''])[0]);
     entries.push({ p: pg.file.replace(/\.html$/, ''), a: '', g: pg.group, t: title, x: intro.slice(0, 500) });
     for (const s of secs) entries.push({ p: pg.file.replace(/\.html$/, ''), a: s.id || '', g: pg.group, t: s.title, x: s.text.slice(0, 1200) });
+    if (scene) for (const s of sceneEntries(scene)) entries.push({ p: pg.file.replace(/\.html$/, ''), a: s.a, g: pg.group, t: s.t, x: s.x });
   }
   const missing = Object.keys(TIP_TERMS).filter((id) => !tips.some((t) => t.id === id));
   if (missing.length) throw new Error('بطاقات قاموس ناقصة: ' + missing.join(', '));

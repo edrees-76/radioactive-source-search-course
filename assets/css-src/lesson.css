@@ -130,6 +130,91 @@
   .lesson-reader .pager .next > span { padding: .6rem .7rem; }
 }
 
+/* ---------- مشهد «أين تختبئ المصادر؟» (الدرس الأول) ----------
+   كل مكان زر: ما يحجب (.hs-out) يتلاشى، ويظهر المقطع الشفاف والجهاز المضيء (.hs-in). الأصفر = المفتوح الآن.
+   الحاسوب: ثلاثة أعمدة والشرح تحت المشهد كله. الهاتف: عمودان والشرح تحت صف المكان نفسه (grid dense). */
+.hs { margin-block: 1.6rem 2rem; scroll-margin-top: 88px; }
+.hs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.lesson-reader .hs-head h3 { margin: 0; }
+.hs-count { margin: 0; padding: .1rem .95rem; border-radius: 99px; background: var(--info-bg); color: var(--navy); font-size: .95rem; font-weight: 700; }
+.hs-count bdi { font-weight: 800; }
+.hs-lead { margin: .25rem 0 .9rem; }
+.hs-scene { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; overflow: hidden; overflow: clip; border-radius: var(--radius-lg); background: #0b303b; }
+.hs-item { display: contents; }
+.hs-place { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; scroll-margin-top: 88px; }
+/* بكسل من كل جانب، وخلفية الرسم أعرض من إطاره: بلا خيط داكن بين لوحتين عرضهما كسري */
+.hs-place svg { display: block; width: calc(100% + 2px); max-width: none; height: auto; margin-inline: -1px; transition: filter .2s; }
+.hs-name { flex: 1; display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .3rem .5rem .45rem; font-weight: 700; line-height: 1.45; transition: background-color .2s, color .2s; }
+.hs-name::before {
+  content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px #7cc4c7;
+  background: linear-gradient(#fff, #fff) 50% / 10px 2px no-repeat, linear-gradient(#fff, #fff) 50% / 2px 10px no-repeat;
+}
+.is-found .hs-name::before { background: #7cc4c7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306222d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.5L17 8.5'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+.hs-place[aria-expanded="true"] .hs-name { background: #f4c21b; color: var(--on-yellow); }
+.hs-place[aria-expanded="true"] .hs-name::before { background-color: #fff; box-shadow: none; }
+/* إطار بلونين: الأبيض يظهر فوق الرسم الداكن، والكحلي فوق الشريط الأصفر */
+.hs-place:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.hs-place:focus-visible::after { content: ""; position: absolute; inset: 3px; border: 2px solid #06222d; pointer-events: none; }
+.hs-in { opacity: 0; }
+.is-found .hs-in { opacity: 1; }
+.is-found .hs-out { opacity: 0; }
+.hs-dev, .hs-ring { transform-box: fill-box; transform-origin: center; }
+.hs-text { grid-column: 1 / -1; scroll-margin: 88px 0 1rem; padding: 1.1rem 1.5rem 1.25rem; border-top: 4px solid #f4c21b; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.lesson-reader .hs-text h4 { margin: 0 0 .3rem; color: var(--navy); font-size: 1.2rem; line-height: 1.55; }
+.hs-text h4 small { display: block; color: var(--petrol); font-size: .95rem; font-weight: 700; }
+.hs-text p { margin: 0; }
+.hs-end { margin: .9rem 0 0; text-wrap: pretty; padding: .75rem 1.1rem; border-radius: var(--radius-md); background: var(--warn-bg); color: var(--ink); font-weight: 700; }
+.hs-end:empty { display: none; }
+.hs .source { margin: .8rem 0 0; }
+@media (hover: hover) { .hs-place:hover svg { filter: brightness(1.13); } }
+@media screen and (min-width: 641px) {
+  /* --at لحظة وصول خط المسح إلى العمود */
+  .hs-item:nth-child(3n + 2) { --at: .56s; }
+  .hs-item:nth-child(3n) { --at: 1.13s; }
+  /* ارتفاع يسع أطول شرح على الشاشة العريضة، فلا يتحرك ما تحت المشهد عند الانتقال من مكان إلى آخر */
+  .hs-text { grid-row: 3; min-height: 12.5rem; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+}
+@media screen and (max-width: 640px) {
+  .hs-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 22px; }
+  .hs-name { gap: .4rem; min-height: 44px; padding-inline: .25rem; font-size: .92rem; }
+  .hs-name::before { width: 20px; height: 20px; }
+  .hs-text { padding: 1rem 1.05rem 1.1rem; }
+  .hs-item { --stay: 1.4s; }
+  .hs-item:nth-child(even) { --at: .84s; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hs-in, .hs-out { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+  .is-found .hs-out { transform: translateY(-9px); }
+  .hs-dev { transition: transform .5s .12s cubic-bezier(.3, 1.6, .5, 1); transform: scale(.5); }
+  .hs-ring { transition: transform .6s .1s cubic-bezier(.2, .8, .2, 1); transform: scale(1.5); }
+  .is-found :is(.hs-dev, .hs-ring) { transform: none; }
+
+  /* مسح واحد عند الوصول إلى المشهد: خط يعبر من اليمين، وما خلف الجدران يلوح لحظة عند مروره */
+  .is-scanning .hs-scene::after {
+    content: ""; position: absolute; z-index: 1; inset-block: 0; right: 0; width: 34%; pointer-events: none; border-left: 2px solid #ffe08a;
+    background: linear-gradient(90deg, #ffcf3859, #ffcf3800); animation: hs-sweep 2.3s linear both;
+  }
+  .is-scanning .hs-in { animation: hs-glimpse var(--stay, 1.1s) var(--at, 0s) ease-in-out both; }
+  .is-scanning .hs-out { animation: hs-veil var(--stay, 1.1s) var(--at, 0s) ease-in-out both; }
+}
+@keyframes hs-sweep { from { transform: translateX(100%); } to { transform: translateX(-300%); } }
+@keyframes hs-glimpse { 0%, 100% { opacity: 0; } 45% { opacity: .85; } }
+@keyframes hs-veil { 0%, 100% { opacity: 1; } 45% { opacity: .2; } }
+/* الورق، والمتصفح الذي أُوقف فيه JavaScript: لا شيء يُضغط، فتظهر النصوص الستة كلها */
+@media print {
+  .hs-scene { display: block; margin-top: .5rem; background: none; border-radius: 0; }
+  .hs-text[hidden] { display: block !important; }
+  .hs-text { margin: 0 0 .5rem; padding: .5rem .9rem; border: 1px solid #999; border-radius: var(--radius-md); box-shadow: none; break-inside: avoid; }
+  .hs-count, .hs-lead, .hs-end, .hs-credit { display: none; }
+}
+@media (scripting: none) {
+  .hs-text[hidden] { display: block !important; grid-row: auto; min-height: 0; border-radius: 0; }
+  .hs-place { pointer-events: none; }
+  .hs-place :is(.hs-in, .hs-dev, .hs-ring) { opacity: 1; transform: none; }
+  .hs-place .hs-out, .hs-name::before { opacity: 0; }
+  .hs-count, .hs-lead { display: none; }
+}
+
 /* ---------- حركة هادئة مع التمرير: إزاحة فقط، فلا يختفي نص أبدًا ----------
    ليست على حاويات المجسّمات ثلاثية الأبعاد: التحويل يكسر وضع ملء الشاشة فيها. */
 @supports (animation-timeline: view()) {

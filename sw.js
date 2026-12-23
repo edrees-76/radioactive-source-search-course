@@ -104,6 +104,7 @@ var PRECACHE = [
   'assets/js/scenarios.js',
   'assets/js/scenarios-data.js',
   'assets/js/orphan-diagram.js',
+  'assets/js/hidden-sources.js',
   'assets/js/quantities-visual.js',
   'assets/js/packeye-3d-model.js',
   'assets/js/quiz.js',
