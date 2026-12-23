@@ -1,6 +1,6 @@
 // سلامة بيانات السيناريوهات (بلا متصفح): كل انتقال يصل إلى عقدة أو نهاية موجودة،
 // وكل عقدة فيها قرارات وبينها قرار سليم، وكل رابط مراجعة يشير إلى قسم موجود فعلًا في الدرس،
-// وكل نهاية يمكن بلوغها، ولا عقدة يتيمة.
+// وكل نهاية يمكن بلوغها، ولا عقدة يتيمة، ولكل موقف لقطة صورتها محفوظة للعمل دون اتصال.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
@@ -55,3 +55,20 @@ for (const s of DATA) {
     }
   });
 }
+
+test('لكل موقف ونهاية لقطة، وكل نسخ صورتها موجودة وفي PRECACHE', () => {
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  for (const s of DATA) {
+    expect(win.SC_SHOTS[s.nodes[s.start].shot].card, `${s.id}: قصّ البطاقة`).toBeTruthy();
+    for (const [id, n] of [...Object.entries(s.nodes), ...Object.entries(s.ends)]) {
+      const shot = win.SC_SHOTS[n.shot];
+      expect(shot, `${s.id}/${id}: لقطة «${n.shot}»`).toBeTruthy();
+      for (const file of Object.values(win.SC_PHOTOS[shot.photo].sizes)) {
+        expect(fs.existsSync(path.join(ROOT, 'assets/img', file)), file).toBe(true);
+        expect(sw, `${file} غير موجود في PRECACHE`).toContain(`assets/img/${file}`);
+      }
+    }
+  }
+  const used = new Set(DATA.flatMap((s) => [...Object.values(s.nodes), ...Object.values(s.ends)].map((n) => n.shot)));
+  expect(Object.keys(win.SC_SHOTS).filter((k) => !used.has(k)), 'لقطات غير مستخدمة').toEqual([]);
+});

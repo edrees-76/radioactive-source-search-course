@@ -483,6 +483,23 @@
     syncLessonCompleteUI();
   });
 
+  // ---------- الانتقال بين الصفحات (الأنماط في effects.css) ----------
+  // تُسمّى الصفحة وشريطها لحظة المغادرة فقط، فتتلاشى صورتهما فوق الصفحة الجديدة. ولا تنتقل صورة الدرس
+  // إلا إن كانت ظاهرة عندئذ، كي لا تطير من خارج الشاشة. و`pagereveal` يمسح الأسماء عند العودة من ذاكرة المتصفح.
+  function nameParts(leaving) {
+    function set(sel, name) {
+      document.querySelectorAll(sel).forEach(function (el) { el.style.viewTransitionName = leaving ? name(el) : ''; });
+    }
+    set(':root', function () { return 'root'; });
+    set('.site-header', function () { return 'site-bar'; });
+    set('.course-cover, .lesson-banner-photo', function (el) {
+      var r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight ? '' : 'none';
+    });
+  }
+  window.addEventListener('pageswap', function (e) { if (e.viewTransition) nameParts(true); });
+  window.addEventListener('pagereveal', function () { nameParts(false); });
+
   // ---------- فهرس الدرس ----------
   var tocMobile = document.querySelector('.toc-mobile');
   if (tocMobile) {

@@ -1011,10 +1011,10 @@
 }
 
 
-/* الاختبار والمراجعة ضمن قالب الدروس */
+/* الاختبار والمراجعة ضمن قالب الدروس، ورسم رأس كل صفحة تدريب ومرجع */
 .practice-art {display:none}
 @media screen {
-  .practice-reader .practice-art {
+  .practice-reader .practice-art, .mind-map-hero .practice-art {
     display:block; position:absolute; left:max(3%,calc(50% - 32rem)); top:calc(50% + var(--bar-space, 0px) / 2); transform:translateY(-50%);
     height:calc((100% - var(--bar-space, 0px)) * .94); width:38%; pointer-events:none;
   }
@@ -1080,6 +1080,12 @@
   .practice-reader .sim-actions .btn {width:100%}
   .practice-reader .rv-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
   .practice-reader .fq-summary-item {padding:.75rem}
+}
+@media screen and (max-width:900px) {
+  /* المساعدة وخريطة الدورة: الرسم بجانب العنوان، وما تحته بعرض الشاشة */
+  .help-reader .lesson-head .container {padding-left:0}
+  .help-reader .lesson-head :is(.breadcrumb, .badge, h1), .mind-map-hero :is(.breadcrumb, .mind-map-kicker, h1) {max-width:67%}
+  .help-reader .practice-art, .mind-map-hero .practice-art {left:0; width:34%; top:calc(var(--bar-space, 0px) + 1.1rem); height:7rem; transform:none}
 }
 
 /* القاموس المصوّر والبحث ضمن قالب الدورة */
@@ -1167,7 +1173,6 @@
 
 /* المساعدة واستخدام الموقع */
 @media screen {
-  .help-reader .lesson-head .container { padding-inline-end: 0; }
   .help-reader .help-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1rem; }
   .help-reader .help-shortcuts a {
     display: inline-flex;
@@ -1248,5 +1253,6 @@
 
 /* تحجز مكان المحتوى قبل أن ترسمه السكربتات (الاختبار والمراجعة والسيناريوهات)، فلا يقفز التذييل (CLS) */
 #fq-stage:empty { min-height: 560px; }
-#rv-stage:empty, #sc-stage:empty { min-height: 430px; }
-@media (max-width: 760px) { #rv-stage:empty, #sc-stage:empty { min-height: 590px; } }
+#rv-stage:empty { min-height: 430px; }
+#sc-stage:empty { min-height: 416px; }
+@media (max-width: 760px) { #rv-stage:empty { min-height: 590px; } #sc-stage:empty { min-height: 1320px; } }

@@ -4,6 +4,9 @@ const { test, expect } = require('@playwright/test');
 
 const URL = '/tools.html?debug=1&seed=7';
 
+// بلا حركة: الفحوص هنا للمنطق، ونبض الباحث المتواصل يثقل على محاكي الرسوم في الخوادم
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 async function openLab(page, url = URL) {
   await page.goto(url, { waitUntil: 'load' });
   await expect(page.locator('#lab-app')).toBeVisible();
@@ -105,6 +108,82 @@ test.describe('محاكي البحث بالعدّاد', () => {
     await expect(sound).toHaveAttribute('aria-pressed', 'true');
     await sound.click();
     await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('الخريطة محمّلة تحت الخلايا، ومفتاح الألوان يطابق النطاقات التي يلوّن بها المحاكي', async ({ page }) => {
+    await openLab(page);
+    const map = page.locator('.lab-map');
+    await expect.poll(() => map.evaluate((i) => i.complete && i.naturalWidth)).toBe(600);
+    const [m, c] = await Promise.all([map.boundingBox(), page.locator('#lab-canvas').boundingBox()]);
+    expect(m).toEqual(c);                                  // كل خلية فوق متر واحد من الرسم
+
+    const bands = await page.evaluate(() => window.RSS_LAB.bands.map((b) => ({ name: b.name, below: b.below === Infinity ? null : b.below })));
+    const keys = await page.locator('.lab-legend li').evaluateAll((els) => els.map((li) => ({
+      name: li.querySelector('strong').textContent, limits: li.querySelector('span').textContent.match(/\d+/g).map(Number),
+    })));
+    expect(keys.map((k) => k.name)).toEqual(bands.map((b) => b.name));
+    expect(keys.map((k) => k.limits)).toEqual([[4], [4, 12], [12, 35], [35]]);
+    expect(bands.map((b) => b.below)).toEqual([4, 12, 35, null]);
+
+    // الشارة تتبع القراءة
+    await page.evaluate(() => window.RSS_LAB.pushClicks(90));
+    await expect(page.locator('#lab-band')).toHaveText('القراءة عالية جدًا');
+    await expect(page.locator('#lab-app')).toHaveAttribute('data-band', '4');
+  });
+
+  test('اسم المكان يختفي حين تُسجَّل قراءة فوقه، ويعود مع تمرين جديد', async ({ page }) => {
+    await openLab(page);
+    const hidden = page.locator('.lab-places .is-under');
+    await expect(hidden).toHaveCount(0);
+    await clickCell(page, { x: 0, y: 7 });
+    await expect(hidden).toHaveText(['البوابة']);
+    await expect(hidden).toHaveCSS('opacity', '0');
+    await page.locator('#lab-restart').click();
+    await expect(hidden).toHaveCount(0);
+  });
+
+  test('بعد الاكتمال يظهر المصدر على الخريطة وينتقل الزر إلى المستوى التالي', async ({ page }) => {
+    await openLab(page);
+    const src = await page.evaluate(() => window.RSS_LAB.state().sources[0]);
+    await clickCell(page, src);
+    await page.locator('#lab-declare').click();
+    const cell = await page.locator('#lab-canvas').boundingBox();
+    const mark = await page.locator('.lab-source').boundingBox();
+    expect(Math.round((mark.x - cell.x) / mark.width)).toBe(src.x);
+    expect(Math.round((mark.y - cell.y) / mark.height)).toBe(src.y);
+
+    await page.locator('#lab-next').click();
+    await expect(page.locator('.lab-level[data-level="2"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.lab-source')).toHaveCount(0);
+    await expect(page.locator('#lab-next')).toBeHidden();
+    await expect(page.locator('#lab-declare')).toBeEnabled();
+    await expect(page.locator('#lab-feedback')).toBeEmpty();
+  });
+
+  test('على الهاتف: القراءة والخريطة والأزرار في شاشة واحدة، والرسالة لا تغطي الباحث', async ({ page }) => {
+    for (const [width, height] of [[375, 740], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await openLab(page);
+      const box = (s) => page.locator(s).boundingBox();
+      const top = (await box('.lab-display')).y;
+      const end = await box('.lab-pad');
+      const bar = await box('.site-header');
+      expect(end.y + end.height - top, `ارتفاع لوحة اللعب عند ${width}`).toBeLessThanOrEqual(height - bar.height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+      for (const cell of [{ x: 1, y: 8 }, { x: 0, y: 3 }]) {        // النصف الأسفل ثم الأعلى
+        await clickCell(page, cell);
+        await page.locator('#lab-declare').click();
+        const [msg, me, map] = [await box('#lab-feedback'), await box('#lab-me'), await box('#lab-grid')];
+        expect(msg.y).toBeGreaterThan(map.y);
+        expect(msg.y + msg.height).toBeLessThan(map.y + map.height);
+        expect(msg.y >= me.y + me.height || msg.y + msg.height <= me.y, 'الرسالة بعيدة عن الباحث').toBe(true);
+      }
+      // الرسالة لا تمنع النقر على الخلايا تحتها، وتزول مع الحركة
+      await clickCell(page, { x: 5, y: 8 });
+      await expect(page.locator('#lab-pos')).toHaveText('عمود 6، صف 9');
+      await expect(page.locator('#lab-feedback')).toBeEmpty();
+    }
   });
 
   test('نتيجة متكررة بنفس البذرة (seed) للمستوى نفسه', async ({ page }) => {

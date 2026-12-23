@@ -192,3 +192,27 @@
   .ink-line svg { animation: ink-draw .8s .25s cubic-bezier(.65, 0, .25, 1) backwards; }
 }
 @keyframes ink-draw { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+/* ---------- الانتقال بين الصفحات ----------
+   تفعّله قاعدة @view-transition المكتوبة في <head> كل صفحة، لأن المتصفح قد يقرر الانتقال قبل أن
+   يقرأ ملفات الأنماط. المتصفح الذي لا يدعمه ينتقل كالمعتاد.
+   تتلاشى صورة الصفحة المغادرة وشريطها فوق الصفحة الجديدة، والجديدة حيّة تحتهما تستجيب للنقر فورًا؛
+   لذلك لا اسم لجذرها هنا، ويسمّيهما main.js لحظة المغادرة فقط. وصورة الدرس تتحرك بين بطاقتها
+   في الرئيسية وغلاف الدرس. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { view-transition-name: none; }
+  .lesson-row[data-lesson-id="01"] .course-cover, body[data-lesson="01"] .lesson-banner-photo { view-transition-name: lesson-cover-01; }
+  .lesson-row[data-lesson-id="02"] .course-cover, body[data-lesson="02"] .lesson-banner-photo { view-transition-name: lesson-cover-02; }
+  .lesson-row[data-lesson-id="03"] .course-cover, body[data-lesson="03"] .lesson-banner-photo { view-transition-name: lesson-cover-03; }
+  .lesson-row[data-lesson-id="04"] .course-cover, body[data-lesson="04"] .lesson-banner-photo { view-transition-name: lesson-cover-04; }
+  .lesson-row[data-lesson-id="05"] .course-cover, body[data-lesson="05"] .lesson-banner-photo { view-transition-name: lesson-cover-05; }
+  .course-cover, .lesson-banner-photo { view-transition-class: lesson-cover; }
+
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-old(site-bar) { animation-duration: .26s; }
+  ::view-transition-group(site-bar) { z-index: 1; }   /* الشريط فوق الصورة المتحركة كما هو فوق الصفحة */
+  ::view-transition-group(.lesson-cover) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, .75, .2, 1); }
+  ::view-transition-old(.lesson-cover), ::view-transition-new(.lesson-cover) { width: 100%; height: 100%; object-fit: cover; }
+  /* صور البطاقات الأخرى لا مقابل لها في الصفحة الثانية: تتلاشى أو تظهر مع صفحتها */
+  ::view-transition-old(.lesson-cover):only-child, ::view-transition-new(.lesson-cover):only-child { animation-duration: .26s; }
+}

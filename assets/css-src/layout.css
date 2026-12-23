@@ -286,11 +286,6 @@
   html:not([data-theme]) .site-header:not(:has(.nav-ready)) .nav-toggle { display:none; }
   html:not([data-theme]) .site-nav:not(.nav-ready) { display:block; }
 }
-@media (max-width:360px) {
-  .site-header .brand-name { font-size:.88rem; }
-  .site-header .brand img { width:34px; height:34px; }
-  .site-header .nav-toggle { padding-inline:.55rem; }
-}
 
 /* احتياط: إن تعذّر تحميل main.js تظهر القائمة بعد 4 ثوانٍ */
 @keyframes nav-reveal { to { visibility:visible; } }
@@ -336,6 +331,14 @@
   .site-nav.nav-ready > ul > li > a, .nav-ready .nav-group button { padding: .3rem .85rem; min-height: 44px; }
   .site-nav.nav-ready > ul > li > a[aria-current]::before, .nav-ready .nav-current button::before { content: none; }
   html[data-theme] .nav-ready .nav-group ul { top: calc(100% + 16px); }
+}
+@media screen and (max-width: 360px) {
+  html .site-header .header-wrap { padding-inline: .6rem .4rem; }
+  html .site-header .header-bar { gap: .3rem; }
+  html .site-header .brand { gap: .4rem; }
+  html .site-header .brand img { width: 34px; height: 34px; }
+  html .site-header .brand-name { font-size: clamp(.78rem, 4vw, .9rem); white-space: nowrap; }
+  html .site-header .nav-toggle { padding-inline: .55rem; }
 }
 @media screen and (max-width: 1099.98px) {
   html[data-theme] .site-nav {

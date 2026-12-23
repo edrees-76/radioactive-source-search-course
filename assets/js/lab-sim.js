@@ -1,5 +1,7 @@
 /* المعمل: «محاكي البحث بالعدّاد» — مصدر مخفي في شبكة 10×10، وقراءة تتبع قانون التربيع العكسي
-   مع عشوائية بواسون ونقرات صوتية اختيارية (Web Audio). لا يعتمد على أي مكتبة. */
+   مع عشوائية بواسون ونقرات صوتية اختيارية (Web Audio). لا يعتمد على أي مكتبة.
+   الطبقات من الأسفل: خريطة الموقع (assets/img/lab/site-map.svg، كل 60 وحدة = متر)، ثم أسماء
+   الأماكن، ثم canvas للخلايا المقيسة، ثم الباحث والمصادر المكتشفة عناصرَ HTML. */
 (function () {
   'use strict';
 
@@ -11,6 +13,8 @@
   if (!canvas || !grid || !canvas.getContext) { app.hidden = true; return; }
 
   var ctx = canvas.getContext('2d');
+  var font = window.getComputedStyle(grid).fontFamily;
+  var places = [].slice.call(grid.querySelectorAll('.lab-places span'));
   var N = 10;                 // أبعاد الشبكة (خلية = متر تقريبًا)
   var BG = 1.5;               // الخلفية الطبيعية (نبضة/ثانية)
   var D0SQ = 0.35;            // يمنع القسمة على صفر عند موقع المصدر نفسه
@@ -27,6 +31,8 @@
     desc: document.getElementById('lab-level-desc'),
     reading: document.getElementById('lab-reading'),
     meter: document.getElementById('lab-meter-fill'),
+    band: document.getElementById('lab-band'),
+    me: document.getElementById('lab-me'),
     pos: document.getElementById('lab-pos'),
     steps: document.getElementById('lab-steps'),
     misses: document.getElementById('lab-misses'),
@@ -34,6 +40,7 @@
     declare: document.getElementById('lab-declare'),
     sound: document.getElementById('lab-sound'),
     restart: document.getElementById('lab-restart'),
+    next: document.getElementById('lab-next'),
     feedback: document.getElementById('lab-feedback'),
     live: document.getElementById('lab-live')
   };
@@ -92,6 +99,7 @@
   var audio = null;
   var lastBand = '';
   var lastLiveAt = 0;
+  var turn = 45;         // اتجاه الباحث بالدرجات، والصفر إلى أعلى الخريطة
 
   function dist2(ax, ay, bx, by) { return (ax - bx) * (ax - bx) + (ay - by) * (ay - by); }
 
@@ -129,8 +137,12 @@
     clicks = [];
     lastBand = '';
     el.desc.textContent = cfg.desc;
-    el.feedback.textContent = '';
+    say('', '');
     el.declare.disabled = false;
+    el.next.hidden = true;
+    app.classList.remove('is-done');
+    Array.prototype.slice.call(grid.querySelectorAll('.lab-source')).forEach(function (n) { n.remove(); });
+    turn = 45;                    // الباحث عند البوابة ووجهه إلى داخل الموقع
     levelBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-level')) === level));
     });
@@ -208,21 +220,31 @@
     var key = st.x + ',' + st.y;
     var prev = st.cells[key];
     // تسجّل الخلية أعلى قراءة وُجدت وأنت واقف فيها
-    if (prev === undefined || cps > prev) st.cells[key] = cps;
-    el.reading.textContent = cps.toFixed(1);
-    var pct = Math.min(100, Math.log10(1 + cps) / Math.log10(121) * 100);
-    el.meter.style.width = pct + '%';
-    announceBand(cps);
-    draw();
+    if (prev === undefined || cps > prev) { st.cells[key] = cps; draw(); }
+    showReading(cps);
+    announceBand(BANDS[bandOf(cps)].name);
   }
+  /* نطاقات القراءة: الاسم والحد الأعلى ولونا الخلية ورقمها. ألوان مفتاح الخريطة وشارة القراءة
+     في lab.css تتبع الترتيب نفسه (1 إلى 4)، والأرقام مكتوبة في مفتاح الخريطة في tools.html. */
+  var BANDS = [
+    { name: 'منخفضة', below: 4, fill: 'rgba(31,115,121,.78)', edge: 'rgba(159,227,221,.75)', ink: '#fff' },
+    { name: 'مرتفعة قليلًا', below: 12, fill: 'rgba(255,207,56,.88)', edge: 'rgba(255,240,190,.9)', ink: '#0a2e3b' },
+    { name: 'مرتفعة', below: 35, fill: 'rgba(245,138,50,.92)', edge: 'rgba(255,220,180,.9)', ink: '#0a2e3b' },
+    { name: 'عالية جدًا', below: Infinity, fill: 'rgba(190,40,31,.95)', edge: 'rgba(255,190,180,.9)', ink: '#fff' }
+  ];
   function bandOf(cps) {
-    if (cps < 4) return 'منخفضة';
-    if (cps < 12) return 'مرتفعة قليلًا';
-    if (cps < 35) return 'مرتفعة';
-    return 'عالية جدًا';
+    var i = 0;
+    while (cps >= BANDS[i].below) i++;
+    return i;
   }
-  function announceBand(cps) {
+  function showReading(cps) {
     var band = bandOf(cps);
+    el.reading.textContent = cps.toFixed(1);
+    el.meter.style.setProperty('--level', Math.min(100, Math.log10(1 + cps) / Math.log10(121) * 100) + '%');
+    app.setAttribute('data-band', String(band + 1));
+    el.band.textContent = 'القراءة ' + BANDS[band].name;
+  }
+  function announceBand(band) {
     var now = Date.now();
     if (band !== lastBand && now - lastLiveAt > 1500) {
       lastBand = band;
@@ -232,65 +254,79 @@
   }
 
   /* ---------- الرسم ---------- */
-  function heatColor(cps) {
-    if (cps < 3) return 'rgba(95,169,173,0.20)';
-    if (cps < 8) return 'rgba(95,169,173,0.55)';
-    if (cps < 20) return 'rgba(244,194,27,0.70)';
-    if (cps < 50) return 'rgba(239,125,32,0.80)';
-    return 'rgba(179,38,30,0.85)';
+  /* دقة الرسم بعدد بكسلات الشاشة الفعلية، حتى تبقى الأرقام واضحة على الهاتف */
+  function fit() {
+    var px = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 3));
+    if (px && px !== canvas.width) { canvas.width = canvas.height = px; draw(); }
   }
   function draw() {
     if (!st) return;
-    var W = canvas.width, cs = W / N, x, y;
+    var W = canvas.width, cs = W / N, u = W / 600, i;
     ctx.clearRect(0, 0, W, W);
-    ctx.fillStyle = '#FAF7F0';
-    ctx.fillRect(0, 0, W, W);
-    for (var k in st.cells) {
-      var p = k.split(',');
-      ctx.fillStyle = heatColor(st.cells[k]);
-      ctx.fillRect(p[0] * cs, p[1] * cs, cs, cs);
-    }
-    ctx.strokeStyle = '#ddd5c3';
-    ctx.lineWidth = 1;
-    for (var i = 0; i <= N; i++) {
-      ctx.beginPath(); ctx.moveTo(i * cs + 0.5, 0); ctx.lineTo(i * cs + 0.5, W); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i * cs + 0.5); ctx.lineTo(W, i * cs + 0.5); ctx.stroke();
-    }
-    // المصادر المكتشفة أو عند انتهاء اللعبة
-    st.sources.forEach(function (s) {
-      if (!s.found && !st.done) return;
-      x = (s.x + 0.5) * cs; y = (s.y + 0.5) * cs;
-      ctx.fillStyle = s.found ? '#F4C21B' : '#ffffff';
-      ctx.strokeStyle = '#0A2E3B';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(x, y, cs * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0A2E3B';
-      for (var a = 0; a < 3; a++) {      // رمز الإشعاع المبسّط
-        var ang = a * 2 * Math.PI / 3 - Math.PI / 2;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.arc(x, y, cs * 0.26, ang - Math.PI / 6, ang + Math.PI / 6);
-        ctx.closePath();
-        ctx.fill();
-      }
-    });
-    // الكاشف
-    x = (st.x + 0.5) * cs; y = (st.y + 0.5) * cs;
-    ctx.strokeStyle = '#0A2E3B';
-    ctx.fillStyle = '#0F5E66';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(x, y, cs * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(214,240,238,.17)';
+    ctx.lineWidth = Math.max(1, u);
     ctx.beginPath();
-    ctx.moveTo(x - cs * 0.38, y); ctx.lineTo(x + cs * 0.38, y);
-    ctx.moveTo(x, y - cs * 0.38); ctx.lineTo(x, y + cs * 0.38);
+    for (i = 1; i < N; i++) {
+      ctx.moveTo(i * cs, 0); ctx.lineTo(i * cs, W);
+      ctx.moveTo(0, i * cs); ctx.lineTo(W, i * cs);
+    }
     ctx.stroke();
+    ctx.font = '700 ' + Math.round(cs * 0.38) + 'px ' + font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (var k in st.cells) {
+      var p = k.split(','), b = BANDS[bandOf(st.cells[k])], x = p[0] * cs, y = p[1] * cs, g = 2.5 * u;
+      ctx.fillStyle = b.fill;
+      ctx.strokeStyle = b.edge;
+      ctx.lineWidth = 1.5 * u;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x + g, y + g, cs - 2 * g, cs - 2 * g, 9 * u);
+      else ctx.rect(x + g, y + g, cs - 2 * g, cs - 2 * g);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = b.ink;
+      ctx.fillText(String(Math.floor(st.cells[k])), x + cs / 2, y + cs * 0.53);   // بلا تقريب، حتى يوافق الرقم لون نطاقه
+    }
+    hideNames();
+  }
+  /* اسم المكان يختفي حين تُسجَّل قراءة فوقه، فلا يتداخل مع رقمها */
+  function hideNames() {
+    var box = canvas.getBoundingClientRect(), cs = box.width / N, gap = 3;
+    places.forEach(function (name) {
+      var r = name.getBoundingClientRect();
+      name.classList.toggle('is-under', Object.keys(st.cells).some(function (k) {
+        var p = k.split(','), x = box.left + p[0] * cs, y = box.top + p[1] * cs;
+        return r.left + gap < x + cs && r.right - gap > x && r.top + gap < y + cs && r.bottom - gap > y;
+      }));
+    });
+  }
+  /* مصدر مكتشف: رمز الإشعاع في خليته، وموجة تتسع منه مرة واحدة */
+  function showSource(s) {
+    grid.insertAdjacentHTML('beforeend', '<div class="lab-source" aria-hidden="true"><i></i><svg viewBox="-7 -7 14 14">' +
+      '<circle r="6.4" fill="#ffcf38" stroke="#0a2e3b" stroke-width=".8"/><g fill="#0a2e3b"><circle r="1"/>' +
+      [0, 120, 240].map(function (a) {
+        return '<path transform="rotate(' + a + ')" d="M.75 1.3 2.5 4.33A5 5 0 0 1-2.5 4.33L-.75 1.3A1.5 1.5 0 0 0 .75 1.3z"/>';
+      }).join('') + '</g></svg></div>');
+    place(grid.lastElementChild, s.x, s.y);
+  }
+  function place(node, x, y) {
+    node.style.setProperty('--x', x);
+    node.style.setProperty('--y', y);
   }
 
   function render() {
     el.pos.textContent = 'عمود ' + (st.x + 1) + '، صف ' + (st.y + 1);
     el.steps.textContent = String(st.steps);
     el.misses.textContent = String(st.misses);
+    place(el.me, st.x, st.y);
+    el.me.style.setProperty('--turn', turn + 'deg');
     draw();
+  }
+  /* رسالة التمرين، ونوعها يحدد لونها: miss إعلان خاطئ، وhit مصدر من اثنين، وdone اكتمل */
+  function say(text, tone) {
+    el.feedback.textContent = text;
+    el.feedback.setAttribute('data-tone', tone);
+    el.feedback.setAttribute('data-side', st && st.y >= N / 2 ? 'top' : 'bottom');
   }
   function updateBest() {
     var b = readBest()[st.level];
@@ -305,8 +341,12 @@
     ny = Math.max(0, Math.min(N - 1, ny));
     if (nx === st.x && ny === st.y) return;
     st.steps += Math.max(Math.abs(nx - st.x), Math.abs(ny - st.y));
+    // يستدير الباحث إلى وجهته من أقصر جهة
+    var face = Math.atan2(nx - st.x, st.y - ny) * 180 / Math.PI;
+    turn += ((face - turn) % 360 + 540) % 360 - 180;
     st.x = nx; st.y = ny;
     clicks = [];                       // قراءة جديدة لموقع جديد
+    say('', '');
     scheduleClick();
     render();
   }
@@ -339,14 +379,15 @@
     var left;
     if (!hit) {
       st.misses++;
-      el.feedback.textContent = 'لا يوجد مصدر غير مكتشف في هذه النقطة أو بجوارها. واصل المسح.';
+      say('لا يوجد مصدر غير مكتشف في هذه النقطة أو بجوارها. واصل المسح.', 'miss');
       render();
       return;
     }
     hit.found = true;
+    showSource(hit);
     left = st.sources.filter(function (s) { return !s.found; }).length;
     if (left > 0) {
-      el.feedback.textContent = 'أصبت. بقي ' + (left === 1 ? 'مصدر واحد' : left + ' مصادر') + '. واصل البحث.';
+      say('أصبت. بقي ' + (left === 1 ? 'مصدر واحد' : left + ' مصادر') + '. واصل البحث.', 'hit');
       render();
       return;
     }
@@ -354,7 +395,9 @@
   }
   function finish() {
     st.done = true;
+    app.classList.add('is-done');
     el.declare.disabled = true;
+    el.next.hidden = !LEVELS[st.level + 1];
     if (timer) { clearTimeout(timer); timer = null; }
     var par = LEVELS[st.level].par;
     var n = st.steps <= par[0] ? 3 : st.steps <= par[1] ? 2 : 1;
@@ -368,8 +411,8 @@
     var stepsTxt = countAr(st.steps, 'خطوة واحدة', 'خطوتين', 'خطوات', 'خطوةً', 'خطوة');
     var missTxt = st.misses === 0 ? 'ودون إعلانات خاطئة'
       : 'ومع ' + countAr(st.misses, 'إعلان خاطئ واحد', 'إعلانين خاطئين', 'إعلانات خاطئة', 'إعلانًا خاطئًا', 'إعلان خاطئ');
-    el.feedback.textContent = 'وجدت ' + (st.sources.length > 1 ? 'المصدرين' : 'المصدر') +
-      ' في ' + stepsTxt + ' ' + missTxt + '. تقييمك ' + stars(n) + '. ' + tip;
+    say('وجدت ' + (st.sources.length > 1 ? 'المصدرين' : 'المصدر') +
+      ' في ' + stepsTxt + ' ' + missTxt + '. تقييمك ' + stars(n) + '. ' + tip, 'done');
     el.live.textContent = el.feedback.textContent;
     render();
   }
@@ -379,11 +422,12 @@
     b.addEventListener('click', function () { startGame(Number(b.getAttribute('data-level'))); grid.focus({ preventScroll: true }); });
   });
   el.restart.addEventListener('click', function () { startGame(st.level); grid.focus({ preventScroll: true }); });
+  el.next.addEventListener('click', function () { startGame(st.level + 1); grid.focus({ preventScroll: true }); });
   el.declare.addEventListener('click', function () { declare(); grid.focus({ preventScroll: true }); });
   el.sound.addEventListener('click', function () {
     if (!soundOn) {
       if (!setupAudio()) {
-        el.feedback.textContent = 'متصفحك لا يدعم تشغيل الصوت هنا. القراءة المرئية تكفي للتمرين.';
+        say('متصفحك لا يدعم تشغيل الصوت هنا. القراءة المرئية تكفي للتمرين.', 'miss');
         return;
       }
       soundOn = true;
@@ -404,10 +448,14 @@
       state: function () { return st; },
       rateAt: function (x, y) { return rateAt(x, y); },
       countAr: countAr,
+      bands: BANDS,
       pushClicks: function (n) { for (var i = 0; i < n; i++) clicks.push(Date.now()); tickReading(); }
     };
   }
 
   startGame(1);
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas);
+  else window.addEventListener('resize', fit);
   setInterval(tickReading, 250);
 })();

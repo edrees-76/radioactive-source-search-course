@@ -49,7 +49,6 @@
 
 /* عرض البطاقة على الشاشة */
 @media screen {
-  .pocket-reader .lesson-head .container { padding-inline-end: 0; }
   .pocket-reader .pocket-wrap {
     max-width: 62rem;
     gap: 1rem;

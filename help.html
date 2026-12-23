@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radiation-course.goatcounter.com; font-src 'self'; connect-src 'self' https://radiation-course.goatcounter.com; frame-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script src="assets/js/theme-init.js"></script>
 <title>المساعدة — البحث وتأمين المصادر المشعة</title>
 <meta name="description" content="دليل سريع لاستخدام موقع دورة البحث وتأمين المصادر المشعة: الدخول، الدروس، قراءة شاشات الكواشف، المحاكاة، والمراجع.">
@@ -65,6 +66,19 @@
 
 <main id="main" class="lesson-reader practice-reader help-reader">
   <div class="lesson-head">
+    <svg class="practice-art" aria-hidden="true" viewBox="0 0 320 170" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#95d7d1" opacity=".42">
+        <path d="M8 84h304M160 1v168" stroke-dasharray="3 6"/>
+        <path d="M38 40h14m-7-7v14m221 66h14m-7-7v14M54 136h8m-4-4v8M268 34h12m-6-6v12"/>
+        <ellipse cx="160" cy="85" rx="136" ry="62" stroke-dasharray="2 6" transform="rotate(12 160 85)"/>
+      </g>
+      <rect x="98" y="20" width="140" height="106" rx="10" fill="#0b3947" stroke="#93ded6" stroke-width="2.5"/>
+      <path d="M98 44v-14q0-10 10-10h120q10 0 10 10v14Z" fill="#15515d" stroke="#93ded6" stroke-width="2.5"/>
+      <path d="M224 32h.1m-12.1 0h.1m-12.1 0h.1" stroke="#8bd8d1" stroke-width="6"/>
+      <path d="M176 62h46m-32 18h32m-24 18h24" stroke="#8bd8d1" stroke-width="4"/>
+      <path d="M92 66h66q12 0 12 12v44q0 12-12 12h-30l-20 20v-20H92q-12 0-12-12V78q0-12 12-12Z" fill="#ffcf38" stroke="#092e3c" stroke-width="3"/>
+      <path d="M136 90q-1-10-11-10t-11 9c0 9 11 8 11 17" stroke="#0a2e3b" stroke-width="5.5"/><path d="M125 119h.1" stroke="#0a2e3b" stroke-width="7.5"/>
+    </svg>
     <div class="container">
       <p class="breadcrumb"><a href="home">الرئيسية</a> / المساعدة</p>
       <span class="badge">دليل المتدرب</span>
@@ -262,8 +276,8 @@
         <h2 id="lab-h">المعمل والسيناريوهات والمراجعة الذكية</h2>
         <p>ثلاث صفحات للتدريب بعد قراءة الدروس. كلها تعمل دون اتصال، وما تحفظه (أفضل نتائج محاكي المعمل والسيناريوهات وسجل المراجعة) يبقى في متصفحك فقط.</p>
         <ol class="help-steps">
-          <li><strong><a href="tools">المعمل</a>:</strong> فيه ثلاث أدوات. <strong>محاكي البحث بالعدّاد</strong> يُصدر نقرات صوتية يرتفع إيقاعها كلما اقتربت من مصدر مخفي (فعّل الصوت أولًا وارفع صوت الجهاز). <strong>حاسبة المسافة والزمن والحجب</strong> تطبّق قانون التربيع العكسي والحجب بطبقة نصف التوهين، وتقبل معدلات الجرعة بوحدات مثل <bdi dir="ltr">µSv/h</bdi> و<bdi dir="ltr">mSv/h</bdi>. <strong>حساب اضمحلال النشاط الإشعاعي</strong> يحسب النشاط المتبقي بعد مدة معيّنة لنظائر شائعة. القيم تعليمية وليست مرجعًا لقرار ميداني.</li>
-          <li><strong><a href="scenarios">سيناريوهات القرار</a>:</strong> ثلاثة مواقف متفرعة («قبل أن تنطلق»، و«انتهى المسح ولم تجد شيئًا»، و«عُثر على مصدر»). اختر قرارًا ثم اضغط <strong>«قرّر»</strong>؛ يظهر وصف القرار (سليم أو مقبول أو غير سليم) مع التعليل ورابط إلى قسم الدرس المناسب، ثم ينتقل الموقف بحسب قرارك. في النهاية ملخص بقراراتك ونسبة سلامتها، وتُحفظ أفضل نتيجة لكل سيناريو.</li>
+          <li><strong><a href="tools">المعمل</a>:</strong> فيه ثلاث أدوات. <strong>محاكي البحث بالعدّاد</strong> ساحة خردة تُرى من الأعلى وفيها مصدر مخفي: تحرّك بالأسهم أو بالضغط على الخريطة، فترتفع القراءة ويتسارع إيقاع النقرات كلما اقتربت منه (فعّل الصوت أولًا وارفع صوت الجهاز). كل خلية تقف عندها تحمل أعلى قراءة سجّلتها فيها، بلون يوافق مفتاح الألوان تحت الخريطة. وبعد إيجاد المصدر ينقلك زر <strong>«المستوى التالي»</strong> إلى تمرين أصعب. <strong>حاسبة المسافة والزمن والحجب</strong> تطبّق قانون التربيع العكسي والحجب بطبقة نصف التوهين، وتقبل معدلات الجرعة بوحدات مثل <bdi dir="ltr">µSv/h</bdi> و<bdi dir="ltr">mSv/h</bdi>. <strong>حساب اضمحلال النشاط الإشعاعي</strong> يحسب النشاط المتبقي بعد مدة معيّنة لنظائر شائعة. القيم تعليمية وليست مرجعًا لقرار ميداني.</li>
+          <li><strong><a href="scenarios">سيناريوهات القرار</a>:</strong> ثلاثة مواقف متفرعة («قبل أن تنطلق»، و«انتهى المسح ولم تجد شيئًا»، و«عُثر على مصدر»)، كل قرار فيها مشهد مصوّر بملء الصفحة. اختر قرارًا ثم اضغط <strong>«قرّر»</strong>؛ يظهر وصف القرار (سليم أو مقبول أو غير سليم) مع التعليل ورابط إلى قسم الدرس المناسب، ثم ينتقل الموقف بحسب قرارك. في النهاية ملخص بقراراتك ونسبة سلامتها، وتُحفظ أفضل نتيجة لكل سيناريو. زر الإغلاق (×) أو زر الرجوع في المتصفح يعيدك إلى القائمة، وإذا فتحت رابط الدرس ثم رجعت أكملت من القرار التالي.</li>
           <li><strong><a href="review">المراجعة الذكية</a>:</strong> أسئلة بنك «اختبر فهمك» بفواصل متباعدة: السؤال الذي تخطئ فيه يعود في الجلسة نفسها مرة واحدة ثم يتكرر قريبًا، والذي تصيب فيه يتأخر موعده (غدًا، ثم 3 أيام، ثم أسبوع، ثم أسبوعان، ثم شهر). الأسئلة التي تخطئ فيها في «اختبر فهمك» تدخل هنا تلقائيًا عبر رابط <strong>«راجعها لاحقًا في المراجعة الذكية»</strong> في شاشة النتيجة. زر <strong>«مسح سجل المراجعة»</strong> يعيد كل شيء جديدًا.</li>
         </ol>
       </section>
