@@ -458,4 +458,13 @@
   if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas);
   else window.addEventListener('resize', fit);
   setInterval(tickReading, 250);
+
+  // بلا كرت شاشة تُرسم حركة الانتقال بين الصفحات بالمعالج، فتتأخر الصفحة التالية: نوقفها في هذه الصفحة.
+  // تُوقف قبل المغادرة لأن تخطّيها لحظتها لا يُسرّع. والفحص في Worker لأنه داخل الصفحة يجمّدها نحو نصف ثانية.
+  if ('onpageswap' in window) window.addEventListener('load', function () {
+    new Worker('assets/js/gpu-check.js').onmessage = function (e) {
+      if (!e.data) document.head.insertAdjacentHTML('beforeend', '<style>@view-transition{navigation:none}</style>');
+      e.target.terminate();
+    };
+  });
 })();
